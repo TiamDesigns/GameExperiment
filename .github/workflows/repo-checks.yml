@@ -1,0 +1,24 @@
+name: Repo checks
+
+# These checks run on GitHub's own computers, which don't have Unreal Engine.
+# They never compile the game. AGENTS.md section 12 says what to run on a PC.
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+
+permissions:
+  contents: read
+
+jobs:
+  repo-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the checks themselves
+        run: python3 -m unittest discover -s Tools/ci -v
+      - name: Check the repo
+        run: python3 Tools/ci/check_repo.py

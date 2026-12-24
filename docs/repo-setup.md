@@ -55,7 +55,7 @@ Do this before the first Unreal file is committed.
    ```
 
 4. On GitHub, make the repo private. In **Settings > General > Pull Requests**, allow only squash merging and turn on automatic branch deletion.
-5. If the repo owner's plan allows it, protect `main`: require a pull request with one approval, and block force pushes. GitHub offers this for private repos on Pro and Team, not on the free plan. Without it, GitHub won't stop a direct push to `main`, so the rule depends on both of you and your agents following it.
+5. If the repo owner's plan allows it, protect `main`: require a pull request with one approval, require the `repo-checks` status check, and block force pushes. This is free while the repo is public. GitHub offers this for private repos on Pro and Team, not on the free plan. Without it, GitHub won't stop a direct push to `main`, so the rule depends on both of you and your agents following it.
 
 ## Once on each PC
 

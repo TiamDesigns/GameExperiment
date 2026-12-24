@@ -1,0 +1,83 @@
+"""Proves that each repo check catches its mistake and accepts correct files.
+
+Run: python -m unittest discover -s Tools/ci
+"""
+
+import unittest
+
+import check_repo
+
+POINTER = check_repo.LFS_POINTER_START + b"oid sha256:0\nsize 1\n"
+RULES = {"AGENTS.md": b"## 1. A\n### B\n", "docs/AGENTS.zh-CN.md": b"## 1. C\n### D\n"}
+
+
+def problems_for(path, data, lfs=False):
+    return check_repo.check_files({**RULES, path: data}, {path} if lfs else set())
+
+
+class FileChecks(unittest.TestCase):
+    def assert_caught(self, expected, path, data, lfs=False):
+        problems = problems_for(path, data, lfs)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn(expected, problems[0])
+
+    def test_accepts_correct_files(self):
+        for path, data, lfs in (
+            ("Content/NightTrain/Fog/L_Test_Fog.umap", POINTER, True),
+            ("Content/__ExternalActors__/NightTrain/0/AB/XYZ123.uasset", POINTER, True),
+            ("Content/NightTrain/Data/FogSettings.csv", b"Name,Delay\nA,1\nB,2\n", False),
+            ("Source/NightTrain/Train/NTTrain.h",
+             b"#pragma once\n\nUCLASS()\nclass NIGHTTRAIN_API ANTTrain : public AActor\n{\n};\n", False),
+        ):
+            with self.subTest(path):
+                self.assertEqual(problems_for(path, data, lfs), [])
+
+    def test_catches_storage_mistakes(self):
+        self.assert_caught("Git LFS", "Content/NightTrain/T_A_D.uasset", b"\0real data", lfs=True)
+        self.assert_caught("over 1 MB", "docs/big.bin", b"\0" * (1024 * 1024 + 1))
+        self.assert_caught("generated", "Intermediate/a.txt", b"x")
+
+    def test_catches_bad_asset_names(self):
+        self.assert_caught("prefix", "Content/NightTrain/NewBlueprint.uasset", POINTER, lfs=True)
+        self.assert_caught("L_", "Content/NightTrain/M_Fog.umap", POINTER, lfs=True)
+        self.assert_caught("inside", "Content/BP_Train.uasset", POINTER, lfs=True)
+        self.assert_caught("letters", "Content/NightTrain/BP_My Train.uasset", POINTER, lfs=True)
+
+    def test_catches_bad_text(self):
+        self.assert_caught("conflict", "a.txt", b"<<<<<<< HEAD\n")
+        self.assert_caught("JSON", "NightTrain.uproject", b"{,}")
+        self.assert_caught("columns", "a.csv", b"A,B\n1\n")
+        self.assert_caught("more than once", "a.csv", b"A,B\n1,2\n1,3\n")
+        self.assert_caught("UTF-8", "a.txt", b"\xff\xfe\xfa")
+        self.assert_caught("security token", "Config/DefaultEngine.ini", b"SecurityToken=" + b"AB12\n")
+        self.assert_caught("private key", "a.txt", b"-----BEGIN RSA " + b"PRIVATE KEY-----\n")
+
+    def test_catches_bad_code(self):
+        self.assert_caught("pragma", "Source/NightTrain/A.h", b"int A;\n")
+        self.assert_caught("NT prefix", "Source/NightTrain/A.h",
+                           b"#pragma once\nUCLASS()\nclass NIGHTTRAIN_API ATrain : public AActor {};\n")
+
+    def test_catches_rules_that_differ(self):
+        self.assert_caught("same sections", "AGENTS.md", b"## 1. A\n")
+
+
+class PullRequestChecks(unittest.TestCase):
+    TITLE = "feat(fog): take the last carriage first"
+
+    def test_accepts_filled_in_proof(self):
+        body = "## What changed\r\nFog\r\n\r\n## Proof\r\nRan NightTrain.Fog: 3 passed\r\n"
+        self.assertEqual(check_repo.check_pull_request(self.TITLE, body), [])
+
+    def test_catches_missing_proof(self):
+        for body in (None, "", "Fog", "## Proof\n<!-- fill in -->\n\n## Unfinished\nNothing\n"):
+            with self.subTest(body):
+                self.assertEqual(len(check_repo.check_pull_request(self.TITLE, body)), 1)
+
+    def test_catches_bad_titles(self):
+        for title in ("update files", "WIP", "feat(fog): add fog.", "feat(fog): " + "a" * 70):
+            with self.subTest(title):
+                self.assertEqual(len(check_repo.check_pull_request(title, "## Proof\nRan it\n")), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

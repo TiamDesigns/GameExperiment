@@ -216,7 +216,7 @@ Before you open one, merge `origin/main` into your branch, build, run the tests 
 - **What changed**, and the issue it closes (`Closes #12`).
 - **How to try it:** which level to open and what to do.
 - **Unreal files changed**, with one line each on what changed, and a screenshot if it's visible.
-- **Tests:** what you ran and the result. If you didn't run something, say so.
+- **Proof:** what you ran and the result, as section 12 asks. If you didn't run something, say so.
 - **Still fake or unfinished.**
 
 Then:
@@ -235,6 +235,27 @@ There is no build command yet. Until task 1.5 is merged, build and test by hand 
 - New game rules need an automated test. Looks and feel need a person to play them.
 - Never delete, skip or weaken a test to make it pass.
 - Never say something works if you haven't run it.
+
+### Proof of work
+
+An agent tests its own work before it calls a task done, and shows proof in the pull request and to its person. Proof comes from running the final version of the change:
+
+- **Code:** the build and test commands, the commit they ran on, and the lines that show the result.
+- **Anything visible or that moves:** a screenshot or short clip from the running game.
+- **A bug fix:** a test or steps that fail without the fix and pass with it.
+- **Anything not tested:** say what and why.
+
+"It should work" is not proof, and neither is reading the code. Keep screenshots and clips in the pull request, not in the repo.
+
+### Automatic checks
+
+GitHub runs `Tools/ci/check_repo.py` on every push and pull request. Run it yourself first, after staging your files:
+
+```
+python Tools/ci/check_repo.py
+```
+
+It checks large-file storage, asset and class names, data files, leaked secrets, the pull request title and that Proof is filled in. It can't compile the C++ or open Unreal, so a green check doesn't replace proof. Don't merge while it is red.
 
 ## 13. What an agent must never do
 
