@@ -61,22 +61,58 @@ class FileChecks(unittest.TestCase):
         self.assert_caught("same sections", "AGENTS.md", b"## 1. A\n")
 
 
+class ReportChecks(unittest.TestCase):
+    FOLDER = "docs/reports/2026-12-24-2.4-fog"
+    REPORT = "\n".join(f"## {name}\nText\n" for name in check_repo.REPORT_SECTIONS).replace(
+        "## Evidence\nText", "## Evidence\n![Fog](fog.png)")
+
+    def problems(self, report, picture=POINTER, folder=FOLDER):
+        files = {f"{folder}/report.md": report.encode(), f"{folder}/fog.png": picture}
+        return list(check_repo.check_reports(files))
+
+    def assert_caught(self, expected, problems):
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn(expected, problems[0])
+
+    def test_accepts_a_complete_report(self):
+        self.assertEqual(self.problems(self.REPORT), [])
+
+    def test_catches_bad_reports(self):
+        self.assert_caught("empty", self.problems(
+            self.REPORT.replace("## Not tested\nText", "## Not tested\n<!-- fill in -->")))
+        self.assert_caught("needs a picture", self.problems(
+            self.REPORT.replace("![Fog](fog.png)", "It should work")))
+        self.assert_caught("not in the report's folder", self.problems(
+            self.REPORT.replace("(fog.png)", "(lost.png)")))
+        self.assert_caught("personal folder", self.problems(self.REPORT + "C:\\Users\\someone\n"))
+        self.assert_caught("over 1 MB", self.problems(
+            self.REPORT, check_repo.LFS_POINTER_START + b"oid sha256:0\nsize 1048577\n"))
+
+    def test_catches_misplaced_and_missing_reports(self):
+        self.assert_caught("folder like", list(check_repo.check_reports({"docs/reports/a.md": b""})))
+        self.assert_caught("no report.md", list(check_repo.check_reports(
+            {f"{self.FOLDER}/fog.png": POINTER})))
+
+
 class PullRequestChecks(unittest.TestCase):
     TITLE = "feat(fog): take the last carriage first"
 
     def test_accepts_filled_in_proof(self):
-        body = "## What changed\r\nFog\r\n\r\n## Proof\r\nRan NightTrain.Fog: 3 passed\r\n"
-        self.assertEqual(check_repo.check_pull_request(self.TITLE, body), [])
+        for proof in ("docs/reports/2026-12-24-2.4-fog/report.md", "No agent work. Played L_Test_Fog."):
+            with self.subTest(proof):
+                body = f"## What changed\r\nFog\r\n\r\n## Proof\r\n{proof}\r\n"
+                self.assertEqual(check_repo.check_pull_request(self.TITLE, body), [])
 
     def test_catches_missing_proof(self):
-        for body in (None, "", "Fog", "## Proof\n<!-- fill in -->\n\n## Unfinished\nNothing\n"):
+        for body in (None, "", "Fog", "## Proof\n<!-- fill in -->\n\n## Unfinished\nNothing\n",
+                     "## Proof\nIt should work\n"):
             with self.subTest(body):
                 self.assertEqual(len(check_repo.check_pull_request(self.TITLE, body)), 1)
 
     def test_catches_bad_titles(self):
         for title in ("update files", "WIP", "feat(fog): add fog.", "feat(fog): " + "a" * 70):
             with self.subTest(title):
-                self.assertEqual(len(check_repo.check_pull_request(title, "## Proof\nRan it\n")), 1)
+                self.assertEqual(len(check_repo.check_pull_request(title, "## Proof\nNo agent work\n")), 1)
 
 
 if __name__ == "__main__":

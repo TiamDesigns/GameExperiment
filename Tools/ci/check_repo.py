@@ -36,6 +36,11 @@ SECRET_PATTERNS = {
     "an Unreal security token": re.compile(r"^\s*SecurityToken=\S+", re.MULTILINE),
 }
 
+REPORT_PATH = re.compile(r"docs/reports/(\d{4}-\d{2}-\d{2}-[a-z0-9.-]+)/[^/]+")
+REPORT_SECTIONS = ("What was done", "Evidence", "Not tested", "Problems and choices", "Next")
+MAX_REPORT_PICTURE_BYTES = 1024 * 1024
+PERSONAL_PATH = re.compile(r"[A-Za-z]:[\\/]+Users[\\/]|/(?:Users|home)/\w")
+
 COMMIT_TYPES = "feat|fix|balance|art|audio|text|refactor|test|docs|chore"
 TITLE_PATTERN = re.compile(rf"^(?:{COMMIT_TYPES})\([a-z0-9-]+\): \S.*[^.\s]$")
 MAX_TITLE_LENGTH = 71
@@ -136,6 +141,49 @@ def check_rules_match(files):
         yield "docs/AGENTS.zh-CN.md: does not have the same sections as AGENTS.md"
 
 
+def read_section(text, heading):
+    """Returns a section's text without template comments, or an empty string."""
+    text = re.sub(r"<!--.*?-->", "", text.replace("\r\n", "\n"), flags=re.DOTALL)
+    section = re.search(rf"^## {re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", text,
+                        re.MULTILINE | re.DOTALL)
+    return section.group(1).strip() if section else ""
+
+
+def check_reports(files):
+    folders = set()
+    for path, data in files.items():
+        if not path.startswith("docs/reports/") or path == "docs/reports/TEMPLATE.md":
+            continue
+        match = REPORT_PATH.fullmatch(path)
+        if not match:
+            yield f"{path}: must be in a folder like docs/reports/2026-12-24-2.4-fog/"
+            continue
+        folders.add(f"docs/reports/{match.group(1)}")
+        pointer_size = re.search(rb"^size (\d+)$", data, re.MULTILINE)
+        if data.startswith(LFS_POINTER_START) and pointer_size:
+            if int(pointer_size.group(1)) > MAX_REPORT_PICTURE_BYTES:
+                yield f"{path}: is over 1 MB. Make the picture smaller"
+
+    for folder in sorted(folders):
+        path = f"{folder}/report.md"
+        if path not in files:
+            yield f"{folder}: has no report.md"
+            continue
+        text = files[path].decode("utf-8", errors="replace")
+        for heading in REPORT_SECTIONS:
+            if not read_section(text, heading):
+                yield f"{path}: the '{heading}' section is missing or empty"
+        pictures = re.findall(r"!\[[^\]]*\]\(([^)\s]+)", text)
+        evidence = read_section(text, "Evidence")
+        if evidence and "![" not in evidence and "```" not in evidence:
+            yield f"{path}: Evidence needs a picture, a graph or command output"
+        for picture in pictures:
+            if not picture.startswith("https://") and f"{folder}/{picture}" not in files:
+                yield f"{path}: the picture '{picture}' is not in the report's folder"
+        if PERSONAL_PATH.search(text):
+            yield f"{path}: shows a personal folder path"
+
+
 def check_files(files, lfs_paths):
     problems = []
     for path, data in files.items():
@@ -144,20 +192,19 @@ def check_files(files, lfs_paths):
         if not uses_lfs:
             found += check_text(path, data)
         problems += [f"{path}: {problem}" for problem in found]
-    return problems + list(check_rules_match(files))
+    return problems + list(check_rules_match(files)) + list(check_reports(files))
 
 
 def check_pull_request(title, body):
-    """Checks the title format, and that the author filled in the Proof section."""
+    """Checks the title format, and that the Proof section links a work report."""
     problems = []
     if len(title) > MAX_TITLE_LENGTH or not TITLE_PATTERN.match(title):
         problems.append("Pull request title: write it like 'feat(fog): take the last carriage "
                         "first', under 72 characters, with no period at the end")
-    body = re.sub(r"<!--.*?-->", "", (body or "").replace("\r\n", "\n"), flags=re.DOTALL)
-    section = re.search(r"^## Proof[ \t]*\n(.*?)(?=^## |\Z)", body, re.MULTILINE | re.DOTALL)
-    if not section or not section.group(1).strip():
-        problems.append("Pull request description: fill in the '## Proof' section with what you "
-                        "ran and what happened")
+    proof = read_section(body or "", "Proof")
+    if "docs/reports/" not in proof and "No agent work" not in proof:
+        problems.append("Pull request description: link the work report in the '## Proof' "
+                        "section, or write 'No agent work' and how you tested it")
     return problems
 
 

@@ -12,8 +12,8 @@ Closes #
 
 ## Proof
 
-<!-- What you ran, on which commit, and what happened: the command and its result lines, plus a
-screenshot or clip for anything visible. List what you did not test. AGENTS.md section 12. -->
+<!-- Link the work report in docs/reports/ and add its best picture. AGENTS.md section 12.
+If a person made this change without an agent, write "No agent work" and how you tested it. -->
 
 ## Still fake or unfinished
 

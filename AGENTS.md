@@ -238,14 +238,28 @@ There is no build command yet. Until task 1.5 is merged, build and test by hand 
 
 ### Proof of work
 
-An agent tests its own work before it calls a task done, and shows proof in the pull request and to its person. Proof comes from running the final version of the change:
+An agent tests its own work before it calls a task done, and shows proof in its work report and to its person. Proof comes from running the final version of the change:
 
 - **Code:** the build and test commands, the commit they ran on, and the lines that show the result.
 - **Anything visible or that moves:** a screenshot or short clip from the running game.
 - **A bug fix:** a test or steps that fail without the fix and pass with it.
 - **Anything not tested:** say what and why.
 
-"It should work" is not proof, and neither is reading the code. Keep screenshots and clips in the pull request, not in the repo.
+"It should work" is not proof, and neither is reading the code.
+
+### Work reports
+
+Every time an agent changes the project, it writes a report that shows what was done, with evidence. Questions and reviews that change nothing don't need one.
+
+1. Copy `docs/reports/TEMPLATE.md` to `docs/reports/<date>-<task>-<short-name>/report.md`, such as `docs/reports/2026-12-24-2.4-fog/report.md`. Keep every section.
+2. Put the pictures in the same folder: screenshots or renders for visible work, and graphs for speed or balance. Use real output from the tested version, never a mock-up or an invented number.
+3. Commit the report on the same branch as the work, link it in the pull request's Proof section, and send your person the link with the best picture.
+4. Keep one report per task and update it until the work merges. After that, leave it as a record and write a new one.
+
+The repo is public and large-file storage is limited, so:
+
+- Keep each picture under 1 MB, and use only the ones that prove something. Upload longer clips to the pull request instead.
+- Capture only the game, editor or graph window, never the whole desktop. Leave out real names, emails, personal folder paths and keys.
 
 ### Automatic checks
 
@@ -255,7 +269,7 @@ GitHub runs `Tools/ci/check_repo.py` on every push and pull request. Run it your
 python Tools/ci/check_repo.py
 ```
 
-It checks large-file storage, asset and class names, data files, leaked secrets, the pull request title and that Proof is filled in. It can't compile the C++ or open Unreal, so a green check doesn't replace proof. Don't merge while it is red.
+It checks large-file storage, asset and class names, data files, leaked secrets, work reports, the pull request title and that Proof links a report. It can't compile the C++ or open Unreal, so a green check doesn't replace proof. Don't merge while it is red.
 
 ## 13. What an agent must never do
 
