@@ -1,2 +1,2 @@
-Name,SpeedCmPerSecond,CarriageCount,CarLengthCm,CarGapCm
-Default,400,3,600,80
+Name,SpeedCmPerSecond,CarriageCount
+Default,400,3

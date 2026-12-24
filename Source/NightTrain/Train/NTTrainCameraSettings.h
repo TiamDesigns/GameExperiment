@@ -13,9 +13,13 @@ struct FNTTrainCameraSettings : public FTableRowBase
 {
 	GENERATED_BODY()
 
-	/** Distance from the camera to the middle of the train. A higher value shows more ground and makes characters smaller. */
+	/** Distance from the camera to the middle of the train when zoomed out. A higher value shows more ground and makes characters smaller. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (ClampMin = "500"))
-	float DistanceCm = 5500.0f;
+	float DistanceCm = 8200.0f;
+
+	/** Distance from the camera to a character when zoomed all the way in. A higher value shows more around them. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (ClampMin = "300"))
+	float CloseDistanceCm = 1800.0f;
 
 	/** How steeply the camera looks down. A higher value is closer to a map view. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Camera", meta = (ClampMin = "20", ClampMax = "85"))

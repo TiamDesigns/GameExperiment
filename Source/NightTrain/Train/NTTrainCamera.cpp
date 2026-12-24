@@ -51,8 +51,16 @@ void ANTTrainCamera::FollowTrain(float DeltaSeconds)
 {
 	if (Train)
 	{
+		Zoom = FMath::FInterpTo(Zoom, WantedZoom, DeltaSeconds, Settings.FollowSpeed);
 		SetActorLocation(FMath::VInterpTo(GetActorLocation(), GetWantedLocation(), DeltaSeconds, Settings.FollowSpeed));
 	}
+}
+
+void ANTTrainCamera::ZoomIn(float Steps, const AActor* NewCloseUp)
+{
+	constexpr float ZoomPerStep = 0.2f;
+	CloseUp = NewCloseUp;
+	WantedZoom = CloseUp ? FMath::Clamp(WantedZoom + Steps * ZoomPerStep, 0.0f, 1.0f) : 0.0f;
 }
 
 void ANTTrainCamera::LoadSettings()
@@ -78,5 +86,7 @@ void ANTTrainCamera::JumpToTrain()
 
 FVector ANTTrainCamera::GetWantedLocation() const
 {
-	return Train->GetMiddleLocation() - GetActorForwardVector() * Settings.DistanceCm;
+	const FVector Middle = Train->GetMiddleLocation();
+	const FVector LookAt = CloseUp ? FMath::Lerp(Middle, CloseUp->GetActorLocation(), static_cast<double>(Zoom)) : Middle;
+	return LookAt - GetActorForwardVector() * FMath::Lerp(Settings.DistanceCm, Settings.CloseDistanceCm, Zoom);
 }

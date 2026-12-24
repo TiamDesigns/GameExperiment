@@ -94,10 +94,13 @@ bool FNTTrainSpacingTest::RunTest(const FString& Parameters)
 
 	FNTTrainSettings Settings;
 	Settings.CarriageCount = 5;
-	Settings.CarLengthCm = 400.0f;
-	Settings.CarGapCm = 50.0f;
+	FNTTrainCarSettings CarSettings;
+	CarSettings.EngineLengthCm = 700.0f;
+	CarSettings.CarriageLengthCm = 400.0f;
+	CarSettings.GapCm = 50.0f;
 	ANTTrain* Train = Test.World->SpawnActor<ANTTrain>();
 	Train->SetTrainSettings(Settings);
+	Train->SetCarSettings(CarSettings);
 	Train->SetTrackPath(Track);
 	Train->AdvanceTrain(1.0f);
 
@@ -105,7 +108,66 @@ bool FNTTrainSpacingTest::RunTest(const FString& Parameters)
 	for (int32 Car = 1; Car < Train->GetCarCount(); ++Car)
 	{
 		const float SpacingCm = FVector::Dist(Train->GetCarTransform(Car - 1).GetLocation(), Train->GetCarTransform(Car).GetLocation());
-		TestEqual(TEXT("Cars are one length and one gap apart"), SpacingCm, 450.0f, 1.0f);
+		TestEqual(TEXT("There is one gap between two cars"), SpacingCm, Car == 1 ? 600.0f : 450.0f, 1.0f);
+	}
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FNTTrainWideTest, "NightTrain.Train.KeepsWideCarsFromTouchingOnCurves", TestFlags)
+bool FNTTrainWideTest::RunTest(const FString& Parameters)
+{
+	FTestWorld Test;
+	ANTTrackPath* Track = Test.World->SpawnActor<ANTTrackPath>();
+	ANTTrain* Train = Test.World->SpawnActor<ANTTrain>();
+	Train->SetTrackPath(Track);
+
+	// How far the corners of one platform stay clear of the end of the next one. Below zero, they overlap.
+	const auto ClearCm = [Train](int32 Car, int32 Other)
+	{
+		const FTransform Mine = Train->GetCarTransform(Car);
+		const float TowardOther = Other > Car ? -1.0f : 1.0f;
+		const float HalfWidthCm = Train->GetCarSettings().WidthCm * 0.5f;
+		float LeastCm = MAX_flt;
+		for (const float Side : { -1.0f, 1.0f })
+		{
+			const FVector Corner = Mine.TransformPosition(FVector(TowardOther * Train->GetCarLengthCm(Car) * 0.5f, Side * HalfWidthCm, 0.0f));
+			const FVector Seen = Train->GetCarTransform(Other).InverseTransformPosition(Corner);
+			LeastCm = FMath::Min(LeastCm, static_cast<float>(-TowardOther * Seen.X) - Train->GetCarLengthCm(Other) * 0.5f);
+		}
+		return LeastCm;
+	};
+	const auto LeastOverALap = [&]()
+	{
+		float LeastCm = MAX_flt;
+		const int32 FrameCount = FMath::CeilToInt32(Track->GetLengthCm() / (FNTTrainSettings().SpeedCmPerSecond * FrameSeconds));
+		for (int32 Frame = 0; Frame < FrameCount; ++Frame)
+		{
+			Train->AdvanceTrain(FrameSeconds);
+			for (int32 Car = 1; Car < Train->GetCarCount(); ++Car)
+			{
+				LeastCm = FMath::Min3(LeastCm, ClearCm(Car, Car - 1), ClearCm(Car - 1, Car));
+			}
+		}
+		return LeastCm;
+	};
+
+	const float WideTrackCm = LeastOverALap();
+	AddInfo(FString::Printf(TEXT("The platforms stay at least %.0f cm apart on the test track."), WideTrackCm));
+	TestTrue(TEXT("Wide platforms never touch on the test track"), WideTrackCm > 10.0f);
+
+	// A 60 degree curve on the proposed 12 meter hex tiles, repeated into a circle, and the same on tiles twice as wide.
+	for (const float TileCm : { 1200.0f, 2400.0f })
+	{
+		const float RadiusCm = TileCm * 0.5f * FMath::Tan(FMath::DegreesToRadians(60.0f));
+		TArray<FVector> Circle;
+		for (int32 Index = 0; Index < 16; ++Index)
+		{
+			const float Angle = UE_TWO_PI * Index / 16;
+			Circle.Add(FVector(FMath::Cos(Angle), FMath::Sin(Angle), 0.0f) * RadiusCm);
+		}
+		Track->SetTrackPoints(Circle, true);
+		Train->SetTrackPath(Track);
+		AddInfo(FString::Printf(TEXT("On curves of %.0f m hex tiles (radius %.1f m) the platforms are %.0f cm apart."), TileCm / 100.0f, RadiusCm / 100.0f, LeastOverALap()));
 	}
 	return true;
 }
@@ -115,7 +177,7 @@ bool FNTTrainStopsTest::RunTest(const FString& Parameters)
 {
 	FTestWorld Test;
 	ANTTrackPath* Track = Test.World->SpawnActor<ANTTrackPath>();
-	Track->SetTrackPoints({ FVector::ZeroVector, FVector(4000.0f, 0.0f, 0.0f) }, false);
+	Track->SetTrackPoints({ FVector::ZeroVector, FVector(6000.0f, 0.0f, 0.0f) }, false);
 	ANTTrain* Train = Test.World->SpawnActor<ANTTrain>();
 	Train->SetTrackPath(Track);
 

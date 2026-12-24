@@ -31,6 +31,13 @@ public:
 	/** Moves the camera toward the train. Does nothing without a train. */
 	void FollowTrain(float DeltaSeconds);
 
+	/**
+	 * Zooms in on an actor for positive steps and back out to the whole train for negative ones.
+	 * Zoomed in, the view follows the actor. The view starts zoomed out.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Camera")
+	void ZoomIn(float Steps, const AActor* NewCloseUp);
+
 private:
 	void LoadSettings();
 	void JumpToTrain();
@@ -46,4 +53,12 @@ private:
 
 	UPROPERTY(Transient)
 	FNTTrainCameraSettings Settings;
+
+	/** Who the view follows when zoomed in. */
+	UPROPERTY(Transient)
+	TObjectPtr<const AActor> CloseUp;
+
+	/** 0 shows the whole train and 1 is closest to CloseUp. */
+	float WantedZoom = 0.0f;
+	float Zoom = 0.0f;
 };

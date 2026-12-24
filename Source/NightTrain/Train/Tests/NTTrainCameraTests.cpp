@@ -21,8 +21,8 @@ bool FNTTrainCameraViewTest::RunTest(const FString& Parameters)
 	ANTTrainCamera* Camera = World->SpawnActor<ANTTrainCamera>();
 	Camera->SetTrain(Train);
 
-	// Both sides of every car, and behind the last one, must stay on a 16:9 screen.
-	constexpr float RoomBesideCm = 800.0f;
+	// Room to run on both sides of every car, and behind the last one, must stay on a 16:9 screen.
+	const float RoomBesideCm = Train->GetCarSettings().WidthCm * 0.5f + 800.0f;
 	constexpr float RoomBehindCm = 500.0f;
 	constexpr float FrameSeconds = 1.0f / 60.0f;
 	const float HalfWidth = FMath::Tan(FMath::DegreesToRadians(Camera->GetCameraComponent()->FieldOfView * 0.5f));
@@ -43,12 +43,16 @@ bool FNTTrainCameraViewTest::RunTest(const FString& Parameters)
 		for (int32 Car = 0; Car < Train->GetCarCount(); ++Car)
 		{
 			const FTransform CarTransform = Train->GetCarTransform(Car);
-			MustSee.Add(CarTransform.TransformPosition(FVector(0.0f, RoomBesideCm, 0.0f)));
-			MustSee.Add(CarTransform.TransformPosition(FVector(0.0f, -RoomBesideCm, 0.0f)));
+			for (const float End : { -0.5f, 0.0f, 0.5f })
+			{
+				const float X = End * Train->GetCarLengthCm(Car);
+				MustSee.Add(CarTransform.TransformPosition(FVector(X, RoomBesideCm, 0.0f)));
+				MustSee.Add(CarTransform.TransformPosition(FVector(X, -RoomBesideCm, 0.0f)));
+			}
 		}
-		const float HalfCarCm = FNTTrainSettings().CarLengthCm * 0.5f;
-		MustSee.Add(Train->GetCarTransform(0).TransformPosition(FVector(HalfCarCm, 0.0f, 300.0f)));
-		MustSee.Add(Train->GetCarTransform(Train->GetCarCount() - 1).TransformPosition(FVector(-HalfCarCm - RoomBehindCm, 0.0f, 0.0f)));
+		const int32 LastCar = Train->GetCarCount() - 1;
+		MustSee.Add(Train->GetCarTransform(0).TransformPosition(FVector(Train->GetCarLengthCm(0) * 0.5f, 0.0f, 420.0f)));
+		MustSee.Add(Train->GetCarTransform(LastCar).TransformPosition(FVector(Train->GetCarLengthCm(LastCar) * -0.5f - RoomBehindCm, 0.0f, 0.0f)));
 
 		for (const FVector& Point : MustSee)
 		{
@@ -63,6 +67,17 @@ bool FNTTrainCameraViewTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("The train and the room around it stay on the screen for a whole lap"), FullestShare < 1.0f);
 	TestTrue(TEXT("The camera moves smoothly"), WorstStepCm < 2.0f * FNTTrainSettings().SpeedCmPerSecond * FrameSeconds);
 	TestEqual(TEXT("The camera never turns"), Camera->GetActorRotation(), StartRotation);
+
+	// Zoomed all the way in, the view follows one actor and still never turns.
+	const AActor* CloseUp = World->SpawnActor<ANTTrackPath>();
+	Camera->ZoomIn(5.0f, CloseUp);
+	for (int32 Frame = 0; Frame < 600; ++Frame)
+	{
+		Camera->FollowTrain(FrameSeconds);
+	}
+	TestEqual(TEXT("Zoomed in, the camera is close to the actor"), static_cast<float>(FVector::Dist(Camera->GetActorLocation(), CloseUp->GetActorLocation())),
+		FNTTrainCameraSettings().CloseDistanceCm, 5.0f);
+	TestEqual(TEXT("Zoomed in, it still doesn't turn"), Camera->GetActorRotation(), StartRotation);
 
 	GEngine->DestroyWorldContext(World);
 	World->DestroyWorld(false);

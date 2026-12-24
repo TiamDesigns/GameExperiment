@@ -7,6 +7,7 @@
 /**
  * One row of Content/NightTrain/Data/TrainSettings.csv.
  * Edit the CSV and re-import it. Don't edit the Data Table by hand.
+ * The sizes of the cars are in TrainCarSettings.csv.
  */
 USTRUCT(BlueprintType)
 struct FNTTrainSettings : public FTableRowBase
@@ -20,12 +21,4 @@ struct FNTTrainSettings : public FTableRowBase
 	/** Carriages behind the engine. A higher value makes the train longer. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Train", meta = (ClampMin = "0"))
 	int32 CarriageCount = 3;
-
-	/** Length of the engine and of each carriage. A higher value makes the train cut curves more. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Train", meta = (ClampMin = "100"))
-	float CarLengthCm = 600.0f;
-
-	/** Empty space between two cars. A higher value spreads the train out. */
-	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Train", meta = (ClampMin = "0"))
-	float CarGapCm = 80.0f;
 };

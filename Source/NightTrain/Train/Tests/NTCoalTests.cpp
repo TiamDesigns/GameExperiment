@@ -195,7 +195,7 @@ bool FNTCoalTrainTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Peak burn is more blue than red"), Blue.B > Blue.R * 5.0f);
 
 	// The end of an open line stops the train even with a fire.
-	Track->SetTrackPoints({ FVector::ZeroVector, FVector(4000.0f, 0.0f, 0.0f) }, false);
+	Track->SetTrackPoints({ FVector::ZeroVector, FVector(5000.0f, 0.0f, 0.0f) }, false);
 	Train->SetCoalSettings(FNTCoalSettings());
 	for (int32 Index = 0; Index < 10; ++Index)
 	{
