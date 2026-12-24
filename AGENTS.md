@@ -253,7 +253,7 @@ Every time an agent changes the project, it writes a report that shows what was 
 
 1. Copy `docs/reports/TEMPLATE.md` to `docs/reports/<date>-<task>-<short-name>/report.md`, such as `docs/reports/2026-12-24-2.4-fog/report.md`. Keep every section.
 2. Put the pictures in the same folder: screenshots or renders for visible work, and graphs for speed or balance. Use real output from the tested version, never a mock-up or an invented number.
-3. Commit the report on the same branch as the work, link it in the pull request's Proof section, and send your person the link with the best picture.
+3. Commit the report on the same branch as the work, and link it in the pull request's Proof section. Also post the report itself, with its pictures, in the chat or thread where you did the work, so your person can review it there. A link alone isn't enough.
 4. Keep one report per task and update it until the work merges. After that, leave it as a record and write a new one.
 
 The repo is public and large-file storage is limited, so:
