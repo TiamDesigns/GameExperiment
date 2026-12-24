@@ -1,0 +1,18 @@
+# Made by Unreal, different on each PC
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+
+# Made by code editors
+.vs/
+.idea/
+*.sln
+*.slnx
+
+# Personal agent settings
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Secrets
+.env
