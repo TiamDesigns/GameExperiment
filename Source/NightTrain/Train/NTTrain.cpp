@@ -11,7 +11,7 @@ namespace
 {
 	// Wheels sit this far from the middle of a car, as a share of its length.
 	constexpr float WheelOffsetShare = 0.35f;
-	constexpr float CubeSizeCm = 100.0f;
+	constexpr float CarCubeSizeCm = 100.0f;
 
 	// These shape the placeholder blocks, so they stay out of the tuning data.
 	constexpr float PlatformThicknessCm = 20.0f;
@@ -27,7 +27,7 @@ namespace
 
 	const FLinearColor DarkColor(0.03f, 0.03f, 0.04f);
 	const FLinearColor RedColor(0.55f, 0.05f, 0.04f);
-	const FLinearColor BlueColor(0.05f, 0.16f, 0.32f);
+	const FLinearColor CarriageBlueColor(0.05f, 0.16f, 0.32f);
 	const FLinearColor WindowColor(0.85f, 0.65f, 0.28f);
 	const FLinearColor PlatformColor(0.17f, 0.1f, 0.055f);
 	const FLinearColor TrimColor(0.5f, 0.36f, 0.12f);
@@ -454,7 +454,7 @@ void ANTTrain::BuildCarriage(USceneComponent* Car)
 	const float LengthCm = CarSettings.CarriageLengthCm;
 	const float BodyWidthCm = CarSettings.WidthCm - BodyInsetCm * 2.0f;
 	const float BodyTopCm = CarSettings.PlatformHeightCm - PlatformThicknessCm;
-	AddBlock(Car, FVector(0.0f, 0.0f, (70.0f + BodyTopCm) * 0.5f), FVector(LengthCm - 20.0f, BodyWidthCm, BodyTopCm - 70.0f), BlueColor);
+	AddBlock(Car, FVector(0.0f, 0.0f, (70.0f + BodyTopCm) * 0.5f), FVector(LengthCm - 20.0f, BodyWidthCm, BodyTopCm - 70.0f), CarriageBlueColor);
 
 	// Lit windows and a door on both sides make it read as a passenger car.
 	const float WindowZ = BodyTopCm - 70.0f;
@@ -536,7 +536,7 @@ UStaticMeshComponent* ANTTrain::AddBlock(USceneComponent* Car, const FVector& Ce
 	Block->SetCollisionEnabled(bSolid ? ECollisionEnabled::QueryAndPhysics : ECollisionEnabled::NoCollision);
 	Block->SetupAttachment(Car);
 	Block->SetRelativeLocation(CenterCm);
-	Block->SetRelativeScale3D(SizeCm / CubeSizeCm);
+	Block->SetRelativeScale3D(SizeCm / CarCubeSizeCm);
 	Block->RegisterComponent();
 	return Block;
 }

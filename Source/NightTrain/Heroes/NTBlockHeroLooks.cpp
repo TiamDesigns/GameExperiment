@@ -7,7 +7,7 @@
 
 namespace
 {
-	constexpr float ShapeSizeCm = 100.0f;
+	constexpr float BodyShapeSizeCm = 100.0f;
 	constexpr int32 MaxShownCoal = 8;
 	constexpr float StrideCm = 75.0f;
 
@@ -131,7 +131,7 @@ UStaticMeshComponent* UNTBlockHeroLooks::AddPart(USceneComponent* Parent, UStati
 	Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 	Part->SetupAttachment(Parent);
 	Part->SetRelativeLocation(CenterCm);
-	Part->SetRelativeScale3D(SizeCm / ShapeSizeCm);
+	Part->SetRelativeScale3D(SizeCm / BodyShapeSizeCm);
 	Part->RegisterComponent();
 	return Part;
 }
