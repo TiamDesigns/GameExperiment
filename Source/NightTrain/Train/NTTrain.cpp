@@ -3,6 +3,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Materials/MaterialInstanceDynamic.h"
+#include "NTCoalFireLooks.h"
 #include "../Track/NTTrackPath.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -61,15 +62,47 @@ void ANTTrain::SetTrainSettings(const FNTTrainSettings& NewSettings)
 	MoveToStart();
 }
 
+void ANTTrain::SetCoalSettings(const FNTCoalSettings& NewSettings)
+{
+	bUsesCoal = true;
+	CoalSettings = NewSettings;
+	RebuildCars();
+	MoveToStart();
+}
+
+bool ANTTrain::AddCoal()
+{
+	return bUsesCoal && CoalFire.AddCoal();
+}
+
+float ANTTrain::GetSpeedCmPerSecond() const
+{
+	if (IsStopped())
+	{
+		return 0.0f;
+	}
+	return bUsesCoal ? CoalFire.GetSpeedCmPerSecond() : Settings.SpeedCmPerSecond;
+}
+
 void ANTTrain::AdvanceTrain(float DeltaSeconds)
 {
+	float MoveCm = Settings.SpeedCmPerSecond * DeltaSeconds;
+	if (bUsesCoal)
+	{
+		MoveCm = CoalFire.Advance(DeltaSeconds);
+		if (IsStopped())
+		{
+			CoalFire.StopMoving();
+		}
+		CoalFireLooks->ShowFire(CoalFire, DeltaSeconds);
+	}
 	if (IsStopped())
 	{
 		return;
 	}
 
 	const float LengthCm = TrackPath->GetLengthCm();
-	FrontDistanceCm += Settings.SpeedCmPerSecond * DeltaSeconds;
+	FrontDistanceCm += MoveCm;
 	// Wrapping keeps the number small, so a long run doesn't lose precision.
 	FrontDistanceCm = TrackPath->IsClosedLoop() ? FMath::Fmod(FrontDistanceCm, LengthCm) : FMath::Min(FrontDistanceCm, LengthCm);
 	PlaceCars();
@@ -112,6 +145,14 @@ float ANTTrain::GetWheelDistanceCm(int32 CarIndex, bool bFrontWheels) const
 
 void ANTTrain::LoadSettings()
 {
+	if (!CoalSettingsRow.IsNull())
+	{
+		if (const FNTCoalSettings* Row = CoalSettingsRow.GetRow<FNTCoalSettings>(TEXT("ANTTrain")))
+		{
+			CoalSettings = *Row;
+			bUsesCoal = true;
+		}
+	}
 	if (SettingsRow.IsNull())
 	{
 		return;
@@ -162,6 +203,8 @@ void ANTTrain::RebuildCars()
 		}
 	}
 	Cars.Reset();
+	CoalFireLooks = nullptr;
+	CoalFire.Reset(CoalSettings, Settings.SpeedCmPerSecond);
 
 	const float Length = Settings.CarLengthCm;
 	for (int32 Index = 0; Index <= Settings.CarriageCount; ++Index)
@@ -179,6 +222,16 @@ void ANTTrain::RebuildCars()
 			AddBlock(Car, FVector(Length * 0.12f, 0.0f, 145.0f), FVector(Length * 0.7f, 170.0f, 150.0f), FLinearColor(0.55f, 0.05f, 0.04f));
 			AddBlock(Car, FVector(Length * -0.35f, 0.0f, 190.0f), FVector(Length * 0.28f, 240.0f, 240.0f), FLinearColor(0.35f, 0.03f, 0.03f));
 			AddBlock(Car, FVector(Length * 0.36f, 0.0f, 265.0f), FVector(50.0f, 50.0f, 90.0f), FLinearColor(0.03f, 0.03f, 0.04f));
+			if (bUsesCoal)
+			{
+				// The coal lies on top of the boiler, because the camera looks down at the train.
+				CoalFireLooks = NewObject<UNTCoalFireLooks>(this);
+				CoalFireLooks->CreationMethod = EComponentCreationMethod::UserConstructionScript;
+				CoalFireLooks->SetupAttachment(Car);
+				CoalFireLooks->SetRelativeLocation(FVector(Length * 0.04f, 0.0f, 220.0f));
+				CoalFireLooks->RegisterComponent();
+				CoalFireLooks->Build(CoalSettings.MaxCoal);
+			}
 		}
 		else
 		{

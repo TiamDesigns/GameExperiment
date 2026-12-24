@@ -1,0 +1,2 @@
+Name,MaxCoal,SecondsPerCoal,SpeedUpSeconds,CoastSeconds,PeakMinCoal,PeakMaxCoal,PeakBuildSeconds,PeakSecondsPerCoal,ExtraMomentumTimes,ExtraMomentumPerSecond,MaxExtraMomentumSeconds
+Default,10,3,5,8,5,8,3,6,4,2,20
