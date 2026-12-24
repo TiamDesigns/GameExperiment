@@ -13,9 +13,9 @@ struct FNTTrainSettings : public FTableRowBase
 {
 	GENERATED_BODY()
 
-	/** How fast the train moves. A higher value makes the train cover more track each second. */
+	/** How fast the train moves. A higher value makes it harder for someone outside to catch up. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Train", meta = (ClampMin = "0"))
-	float SpeedCmPerSecond = 600.0f;
+	float SpeedCmPerSecond = 400.0f;
 
 	/** Carriages behind the engine. A higher value makes the train longer. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Train", meta = (ClampMin = "0"))

@@ -50,6 +50,9 @@ public:
 	/** Returns the world transform of a car at rail height. Car 0 is the engine. The index must be valid. */
 	FTransform GetCarTransform(int32 CarIndex) const;
 
+	/** Returns the average position of all cars, in world space. */
+	FVector GetMiddleLocation() const;
+
 	/** Returns the distance along the track of a car's front or rear wheels, in centimeters. */
 	float GetWheelDistanceCm(int32 CarIndex, bool bFrontWheels) const;
 

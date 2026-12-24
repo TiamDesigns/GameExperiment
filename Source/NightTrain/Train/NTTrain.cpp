@@ -94,6 +94,16 @@ FTransform ANTTrain::GetCarTransform(int32 CarIndex) const
 	return Cars[CarIndex]->GetComponentTransform();
 }
 
+FVector ANTTrain::GetMiddleLocation() const
+{
+	FVector Sum = FVector::ZeroVector;
+	for (const USceneComponent* Car : Cars)
+	{
+		Sum += Car->GetComponentLocation();
+	}
+	return Cars.IsEmpty() ? GetActorLocation() : Sum / Cars.Num();
+}
+
 float ANTTrain::GetWheelDistanceCm(int32 CarIndex, bool bFrontWheels) const
 {
 	const float MiddleCm = FrontDistanceCm - CarIndex * (Settings.CarLengthCm + Settings.CarGapCm) - Settings.CarLengthCm * 0.5f;
