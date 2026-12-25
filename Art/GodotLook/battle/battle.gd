@@ -410,6 +410,10 @@ func _finish(run: int) -> void:
 	if run != _run: return
 	for h in rules.living(rules.heroes):
 		actors[h.id].play("cheer")
+	if won:
+		# Beaten enemies may have fallen where the camera goes next.
+		for f in _foes:
+			f.hide()
 	camera.show_shot("victory" if won else "defeat", _party_mark, _foe_mark)
 	hud.banner = tr("Battle.Hud.Victory") if won else tr("Battle.Hud.Defeat")
 	finished.emit(won)
