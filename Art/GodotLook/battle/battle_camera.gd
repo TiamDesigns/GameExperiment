@@ -73,7 +73,7 @@ func _best_side(shot: String, a: Node3D, b: Node3D) -> float:
 		var at := place(shot, a, b, side)
 		for f in _foes:
 			if not f.is_down:
-				cost += (1.0 - share_seen(at.eye, f)) * (4.0 if f == b else 1.0)
+				cost += (1.0 - (share_seen(at.eye, f) if _in_frame(at, f) else 0.0)) * (4.0 if f == b else 1.0)
 		if a is NTBattleActor:
 			cost += (1.0 - share_seen(at.eye, a)) * 2.0
 		if _crowded(at.eye):
@@ -82,6 +82,17 @@ func _best_side(shot: String, a: Node3D, b: Node3D) -> float:
 			least = cost
 			best = side
 	return best
+
+## True when a fighter's head and middle would be inside the picture from a camera place.
+func _in_frame(at: Dictionary, f: NTBattleActor) -> bool:
+	var view := Transform3D(Basis.looking_at(at.look - at.eye), at.eye).affine_inverse()
+	var up := tan(deg_to_rad(at.fov * 0.5)) * 0.96
+	var screen := get_viewport().get_visible_rect().size
+	for share: float in [0.5, 0.95]:
+		var p := view * (f.global_position + Vector3.UP * f.height * share)
+		if p.z >= 0.0 or absf(p.y) > -p.z * up or absf(p.x) > -p.z * up * screen.x / screen.y:
+			return false
+	return true
 
 ## True when scenery is right in front of the lens, where it would fill the picture.
 func _crowded(eye: Vector3) -> bool:

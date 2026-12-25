@@ -147,26 +147,46 @@ func effect_text(action: String) -> String:
 		parts.append(tr("Battle.Effect.Half") if a.guard == "half" else tr("Battle.Effect.Avoid"))
 	return ", ".join(parts)
 
-func _draw_menu() -> void:
+## Where the menu's top left corner goes: beside the hero, on the side where it covers fewer enemies. Ties go to the left.
+func _menu_place() -> Vector2:
 	var who: NTBattleActor = actors[menu_owner.id]
-	# The menu hangs beside the hero, on the side away from the enemies, so it never covers them.
 	var chest := who.global_position + Vector3.UP * who.height * 0.75
 	var edge := who.width * 0.6 * camera.global_basis.x
-	var foes := Vector3.ZERO
-	for e in rules.living(rules.enemies):
-		foes += actors[e.id].global_position / rules.living(rules.enemies).size()
-	var on_left := _on_screen(chest).x < _on_screen(foes).x
-	var at := _on_screen(chest - edge) + Vector2(-TICKET.x - 40, -60)
-	if not on_left:
-		at.x = _on_screen(chest + edge).x + 26
-	at.x = clampf(at.x, 48, size.x - TICKET.x - 60)
-	at.y = clampf(at.y, 190, size.y - 170 - menu.size() * (TICKET.y + 10))
+	var tall := menu.size() * (TICKET.y + 10)
+	var best := Vector2.ZERO
+	var least := INF
+	for x: float in [_on_screen(chest - edge).x - TICKET.x - 40, _on_screen(chest + edge).x + 26]:
+		var at := Vector2(clampf(x, 48, size.x - TICKET.x - 60), clampf(_on_screen(chest).y - 60, 190, size.y - 170 - tall))
+		var covered := absf(at.x - x) * 0.01
+		for e in rules.living(rules.enemies):
+			var foe: NTBattleActor = actors[e.id]
+			for up: float in [0.2, 0.5, 0.8]:
+				if Rect2(at, Vector2(TICKET.x + 30, tall)).grow(20).has_point(_on_screen(foe.global_position + Vector3.UP * foe.height * up)):
+					covered += 1.0
+		if covered < least:
+			least = covered
+			best = at
+	return best
+
+func _menu_row(i: int, at: Vector2) -> Rect2:
+	return Rect2(at + Vector2((18.0 if i == picked else 0.0) + i * 5.0, i * (TICKET.y + 10)), TICKET)
+
+## The menu's rows on the screen.
+func menu_rows() -> Array[Rect2]:
+	var rows: Array[Rect2] = []
+	if not menu.is_empty():
+		var at := _menu_place()
+		for i in menu.size():
+			rows.append(_menu_row(i, at))
+	return rows
+
+func _draw_menu() -> void:
+	_rows = menu_rows()
 	var kind: String = rules.data.heroes[menu_owner.key].resource
 	for i in menu.size():
 		var row: Dictionary = menu[i]
 		var on := i == picked
-		var r := Rect2(at + Vector2((18.0 if on else 0.0) + i * 5.0, i * (TICKET.y + 10)), TICKET)
-		_rows.append(r)
+		var r := _rows[i]
 		var fill := PAPER if on else Color(INK, 0.86)
 		var ink := INK if on else PAPER
 		if not row.usable:

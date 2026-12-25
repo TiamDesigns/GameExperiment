@@ -176,6 +176,8 @@ func _look(delta: float, arena: String) -> void:
 	for f in battle._foes:
 		if f.is_down: continue
 		s.foes += 1
+		var chest := cam.unproject_position(f.global_position + Vector3.UP * f.height * 0.7)
+		if battle.hud.menu_rows().any(func(r: Rect2) -> bool: return r.has_point(chest)): s.covered = s.get("covered", 0) + 1
 		if _in_view(cam, f) and cam.share_seen(eye, f) >= 0.34: s.foes_seen += 1
 
 ## In view means that the head and the middle of the body are on the screen.
@@ -191,7 +193,9 @@ func _report() -> void:
 	for k: String in _seen:
 		var s: Dictionary = _seen[k]
 		print("%-13s %6d  %15s  %10s  %11s  %8.2f m (%s)" % [k, s.frames, _share(s.a, s.a_frames), _share(s.b, s.b_frames), _share(s.foes_seen, s.foes), s.near, s.where])
-	print("\nfails: ", fails)
+	var c: Dictionary = _seen.command
+	print("\nenemies behind the menu: ", _share(c.get("covered", 0), c.foes))
+	print("fails: ", fails)
 
 func _share(part: int, whole: int) -> String:
 	return "-" if whole == 0 else "%d%%" % (100 * part / whole)
