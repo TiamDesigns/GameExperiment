@@ -6,7 +6,7 @@ The three rules that matter most:
 
 1. **One task, one owner, one branch.** Never work on a task the other person has claimed.
 2. **Lock an Unreal file before you edit it.** `.uasset` and `.umap` files can't be merged, so if two people edit one, somebody's work is lost.
-3. **Never push to `main`, force-push, or break a lock.** Work reaches `main` only through a pull request that the other person has approved.
+3. **Never push to `main`, force-push, or break a lock.** Work reaches `main` only through a pull request with green checks. The other person doesn't have to approve it.
 
 If a rule stops you from finishing, stop and tell your person. Don't work around it.
 
@@ -80,7 +80,7 @@ Never use `git lfs unlock --force`. Only the two people can decide to do that, t
 
 ### Shared files
 
-Both people build against these. Agree on a change in its GitHub issue first, then make it in a small pull request of its own.
+Both people build against these. Say what you will change in its GitHub issue first, so the other person knows, then make it in a small pull request of its own. You don't have to wait for an answer.
 
 | What | Path | Task |
 |---|---|---|
@@ -221,10 +221,10 @@ Before you open one, merge `origin/main` into your branch, build, run the tests 
 
 Then:
 
-1. The other person's agent reviews it and the other person plays it. An agent's review never counts as the person's approval.
-2. The author fixes the comments. The reviewer doesn't push to the author's branch.
+1. You don't have to wait for the other person's review or approval. Both people look at the work together at playtests and design reviews, and change or revert it then if needed.
+2. If the other person does comment, the author fixes it. The reviewer doesn't push to the author's branch.
 3. If `main` moved, merge it in and test again.
-4. **Squash and merge**, one pull request at a time. An agent merges only when its person tells it to and the other person has approved.
+4. **Squash and merge**, one pull request at a time. An agent merges only when its person tells it to and the checks are green.
 5. Unlock the files, delete the branch, and write the hand-over in the issue: what changed, where it is, and what is still fake.
 
 ## 12. Build and test
@@ -278,10 +278,10 @@ It checks large-file storage, asset and class names, data files, leaked secrets,
 - Make a locked file writable, force an unlock, turn off lock checking, or use `--no-verify`.
 - Change or close the other person's branch, issue or pull request.
 - Commit passwords, API keys, or assets with an unclear license.
-- Change the agreed design or these rules without both people's approval.
+- Change the agreed design or these rules unless its person asks for it.
 
 ## 14. Decisions and rule changes
 
-Record each decision that affects both people as its own file, such as `docs/decisions/2026-12-24-use-hex-map.md`. Give the decision, the reason and who agreed. Separate files never conflict.
+Record each decision that affects both people as its own file, such as `docs/decisions/2026-12-24-use-hex-map.md`. Give the decision, the reason and who made it. Separate files never conflict.
 
-To change these rules, open a pull request that both people approve, and update `docs/AGENTS.zh-CN.md` in the same one. If the two differ, this English file wins.
+To change these rules, open a pull request and update `docs/AGENTS.zh-CN.md` in the same one. Tell the other person what changed. If the two differ, this English file wins.
