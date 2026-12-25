@@ -95,9 +95,11 @@ float st_shine(float bronze_amount, vec3 up_dir, float soft) {
 vec3 st_glow(vec2 uv) {
 	if (role != 0 || uv.x < -0.5) { return vec3(0.0); }
 	vec3 e = texture(emission_tex, uv).rgb * emission_energy;
-	// The nose glass is painted amber and not marked as a light. It is the only strong amber that is not metal.
+	// Amber glass without a mark in the glow map still gets some light. It is the only strong amber that is not metal.
 	vec3 g = texture(albedo_tex, uv).rgb;
 	float amber = step(g.b, g.r * 0.085) * step(g.r * 0.24, g.g) * step(g.g, g.r * 0.46) * step(0.09, g.r) * step(texture(metal_tex, uv).b, 0.1);
+	// Glass that the glow map already lights must not be lit twice.
+	amber *= 1.0 - smoothstep(0.02, 0.10, st_lum(e));
 	return e + amber * glass_glow * g * vec3(1.35, 0.95, 0.75);
 }
 

@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
-NAMES = ["Now (on main)", "Anime / Ghibli painterly", "16-bit retro pixel art", "Dark gothic / ink & wash",
+NAMES = ["Now", "Anime / Ghibli painterly", "16-bit retro pixel art", "Dark gothic / ink & wash",
          "Vintage art deco poster", "Cozy low-poly 3D", "Stylized graphic / Arcane"]
 BACK, TEXT, SOFT = (24, 30, 40), (240, 232, 214), (170, 176, 188)
 WIDE, HIGH, GAP, LABEL = 900, 657, 24, 54

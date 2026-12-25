@@ -6,7 +6,7 @@ Open `style_test.tscn` in the Godot look project and press F6.
 
 | Key | What it does |
 |---|---|
-| 0 | The look on `main` |
+| 0 | The current look |
 | 1 to 6 | Anime painterly, 16-bit pixel art, ink and wash, art deco poster, cozy low-poly, graphic / Arcane |
 | G | Switch between the picture's camera and the game's 25 m camera |
 | Arrow keys | Walk the stand-in hero in the game view |

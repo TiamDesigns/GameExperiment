@@ -11,7 +11,9 @@
 ## What was done
 
 - **Before:** the train had one look, with rust, scratches, rivets and dark lines on every part.
-- **After:** the same 3D train also shows as anime painterly, 16-bit pixel art, ink and wash, art deco poster, cozy low-poly and graphic / Arcane. The look on `main` is unchanged and is style 0 in the test.
+- **After:** the same 3D train also shows as anime painterly, 16-bit pixel art, ink and wash, art deco poster, cozy low-poly and graphic / Arcane. The current look is style 0 in the test, for comparison.
+- The Godot look project now has version 5 of the train, with refined plate frames, so its day and night scenes use it too.
+- That version lights the nose windows itself, so `nt_paint.gdshader` no longer adds a second glow on top.
 - Keys 0 to 6 switch the style live, and G switches to the game's camera with a stand-in hero.
 
 Everything is in `Art/GodotLook/style_test/`. Its README lists the keys and files.
@@ -31,12 +33,12 @@ Everything is in `Art/GodotLook/style_test/`. Its README lists the keys and file
 | Style | Compared with now | Lines | Rivets |
 |---|---|---|---|
 | Cozy low-poly 3D | 52% | none | hidden |
-| 16-bit retro pixel art | 61% | silhouettes | hidden |
+| 16-bit retro pixel art | 60% | silhouettes | hidden |
 | Anime / Ghibli painterly | 64% | silhouettes, thin | hidden |
 | Stylized graphic / Arcane | 87% | silhouettes, thin | shown |
 | Now | 100% | all edges | shown |
-| Vintage art deco poster | 110%, partly from its paper grain | silhouettes, thin | hidden |
-| Dark gothic / ink and wash | 248% | all edges, plus pen hatching | shown |
+| Vintage art deco poster | 107%, partly from its paper grain | silhouettes, thin | hidden |
+| Dark gothic / ink and wash | 241% | all edges, plus pen hatching | shown |
 
 **It runs.** The project imported twice in Godot 4.8 on Linux with no errors. A script pressed 0 to 6, G and F and checked the style, camera and hero each time.
 
@@ -45,6 +47,7 @@ Everything is in `Art/GodotLook/style_test/`. Its README lists the keys and file
 - Speed on a real graphics card. The pictures were drawn without one.
 - How the pixels and pen lines look while the camera moves. Both can shimmer.
 - Heroes, enemies and the town in these styles.
+- The day, night and town scenes with version 5. Only its look in this test scene was checked.
 
 ## Problems and choices
 
@@ -56,4 +59,3 @@ Everything is in `Art/GodotLook/style_test/`. Its README lists the keys and file
 ## Next
 
 - Pick one or two styles to carry on with. Parts can be mixed, such as the current model with the anime style's clean plates.
-- Swap in the train with the refined plate frames by running `make_style_meshes.py` again.
