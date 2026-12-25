@@ -1,85 +1,74 @@
-# 2.6: A camera that follows the heroes, as a preview to agree on
+# 2.6: The camera follows the player's hero from 25 meters
 
 | | |
 |---|---|
-| Date | 2026-12-24 |
-| Task | 2.6 follow camera, a new idea for it. There is no issue yet |
+| Date | 2026-12-24, finished 2026-12-25 |
+| Task | 2.6 follow camera. There is no issue yet |
 | Agent and person | Claude for TiamDesigns |
-| Branch and tested commit | `claude/project-thread-276p0b` at `8a8aef5` |
-| Result | Partly works: the browser preview works, and the Unreal code has not been compiled |
+| Branch and tested commit | `claude/project-thread-276p0b` at `33a3e32` |
+| Result | Not proven yet: the code has never been compiled or run in Unreal |
 
 ## What was done
 
-- A playable browser preview shows the idea with the new train model: the camera follows one or two heroes from 25 meters, and the screen splits when they get far apart.
-- New Unreal code does the same for one hero: a flat walkway over all cars, a stand-in hero who can run across it, and a camera that follows the hero.
-- The game itself doesn't change. The current camera, its settings and the test level are untouched, and the new code runs only when it is asked for by name.
+- As soon as a player controls a character, the view follows that character from 25 meters. The mouse wheel zooms between 15 and 82 meters.
+- It works in every level that has a train camera, without changing the level. Without a character, the level still shows the whole train.
+- It keeps the angle, field of view and direction of today's camera, and it never turns.
+- On `main` nothing looks different yet, because `main` has no hero. The hero is on the branch `claude/project-thread-0bt68n`.
 
-Main files: `Source/NightTrain/Heroes/`. The browser preview is not in this repo, because the train model in it is large.
+Main files: `NTHeroCamera` and `NTHeroCameraSubsystem` in `Source/NightTrain/Heroes/`.
 
 ## Evidence
 
-### Heroes look about twice as big
+### Heroes look about twice as big as from 55 meters
 
-The browser preview uses the same angle and field of view as `TrainCameraSettings.csv`. Its pictures aren't in this folder yet, because the large-file storage could not be reached from where this was made. Tiam has them.
+These pictures come from a browser preview of the idea with the new train model, **not from Unreal**.
 
-| At 1920 x 1080, calculated from the camera's settings | Today, 55 m | Idea, 25 m |
-|---|---|---|
-| Height of a 1.8 m hero in the middle of the screen | 35 pixels | 77 pixels |
-| Width of the ground in view | 64 m | 29 m |
+![The camera 55 meters away, and following a hero from 25 meters](before-after.jpg)
 
-### Two players split and join
+*Look for the hero with the red ring.*
 
-This is only in the browser preview, not in the Unreal code. In the preview each hero stayed on their own picture for a whole test run:
+| At 1920 x 1080, calculated from the camera's settings | 82 m, hero branch | 55 m, `main` | 25 m, this change |
+|---|---|---|---|
+| Height of a 1.8 m hero in the middle of the screen | 23 pixels | 35 pixels | 77 pixels |
+| Width of the ground in view | 95 m | 64 m | 29 m |
 
-```
-ok   both move at once, opposite ways 33.8 m apart
-ok   screen split
-ok   split starts without a visible jump mean difference 0.08 of 255
-ok   each hero stays on own picture worst 81% to the edge
-```
+### The rules pass their tests outside Unreal
 
-### The rules of the Unreal code pass their tests outside Unreal
-
-There is no Unreal here, so the C++ was compiled with g++ against small stand-ins for the Unreal types. This runs the real files of this branch, but it can't prove that they compile in Unreal.
+There is no Unreal here, so the files of this branch were compiled with clang against small stand-ins for the Unreal types. This checks the logic. It can't prove that they compile in Unreal.
 
 ```
-48 runs, 0 stuck. The biggest step was 14.1 cm and a normal one is 10.0 cm.
-Success  NightTrain.Heroes.CanRunAcrossTheTopOfEveryCar
-Five minutes of random running visited 4 cars and left the deck in 0 frames. The furthest from the middle of a gangway was 85 cm.
-Success  NightTrain.Heroes.StaysOnTheDeckWhereverTheyPush
-The hero's feet got at most 22% of the way from the middle of the screen to its edge.
+The hero got at most 15% of the way from the middle of the screen to its edge.
 Success  NightTrain.Heroes.CameraKeepsTheHeroNearTheMiddle
+Success  NightTrain.Heroes.CameraTakesOverWhenAPlayerHasACharacter
 Success  NightTrain.Train.CameraShowsTheTrainAndRoomToRun
 ```
 
-The first test found two real mistakes, which are fixed. Without each fix it fails:
+Without the check that protects other views, the second test fails as it should: `FAILED: It doesn't interrupt another view`.
 
-```
-Without easing between cars:    The biggest step was 30.3 cm. Fail
-Without sliding to the gangway: 48 runs, 48 stuck. Fail
-```
+### It fits with the hero branch
+
+No file is changed by both branches. These files also compile, with the same stand-ins, against the camera headers of `claude/project-thread-0bt68n` at `e87782a`.
 
 ## Not tested
 
-- **Unreal:** the code has not been compiled, opened or played there, and its tests have not run there. The PC it was made for had no C++ compiler when it was last checked.
-- The other tests in `Train/Tests/NTTrainTests.cpp` were not run. No file they cover was changed.
-- The two pictures of the preview still have to be added to this folder.
-- A gamepad, and frame rate on the RX 6700 XT.
+- **Unreal:** the code has not been compiled, opened or played, and its tests have not run there.
+- Following the real hero, zooming with a real mouse wheel, and frame rate.
+- The tests in `NTTrainTests.cpp`. No file they cover was changed.
 
 ## Problems and choices
 
-- **The whole train is never in view.** The preview adds a small map of the train that shows which car each hero is on. That was not asked for.
-- **The gangway is 80 cm to each side of its middle,** and on this tight test loop a hero can step 5 cm past that for a moment while changing cars. The wider curves that the new train needs will make this smaller.
-- **The deck is a flat plate laid over the block cars,** because the block engine has no flat top. The new train model has a real deck.
-- **The camera's numbers are in code for now.** Moving them to `TrainCameraSettings.csv` also means importing the table again in Unreal.
-- **To decide together:** follow the heroes from 25 meters or keep today's view, and whether two players on one PC get a split screen.
+- **A first version had its own stand-in hero and walkway.** They were removed, because the hero branch already has a real hero who runs, jumps and climbs.
+- **The whole train is no longer in view during play.** Zooming out to 82 meters still shows it, centered on the hero.
+- **The mouse wheel now changes this camera** instead of the train camera's own zoom from the hero branch, which isn't used while a hero is followed.
+- **The numbers are in code for now.** Moving them to `TrainCameraSettings.csv` also means importing the table again in Unreal, and the hero branch has changed that table.
+- **Split screen isn't in the game.** It is only in the browser preview:
+
+![Two heroes sharing a screen, then split](split-screen.jpg)
+
+*Left: close together. Right: far apart.*
 
 ## Next
 
-Build the project, then start the preview with this command from the project folder:
-
-```
-"<Unreal folder>\Engine\Binaries\Win64\UnrealEditor.exe" "%CD%\NightTrain.uproject" "/Game/NightTrain/Train/L_Test_Train?game=/Script/NightTrain.NTHeroPreviewGameMode" -game -windowed -resx=1600 -resy=900
-```
-
-Move with W A S D, the arrow keys or the left stick. If both owners like it, the next step is to move the settings into the table and put the new train on wider track.
+1. Merge the hero branch, then build and run `Automation RunTests NightTrain`.
+2. Open `L_Test_Heroes` and press Play. The view should start close to the hero and follow them across the train.
+3. Decide in a playtest if 25 meters feels right. It is `Settings.DistanceCm` in `NTHeroCamera.cpp`.
