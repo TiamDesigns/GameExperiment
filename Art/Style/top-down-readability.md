@@ -2,11 +2,11 @@
 
 Version 3, 2026-12-24. For every model, texture and concept in the game. Numbers marked * are our own starting values, not published by any studio. The value, color, size and outline numbers were tried in a small Blender scene (see the end). They have not been tried in Unreal.
 
-Changed from version 2: Tiam chose a camera that follows the heroes, so models are now designed for 25 m. After checking the finished train, the deck may be slightly lighter, lanes are about 3 m, and cloth and dummies have their own rule. Detail may be twice as fine, and the tops of the cars must work as one walkway.
+Changed from version 2: TiamDesigns chose a camera that follows the heroes, so models are now designed for 25 m. After checking the finished train, the deck may be slightly lighter, lanes are about 3 m, and cloth and dummies have their own rule. Detail may be twice as fine, and the tops of the cars must work as one walkway.
 
 ## The camera decides everything
 
-Tiam chose on 2026-12-24 that the camera follows the heroes, about 25 m away. The angle (50 degrees down) and field of view (60 degrees) stay as they are in `TrainCameraSettings.csv`. The game itself still uses 55 m until both owners agree on the change. At 1920 x 1080, near the middle of the screen:
+TiamDesigns chose on 2026-12-24 that the camera follows the heroes, about 25 m away. The angle (50 degrees down) and field of view (60 degrees) stay as they are in `TrainCameraSettings.csv`. The game itself still uses 55 m. At 1920 x 1080, near the middle of the screen:
 
 | Camera distance | Pixels per meter | 1.8 m hero on screen | Smallest shape that reads (4 px) | Smallest important shape (8 px) |
 |---|---|---|---|---|

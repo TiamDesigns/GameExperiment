@@ -4,7 +4,7 @@
 
 ![The sample town](pictures/far.jpg)
 
-Tiam has not reviewed these models yet. The concept sheets they came from are AI-made pictures, so they are not in the repo (`AGENTS.md` section 6).
+TiamDesigns has not reviewed these models yet. The concept sheets they came from are AI-made pictures, so they are not in the repo (`AGENTS.md` section 6).
 
 - 1 unit = 1 m, a person is 1.8 m. Doors face -Y, towards the game camera. The origin is on the ground.
 - The outline and the light bands are not in the models. They come from `source/nt_look.py` in Blender, and need an Unreal post-process material.

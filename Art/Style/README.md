@@ -1,16 +1,16 @@
 # Look and style for models
 
-This is Tiam's art direction from 2026-12-24, plus the rules worked out from it. It is a starting point for the shared art style guide (task 6.1, `docs/design/art-style.md`), not that guide. Yoyo has not agreed to it yet.
+This is TiamDesigns's art direction from 2026-12-24, plus the rules worked out from it. It is a starting point for the shared art style guide (task 6.1, `docs/design/art-style.md`), not that guide. Both owners review it at playtests, and anything here can change.
 
 ![The look](../Environment/pictures/wide.jpg)
 
-## What Tiam asked for
+## What TiamDesigns asked for
 
 - Clear silhouettes, with strong outlines around characters, objects, creatures and buildings.
 - Cel shading, or painted textures like the series Arcane.
 - Clean, quality meshes, using retopology tools.
 - The game is seen from above in third person, so every model must read from that camera, as in League of Legends.
-- The camera follows the heroes from about 25 m. **This changes the 55 m in the game now, so both owners need to agree first.**
+- The camera follows the heroes from about 25 m. The game itself still uses 55 m. Compare both at a playtest.
 - The world mixes high fantasy from eastern, western and European traditions.
 - Tracks, tickets, train wheels, track spikes and smokestacks are sacred to the people of this world, so buildings carry them. Nature can hint at the same thing, as if warped by the railway.
 - The train is very wide, with a flat deck on top where heroes walk and fight, a hole that drops fuel into the first car, and stations for upgrades.

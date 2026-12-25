@@ -1,6 +1,6 @@
 # Model assets and styles
 
-Start here to use, match or add 3D models. These are source files made in Blender. **None of them has been imported into Unreal yet**, and Tiam has not reviewed the finished models, so shapes and colors may still change.
+Start here to use, match or add 3D models. These are source files made in Blender. **None of them has been imported into Unreal yet**, and TiamDesigns has not reviewed the finished models, so shapes and colors may still change.
 
 | Folder | What is in it |
 |---|---|

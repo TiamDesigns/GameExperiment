@@ -1,6 +1,6 @@
 # VH_NightTrain: what was decided and why
 
-Source: Tiam's concept sheet "Gargantuan Medieval High Fantasy Steampunk Train". The sheet is an AI-made picture, so it is not in the repo (`AGENTS.md` section 6). Tiam has not reviewed this model yet.
+Source: TiamDesigns's concept sheet "Gargantuan Medieval High Fantasy Steampunk Train". The sheet is an AI-made picture, so it is not in the repo (`AGENTS.md` section 6). TiamDesigns has not reviewed this model yet.
 
 ![The train](pictures/hero.jpg)
 
@@ -11,7 +11,7 @@ Source: Tiam's concept sheet "Gargantuan Medieval High Fantasy Steampunk Train".
 | Front and top views span two or three tracks, side views sit on ordinary wheels | Two parallel tracks, with ordinary wheel sets under both edges | Both views become true at once |
 | Notes ask for a flat, open deck, but cars 1 and 4 carry a boiler and buildings on top | Every deck is flat. The boiler and chimneys sit on the sloped sides | Heroes need the floor for battles |
 | Car 1's rear is drawn as a classic locomotive, with a note to match car 2 | Same hull shape, deck height and ladders as the other cars | The note says so |
-| The fueling pit is drawn on a wall in one picture and as deck hatches in others | One big hole in car 1's deck, over a coal fire | Tiam asked for a hole in the top |
+| The fueling pit is drawn on a wall in one picture and as deck hatches in others | One big hole in car 1's deck, over a coal fire | TiamDesigns asked for a hole in the top |
 | Side views slope the car ends back, the 3/4 view has one unbroken deck | Upright ends with cut-back corners and a gangway | Keeps the deck joined and still lets cars turn |
 | The label says "45 degrees", the front view measures about 60 | 60 degrees | Matches the drawing |
 
