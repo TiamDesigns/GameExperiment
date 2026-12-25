@@ -1,0 +1,29 @@
+config_version=5
+[application]
+config/name="The Night Train - look test"
+run/main_scene="res://train_look/scenes/night_town.tscn"
+config/features=PackedStringArray("4.8", "Forward Plus")
+[display]
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+[editor_plugins]
+enabled=PackedStringArray("res://addons/effekseer/plugin.cfg")
+[rendering]
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=2
+scaling_3d/scale=1.5
+lights_and_shadows/directional_shadow/size=8192
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=3
+textures/default_filters/anisotropic_filtering_level=4
+[shader_globals]
+nt_shadow_tint={
+"type": "color",
+"value": Color(0.36, 0.4, 0.66, 1)
+}
+nt_band_soft={
+"type": "float",
+"value": 1.0
+}
