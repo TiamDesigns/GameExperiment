@@ -4,7 +4,7 @@ extends NTTest
 func test_keeps_a_running_hero_near_the_middle() -> void:
 	add_ground()
 	add_train(add_track())
-	var hero := add_hero(Vector3(70.0, 0.0, 0.0))
+	var hero := add_hero(Vector3(0.0, 0.0, 0.0))
 	var camera := add(preload("res://camera/hero_camera.tscn").instantiate()) as NTHeroCamera
 	await steps(10)
 	check(absf(camera.global_position.distance_to(hero.global_position + Vector3.UP * 0.9) - 25.0) < 0.1, "the camera is 25 m from the hero")

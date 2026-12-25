@@ -14,16 +14,30 @@ static var _materials: Dictionary[String, ShaderMaterial] = {}
 static func material(color: Color, line_pixels := SCENERY_LINE_PIXELS) -> ShaderMaterial:
 	var key := "%s %s" % [color.to_html(), line_pixels]
 	if not _materials.has(key):
-		var toon := ShaderMaterial.new()
-		toon.shader = TOON
+		var toon := _make_material(line_pixels)
 		toon.set_shader_parameter("color", color)
-		if line_pixels > 0.0:
-			var outline := ShaderMaterial.new()
-			outline.shader = OUTLINE
-			outline.set_shader_parameter("width_pixels", line_pixels)
-			toon.next_pass = outline
 		_materials[key] = toon
 	return _materials[key]
+
+
+## Returns a new material with the pictures of a model. The glow can be null.
+static func textured_material(color_texture: Texture2D, glow_texture: Texture2D, line_pixels := SCENERY_LINE_PIXELS) -> ShaderMaterial:
+	var toon := _make_material(line_pixels)
+	toon.set_shader_parameter("color_texture", color_texture)
+	if glow_texture != null:
+		toon.set_shader_parameter("glow_texture", glow_texture)
+	return toon
+
+
+static func _make_material(line_pixels: float) -> ShaderMaterial:
+	var toon := ShaderMaterial.new()
+	toon.shader = TOON
+	if line_pixels > 0.0:
+		var outline := ShaderMaterial.new()
+		outline.shader = OUTLINE
+		outline.set_shader_parameter("width_pixels", line_pixels)
+		toon.next_pass = outline
+	return toon
 
 
 ## Adds a box to a parent. The center and size are in meters.

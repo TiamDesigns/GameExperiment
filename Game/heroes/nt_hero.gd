@@ -10,9 +10,9 @@ enum Action { NONE, CLIMB_UP, CLIMB_DOWN, USE_THING }
 const RADIUS := 0.34
 const HEIGHT := 1.8
 ## The hero hangs this far out, so the body doesn't touch the car.
-const HANG_OUT := 0.5
+const HANG_OUT := 0.6
 ## The climb ends this far in from the edge of the platform.
-const STEP_IN := 0.6
+const STEP_IN := 0.8
 const OFFSET_FADE_SPEED := 12.0
 
 @export var settings: NTHeroSettings
@@ -28,7 +28,7 @@ var carried_coal := 0
 var facing := Vector3.RIGHT
 
 var _wish := Vector3.ZERO
-## The car or bridge under the feet, or null. On it, velocity is measured against it.
+## The car or gangway under the feet, or null. On it, velocity is measured against it.
 var _ridden: StaticBody3D
 var _grounded := false
 var _ladder: NTLadder
@@ -165,7 +165,7 @@ func is_standing() -> bool:
 	return _grounded and not is_climbing()
 
 
-## Returns the car this hero stands on, or -1. Bridges belong to no car.
+## Returns the car this hero stands on, or -1. Gangways belong to no car.
 func get_car_stood_on() -> int:
 	return train.find_platform_under(global_position) if train != null and is_standing() and _ridden != null else -1
 

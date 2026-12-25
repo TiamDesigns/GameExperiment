@@ -45,6 +45,19 @@ func add_track() -> NTTrack:
 	return add(preload("res://track/track.tscn").instantiate()) as NTTrack
 
 
+## A straight line that is level, climbs 10 meters over 100 with soft bends at both ends, and is level again.
+func make_hill() -> PackedVector3Array:
+	var hill := PackedVector3Array()
+	for index in 41:
+		var along := index * 10.0
+		# The slope grows from 0 to 10% over 40 meters, stays there, and shrinks again.
+		var height := 0.0
+		for step in int(along):
+			height += 0.1 * minf(clampf((step - 120.0) / 40.0, 0.0, 1.0), clampf((300.0 - step) / 40.0, 0.0, 1.0))
+		hill.append(Vector3(along, height, 0.0))
+	return hill
+
+
 func add_train(track: NTTrack, settings: NTTrainSettings = null) -> NTTrain:
 	var train := preload("res://train/train.tscn").instantiate() as NTTrain
 	train.track = track

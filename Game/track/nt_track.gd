@@ -1,14 +1,21 @@
 @tool
 class_name NTTrack
 extends Node3D
-## A line of track that a train can follow, drawn with plain blocks.
-## The curve is the truth. The rails and sleepers are only a picture of it.
+## The line a train follows, drawn with plain blocks as two sets of tracks side by side.
+## The curve is the truth. It runs in the middle between the two sets of tracks, on top of the rails, and it can go up and down.
+## The rails and sleepers are only a picture of it.
+
+## The middle of each set of tracks lies this far to the side of the line, so the two middles are 8.4 meters apart.
+const TRACK_OFFSET := 4.2
+## Between the middles of the two rails in one set of tracks.
+const RAIL_GAUGE := 1.5
+## The cars of the train touch each other in bends that are sharper than this.
+const SMALLEST_RADIUS := 42.0
 
 # These only change how the placeholder track looks, so they aren't settings.
-const RAIL_GAUGE := 2.8
 const RAIL_SIZE := 0.12
-const SLEEPER_SPACING := 1.0
-const SLEEPER_HEIGHT := 0.12
+const SLEEPER_SPACING := 0.8
+const SLEEPER_SIZE := Vector3(0.35, 0.12, 2.5)
 const RAIL_COLOR := Color(0.42, 0.42, 0.47)
 const SLEEPER_COLOR := Color(0.36, 0.24, 0.15)
 
@@ -75,18 +82,15 @@ func get_length() -> float:
 ## Returns a point on top of the rails, in world space.
 ## Distances wrap on a closed line and stop at the ends of an open one.
 func get_point_at(distance: float) -> Vector3:
-	if closed:
-		distance = fposmod(distance, get_length())
-	return _to_world(_curve.sample_baked(distance, true))
+	return _to_world(_sample(distance))
 
 
-## A three-lobed loop, because it bends both left and right. Its sharpest bend has a radius of about 20 meters.
-## Much less makes the wide cars touch each other.
+## A three-lobed loop, because it bends both left and right. Its sharpest bend has a radius of about 48 meters.
 static func make_test_loop() -> PackedVector3Array:
 	var loop := PackedVector3Array()
-	for index in 36:
-		var angle := TAU * index / 36.0
-		var radius := 45.0 + 10.5 * cos(3.0 * angle)
+	for index in 72:
+		var angle := TAU * index / 72.0
+		var radius := 100.0 + 20.0 * cos(3.0 * angle)
 		loop.append(Vector3(radius * cos(angle), 0.0, radius * sin(angle)))
 	return loop
 
@@ -120,26 +124,40 @@ func _draw_track() -> void:
 		return
 	var count := maxi(1, roundi(length / SLEEPER_SPACING))
 	var step := length / count
+	var frames: Array[Transform3D] = []
+	for index in count + 1:
+		var at := index * step
+		# Looking a little to both sides gives the direction, also at the ends of the line and where a loop closes.
+		var along := _sample(at + 0.1) - _sample(at - 0.1)
+		frames.append(Transform3D(basis_along(along), _sample(at)))
 	var rails: Array[Transform3D] = []
 	var sleepers: Array[Transform3D] = []
 	for index in count:
-		var start := _curve.sample_baked(index * step, true)
-		var end := _curve.sample_baked((index + 1) * step, true)
-		var frame := Transform3D(basis_along(end - start), (start + end) * 0.5)
-		sleepers.append(frame.translated_local(Vector3.DOWN * (RAIL_SIZE + SLEEPER_HEIGHT * 0.5)))
-		for side: float in [-0.5, 0.5]:
-			rails.append(frame.translated_local(Vector3(0.0, -RAIL_SIZE * 0.5, side * RAIL_GAUGE)))
-	# The small overlap hides gaps on the outside of a curve.
-	_fill(_rails, rails, Vector3(step * 1.08, RAIL_SIZE, RAIL_SIZE), RAIL_COLOR)
-	_fill(_sleepers, sleepers, Vector3(0.35, SLEEPER_HEIGHT, RAIL_GAUGE + 0.9), SLEEPER_COLOR)
+		for side: float in [-1.0, 1.0]:
+			var middle := frames[index].translated_local(Vector3(0.0, -RAIL_SIZE - SLEEPER_SIZE.y * 0.5, side * TRACK_OFFSET))
+			sleepers.append(Transform3D(middle.basis * Basis.from_scale(SLEEPER_SIZE), middle.origin))
+			for rail: float in [-0.5, 0.5]:
+				# Rails on the outside of a bend are longer than the line, so every piece reaches to the next frame.
+				var place := Vector3(0.0, -RAIL_SIZE * 0.5, side * TRACK_OFFSET + rail * RAIL_GAUGE)
+				var start := frames[index] * place
+				var end := frames[index + 1] * place
+				var size := Vector3(start.distance_to(end) * 1.03, RAIL_SIZE, RAIL_SIZE)
+				rails.append(Transform3D(basis_along(end - start) * Basis.from_scale(size), (start + end) * 0.5))
+	_fill(_rails, rails, RAIL_COLOR)
+	_fill(_sleepers, sleepers, SLEEPER_COLOR)
 
 
-func _fill(target: MultiMeshInstance3D, transforms: Array[Transform3D], size: Vector3, color: Color) -> void:
-	var box := BoxMesh.new()
-	box.size = size
+## Returns a point on the line in this node's space.
+func _sample(distance: float) -> Vector3:
+	if closed:
+		distance = fposmod(distance, get_length())
+	return _curve.sample_baked(distance, true)
+
+
+func _fill(target: MultiMeshInstance3D, transforms: Array[Transform3D], color: Color) -> void:
 	var multimesh := MultiMesh.new()
 	multimesh.transform_format = MultiMesh.TRANSFORM_3D
-	multimesh.mesh = box
+	multimesh.mesh = BoxMesh.new()
 	multimesh.instance_count = transforms.size()
 	for index in transforms.size():
 		multimesh.set_instance_transform(index, transforms[index])
