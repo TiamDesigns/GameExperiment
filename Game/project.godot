@@ -383,3 +383,16 @@ common/physics_interpolation=true
 [rendering]
 
 anti_aliasing/quality/msaa_3d=2
+anti_aliasing/quality/screen_space_aa=2
+textures/default_filters/anisotropic_filtering_level=4
+
+[shader_globals]
+
+nt_shadow_tint={
+"type": "color",
+"value": Color(0.36, 0.4, 0.66, 1)
+}
+nt_band_soft={
+"type": "float",
+"value": 1.0
+}

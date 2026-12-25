@@ -2,7 +2,22 @@
 
 [ext_resource type="Script" path="res://camera/nt_hero_camera.gd" id="1"]
 [ext_resource type="Resource" path="res://camera/hero_camera_settings.tres" id="2"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_ink.gdshader" id="3"]
+
+[sub_resource type="QuadMesh" id="screen"]
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ink"]
+render_priority = -100
+shader = ExtResource("3")
 
 [node name="HeroCamera" type="Camera3D"]
 script = ExtResource("1")
 settings = ExtResource("2")
+
+[node name="InkLines" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+extra_cull_margin = 16384.0
+cast_shadow = 0
+mesh = SubResource("screen")
+material_override = SubResource("ink")

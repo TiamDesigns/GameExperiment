@@ -1,7 +1,7 @@
 @tool
 class_name NTTrain
 extends Node3D
-## The train: an engine and its carriages, which follow a track. The model is TiamDesigns's, from Art/Train.
+## The train: an engine and its carriages, which follow a track. The model, its paint and its smoke are TiamDesigns's, from Art/Train and Art/GodotLook.
 ##
 ## Every car has a flat deck on top that heroes can stand, walk and fight on, and four ladders on its sloped sides.
 ## Gangways join the decks. Every car rests on two points of the line, above its wheels, so it turns and tilts with the track.
@@ -26,22 +26,41 @@ const GANGWAY_HALF_WIDTH := 1.5
 const CORNER_CUT := 0.268
 ## Ladders sit this far in front of and behind the middle of a car.
 const LADDER_OFFSET := 5.1
-## The hole in the engine's deck, over the fire.
-const FIRE_HOLE := Vector3(3.4, 4.4, 0.0)
+## The middle of the hole in the engine's deck, over the fire.
+const FIRE_HOLE := Vector3(-0.3, 4.4, 0.0)
+## Length (X) and width (Y) of that hole with the fence around it, and how high the fence is.
+const FIRE_HOLE_SIZE := Vector2(6.6, 3.4)
+const FENCE_HEIGHT := 1.0
 ## Heroes fall through a deck that is lower than this under their feet.
 const DECK_THICKNESS := 0.2
 
-const ENGINE: PackedScene = preload("res://train/models/SM_Engine_Hull.fbx")
-const HATCH_LID: PackedScene = preload("res://train/models/SM_Engine_HatchLid.fbx")
-const CARRIAGE: PackedScene = preload("res://train/models/SM_Carriage_Hull.fbx")
-const DOOR: PackedScene = preload("res://train/models/SM_Carriage_Door.fbx")
-const RAMP: PackedScene = preload("res://train/models/SM_Carriage_Ramp.fbx")
-const END_RAIL: PackedScene = preload("res://train/models/SM_Train_EndRail.fbx")
-const GANGWAY: PackedScene = preload("res://train/models/SM_Train_Gangway.fbx")
-const BOGIE: PackedScene = preload("res://train/models/SM_Train_Bogie.fbx")
-const WHEELSET: PackedScene = preload("res://train/models/SM_Train_Wheelset.fbx")
-const BALLISTA_BASE: PackedScene = preload("res://train/models/SM_Train_Ballista_Base.fbx")
-const BALLISTA_HEAD: PackedScene = preload("res://train/models/SM_Train_Ballista_Head.fbx")
+const ENGINE: PackedScene = preload("res://train_look/train/Godot/SM_Engine_Hull.glb")
+const CARRIAGE: PackedScene = preload("res://train_look/train/Godot/SM_Carriage_Hull.glb")
+const DOOR: PackedScene = preload("res://train_look/train/Godot/SM_Carriage_Door.glb")
+const RAMP: PackedScene = preload("res://train_look/train/Godot/SM_Carriage_Ramp.glb")
+const END_RAIL: PackedScene = preload("res://train_look/train/Godot/SM_Train_EndRail.glb")
+const GANGWAY: PackedScene = preload("res://train_look/train/Godot/SM_Train_Gangway.glb")
+const BOGIE: PackedScene = preload("res://train_look/train/Godot/SM_Train_Bogie.glb")
+const WHEELSET: PackedScene = preload("res://train_look/train/Godot/SM_Train_Wheelset.glb")
+const BALLISTA_BASE: PackedScene = preload("res://train_look/train/Godot/SM_Train_Ballista_Base.glb")
+const BALLISTA_HEAD: PackedScene = preload("res://train_look/train/Godot/SM_Train_Ballista_Head.glb")
+const DECK_BOILER: PackedScene = preload("res://train_look/train/Godot/SM_Train_DeckBoiler.glb")
+const SIGNAL_LAMP: PackedScene = preload("res://train_look/train/Godot/SM_Train_SignalLamp.glb")
+const CRATES: PackedScene = preload("res://train_look/train/Godot/SM_Train_Crates.glb")
+const ENGINE_AURA: PackedScene = preload("res://train_look/train/Godot/SM_Aura_Engine.glb")
+const CARRIAGE_AURA: PackedScene = preload("res://train_look/train/Godot/SM_Aura_Carriage.glb")
+
+const AURA: Shader = preload("res://train_look/shaders/nt_aura.gdshader")
+const AURA_PICTURE: Texture2D = preload("res://train_look/train/Textures/T_Train_Aura.png")
+## Paints every model below it. It has no class name here, because the game already has its own NTLook.
+const PAINTED_LOOK: GDScript = preload("res://train_look/nt_look.gd")
+const RAMP_FOLD_DEGREES := 82.0
+
+# How it paints the train, from TiamDesigns's day and night scenes (train_look/tools/build_scenes.gd).
+const DAY_LOOK: Dictionary[String, Variant] = {
+	"emission_energy": 1.4, "glass_glow": 2.0, "contrast": 1.12, "weather": 0.9, "glint": 0.5, "shine": 1.35, "shine_color": Color(1.0, 0.88, 0.66)}
+const NIGHT_LOOK: Dictionary[String, Variant] = {
+	"emission_energy": 1.9, "glass_glow": 3.0, "contrast": 1.12, "weather": 0.9, "glint": 0.4, "shine": 1.15, "shine_color": Color(1.0, 0.80, 0.52)}
 
 ## The track to follow. Without one, the train stands still.
 @export var track: NTTrack:
@@ -68,6 +87,7 @@ var _step_seconds := 1.0 / 60.0
 var _bogies: Array[Node3D] = []
 var _wheels: Array[Node3D] = []
 var _wheel_angle := 0.0
+var _effects: Array[NTTrainEffects] = []
 
 
 func _ready() -> void:
@@ -91,6 +111,7 @@ func rebuild() -> void:
 	for part: StaticBody3D in _cars + _gangways:
 		remove_child(part)
 		part.queue_free()
+	_effects.clear()
 	_cars.clear()
 	_gangways.clear()
 	_motions.clear()
@@ -100,15 +121,21 @@ func rebuild() -> void:
 	for index in settings.carriage_count + 1:
 		var car := _add_part()
 		_cars.append(car)
+		var looks := _make_looks()
 		if index == 0:
-			_build_engine(car)
+			_build_engine(car, looks)
 		else:
-			_build_carriage(car, index)
-		_build_wheels(car)
+			_build_carriage(car, looks, index)
+		_build_wheels(car, looks)
+		_add_effects(car, looks, index)
+		# The look paints everything below it when it enters the tree, so it comes last.
+		car.add_child(looks)
 		if index < settings.carriage_count:
 			var gangway := _add_part()
 			_gangways.append(gangway)
-			NTModel.add_to(gangway, GANGWAY)
+			var gangway_looks := _make_looks()
+			NTModel.add_to(gangway, GANGWAY, Transform3D.IDENTITY, true, gangway_looks)
+			gangway.add_child(gangway_looks)
 	move_to_start()
 
 
@@ -133,6 +160,8 @@ func advance(delta: float) -> void:
 	drive.track_left = get_track_left()
 	drive.track_behind = get_track_behind()
 	drive.slope = get_slope()
+	for effects in _effects:
+		effects.set_moving(absf(get_speed()) > 0.5)
 	var wanted := drive.advance(delta)
 	var distance := clampf(wanted, -get_track_behind(), get_track_left())
 	if distance == 0.0:
@@ -230,14 +259,14 @@ func find_platform_under(feet: Vector3) -> int:
 	return -1
 
 
-## Returns the place on the engine's deck where someone stands to feed the fire, on the right side of the hole.
+## Returns the place on the engine's deck where someone stands to feed the fire, outside the fence on the right side of the hole.
 func get_fire_place() -> Vector3:
-	return _cars[0].global_transform * (FIRE_HOLE + Vector3(0.0, 0.0, 2.0))
+	return _cars[0].global_transform * (FIRE_HOLE + Vector3(0.0, 0.0, FIRE_HOLE_SIZE.y * 0.5 + 0.5))
 
 
 ## Returns the middle of the coal fire, at the bottom of the hole in the engine's deck.
 func get_fire_position() -> Vector3:
-	return _cars[0].global_transform * (FIRE_HOLE + Vector3.DOWN * 1.3)
+	return _cars[0].global_transform * (FIRE_HOLE + Vector3.DOWN * 1.9)
 
 
 ## Returns the point above the hole in the engine's deck where fuel drops in.
@@ -379,80 +408,106 @@ func _add_part() -> StaticBody3D:
 	return part
 
 
-func _build_engine(car: StaticBody3D) -> void:
-	NTModel.add_to(car, ENGINE)
-	for lid: String in ["FuelLid_F", "FuelLid_R"]:
-		_add_lid(car, NTModel.get_socket(ENGINE, lid))
-	for side: String in ["L", "R"]:
-		_add_ballista(car, NTModel.get_socket(ENGINE, "Ballista_" + side))
-	# The hole is deeper than a jump. An unseen lid keeps heroes from falling in and getting stuck.
+func _make_looks() -> Node3D:
+	var looks: Node3D = PAINTED_LOOK.new()
+	var values := NIGHT_LOOK if settings.is_night else DAY_LOOK
+	for value in values:
+		looks.set(value, values[value])
+	looks.set("aura_strength", settings.aura_strength)
+	return looks
+
+
+func _build_engine(car: StaticBody3D, looks: Node3D) -> void:
+	NTModel.add_to(car, ENGINE, Transform3D.IDENTITY, true, looks)
+	_add_aura(looks, ENGINE_AURA)
+	# The fence is higher than a jump, so someone inside it would be stuck. An unseen lid keeps everybody out.
 	var lid := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(2.4, 0.2, 2.4)
+	box.size = Vector3(FIRE_HOLE_SIZE.x, FENCE_HEIGHT, FIRE_HOLE_SIZE.y)
 	lid.shape = box
-	lid.position = FIRE_HOLE + Vector3.UP * 0.1
+	lid.position = FIRE_HOLE + Vector3.UP * FENCE_HEIGHT * 0.5
 	car.add_child(lid)
 
 
-## The open lids lie 32 cm above the deck. That is too high to step on, so their collision has sloped edges to run up.
-func _add_lid(car: StaticBody3D, place: Transform3D) -> void:
-	const SLOPE := 0.4
-	NTModel.add_to(car, HATCH_LID, place, false)
-	var shape := ConvexPolygonShape3D.new()
-	var points := PackedVector3Array()
-	for side: float in [-1.0, 1.0]:
-		points.append(Vector3(side * 1.3, 0.16, -1.25))
-		points.append(Vector3(side * 1.3, 0.16, 0.0))
-		points.append(Vector3(side * (1.3 + SLOPE), -0.16, -1.25 - SLOPE))
-		points.append(Vector3(side * (1.3 + SLOPE), -0.16, 0.0))
-	shape.points = points
-	var solid := CollisionShape3D.new()
-	solid.shape = shape
-	solid.transform = place
-	car.add_child(solid)
-
-
-func _build_carriage(car: StaticBody3D, index: int) -> void:
-	NTModel.add_to(car, CARRIAGE)
+func _build_carriage(car: StaticBody3D, looks: Node3D, index: int) -> void:
+	NTModel.add_to(car, CARRIAGE, Transform3D.IDENTITY, true, looks)
+	_add_aura(looks, CARRIAGE_AURA)
+	NTModel.add_to(car, SIGNAL_LAMP, NTModel.get_socket(CARRIAGE, "SignalLamp"), true, looks)
 	for side: String in ["L", "R"]:
 		# The doors are closed and the ramps folded up, because the train is moving. Neither is solid.
 		var door := NTModel.get_socket(CARRIAGE, "Door_" + side)
 		for half: float in [-0.8, 0.8]:
-			NTModel.add_to(car, DOOR, door.translated_local(Vector3(half, 0.0, 0.0)), false)
-		NTModel.add_to(car, RAMP, NTModel.get_socket(CARRIAGE, "Ramp_" + side).rotated_local(Vector3.RIGHT, deg_to_rad(83.0)), false)
+			NTModel.add_to(car, DOOR, door.translated_local(Vector3(half, 0.0, 0.0)), false, looks)
+		NTModel.add_to(car, RAMP, NTModel.get_socket(CARRIAGE, "Ramp_" + side).rotated_local(Vector3.RIGHT, deg_to_rad(-RAMP_FOLD_DEGREES)), false, looks)
 
 	var is_last := index == settings.carriage_count
 	var station_place := NTModel.get_socket(CARRIAGE, "Station")
 	if is_last:
-		NTModel.add_to(car, END_RAIL, NTModel.get_socket(CARRIAGE, "EndRail"))
+		NTModel.add_to(car, END_RAIL, NTModel.get_socket(CARRIAGE, "EndRail"), true, looks)
 		for side: String in ["L", "R"]:
-			_add_ballista(car, NTModel.get_socket(CARRIAGE, "RearBallista_" + side))
+			_add_ballista(car, looks, NTModel.get_socket(CARRIAGE, "RearBallista_" + side))
 		# The ballistas need the station's usual place, so it moves to the middle.
 		station_place.origin.x = 0.0
-	if _has_station(index):
-		NTModel.add_to(car, settings.stations[index - 1], station_place)
+	if _has_boiler(index):
+		NTModel.add_to(car, DECK_BOILER, NTModel.get_socket(CARRIAGE, "DeckBoiler"), true, looks)
+	elif _has_station(index):
+		NTModel.add_to(car, settings.stations[index - 1], station_place, true, looks)
+		if not is_last and settings.has_crates_beside(index):
+			NTModel.add_to(car, CRATES, NTModel.get_socket(CARRIAGE, "Crates"), true, looks)
+
+
+## The light on the ground under a car. It is flat, and Godot's automatic simplifying would tear it.
+func _add_aura(looks: Node3D, model: PackedScene) -> void:
+	var glow := ShaderMaterial.new()
+	glow.shader = AURA
+	glow.set_shader_parameter("aura_texture", AURA_PICTURE)
+	for mesh: MeshInstance3D in NTModel.add_to(looks, model, Transform3D.IDENTITY, false).get_children():
+		mesh.set_surface_override_material(0, glow)
+		mesh.lod_bias = 128.0
+		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+
+func _add_effects(car: StaticBody3D, looks: Node3D, index: int) -> void:
+	# The smoke's script doesn't run in the editor.
+	if not settings.has_effects or Engine.is_editor_hint():
+		return
+	var effects := NTTrainEffects.new(settings.is_night, settings.aura_strength > 0.0)
+	if index == 0:
+		effects.add_engine(NTModel.get_socket(ENGINE, "MainSmoke"), NTModel.get_socket(ENGINE, "Steam"))
+	else:
+		effects.add_carriage()
+	if _has_boiler(index):
+		var boiler := NTModel.get_socket(CARRIAGE, "DeckBoiler")
+		effects.add_boiler(boiler * NTModel.get_socket(DECK_BOILER, "Smoke"),
+			[boiler * NTModel.get_socket(DECK_BOILER, "Steam_F"), boiler * NTModel.get_socket(DECK_BOILER, "Steam_R")])
+	looks.add_child(effects)
+	_effects.append(effects)
+
+
+func _has_boiler(index: int) -> bool:
+	return _has_station(index) and settings.stations[index - 1] == DECK_BOILER
 
 
 func _has_station(index: int) -> bool:
 	return index > 0 and index <= settings.stations.size() and settings.stations[index - 1] != null
 
 
-## The last carriage has its station in the middle, so its ladders are all free.
+## The last carriage has its station in the middle and the boiler is narrow, so their ladders are all free.
 func _has_station_at_rear(index: int) -> bool:
-	return index < settings.carriage_count and _has_station(index)
+	return index < settings.carriage_count and _has_station(index) and not _has_boiler(index)
 
 
-func _add_ballista(car: StaticBody3D, place: Transform3D) -> void:
-	NTModel.add_to(car, BALLISTA_BASE, place)
-	NTModel.add_to(car, BALLISTA_HEAD, place * NTModel.get_socket(BALLISTA_BASE, "BallistaHead"))
+func _add_ballista(car: StaticBody3D, looks: Node3D, place: Transform3D) -> void:
+	NTModel.add_to(car, BALLISTA_BASE, place, true, looks)
+	NTModel.add_to(car, BALLISTA_HEAD, place * NTModel.get_socket(BALLISTA_BASE, "BallistaHead"), true, looks)
 
 
-func _build_wheels(car: StaticBody3D) -> void:
+func _build_wheels(car: StaticBody3D, looks: Node3D) -> void:
 	for end: float in [1.0, -1.0]:
 		# Both sides turn around the line in the middle, so the wheels stay on the rails in a bend.
 		var bogies := Node3D.new()
 		bogies.position.x = end * WHEEL_OFFSET
-		car.add_child(bogies)
+		looks.add_child(bogies)
 		_bogies.append(bogies)
 		for side: float in [-1.0, 1.0]:
 			var bogie := NTModel.add_to(bogies, BOGIE, Transform3D(Basis.IDENTITY, Vector3(0.0, 0.0, side * NTTrack.TRACK_OFFSET)))

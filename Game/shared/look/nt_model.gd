@@ -2,9 +2,13 @@ class_name NTModel
 ## Puts models from Art/ into the game with the game's look, their simple collision and their attachment points.
 ##
 ## In a model file, a mesh called UCX_... is a collision shape and an empty called SOCKET_... is an attachment point.
-## The material M_Some_Name uses the pictures T_Some_Name_D.png (color) and T_Some_Name_E.png (glow, optional) next to the model.
+## Godot's own .glb files are turned to face +X. Their collision shapes come from Godot's import, their attachment points are called
+## Socket_..., and they keep their own materials, which train_look/nt_look.gd paints.
+## In an .fbx file, the material M_Some_Name uses the pictures T_Some_Name_D.png (color) and T_Some_Name_E.png (glow, optional) next to the model.
 
-## Models are made with Z up. This turns that into Godot's Y up, which the attachment points still need.
+## The .glb files face -Z, and in the game the front is +X.
+const GLB_TO_GAME := Basis(Vector3.BACK, Vector3.UP, Vector3.LEFT)
+## The .fbx models are made with Z up. This turns that into Godot's Y up, which the attachment points still need.
 const MODEL_TO_GAME := Basis(Vector3.RIGHT, Vector3.FORWARD, Vector3.UP)
 
 static var _models: Dictionary[String, NTModel] = {}
@@ -15,15 +19,18 @@ var _mesh_places: Array[Transform3D] = []
 var _mesh_materials: Array[ShaderMaterial] = []
 var _shapes: Array[ConvexPolygonShape3D] = []
 var _sockets: Dictionary[String, Transform3D] = {}
+## Turns the directions of an attachment point into the game's.
+var _to_game := Basis.IDENTITY
 
 
 ## Adds a model to a parent and returns the new node. If the parent is a physics body, the collision goes on it too.
 ## The place is in the parent's space. Use is_solid = false for something nobody should bump into.
-static func add_to(parent: Node3D, scene: PackedScene, place := Transform3D.IDENTITY, is_solid := true) -> Node3D:
+## The meshes go under looks_parent if there is one. It has to sit in the same place as the parent.
+static func add_to(parent: Node3D, scene: PackedScene, place := Transform3D.IDENTITY, is_solid := true, looks_parent: Node3D = null) -> Node3D:
 	var model := _read(scene)
 	var looks := Node3D.new()
 	looks.transform = place
-	parent.add_child(looks)
+	(looks_parent if looks_parent != null else parent).add_child(looks)
 	for index in model._meshes.size():
 		var instance := MeshInstance3D.new()
 		instance.mesh = model._meshes[index]
@@ -54,7 +61,9 @@ static func _read(scene: PackedScene) -> NTModel:
 	if not _models.has(path):
 		var model := NTModel.new()
 		var root := scene.instantiate()
-		model._collect(root, Transform3D.IDENTITY, path.get_base_dir())
+		var is_glb := path.ends_with(".glb")
+		model._to_game = GLB_TO_GAME if is_glb else MODEL_TO_GAME.inverse()
+		model._collect(root, Transform3D(GLB_TO_GAME, Vector3.ZERO) if is_glb else Transform3D.IDENTITY, path.get_base_dir())
 		root.free()
 		_models[path] = model
 	return _models[path]
@@ -73,9 +82,14 @@ func _collect(node: Node, above: Transform3D, folder: String) -> void:
 		else:
 			_meshes.append(mesh)
 			_mesh_places.append(place)
-			_mesh_materials.append(_get_material(mesh.surface_get_material(0).resource_name, folder))
-	elif node_name.begins_with("SOCKET_"):
-		_sockets[node_name.trim_prefix("SOCKET_")] = Transform3D(place.basis.orthonormalized() * MODEL_TO_GAME.inverse(), place.origin)
+			var material := mesh.surface_get_material(0) as BaseMaterial3D
+			_mesh_materials.append(null if material.albedo_texture != null else _get_material(material.resource_name, folder))
+	elif node is CollisionShape3D and (node as CollisionShape3D).shape is ConvexPolygonShape3D:
+		var shape := ConvexPolygonShape3D.new()
+		shape.points = place * ((node as CollisionShape3D).shape as ConvexPolygonShape3D).points
+		_shapes.append(shape)
+	elif node_name.to_upper().begins_with("SOCKET_"):
+		_sockets[node_name.substr("SOCKET_".length())] = Transform3D(place.basis.orthonormalized() * _to_game.inverse(), place.origin)
 	for child in node.get_children():
 		_collect(child, place, folder)
 

@@ -14,9 +14,11 @@ func test_stand_still_on_every_moving_platform() -> void:
 	# Two heroes face three enemies on every platform for a whole lap. That is the biggest battle in the design.
 	_set_up()
 	var places: Array[Vector3] = [Vector3(-1.0, 0.0, -1.2), Vector3(-1.0, 0.0, 1.2), Vector3(6.0, 0.0, -1.2), Vector3(5.9, 0.0, 0.0), Vector3(6.0, 0.0, 1.2)]
+	# The fire and the boiler fill the middle of the first two cars, so people stand beside and behind them.
+	var beside: Array[Vector3] = [Vector3(-1.0, 0.0, -3.1), Vector3(-1.0, 0.0, 3.1), Vector3(-6.0, 0.0, -1.2), Vector3(-5.9, 0.0, 0.0), Vector3(-6.0, 0.0, 1.2)]
 	var heroes: Array[NTHero] = []
 	for car in train.get_car_count():
-		for place in places:
+		for place in (beside if car < 2 else places):
 			heroes.append(add_hero(train.get_platform_transform(car) * place))
 	await steps(30)
 	var start: Array[Vector3] = []
@@ -91,7 +93,7 @@ func test_climb_every_ladder_while_moving() -> void:
 			await _climb(hero)
 			check(hero.is_on_ground(), "the climb down ends on the ground beside %s" % where)
 			hero.free()
-	check(free == 12, "only the rear ladders behind the two stations are blocked")
+	check(free == 16, "only the rear ladders behind the two stations are blocked")
 	note("starting 3 m behind and 2 m beside a ladder, the longest chase took %.1f seconds" % longest)
 
 
@@ -125,15 +127,20 @@ func test_cross_every_gangway_and_get_off() -> void:
 	var hero := add_hero(train.get_platform_transform(last).origin)
 	await steps(20)
 	for car in range(last, -1, -1):
-		var tries := 0
-		while tries < 400:
-			var way := train.get_platform_transform(car).origin - hero.global_position
-			if way.length() < 0.6:
-				break
-			hero.run_toward(way * 2.0)
-			await steps()
-			goals.update(hero)
-			tries += 1
+		# The way leads past the boiler on its right side, and ends behind the fire.
+		var stops: Array[Vector3] = [Vector3.ZERO]
+		if car == 1:
+			stops = [Vector3(-5.5, 0.0, 0.0), Vector3(-4.5, 0.0, 3.1), Vector3(5.0, 0.0, 3.1), Vector3(6.5, 0.0, 0.0)]
+		elif car == 0:
+			stops = [Vector3(-5.5, 0.0, 0.0)]
+		for stop in stops:
+			for step in 400:
+				var way := train.get_platform_transform(car) * stop - hero.global_position
+				if way.length() < 0.6:
+					break
+				hero.run_toward(way * 2.0)
+				await steps()
+				goals.update(hero)
 		check(hero.get_car_stood_on() == car, "the hero walks over the gangway to car %d" % car)
 	check(goals.platforms.size() == train.get_car_count(), "every platform counts as walked on")
 
@@ -212,19 +219,20 @@ func test_reach_the_fire_and_the_tables() -> void:
 		await steps(20)
 		var place: Vector3 = train.get_fire_place() if index == 0 else train.get_table_place(index) * Vector3(0.0, 0.0, -1.0)
 		check(hero.get_car_stood_on() == index and hero.global_position.distance_to(place) < 0.1, "there is room to stand at spot %d" % index)
-	check(train.get_fire_place().distance_to(train.get_fuel_drop()) < 2.2, "the fire place is beside the hole")
+	check(train.get_fire_place().distance_to(train.get_fuel_drop()) < 2.5, "the fire place is beside the hole")
 	# Nobody can fall into the hole.
-	var over_hole := add_hero(train.get_car(0).global_transform * (NTTrain.FIRE_HOLE + Vector3.UP * 0.5))
+	var over_hole := add_hero(train.get_car(0).global_transform * (NTTrain.FIRE_HOLE + Vector3.UP * 1.5))
 	await steps(60)
 	check(over_hole.get_car_stood_on() == 0, "a hero over the hole stays on top")
-	var runner := add_hero(train.get_platform_transform(0) * Vector3(-1.5, 0.0, 0.0))
-	await steps(20)
-	var highest := 0.0
-	for step in 60:
-		runner.run_toward(train.get_car(0).global_basis.x)
-		await steps()
-		highest = maxf(highest, _get_local(runner, 0).y)
-	check(_get_local(runner, 0).x > 1.8 and highest > 0.25, "a hero runs up onto the open lid of the hole")
+	# Both sides of the fence and of the boiler are wide enough to pass.
+	for car in 2:
+		for side: float in [-1.0, 1.0]:
+			var runner := add_hero(train.get_platform_transform(car) * Vector3(-6.0, 0.0, side * 3.1))
+			await steps(20)
+			for step in 180:
+				runner.run_toward(train.get_car(car).global_basis.x)
+				await steps()
+			check(_get_local(runner, car).x > 4.5, "a hero runs past the %s on the %s" % ["fire" if car == 0 else "boiler", "right" if side > 0.0 else "left"])
 
 
 func test_use_things_before_ladders() -> void:

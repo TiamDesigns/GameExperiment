@@ -29,7 +29,7 @@ func test_every_car_stays_on_the_curve() -> void:
 		else:
 			right -= turn
 	note("one lap of %.0f m: furthest from the line %.0f cm, worst angle %.1f degrees, biggest step %.1f cm" % [track.get_length(), worst_offset * 100.0, worst_angle, worst_step * 100.0])
-	check(train.get_car_count() == 4, "there is an engine and three carriages")
+	check(train.get_car_count() == 5, "there is an engine and four carriages")
 	check(worst_offset < 0.4, "every car stays within 40 cm of the line")
 	check(worst_angle < 10.0, "every car faces along the track")
 	check(worst_step < 2.0 * train.settings.speed * STEP, "no car jumps, even where the loop closes")
@@ -40,9 +40,9 @@ func test_settings_decide_the_cars() -> void:
 	var track := add_track()
 	track.set_track_points([Vector3.ZERO, Vector3(150.0, 0.0, 0.0)], false)
 	var settings := NTTrainSettings.new()
-	settings.carriage_count = 5
+	settings.carriage_count = 6
 	var train := add_train(track, settings)
-	check(train.get_car_count() == 6, "the settings decide how many cars there are")
+	check(train.get_car_count() == 7, "the settings decide how many cars there are")
 	for car in range(1, train.get_car_count()):
 		var spacing := train.get_car(car - 1).global_position.distance_to(train.get_car(car).global_position)
 		check(absf(spacing - 16.8) < 0.01, "there is one gap in front of car %d" % car)
@@ -57,6 +57,9 @@ func test_model_has_the_sizes_the_code_uses() -> void:
 	var widest := 0.0
 	for part in train.find_children("*", "MeshInstance3D", true, false):
 		var box := (part as MeshInstance3D).global_transform * (part as MeshInstance3D).get_aabb()
+		# The spirit light lies flat on the ground around the train.
+		if box.size.y < 0.05:
+			continue
 		least = minf(least, box.position.x)
 		most = maxf(most, box.end.x)
 		widest = maxf(widest, maxf(-box.position.z, box.end.z))
@@ -64,7 +67,7 @@ func test_model_has_the_sizes_the_code_uses() -> void:
 	check(absf(most - train.front_distance) < 0.1, "the tip of the prow is where the train says it is")
 	check(absf(most - least - train.get_train_length()) < 0.5, "the model is as long as the train says it is")
 	for car in train.get_car_count():
-		var deck := _find_floor(train, train.get_platform_transform(car) * Vector3(-1.5, 1.0, 0.0))
+		var deck := _find_floor(train, train.get_platform_transform(car) * Vector3(4.0, 1.0, 3.0))
 		check(absf(deck - train.settings.platform_height) < 0.1, "the deck of car %d is as high as the settings say" % car)
 
 
@@ -102,7 +105,7 @@ func test_wheels_stay_on_the_rails() -> void:
 			var across := Vector2(wheels.global_position.x - closest.x, wheels.global_position.z - closest.z).length()
 			worst = maxf(worst, absf(across - NTTrack.TRACK_OFFSET))
 	note("the wheels are at most %.1f cm beside the middle of their track" % (worst * 100.0))
-	check(train._wheels.size() == 32, "every car has eight sets of wheels")
+	check(train._wheels.size() == 40, "every car has eight sets of wheels")
 	check(worst < 0.05, "the wheels stay on the rails in every bend")
 
 

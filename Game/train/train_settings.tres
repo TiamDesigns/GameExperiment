@@ -1,12 +1,13 @@
 [gd_resource type="Resource" script_class="NTTrainSettings" format=3]
 
 [ext_resource type="Script" path="res://train/nt_train_settings.gd" id="1"]
-[ext_resource type="PackedScene" path="res://train/models/SM_Station_Camp.fbx" id="2"]
-[ext_resource type="PackedScene" path="res://train/models/SM_Station_Forge.fbx" id="3"]
-[ext_resource type="PackedScene" path="res://train/models/SM_Station_Workshop.fbx" id="4"]
+[ext_resource type="PackedScene" path="res://train_look/train/Godot/SM_Train_DeckBoiler.glb" id="2"]
+[ext_resource type="PackedScene" path="res://train_look/train/Godot/SM_Station_Camp.glb" id="3"]
+[ext_resource type="PackedScene" path="res://train_look/train/Godot/SM_Station_Forge.glb" id="4"]
+[ext_resource type="PackedScene" path="res://train_look/train/Godot/SM_Station_Workshop.glb" id="5"]
 
 [resource]
 script = ExtResource("1")
 speed = 4.0
-carriage_count = 3
-stations = Array[PackedScene]([ExtResource("2"), ExtResource("3"), ExtResource("4")])
+carriage_count = 4
+stations = Array[PackedScene]([ExtResource("2"), ExtResource("3"), ExtResource("4"), ExtResource("5")])
