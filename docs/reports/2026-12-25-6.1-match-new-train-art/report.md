@@ -5,7 +5,7 @@
 | Date | 2026-12-25 |
 | Task | 6.1 (art style), in part. No issue exists for it yet |
 | Agent and person | Claude for TiamDesigns |
-| Branch and tested commit | `claude/project-thread-puef4s` at `7aa56a9`. Only this report changed after it |
+| Branch and tested commit | `claude/project-thread-puef4s` at `89fd783`. Only this report changed after it |
 | Result | Works |
 
 ## What was done
@@ -15,6 +15,7 @@
 - A blue spirit aura lies under the train as separate pieces, so the game can animate it or turn it off.
 - The parts are now `.glb` files for Godot in `Art/Train/Godot`, with a scene of the whole train. The `.fbx` files for Unreal are removed.
 - A second pass followed TiamDesigns's review: bronze that shines and joins like the art, more rivets and rust, a lower lip and a full fence around the fuel hole, no ladder, and a thinner glow that leaves the wheels dark. Seven metal maps (`_ORM.png`) are new.
+- A third pass, also from TiamDesigns's review, placed every rivet by the plate it holds and gave the roof over the boarding doors new plates.
 - [Art/Train/README.md](../../../Art/Train/README.md) explains how to use it.
 
 ## Evidence
@@ -36,6 +37,19 @@ Second pass on the nose: joined bronze, plate seams with rivets, and wear.
 
 ![The side, first and second pass](second-pass-side.jpg)
 Second pass on the side of car 1.
+
+![The boarding roof, second and third pass](third-pass-roof.jpg)
+Third pass on the roof over the boarding doors, from the game camera. Before, rivets sat on the gaps between plates.
+
+![The nose, second and third pass](third-pass-nose.jpg)
+Third pass on the nose. Rivets run in matching rows on both sides of each seam.
+
+**Rivets sit on their plates.** `Art/Train/build/check_rivets.py` tests every rivet for flat support, gaps, covering parts and neighbours.
+
+```
+second pass: RIVETS total 1362, badly placed 514
+third pass:  RIVETS total 1103, badly placed 4
+```
 
 **It opens in Godot 4.8.** `Art/Train/build/check_godot.gd` compared every part with its listed size, triangles, collision and attachment points, checked its texture, and dropped rays along the deck of the assembled train.
 
@@ -77,6 +91,7 @@ The dark green is the open route, seen from above.
 - **The bronze turned black in Godot** when it was fully metal, because the scene had no sky to reflect. The materials now use the metal map at 0.35 strength.
 - **Bigger pipes between the cars touched at 17 degrees.** They were moved and made shallower.
 - **A plate was missing under one side of the nose.** The step that removes hidden faces deleted it by mistake. Fixed.
+- **Four rivets on the engine still fail the strict rivet check** by a small margin: one beside a pipe, two by the front windows and one on the chimney.
 - **The fuel hole has no gate**, so coal has to go over the rail.
 - **Smoke isn't modelled.** Attachment points mark where it starts.
 - **Godot's automatic simplifying broke the engine's aura.** The scene turns it off for the aura.
