@@ -1,6 +1,6 @@
-# VH_NightTrain: the train, version 3
+# VH_NightTrain: the train, version 4
 
-Follows TiamDesigns's second concept art of 2026-12-25, a day view and a night view with a blue spirit aura under the train. The concept pictures are AI-made, so they are not in the repo (`AGENTS.md` section 6). Version 3 follows TiamDesigns's review of version 2: shinier bronze with proper joints, more rivets and wear, a lower fuel hole with a fence all the way around, and a thinner glow. TiamDesigns has not reviewed version 3 yet.
+Follows TiamDesigns's second concept art of 2026-12-25, a day view and a night view with a blue spirit aura under the train. The concept pictures are AI-made, so they are not in the repo (`AGENTS.md` section 6). Version 4 follows TiamDesigns's review of version 3: every rivet now follows the plate it holds, and the roof over the boarding doors has new plates. TiamDesigns has not reviewed version 4 yet.
 
 ![Day](pictures/art.jpg)
 ![Night, with the aura](pictures/night.jpg)
@@ -25,6 +25,12 @@ Each `T_Train_<Set>_ORM.png` holds roughness in green (0.3 polished edges and ri
 
 - The materials use the metal map at 0.35 strength. At full strength the bronze turns black in a scene with no sky to reflect.
 - A shader that adds its own reflection should read the blue channel directly, at full strength.
+
+### Rivets
+
+- Edge irons have big rivets (8.5 cm radius), plate seams have medium ones (6 cm) in matching rows on both plates, and small fittings have little ones.
+- `Part.set_rivets` in `nt_kit.py` places them after everything else is built. It leaves out any that would hang over an edge, sit on a seam or hide under a fitting.
+- `check_rivets.py` measures the result.
 
 ### The aura
 
@@ -56,7 +62,7 @@ The concept art shows empty decks behind the boiler. The stations come from Tiam
 | Walking route through every car | 3.3 m wide on straight track, 3.2 m with 20 degree bends |
 | Beside the fuel hole | 3.1 m on each side |
 | Tightest curve | about 42 m radius; cars touch at 23 degrees |
-| Triangles | engine 43,706, carriage 21,994, deck boiler 9,997, stations 2,600 to 4,300 each |
+| Triangles | engine 40,277, carriage 22,874, deck boiler 9,170, stations 2,600 to 4,300 each |
 | Textures | 4096 px for engine and carriage, 2048 px for the rest; the metal maps are half that |
 
 ## Not in the model

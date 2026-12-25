@@ -1,7 +1,8 @@
 """Small modelling kit for the Night Train. 1 unit = 1 m, Z up, the train faces +X (the game moves cars along +X)."""
-import math, random
+import math, os, random
 import bpy, bmesh
 from mathutils import Vector, Matrix
+from mathutils.bvhtree import BVHTree
 
 ROLES = ["Iron", "IronDark", "Bronze", "Wood", "WoodDark", "Canvas", "Glow", "Coal", "Stone", "ClothRed", "Leather",
          "Steel", "Deck", "Dark", "Flame", "Hazard", "ClothTeal", "AccentRed", "AccentOrange", "AccentTeal", "RailTop", "Plate", "Copper", "RivetGold", "RivetIron", "Glass"]
@@ -25,6 +26,7 @@ class Part:
         self.tint = self.bm.faces.layers.float.new("tint_f")
         self.rng = random.Random(name + str(seed))
         self.xf = Matrix.Identity(4)
+        self.queue, self.late, self.under = [], [], None
 
     # ---- low level
     def _finish(self, faces, role, tint=None):
@@ -164,9 +166,38 @@ class Part:
         return self.prism([Vector(p) + n * (lift - 0.02) for p in poly], [Vector(p) + n * (lift + th) for p in poly], role, bev, tint)
 
     def rivet(self, p, n, r=0.05, role="Iron", tint=None):
-        """Domed head. It gets its own darker metal, so it stands out from the plate under it the way it does in the art."""
+        """Domed head. It gets its own darker metal, so it stands out from the plate under it the way it does in the art.
+        Heads are only noted here. obj() sets them once every plate and pipe is in place, so each one can be seated properly."""
         role = {"Bronze": "RivetGold", "Copper": "RivetGold", "RailTop": "RivetGold", "Iron": "RivetIron", "IronDark": "RivetIron", "Plate": "RivetIron"}.get(role, role)
-        self.lathe(p, n, [(r, -0.01), (r * 0.8, r * 0.42), (0, r * 0.72)], role, n=8 if r > 0.055 else 6, tint=tint)
+        self.queue.append((self.xf @ Vector(p), (self.xf.to_3x3() @ Vector(n)).normalized(), r * self.xf.median_scale, role, tint))
+
+    def set_rivets(self):
+        """Seats every noted rivet flat on the surface below it, and leaves out those that would hang over an edge, sit on a seam,
+        hide under a fitting or touch their neighbour."""
+        self.xf = Matrix.Identity(4)
+        def tree():
+            vs, fs, mats = [], [], []
+            for f in self.bm.faces:
+                k = len(vs); vs += [v.co.copy() for v in f.verts]; fs.append(list(range(k, len(vs)))); mats.append(f.material_index)
+            if self.under:
+                k = len(vs); vs += [v.co.copy() for v in self.under.vertices]
+                fs += [[k + i for i in f.vertices] for f in self.under.polygons]; mats += [R["Iron"]] * len(self.under.polygons)
+            return BVHTree.FromPolygons(vs, fs), mats
+        if self.late:
+            T = tree()
+            for job in self.late: job(*T)
+        T = tree(); done, why = [], {}
+        for p, n, r, role, tint in sorted(self.queue, key=lambda q: -q[2]):
+            s = seat(*T, p, n, r * 1.06)          # a little stricter than check_rivets.py
+            if not isinstance(s, str) and any((s[0] - q).length < r + k + 0.03 for q, k in done):
+                s = "on another rivet"
+            if isinstance(s, str):
+                why[s] = why.get(s, 0) + 1
+                if os.environ.get("RIVET_LOG"): print("LEFT", self.name, s, [round(c, 2) for c in p], [round(c, 1) for c in n], round(r, 3))
+                continue
+            done.append((s[0], r))
+            self.lathe(s[0], s[1], [(r, -0.01), (r * 0.8, r * 0.42), (0, r * 0.72)], role, n=8 if r > 0.055 else 6, tint=tint)
+        if done: print("rivets", self.name, len(done), "set, left out", why)
 
     def rivets(self, a, b, n, step=0.45, r=0.05, role="Iron", inset=0.15):
         a, b = Vector(a), Vector(b)
@@ -181,6 +212,7 @@ class Part:
         old = bpy.data.objects.get(self.name)
         if old:
             bpy.data.objects.remove(old)
+        self.set_rivets()
         me = bpy.data.meshes.new(self.name)
         ng = [f for f in self.bm.faces if len(f.verts) > 4]
         if ng:
@@ -232,3 +264,30 @@ def boolean(a, b, op):
     bpy.data.meshes.remove(old)
     bpy.data.objects.remove(b)
     return a
+
+
+def seat(tree, mats, p, n, r):
+    """Finds the spot on the surface where a rivet of radius r can sit. Returns (point, normal), or a word that says why it can't."""
+    down = lambda q, d, l: tree.ray_cast(q, -d, l)
+    h = down(p + n * 0.05, n, 0.13)
+    if h[0] is None:
+        return "off the plate"
+    q, m = h[0], h[1]
+    if m.dot(n) < 0.8:
+        return "covered"
+    if mats[h[2]] == R["Dark"]:
+        return "on a seam"
+    x = m.orthogonal().normalized(); y = m.cross(x)
+    ring = [(x * math.cos(i * math.pi / 4) + y * math.sin(i * math.pi / 4)) * r for i in range(8)]
+    for d in ring:
+        e = down(q + d * 1.1 + m * 0.045, m, 0.09)
+        if e[0] is None:
+            return "over an edge"
+        if mats[e[2]] == R["Dark"]:
+            return "on a seam"
+        if e[1].dot(m) < 0.9 or abs((e[0] - q - d * 1.1).dot(m)) > 0.022:
+            return "over an edge"
+    for d in ring + [Vector()]:
+        if tree.ray_cast(q + d * 0.9 + m * 0.012, m, 0.1)[0] is not None:
+            return "covered"
+    return q, m

@@ -47,12 +47,12 @@
   },
   {
    "name": "SM_Carriage_Hull",
-   "tris": 21994,
-   "quads": 9425,
-   "faces": 12569,
+   "tris": 22874,
+   "quads": 9752,
+   "faces": 13122,
    "size_m": [
     16.16,
-    14.33,
+    14.34,
     4.92
    ],
    "material": "M_Train_Carriage",
@@ -78,9 +78,9 @@
   },
   {
    "name": "SM_Carriage_Ramp",
-   "tris": 592,
-   "quads": 224,
-   "faces": 368,
+   "tris": 664,
+   "quads": 248,
+   "faces": 416,
    "size_m": [
     3.19,
     2.56,
@@ -92,13 +92,13 @@
   },
   {
    "name": "SM_Engine_Hull",
-   "tris": 43706,
-   "quads": 18464,
-   "faces": 25242,
+   "tris": 40277,
+   "quads": 17427,
+   "faces": 22850,
    "size_m": [
     24.7,
     13.6,
-    9.9
+    9.96
    ],
    "material": "M_Train_Engine",
    "collision": 27,
@@ -218,11 +218,11 @@
   },
   {
    "name": "SM_Train_DeckBoiler",
-   "tris": 9997,
-   "quads": 4315,
-   "faces": 5682,
+   "tris": 9170,
+   "quads": 4042,
+   "faces": 5128,
    "size_m": [
-    7.71,
+    7.72,
     3.86,
     6.09
    ],
