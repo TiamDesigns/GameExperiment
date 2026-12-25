@@ -4,7 +4,7 @@ import bpy, bmesh
 from mathutils import Vector, Matrix
 
 ROLES = ["Iron", "IronDark", "Bronze", "Wood", "WoodDark", "Canvas", "Glow", "Coal", "Stone", "ClothRed", "Leather",
-         "Steel", "Deck", "Dark", "Flame", "Hazard", "ClothTeal", "AccentRed", "AccentOrange", "AccentTeal", "RailTop", "Plate"]
+         "Steel", "Deck", "Dark", "Flame", "Hazard", "ClothTeal", "AccentRed", "AccentOrange", "AccentTeal", "RailTop", "Plate", "Copper"]
 R = {n: i for i, n in enumerate(ROLES)}
 
 

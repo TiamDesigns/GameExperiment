@@ -4,6 +4,34 @@
  "up": "+Z",
  "objects": [
   {
+   "name": "SM_Aura_Carriage",
+   "tris": 96,
+   "quads": 48,
+   "faces": 48,
+   "size_m": [
+    16.8,
+    21.0,
+    0.0
+   ],
+   "material": "M_Train_Aura",
+   "collision": 0,
+   "sockets": []
+  },
+  {
+   "name": "SM_Aura_Engine",
+   "tris": 214,
+   "quads": 106,
+   "faces": 108,
+   "size_m": [
+    28.1,
+    21.0,
+    0.0
+   ],
+   "material": "M_Train_Aura",
+   "collision": 0,
+   "sockets": []
+  },
+  {
    "name": "SM_Carriage_Door",
    "tris": 246,
    "quads": 104,
@@ -19,13 +47,13 @@
   },
   {
    "name": "SM_Carriage_Hull",
-   "tris": 11095,
-   "quads": 5073,
-   "faces": 6022,
+   "tris": 16927,
+   "quads": 7683,
+   "faces": 9244,
    "size_m": [
     16.16,
-    14.28,
-    4.66
+    14.33,
+    4.92
    ],
    "material": "M_Train_Carriage",
    "collision": 13,
@@ -35,6 +63,8 @@
     "SOCKET_Carriage_Bogie_RL",
     "SOCKET_Carriage_Bogie_RR",
     "SOCKET_Carriage_Gangway",
+    "SOCKET_Crates",
+    "SOCKET_DeckBoiler",
     "SOCKET_Door_L",
     "SOCKET_Door_R",
     "SOCKET_EndRail",
@@ -42,6 +72,7 @@
     "SOCKET_Ramp_R",
     "SOCKET_RearBallista_L",
     "SOCKET_RearBallista_R",
+    "SOCKET_SignalLamp",
     "SOCKET_Station"
    ]
   },
@@ -60,44 +91,25 @@
    "sockets": []
   },
   {
-   "name": "SM_Engine_HatchLid",
-   "tris": 308,
-   "quads": 132,
-   "faces": 176,
-   "size_m": [
-    2.6,
-    1.32,
-    0.36
-   ],
-   "material": "M_Train_Engine",
-   "collision": 1,
-   "sockets": []
-  },
-  {
    "name": "SM_Engine_Hull",
-   "tris": 19424,
-   "quads": 8552,
-   "faces": 10872,
+   "tris": 33623,
+   "quads": 15102,
+   "faces": 18521,
    "size_m": [
     24.7,
     13.6,
-    6.49
+    9.9
    ],
    "material": "M_Train_Engine",
-   "collision": 21,
+   "collision": 25,
    "sockets": [
-    "SOCKET_Ballista_L",
-    "SOCKET_Ballista_R",
     "SOCKET_Engine_Bogie_FL",
     "SOCKET_Engine_Bogie_FR",
     "SOCKET_Engine_Bogie_RL",
     "SOCKET_Engine_Bogie_RR",
     "SOCKET_Engine_Gangway",
     "SOCKET_FuelDrop",
-    "SOCKET_FuelLid_F",
-    "SOCKET_FuelLid_R",
-    "SOCKET_Smoke_L",
-    "SOCKET_Smoke_R"
+    "SOCKET_MainSmoke"
    ]
   },
   {
@@ -190,14 +202,46 @@
    ]
   },
   {
-   "name": "SM_Train_EndRail",
-   "tris": 202,
-   "quads": 79,
-   "faces": 123,
+   "name": "SM_Train_Crates",
+   "tris": 264,
+   "quads": 132,
+   "faces": 132,
    "size_m": [
-    0.5,
-    5.2,
-    0.97
+    2.16,
+    1.11,
+    0.95
+   ],
+   "material": "M_Train_DeckParts",
+   "collision": 1,
+   "sockets": []
+  },
+  {
+   "name": "SM_Train_DeckBoiler",
+   "tris": 7004,
+   "quads": 3318,
+   "faces": 3686,
+   "size_m": [
+    7.7,
+    3.86,
+    6.09
+   ],
+   "material": "M_Train_DeckParts",
+   "collision": 4,
+   "sockets": [
+    "SOCKET_Smoke",
+    "SOCKET_Steam_F",
+    "SOCKET_Steam_R"
+   ]
+  },
+  {
+   "name": "SM_Train_EndRail",
+   "tris": 272,
+   "quads": 102,
+   "faces": 170,
+   "size_m": [
+    0.48,
+    5.16,
+    1.06
    ],
    "material": "M_Train_TrainParts",
    "collision": 1,
@@ -205,9 +249,9 @@
   },
   {
    "name": "SM_Train_Gangway",
-   "tris": 840,
-   "quads": 392,
-   "faces": 448,
+   "tris": 962,
+   "quads": 453,
+   "faces": 509,
    "size_m": [
     2.5,
     4.7,
@@ -215,6 +259,20 @@
    ],
    "material": "M_Train_TrainParts",
    "collision": 3,
+   "sockets": []
+  },
+  {
+   "name": "SM_Train_SignalLamp",
+   "tris": 516,
+   "quads": 244,
+   "faces": 272,
+   "size_m": [
+    0.5,
+    0.72,
+    2.47
+   ],
+   "material": "M_Train_DeckParts",
+   "collision": 1,
    "sockets": []
   },
   {

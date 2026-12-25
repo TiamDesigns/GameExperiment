@@ -45,8 +45,8 @@ for s in (1, -1):
     ring = [visor(u, v, s) for u, v in WINDOW]
     eng = boolean(eng, solid("w", lambda p: p.prism([q - n * 0.38 for q in ring], [q + n * 0.5 for q in ring], "Iron")), "DIFFERENCE")
 hw = HATCH_HW
-eng = boolean(eng, solid("f", lambda p: p.prism([(HATCH_X + a * 0.75, b * 0.75, 2.7) for a, b in ((-hw, -hw), (hw, -hw), (hw, hw), (-hw, hw))],
-      [(HATCH_X + a * 1.05, b * 1.05, 4.7) for a, b in ((-hw, -hw), (hw, -hw), (hw, hw), (-hw, hw))], "Iron")), "DIFFERENCE")
+eng = boolean(eng, solid("f", lambda p: p.prism([(HATCH_X + a * (HATCH_LX - 0.12), b * (hw - 0.12), PIT_Z) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))],
+      [(HATCH_X + a * (HATCH_LX + 0.05), b * (hw + 0.05), 4.7) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))], "Iron")), "DIFFERENCE")
 
 # Tent canvas: a ridge tent whose cloth sags between the poles and creases at the pegs. Thick enough to be a closed solid.
 def tent(p, L=3.0, W=2.6, Hh=1.75):

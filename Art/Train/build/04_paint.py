@@ -8,16 +8,17 @@ from nt_dims import *
 WORK, SET, RES, SPP = sys.argv[sys.argv.index("--") + 1:][:4]
 RES, SPP = int(RES), int(SPP)
 SETS = {
-    "Engine": ["Engine_SHELL", "Engine_PARTS", "SM_Engine_HatchLid"],
+    "Engine": ["Engine_SHELL", "Engine_PARTS"],
     "Carriage": ["Carriage_SHELL", "Carriage_PARTS", "SM_Carriage_Door", "SM_Carriage_Ramp"],
     "TrainParts": ["SM_Train_Wheelset", "SM_Train_Bogie", "SM_Train_Gangway", "SM_Train_EndRail", "SM_Train_Ballista_Base", "SM_Train_Ballista_Head"],
+    "DeckParts": ["SM_Train_DeckBoiler", "SM_Train_SignalLamp", "SM_Train_Crates"],
     "StationCamp": ["SM_Station_Camp"], "StationForge": ["SM_Station_Forge"], "StationWorkshop": ["SM_Station_Workshop"],
 }
-# sRGB hex: warm grey iron, bronze and dark timber from the sheet. Values follow the top-down readability rules.
-PAL = dict(Iron="857b70", IronDark="4d474c", Bronze="b98242", Wood="8a5a34", WoodDark="54362a", Canvas="988667", Glow="ff8a1e", Coal="2b2630",
-           Stone="78747a", ClothRed="8f3530", Leather="7a4a30", Steel="a9b2bd", Deck="67615d", Dark="2c2028", Flame="6fd0ff", Hazard="e8a52c",
+# sRGB hex: gunmetal, aged brass, copper pipe and dark timber, sampled from the second concept. Values follow the top-down readability rules.
+PAL = dict(Iron="69665f", IronDark="464648", Bronze="8b6431", Wood="8a5a34", WoodDark="54362a", Canvas="988667", Glow="ff8a1e", Coal="2b2630",
+           Stone="78747a", ClothRed="8f3530", Leather="7a4a30", Steel="a9b2bd", Deck="67615d", Dark="2c2028", Flame="ffe9a8", Hazard="c4922a",
            ClothTeal="2f6a70", AccentRed="e2483a", AccentOrange="ff9a2e", AccentTeal="45d3c4",
-           RailTop="8f6a3a", Plate="66666e")   # these two stay duller than heroes on purpose
+           Copper="6d4d38", RailTop="7c593c", Plate="66666e")   # these two stay duller than heroes on purpose
 UP_BOOST = dict(Deck=0.0, Glow=0.0, Flame=0.0, Dark=0.0)
 
 
@@ -124,7 +125,7 @@ def paint(role):
         ao = g.new("ShaderNodeAmbientOcclusion", {"Distance": 0.5}, out=1, samples=4); AO_LOCAL.append(ao.node)
         f = g.m("ADD", g.m("MULTIPLY", no, 1.0), g.m("MULTIPLY", ao, 0.25))
         r = t.nodes.new("ShaderNodeValToRGB"); t.links.new(f, r.inputs[0]); r.color_ramp.interpolation = "EASE"
-        cs = ("7a1a18", "f0520c", "ff9a22", "ffcf62") if role == "Glow" else ("2e7fe0", "5cc0ff", "b8efff", "ffffff")
+        cs = ("7a1a18", "f0520c", "ff9a22", "ffcf62") if role == "Glow" else ("ff9a3a", "ffc65a", "ffe79a", "fff8dc")
         e = r.color_ramp.elements
         e[0].position, e[0].color = 0.35, (*lin(cs[0]), 1); e[1].position, e[1].color = 1.0, (*lin(cs[3]), 1)
         for p, c in ((0.55, cs[1]), (0.78, cs[2])):
@@ -140,7 +141,7 @@ def paint(role):
         big = g.new("ShaderNodeTexNoise", {"Vector": p3, "Scale": 0.8, "Detail": 0.0})
         mid = g.new("ShaderNodeTexVoronoi", {"Vector": p3, "Scale": 2.2, "Randomness": 1.0}, out=1, feature="F1")
         midv = g.new("ShaderNodeSeparateColor", {0: mid}, out=0)
-        amp = {"Deck": 0.10, "Canvas": 0.12, "Dark": 0.06}.get(role, 0.2)
+        amp = {"Deck": 0.10, "Canvas": 0.12, "Dark": 0.06, "Iron": 0.13, "IronDark": 0.13}.get(role, 0.2)
         if role.startswith("Accent"):
             amp = 0.08
         stroke = g.m("ADD", g.m("MULTIPLY", g.m("SUBTRACT", g.step(big, 0.38, 0.62), 0.5), amp), g.m("MULTIPLY", g.m("SUBTRACT", midv, 0.5), amp * 0.8))
@@ -151,11 +152,24 @@ def paint(role):
         col = g.mix(g.m("MULTIPLY", stroke, -1.6, clamp=True), hi_c, dark)
         if role in ("Iron", "IronDark"):
             # Rust washes that run down the plates.
-            rp = g.new("ShaderNodeVectorMath", {0: p2, 1: (1.3, 1.3, 0.3)}, operation="MULTIPLY")
+            an = g.new("ShaderNodeVectorMath", {0: nor}, operation="ABSOLUTE")
+            sa = g.new("ShaderNodeSeparateXYZ", {0: an}).node.outputs
+            side = g.m("GREATER_THAN", sa[1], sa[0])                      # streaks always run down the slope of the plate
+            rp = g.mix(side, g.new("ShaderNodeVectorMath", {0: p2, 1: (0.3, 3.0, 0.2)}, operation="MULTIPLY"), g.new("ShaderNodeVectorMath", {0: p2, 1: (3.0, 0.3, 0.2)}, operation="MULTIPLY"))
             rn = g.new("ShaderNodeTexNoise", {"Vector": rp, "Scale": 1.1, "Detail": 2.0})
-            col = g.mix(g.m("MULTIPLY", g.step(rn, 0.58, 0.68), 0.42 if role == "Iron" else 0.25), col, lin("9a5a36"))
+            col = g.mix(g.m("MULTIPLY", g.step(rn, 0.56, 0.68), 0.68 if role == "Iron" else 0.3), col, lin("83502f"))
+            gs = g.new("ShaderNodeTexNoise", {"Vector": g.new("ShaderNodeVectorMath", {0: rp, 1: (3.7, 9.1, 1.3)}, operation="ADD"), "Scale": 1.9, "Detail": 1.0})
+            col = g.mix(g.m("MULTIPLY", g.step(gs, 0.52, 0.64), 0.38), col, lin("2b2a30"))
             cn = g.new("ShaderNodeTexNoise", {"Vector": g.new("ShaderNodeVectorMath", {0: p2, 1: (7.1, 3.3, 9.2)}, operation="ADD"), "Scale": 0.55, "Detail": 1.0})
-            col = g.mix(g.m("MULTIPLY", g.step(cn, 0.55, 0.68), 0.28), col, lin("6f7f8c"))
+            col = g.mix(g.m("MULTIPLY", g.step(cn, 0.55, 0.68), 0.28), col, lin("5f7079"))
+        if role == "Deck":
+            # Faint rust stains, kept weak because heroes are read against this floor.
+            rn = g.new("ShaderNodeTexNoise", {"Vector": p2, "Scale": 0.55, "Detail": 2.0})
+            col = g.mix(g.m("MULTIPLY", g.step(rn, 0.6, 0.72), 0.2), col, lin("7d5336"))
+        if role in ("Hazard", "Bronze", "Copper"):
+            # Chipped paint on the rim, tarnish on the metals.
+            rn = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 2.4 if role == "Hazard" else 1.6, "Detail": 3.0})
+            col = g.mix(g.m("MULTIPLY", g.step(rn, 0.57, 0.66), 0.6 if role == "Hazard" else 0.42), col, lin("4a3326"))
         # Painted light: tops catch warm light, undersides fall to violet.
         if role not in UP_BOOST:
             col = g.mix(g.m("MULTIPLY", g.step(nz, 0.35, 0.95), 0.42), col, light)
