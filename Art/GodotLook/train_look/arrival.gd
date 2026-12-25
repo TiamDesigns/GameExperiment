@@ -1,6 +1,6 @@
 extends Node3D
-## Drives the train into town: it cruises in, brakes to a stop at the platform, then the doors open and the ramps drop.
-## Position depends only on time, so a recording is the same on every computer. Space starts it again. F turns the film cameras on and off.
+## Drives the train into town: it cruises in, brakes to a stop at the platform, then the doors open, the ramps drop and the platform's bridge folds down onto the deck.
+## Position depends only on time, so a recording is the same on every computer. Space starts it again and puts a walking hero back at the start. Until the ramps are down, invisible barriers keep heroes off the line. F turns the film cameras on and off.
 ## Record: godot --path . --write-movie out.avi --fixed-fps 30 res://train_look/scenes/town_arrival.tscn -- film
 
 ## How far up the line the train starts, in metres.
@@ -24,6 +24,11 @@ var _movers: Array = []
 var _wheels: Array = []
 var _ramps: Array = []
 var _doors: Array = []
+## The bridge stands upright at the platform's edge until the train has stopped.
+const BRIDGE_UP := deg_to_rad(88.0)
+const BRIDGE_DOWN := deg_to_rad(4.0)
+var _bridges: Array = []
+var _barrier: StaticBody3D
 var _wisps: ShaderMaterial
 var _camera: Camera3D
 var _quit := false
@@ -32,6 +37,8 @@ func _ready() -> void:
 	_quit = "film" in OS.get_cmdline_user_args()
 	for n in ["Train", "SpiritAura", "Effects", "Headlamp"]: _movers.append(get_node(n))
 	_camera = $ArtCamera
+	_bridges = get_node("Town/Bridges").get_children()
+	_barrier = get_node("Walking/LineBarrier")
 	_wisps = $SpiritAura/Wisps0.material_override
 	for car in $Train/NightTrain.get_children():
 		for n in car.get_children():
@@ -64,7 +71,10 @@ func _process(delta: float) -> void:
 func _unhandled_input(e: InputEvent) -> void:
 	if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_RIGHT: film = false
 	if e is InputEventKey and e.pressed and not e.echo:
-		if e.physical_keycode == KEY_SPACE: _t = 0.0
+		if e.physical_keycode == KEY_SPACE:
+			_t = 0.0
+			for h in get_tree().get_nodes_in_group("heroes"):
+				if h is NTWalker: h.back_to_start()
 		elif e.physical_keycode == KEY_F: film = not film
 		elif e.physical_keycode in [KEY_R, KEY_G]: film = false
 
@@ -82,7 +92,14 @@ func _apply() -> void:
 	var k := fall * fall
 	if open > 1.5: k = 1.0 - 0.06 * absf(sin((open - 1.5) * 9.0)) * exp(-(open - 1.5) * 5.0)
 	for r in _ramps: _set_ramp(r[0], r[1], k)
+	for b in _bridges: _set_bridge(b, k)
+	var closed := open < 1.5
+	if (_barrier.collision_layer != 0) != closed: _barrier.collision_layer = 1 if closed else 0
 	if film: _shoot(_t)
+
+## The bridge's own +z points away from its hinge, and is turned towards the train.
+func _set_bridge(n: Node3D, k: float) -> void:
+	n.basis = Basis(Vector3.UP, PI / 2.0) * Basis(Vector3.RIGHT, -lerpf(BRIDGE_UP, BRIDGE_DOWN, k))
 
 ## side is -1 on the town side. The ramp's own -x points away from its hinge.
 func _set_ramp(n: Node3D, side: float, k: float) -> void:

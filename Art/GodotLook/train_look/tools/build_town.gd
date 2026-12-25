@@ -35,6 +35,10 @@ func build() -> void:
 	aura()
 	smoke("Night")
 	headlamp()
+	# The far side ends before the ground falls away, the near side behind the works.
+	walking(Vector3(-21.0, GY + 0.05, STREET), [[-1, 0, 98], [1, 0, 44], [0, -1, 40], [0, 1, 118]])
+	barrier()
+	shrine_bed()
 	var t := group("Town")
 	station(t); street(t); square(t); homes(t); gate(t); works(t); shrine_ground(t); green(t)
 	var g := MultiMeshInstance3D.new(); g.name = "GrassTufts"; g.set_script(load(R + "grass_scatter.gd"))
@@ -99,6 +103,22 @@ func station(p: Node) -> void:
 	for z in [28.6, 38.6]: lot(p, "Town_Banner", -25.2, z, 90, 0.9)
 	lot(p, "Town_Cart", -17.4, 43.4, 20)
 	lot(p, "Prop_CrateStack", -16.4, 23.6, 0, 0.9)
+
+	# Stairs up to both ends of the platform, between its columns. The bridge folds down onto the deck where its fence is open, at the front ladder of the third car. The camp stands in the way at the rear one.
+	lot(p, "Rail_PlatformStairs", -11.35, STREET + 8.12); lot(p, "Rail_PlatformStairs", -11.35, STREET - 8.12, 180)
+	for z in [STREET + 15.4, STREET - 15.4]: lamp(p, -13.2, 1.6, z, 6, 1.0)
+	var g := Node3D.new(); g.name = "Bridges"; own(g, p)
+	inst(R + "models/Rail_BoardingBridge.tscn", g, Transform3D(Basis(Vector3.UP, PI / 2.0) * Basis(Vector3.RIGHT, -deg_to_rad(88.0)), Vector3(-7.68, 4.30, STREET - 5.1)))
+
+## Keeps heroes off the line while the train moves, and away from the places where its ramps land. arrival.gd switches it off when the ramps are down.
+func barrier() -> void:
+	var b := solid("LineBarrier", block(Vector3(0.2, 14.0, 330.0)), Transform3D(Basis(), Vector3(0, 0, 40.0)))
+	b.get_child(0).position.x = -7.45
+	var c := CollisionShape3D.new(); c.name = "Shape2"; c.shape = b.get_child(0).shape; c.position.x = 7.45; own(c, b)
+	for z in [16.8, 33.6, 50.4, 67.2]:
+		for s in [-1, 1]:
+			if z == 33.6 and s < 0: continue  # The platform is here, and this ramp stays up.
+			var r := CollisionShape3D.new(); r.name = "Ramp%d" % b.get_child_count(); r.shape = block(Vector3(2.2, 4.0, 3.4)); r.position = Vector3(s * 8.5, 1.5, z - 40.0); own(r, b)
 
 func street(p: Node) -> void:
 	lot(p, "Town_RailTorii", -25.4, STREET, 90)
@@ -262,6 +282,7 @@ func check() -> void:
 			if EDGE_N.dot(Vector2(q.x, q.z)) > edge_d: bad += 1; print("PAST THE EDGE OF THE GROUND ", _prints[i].name); break
 		for j in range(i + 1, _prints.size()):
 			var c: AABB = _prints[j].box
+			if _prints[i].name == "Rail_StationHall" and _prints[j].name == "Rail_PlatformStairs": continue  # They belong together.
 			var ox := minf(b.end.x, c.end.x) - maxf(b.position.x, c.position.x); var oz := minf(b.end.z, c.end.z) - maxf(b.position.z, c.position.z)
 			if ox > 0.15 and oz > 0.15 and not (_soft(_prints[i].name) and _soft(_prints[j].name)): bad += 1; print("OVERLAP ", _prints[i].name, " / ", _prints[j].name, " %.1f x %.1f m" % [ox, oz], " at ", b.get_center().snapped(Vector3.ONE))
 		if b.position.x < TRAIN_HALF and b.end.x > -TRAIN_HALF:

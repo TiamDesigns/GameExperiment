@@ -260,6 +260,25 @@ def f():
     k.box((3.2, 2, 2.6), (0, 1.6, 4.35), 'redwall', base=True); lattice(k, 1.5, 1.1, (0, .58, 5.7))
     for x in (-4.5, 4.5): k.lantern((x, -1.9, 7.1), .32, .75, 'glowfire', kind='paper'); k.box((2.2, .7, .16), (x, .9, 4.85), 'wood'); k.box((.2, .6, .5), (x-.8, .9, 4.35), 'iron', base=True); k.box((.2, .6, .5), (x+.8, .9, 4.35), 'iron', base=True)
     return k, .03
+@asset('Rail_PlatformStairs')
+def f():
+    k = Kit(140); n, rise, run, w = 18, 4.4/18, .38, 2.6; L = n*run      # Climbs to the platform of Rail_StationHall. The top step ends at y = 0.
+    steps(k, w, n, (0, -L/2, 0), 0, 'ruin', rise, run)
+    for s in (-1, 1):
+        k.prism([(0, -.1), (L+.1, -.1), (L+.1, .5), (0, 4.4+.5)], .34, 'stoneblock', (s*(w/2+.15), 0, 0), (0, 0, -90))
+        k.beam((s*(w/2+.15), 0, 4.94), (s*(w/2+.15), -L-.1, .54), .44, .14, 'ruin')
+        k.box((.62, .62, 1.35), (s*(w/2+.15), -L-.3, -.1), 'ruin', base=True, b=.07); k.lantern((s*(w/2+.15), -L-.3, 1.5), .24, .5)
+    return k, .03
+@asset('Rail_BoardingBridge')
+def f():
+    k = Kit(141); L = 2.75                                 # Hinged at y = 0 on the platform edge. The far end rests on the train's deck.
+    for i in range(8): k.box((1.36, L/8-.03, .1), (0, -L*(i+.5)/8, -.05), 'wood', b=.02)
+    k.box((1.36, .62, .07), (0, .3, -.09), 'iron', (-14, 0, 0), b=.02); k.box((1.36, .14, .13), (0, -L+.05, -.05), 'iron', b=.03); k.cyl(.09, 1.7, (-.85, .02, -.08), 'brass', 8, rot=(0, 90, 0))
+    for s in (-1, 1):
+        k.box((.12, L, .16), (s*.68, -L/2, -.06), 'iron', b=.03); k.beam((s*.7, -.1, .95), (s*.7, -L+.12, .95), .09, .09, 'brass')
+        for y in (-.1, -L/2, -L+.12): k.beam((s*.7, y, 0), (s*.7, y, .95), .08, .08, 'iron')
+        k.beam((s*.7, -.1, .5), (s*.7, -L+.12, .5), .06, .06, 'iron')
+    return k
 @asset('Rail_TownGate', 2048)
 def f():
     k = Kit(75); cw, ch = 16.4, 9.4                        # Clear opening for the train: 16 wide, 9 high.
