@@ -25,7 +25,8 @@ func build() -> void:
 		e.glow_intensity = 0.8; e.glow_strength = 1.0)
 	sun(Color("e4e2e6"), 0.80, Vector3(-0.60, -0.86, -0.44))
 	top.get_node("MainLight").directional_shadow_max_distance = 200.0
-	edge_d = 122.0
+	# The ground falls away behind the town, past the last tree and past the last carriage's starting place.
+	edge_d = 165.0
 	var paths := streets()
 	ground({"base": Color("6d5f50"), "light_stroke": Color("7f6f5c"), "dark_stroke": Color("54493f"), "speck": Color("2c2622"), "grass": 1.0}.merged(paths), 330.0, true)
 	train({"emission_energy": 1.9, "glass_glow": 3.0, "contrast": 1.12, "weather": 0.9, "glint": 0.4, "shine": 1.15, "shine_color": Color(1.0, 0.80, 0.52)}, 1.0)
@@ -257,6 +258,8 @@ func check() -> void:
 	for i in _prints.size():
 		var b: AABB = _prints[i].box
 		out.append([_prints[i].name, snappedf(b.position.x, .01), snappedf(b.position.z, .01), snappedf(b.end.x, .01), snappedf(b.end.z, .01), snappedf(b.end.y, .01)])
+		for q in [b.position, b.end, Vector3(b.position.x, 0, b.end.z)]:
+			if EDGE_N.dot(Vector2(q.x, q.z)) > edge_d: bad += 1; print("PAST THE EDGE OF THE GROUND ", _prints[i].name); break
 		for j in range(i + 1, _prints.size()):
 			var c: AABB = _prints[j].box
 			var ox := minf(b.end.x, c.end.x) - maxf(b.position.x, c.position.x); var oz := minf(b.end.z, c.end.z) - maxf(b.position.z, c.position.z)
