@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_bvhlx"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Town_WallSegment.glb" id="2_itw22"]
+
+[node name="Town_WallSegment" type="Node3D" unique_id=249362463]
+script = ExtResource("1_bvhlx")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Town_WallSegment2" type="Node3D" parent="." unique_id=1816661973 instance=ExtResource("2_itw22")]

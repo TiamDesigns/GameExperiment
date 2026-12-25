@@ -1,60 +1,64 @@
 [gd_scene format=3]
 
-[ext_resource type="Shader" path="res://train_look/shaders/nt_night_sky.gdshader" id="1_3isjv"]
-[ext_resource type="Shader" path="res://train_look/shaders/nt_ground.gdshader" id="2_tyn52"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Ground.res" id="3_rqc6b"]
-[ext_resource type="Script" path="res://train_look/nt_look.gd" id="4_62m2m"]
-[ext_resource type="PackedScene" path="res://train_look/train/Godot/night_train.tscn" id="5_rc5wu"]
-[ext_resource type="PackedScene" path="res://train_look/train/Godot/SM_Track_Straight.glb" id="6_354wf"]
-[ext_resource type="PackedScene" path="res://train_look/models/House_BoilerHearth.tscn" id="7_jsle0"]
-[ext_resource type="PackedScene" path="res://train_look/models/House_StationTower.tscn" id="8_1vjy0"]
-[ext_resource type="PackedScene" path="res://train_look/models/House_CarriageTenement.tscn" id="9_wcdfq"]
-[ext_resource type="PackedScene" path="res://train_look/models/House_TallGable.tscn" id="10_qfuht"]
-[ext_resource type="PackedScene" path="res://train_look/models/House_Workshop.tscn" id="11_py3rg"]
-[ext_resource type="PackedScene" path="res://train_look/models/Ruin_WheelArch.tscn" id="12_m7mqm"]
-[ext_resource type="PackedScene" path="res://train_look/models/Ruin_FlameAltar.tscn" id="13_truck"]
-[ext_resource type="PackedScene" path="res://train_look/models/Ruin_TicketStone.tscn" id="14_7ggos"]
-[ext_resource type="PackedScene" path="res://train_look/models/Tree_SpikeWillow.tscn" id="15_mwr1p"]
-[ext_resource type="PackedScene" path="res://train_look/models/Town_StreetLamp.tscn" id="16_p21bb"]
-[ext_resource type="PackedScene" path="res://train_look/models/Prop_CrateStack.tscn" id="17_w22fn"]
-[ext_resource type="PackedScene" path="res://train_look/models/Plant_EmberBush.tscn" id="18_hxpn4"]
-[ext_resource type="PackedScene" path="res://train_look/models/Plant_Bush.tscn" id="19_64nax"]
-[ext_resource type="PackedScene" path="res://train_look/models/Town_Fence.tscn" id="20_hwqqj"]
-[ext_resource type="PackedScene" path="res://train_look/models/Rock_Cluster.tscn" id="21_1pbds"]
-[ext_resource type="Shader" path="res://train_look/shaders/nt_plain.gdshader" id="22_vgv6d"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Planks46.res" id="23_wmb84"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Planks47.res" id="24_e236e"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Planks48.res" id="25_y1h0i"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wall49.res" id="26_ip73s"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wall50.res" id="27_vnlp8"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wall51.res" id="28_n5vj4"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Line0.res" id="29_geay5"]
-[ext_resource type="Shader" path="res://train_look/shaders/nt_grass.gdshader" id="30_p4alq"]
-[ext_resource type="Script" path="res://train_look/grass_scatter.gd" id="31_2p08i"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Hills0.res" id="32_aitie"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Hills1.res" id="33_0rh1d"]
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Hills2.res" id="34_us4y1"]
-[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SpiritEngine.efkefc" id="35_kkqpi"]
-[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SpiritCarriage.efkefc" id="36_qssdr"]
-[ext_resource type="Script" path="res://train_look/clear_view.gd" id="37_047ol"]
-[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SmokeNight.efkefc" id="38_aty0d"]
-[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SteamNight.efkefc" id="39_fycl6"]
-[ext_resource type="Script" path="res://train_look/fly_camera.gd" id="40_h8mvy"]
-[ext_resource type="Shader" path="res://train_look/shaders/nt_ink.gdshader" id="41_qwo27"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_night_sky.gdshader" id="1_rc5wu"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_ground.gdshader" id="2_354wf"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Ground.res" id="3_jsle0"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="4_1vjy0"]
+[ext_resource type="PackedScene" path="res://train_look/train/Godot/night_train.tscn" id="5_wcdfq"]
+[ext_resource type="PackedScene" path="res://train_look/train/Godot/SM_Track_Straight.glb" id="6_qfuht"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_BoilerHearth.tscn" id="7_py3rg"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_StationTower.tscn" id="8_m7mqm"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_CarriageTenement.tscn" id="9_truck"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_TallGable.tscn" id="10_7ggos"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_Workshop.tscn" id="11_mwr1p"]
+[ext_resource type="PackedScene" path="res://train_look/models/Ruin_WheelArch.tscn" id="12_p21bb"]
+[ext_resource type="PackedScene" path="res://train_look/models/Ruin_FlameAltar.tscn" id="13_w22fn"]
+[ext_resource type="PackedScene" path="res://train_look/models/Ruin_TicketStone.tscn" id="14_hxpn4"]
+[ext_resource type="PackedScene" path="res://train_look/models/Tree_SpikeWillow.tscn" id="15_64nax"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_StreetLamp.tscn" id="16_hwqqj"]
+[ext_resource type="PackedScene" path="res://train_look/models/Prop_CrateStack.tscn" id="17_1pbds"]
+[ext_resource type="PackedScene" path="res://train_look/models/Plant_EmberBush.tscn" id="18_vgv6d"]
+[ext_resource type="PackedScene" path="res://train_look/models/Plant_Bush.tscn" id="19_wmb84"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_Fence.tscn" id="20_e236e"]
+[ext_resource type="PackedScene" path="res://train_look/models/Rock_Cluster.tscn" id="21_y1h0i"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_plain.gdshader" id="22_ip73s"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Planks46.res" id="23_vnlp8"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Planks47.res" id="24_n5vj4"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Planks48.res" id="25_geay5"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wall49.res" id="26_p4alq"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wall50.res" id="27_2p08i"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wall51.res" id="28_aitie"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Line0.res" id="29_0rh1d"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_grass.gdshader" id="30_us4y1"]
+[ext_resource type="Script" path="res://train_look/grass_scatter.gd" id="31_kkqpi"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Hills0.res" id="32_qssdr"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Hills1.res" id="33_047ol"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Hills2.res" id="34_aty0d"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_wisp.gdshader" id="35_fycl6"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wisps0.res" id="36_h8mvy"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wisps1.res" id="37_qwo27"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wisps2.res" id="38_0fhsy"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wisps3.res" id="39_ahan7"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_night_town_Wisps4.res" id="40_ejgb4"]
+[ext_resource type="Script" path="res://train_look/clear_view.gd" id="41_jyew4"]
+[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SmokeNight.efkefc" id="42_78not"]
+[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SteamNight.efkefc" id="43_8nsib"]
+[ext_resource type="Script" path="res://train_look/fly_camera.gd" id="44_sik01"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_ink.gdshader" id="45_6wbio"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_0fhsy"]
-shader = ExtResource("1_3isjv")
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_e1w3x"]
+shader = ExtResource("1_rc5wu")
 shader_parameter/zenith = null
 shader_parameter/horizon = null
 shader_parameter/cloud = null
 
-[sub_resource type="Sky" id="Sky_ahan7"]
-sky_material = SubResource("ShaderMaterial_0fhsy")
+[sub_resource type="Sky" id="Sky_gge3p"]
+sky_material = SubResource("ShaderMaterial_e1w3x")
 radiance_size = 0
 
-[sub_resource type="Environment" id="Environment_ejgb4"]
+[sub_resource type="Environment" id="Environment_lh0dd"]
 background_mode = 2
-sky = SubResource("Sky_ahan7")
+sky = SubResource("Sky_gge3p")
 ambient_light_source = 2
 ambient_light_color = Color(0.5254902, 0.5411765, 0.6117647, 1)
 ambient_light_energy = 0.6
@@ -73,9 +77,12 @@ fog_sky_affect = 0.0
 fog_depth_begin = 48.0
 fog_depth_end = 130.0
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_jyew4"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_btft8"]
 render_priority = 0
-shader = ExtResource("2_tyn52")
+shader = ExtResource("2_354wf")
+shader_parameter/nt_paths = null
+shader_parameter/nt_path_info = null
+shader_parameter/nt_path_count = null
 shader_parameter/base = Color(0.42745098, 0.37254903, 0.3137255, 1)
 shader_parameter/light_stroke = Color(0.49803922, 0.43529412, 0.36078432, 1)
 shader_parameter/dark_stroke = Color(0.32941177, 0.28627452, 0.24705882, 1)
@@ -85,82 +92,96 @@ shader_parameter/grass_dark = null
 shader_parameter/grass_light = null
 shader_parameter/strip = null
 shader_parameter/rail_x = null
+shader_parameter/sett_dark = null
+shader_parameter/sett_light = null
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_78not"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_342we"]
 render_priority = 0
-shader = ExtResource("22_vgv6d")
+shader = ExtResource("22_ip73s")
 shader_parameter/dark = Color(0.16862746, 0.12156863, 0.105882354, 1)
 shader_parameter/mid = Color(0.3529412, 0.2627451, 0.20784314, 1)
 shader_parameter/pale = Color(0.49019608, 0.3764706, 0.28627452, 1)
 shader_parameter/stroke = Vector2(0.8, 14)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_8nsib"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_81jiy"]
 render_priority = 0
-shader = ExtResource("22_vgv6d")
+shader = ExtResource("22_ip73s")
 shader_parameter/dark = Color(0.16862746, 0.12156863, 0.105882354, 1)
 shader_parameter/mid = Color(0.3529412, 0.2627451, 0.20784314, 1)
 shader_parameter/pale = Color(0.49019608, 0.3764706, 0.28627452, 1)
 shader_parameter/stroke = Vector2(0.8, 14)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_sik01"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4dn6"]
 render_priority = 0
-shader = ExtResource("22_vgv6d")
+shader = ExtResource("22_ip73s")
 shader_parameter/dark = Color(0.16862746, 0.12156863, 0.105882354, 1)
 shader_parameter/mid = Color(0.3529412, 0.2627451, 0.20784314, 1)
 shader_parameter/pale = Color(0.49019608, 0.3764706, 0.28627452, 1)
 shader_parameter/stroke = Vector2(0.8, 14)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_6wbio"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ensr4"]
 render_priority = 0
-shader = ExtResource("22_vgv6d")
+shader = ExtResource("22_ip73s")
 shader_parameter/dark = Color(0.23529412, 0.23921569, 0.27058825, 1)
 shader_parameter/mid = Color(0.37254903, 0.38039216, 0.41960785, 1)
 shader_parameter/pale = Color(0.50980395, 0.5137255, 0.5411765, 1)
 shader_parameter/stroke = Vector2(1.6, 3.5)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_e1w3x"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_4cdcm"]
 render_priority = 0
-shader = ExtResource("22_vgv6d")
+shader = ExtResource("22_ip73s")
 shader_parameter/dark = Color(0.23529412, 0.23921569, 0.27058825, 1)
 shader_parameter/mid = Color(0.37254903, 0.38039216, 0.41960785, 1)
 shader_parameter/pale = Color(0.50980395, 0.5137255, 0.5411765, 1)
 shader_parameter/stroke = Vector2(1.6, 3.5)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_gge3p"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6i2x4"]
 render_priority = 0
-shader = ExtResource("22_vgv6d")
+shader = ExtResource("22_ip73s")
 shader_parameter/dark = Color(0.23529412, 0.23921569, 0.27058825, 1)
 shader_parameter/mid = Color(0.37254903, 0.38039216, 0.41960785, 1)
 shader_parameter/pale = Color(0.50980395, 0.5137255, 0.5411765, 1)
 shader_parameter/stroke = Vector2(1.6, 3.5)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_lh0dd"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7l7ap"]
 render_priority = 0
-shader = ExtResource("30_p4alq")
+shader = ExtResource("30_us4y1")
+shader_parameter/nt_paths = null
+shader_parameter/nt_path_info = null
+shader_parameter/nt_path_count = null
 shader_parameter/low = null
 shader_parameter/high = null
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_btft8"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sfi8m"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
 albedo_color = Color(0.10980392, 0.15686275, 0.21960784, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_342we"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1w2rb"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
 albedo_color = Color(0.13725491, 0.2, 0.28235295, 1)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_81jiy"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_25pvo"]
 cull_mode = 2
 shading_mode = 0
 disable_fog = true
 albedo_color = Color(0.16470589, 0.24313726, 0.34509805, 1)
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_g4dn6"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hs40o"]
+render_priority = 0
+shader = ExtResource("35_fycl6")
+shader_parameter/strength = null
+shader_parameter/drag = null
+shader_parameter/life_seconds = null
+shader_parameter/faint = null
+shader_parameter/pale = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_5h2gd"]
 render_priority = -100
-shader = ExtResource("41_qwo27")
+shader = ExtResource("45_6wbio")
 shader_parameter/ink_color = Color(0.035, 0.03, 0.045, 1)
 shader_parameter/outline_px = null
 shader_parameter/crease_px = null
@@ -168,15 +189,15 @@ shader_parameter/step_metres = null
 shader_parameter/fade_start = 90.0
 shader_parameter/fade_end = 260.0
 
-[sub_resource type="QuadMesh" id="QuadMesh_ensr4"]
+[sub_resource type="QuadMesh" id="QuadMesh_d31x7"]
 size = Vector2(2, 2)
 
-[node name="NightTown" type="Node3D" unique_id=569166527]
+[node name="NightTown" type="Node3D" unique_id=1065240964]
 
-[node name="Look" type="WorldEnvironment" parent="." unique_id=1178261634]
-environment = SubResource("Environment_ejgb4")
+[node name="Look" type="WorldEnvironment" parent="." unique_id=1254643873]
+environment = SubResource("Environment_lh0dd")
 
-[node name="MainLight" type="DirectionalLight3D" parent="." unique_id=128931858]
+[node name="MainLight" type="DirectionalLight3D" parent="." unique_id=1939756447]
 transform = Transform3D(0.59136367, -0.6098441, 0.52761656, 0, 0.6542824, 0.7562504, -0.806405, -0.447219, 0.3869188, 0, 30, 0)
 light_color = Color(0.89411765, 0.8862745, 0.9019608, 1)
 light_energy = 0.8
@@ -186,13 +207,13 @@ shadow_normal_bias = 1.2
 shadow_blur = 0.6
 directional_shadow_max_distance = 160.0
 
-[node name="Ground" type="MeshInstance3D" parent="." unique_id=2129646149]
-material_override = SubResource("ShaderMaterial_jyew4")
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1920053637]
+material_override = SubResource("ShaderMaterial_btft8")
 cast_shadow = 0
-mesh = ExtResource("3_rqc6b")
+mesh = ExtResource("3_jsle0")
 
-[node name="Train" type="Node3D" parent="." unique_id=1423572472]
-script = ExtResource("4_62m2m")
+[node name="Train" type="Node3D" parent="." unique_id=926685728]
+script = ExtResource("4_1vjy0")
 glint = 0.4
 contrast = 1.12
 emission_energy = 1.9
@@ -201,576 +222,595 @@ shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 weather = 0.9
 
-[node name="NightTrain" type="Node3D" parent="Train" unique_id=962589358 instance=ExtResource("5_rc5wu")]
+[node name="NightTrain" type="Node3D" parent="Train" unique_id=1297104218 instance=ExtResource("5_wcdfq")]
 
-[node name="Track" type="Node3D" parent="." unique_id=555523743]
-script = ExtResource("4_62m2m")
+[node name="Track" type="Node3D" parent="." unique_id=1963293170]
+script = ExtResource("4_1vjy0")
 tint = Color(0.8, 0.78, 0.8, 1)
 
-[node name="SM_Track_Straight2" type="Node3D" parent="Track" unique_id=1896137698 instance=ExtResource("6_354wf")]
+[node name="SM_Track_Straight2" type="Node3D" parent="Track" unique_id=922425422 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -84)
 
-[node name="@Node3D@21" type="Node3D" parent="Track" unique_id=764965735 instance=ExtResource("6_354wf")]
+[node name="@Node3D@21" type="Node3D" parent="Track" unique_id=1297007378 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -67.2)
 
-[node name="@Node3D@22" type="Node3D" parent="Track" unique_id=778569858 instance=ExtResource("6_354wf")]
+[node name="@Node3D@22" type="Node3D" parent="Track" unique_id=1753617197 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50.4)
 
-[node name="@Node3D@23" type="Node3D" parent="Track" unique_id=363332003 instance=ExtResource("6_354wf")]
+[node name="@Node3D@23" type="Node3D" parent="Track" unique_id=1143231019 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -33.6)
 
-[node name="@Node3D@24" type="Node3D" parent="Track" unique_id=294748219 instance=ExtResource("6_354wf")]
+[node name="@Node3D@24" type="Node3D" parent="Track" unique_id=148432355 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.8)
 
-[node name="@Node3D@25" type="Node3D" parent="Track" unique_id=295985764 instance=ExtResource("6_354wf")]
+[node name="@Node3D@25" type="Node3D" parent="Track" unique_id=1119084249 instance=ExtResource("6_qfuht")]
 
-[node name="@Node3D@26" type="Node3D" parent="Track" unique_id=2091028920 instance=ExtResource("6_354wf")]
+[node name="@Node3D@26" type="Node3D" parent="Track" unique_id=743527837 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.8)
 
-[node name="@Node3D@27" type="Node3D" parent="Track" unique_id=850165626 instance=ExtResource("6_354wf")]
+[node name="@Node3D@27" type="Node3D" parent="Track" unique_id=1429516658 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.6)
 
-[node name="@Node3D@28" type="Node3D" parent="Track" unique_id=2134096883 instance=ExtResource("6_354wf")]
+[node name="@Node3D@28" type="Node3D" parent="Track" unique_id=1240521386 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50.4)
 
-[node name="@Node3D@29" type="Node3D" parent="Track" unique_id=1469262489 instance=ExtResource("6_354wf")]
+[node name="@Node3D@29" type="Node3D" parent="Track" unique_id=1216705221 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 67.2)
 
-[node name="@Node3D@30" type="Node3D" parent="Track" unique_id=1917036757 instance=ExtResource("6_354wf")]
+[node name="@Node3D@30" type="Node3D" parent="Track" unique_id=1865320714 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 84)
 
-[node name="@Node3D@31" type="Node3D" parent="Track" unique_id=1147477573 instance=ExtResource("6_354wf")]
+[node name="@Node3D@31" type="Node3D" parent="Track" unique_id=699383560 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100.8)
 
-[node name="@Node3D@32" type="Node3D" parent="Track" unique_id=234299782 instance=ExtResource("6_354wf")]
+[node name="@Node3D@32" type="Node3D" parent="Track" unique_id=1065837099 instance=ExtResource("6_qfuht")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 117.6)
 
-[node name="Town" type="Node3D" parent="." unique_id=856524164]
+[node name="Town" type="Node3D" parent="." unique_id=243609740]
 
-[node name="House_BoilerHearth" type="Node3D" parent="Town" unique_id=1539462807 instance=ExtResource("7_jsle0")]
+[node name="House_BoilerHearth" type="Node3D" parent="Town" unique_id=872992270 instance=ExtResource("7_py3rg")]
 transform = Transform3D(-0.38171008, 0, 0.4885667, 0, 0.62, 0, -0.4885667, 0, -0.38171008, 15.9, -0.26, 6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp1" type="OmniLight3D" parent="Town" unique_id=1161568899]
+[node name="Lamp1" type="OmniLight3D" parent="Town" unique_id=82021871]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.2, 1.6, 4.6)
 light_color = Color(1, 0.64705884, 0.28235295, 1)
 light_energy = 1.6
 omni_range = 8.0
 omni_attenuation = 1.2
 
-[node name="House_StationTower" type="Node3D" parent="Town" unique_id=1208240519 instance=ExtResource("8_1vjy0")]
+[node name="House_StationTower" type="Node3D" parent="Town" unique_id=1067298347 instance=ExtResource("8_m7mqm")]
 transform = Transform3D(-0.430963, 0, 0.55160755, 0, 0.7, 0, -0.55160755, 0, -0.430963, -17.4, -0.26, 1.2)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp3" type="OmniLight3D" parent="Town" unique_id=848864275]
+[node name="Lamp3" type="OmniLight3D" parent="Town" unique_id=2102144171]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 2.4, -1)
 light_color = Color(1, 0.64705884, 0.28235295, 1)
 light_energy = 1.4
 omni_range = 9.0
 omni_attenuation = 1.2
 
-[node name="House_CarriageTenement" type="Node3D" parent="Town" unique_id=2011331476 instance=ExtResource("9_wcdfq")]
+[node name="House_CarriageTenement" type="Node3D" parent="Town" unique_id=1110118099 instance=ExtResource("9_truck")]
 transform = Transform3D(-0.29219314, 0, 0.72320336, 0, 0.78, 0, -0.72320336, 0, -0.29219314, -19, -0.26, 18)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp5" type="OmniLight3D" parent="Town" unique_id=1685352935]
+[node name="Lamp5" type="OmniLight3D" parent="Town" unique_id=1079830909]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 3, 17)
 light_color = Color(1, 0.64705884, 0.28235295, 1)
 light_energy = 1.6
 omni_range = 10.0
 omni_attenuation = 1.2
 
-[node name="House_TallGable" type="Node3D" parent="Town" unique_id=1900604376 instance=ExtResource("10_qfuht")]
+[node name="House_TallGable" type="Node3D" parent="Town" unique_id=1852792803 instance=ExtResource("10_7ggos")]
 transform = Transform3D(-0.24724036, 0, 0.6119414, 0, 0.66, 0, -0.6119414, 0, -0.24724036, -15.6, -0.26, 24.6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp7" type="OmniLight3D" parent="Town" unique_id=552097384]
+[node name="Lamp7" type="OmniLight3D" parent="Town" unique_id=981965617]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2, 2.4, 24)
 light_color = Color(1, 0.64705884, 0.28235295, 1)
 light_energy = 1.4
 omni_range = 9.0
 omni_attenuation = 1.2
 
-[node name="House_Workshop" type="Node3D" parent="Town" unique_id=401314843 instance=ExtResource("11_py3rg")]
+[node name="House_Workshop" type="Node3D" parent="Town" unique_id=99861686 instance=ExtResource("11_mwr1p")]
 transform = Transform3D(-0.30000004, 0, 0.51961523, 0, 0.6, 0, -0.51961523, 0, -0.30000004, -33, -0.26, 20)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Ruin_WheelArch" type="Node3D" parent="Town" unique_id=1366720549 instance=ExtResource("12_m7mqm")]
+[node name="Ruin_WheelArch" type="Node3D" parent="Town" unique_id=1091390440 instance=ExtResource("12_p21bb")]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -25.4, -0.26, -1.6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp10" type="OmniLight3D" parent="Town" unique_id=732086765]
+[node name="Lamp10" type="OmniLight3D" parent="Town" unique_id=967508717]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.4, 2, -1.6)
 light_color = Color(0.21960784, 0.78431374, 1, 1)
 light_energy = 2.2
 omni_range = 9.0
 omni_attenuation = 1.2
 
-[node name="Ruin_FlameAltar" type="Node3D" parent="Town" unique_id=2053027967 instance=ExtResource("13_truck")]
+[node name="Ruin_FlameAltar" type="Node3D" parent="Town" unique_id=304649461 instance=ExtResource("13_w22fn")]
 transform = Transform3D(-0.6235383, 0, 0.36000004, 0, 0.72, 0, -0.36000004, 0, -0.6235383, -12.8, -0.26, -8.8)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp12" type="OmniLight3D" parent="Town" unique_id=1125407738]
+[node name="Lamp12" type="OmniLight3D" parent="Town" unique_id=1049044295]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 1.4, -10.6)
 light_color = Color(1, 0.47843137, 0.16470589, 1)
 light_energy = 2.4
 omni_range = 7.0
 omni_attenuation = 1.2
 
-[node name="Ruin_TicketStone" type="Node3D" parent="Town" unique_id=1347576054 instance=ExtResource("14_7ggos")]
+[node name="Ruin_TicketStone" type="Node3D" parent="Town" unique_id=1146329537 instance=ExtResource("14_hxpn4")]
 transform = Transform3D(-0.6128356, 0, 0.51423013, 0, 0.8, 0, -0.51423013, 0, -0.6128356, -10.8, -0.26, -6.2)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Tree_SpikeWillow" type="Node3D" parent="Town" unique_id=1469219770 instance=ExtResource("15_mwr1p")]
+[node name="Tree_SpikeWillow" type="Node3D" parent="Town" unique_id=338317649 instance=ExtResource("15_64nax")]
 transform = Transform3D(0.7277422, 0, 0.6106482, 0, 0.95, 0, -0.6106482, 0, 0.7277422, -11.8, -0.26, -15)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp15" type="OmniLight3D" parent="Town" unique_id=192864524]
+[node name="Lamp15" type="OmniLight3D" parent="Town" unique_id=117273290]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 3.2, -16.4)
 light_color = Color(1, 0.5411765, 0.22745098, 1)
 light_energy = 0.8
 omni_range = 7.0
 omni_attenuation = 1.2
 
-[node name="@Node3D@33" type="Node3D" parent="Town" unique_id=1509917334 instance=ExtResource("15_mwr1p")]
+[node name="@Node3D@33" type="Node3D" parent="Town" unique_id=867485660 instance=ExtResource("15_64nax")]
 transform = Transform3D(-0.7517541, 0, -0.27361614, 0, 0.8, 0, 0.27361614, 0, -0.7517541, 15.4, -0.26, -8.4)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp17" type="OmniLight3D" parent="Town" unique_id=225755180]
+[node name="Lamp17" type="OmniLight3D" parent="Town" unique_id=1481827966]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 3.6, -9.6)
 light_color = Color(1, 0.5411765, 0.22745098, 1)
 light_energy = 0.8
 omni_range = 7.0
 omni_attenuation = 1.2
 
-[node name="@Node3D@34" type="Node3D" parent="Town" unique_id=1942599875 instance=ExtResource("15_mwr1p")]
+[node name="@Node3D@34" type="Node3D" parent="Town" unique_id=1166046728 instance=ExtResource("15_64nax")]
 transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -15.6, -0.26, 33.6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp19" type="OmniLight3D" parent="Town" unique_id=1430556948]
+[node name="Lamp19" type="OmniLight3D" parent="Town" unique_id=233585191]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.6, 3.4, 32.6)
 light_color = Color(1, 0.64705884, 0.28235295, 1)
 light_energy = 1.2
 omni_range = 8.0
 omni_attenuation = 1.2
 
-[node name="@Node3D@35" type="Node3D" parent="Town" unique_id=104268897 instance=ExtResource("15_mwr1p")]
+[node name="@Node3D@35" type="Node3D" parent="Town" unique_id=1189726577 instance=ExtResource("15_64nax")]
 transform = Transform3D(0.8863269, 0, 0.15628336, 0, 0.9, 0, -0.15628336, 0, 0.8863269, -36, -0.26, -2.4)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp21" type="OmniLight3D" parent="Town" unique_id=408444452]
+[node name="Lamp21" type="OmniLight3D" parent="Town" unique_id=379240943]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.6, 3.4, -4)
 light_color = Color(1, 0.64705884, 0.28235295, 1)
 light_energy = 1.2
 omni_range = 8.0
 omni_attenuation = 1.2
 
-[node name="Town_StreetLamp" type="Node3D" parent="Town" unique_id=757645438 instance=ExtResource("16_p21bb")]
+[node name="Town_StreetLamp" type="Node3D" parent="Town" unique_id=936837478 instance=ExtResource("16_hwqqj")]
 transform = Transform3D(-0.6765787, 0, 0.24625456, 0, 0.72, 0, -0.24625456, 0, -0.6765787, 11.9, -0.26, 4)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Lamp23" type="OmniLight3D" parent="Town" unique_id=1087140343]
+[node name="Lamp23" type="OmniLight3D" parent="Town" unique_id=283847003]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 2.7, 3.4)
 light_color = Color(1, 0.64705884, 0.28235295, 1)
 light_energy = 2.6
 omni_range = 9.0
 omni_attenuation = 1.2
 
-[node name="Prop_CrateStack" type="Node3D" parent="Town" unique_id=854640855 instance=ExtResource("17_w22fn")]
+[node name="Prop_CrateStack" type="Node3D" parent="Town" unique_id=1727958636 instance=ExtResource("17_1pbds")]
 transform = Transform3D(0.30999997, 0, 0.5369358, 0, 0.62, 0, -0.5369358, 0, 0.30999997, 18.2, -0.26, 2.4)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@36" type="Node3D" parent="Town" unique_id=1804569573 instance=ExtResource("17_w22fn")]
+[node name="@Node3D@36" type="Node3D" parent="Town" unique_id=2042525933 instance=ExtResource("17_1pbds")]
 transform = Transform3D(-0.30000004, 0, 0.51961523, 0, 0.6, 0, -0.51961523, 0, -0.30000004, 11, -0.26, 6.2)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Plant_EmberBush" type="Node3D" parent="Town" unique_id=1424819426 instance=ExtResource("18_hxpn4")]
+[node name="Plant_EmberBush" type="Node3D" parent="Town" unique_id=1501109575 instance=ExtResource("18_vgv6d")]
 transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 17, -0.26, -4)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@37" type="Node3D" parent="Town" unique_id=1329725356 instance=ExtResource("18_hxpn4")]
+[node name="@Node3D@37" type="Node3D" parent="Town" unique_id=1513136306 instance=ExtResource("18_vgv6d")]
 transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 18.2, -0.26, -3)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@38" type="Node3D" parent="Town" unique_id=2115845927 instance=ExtResource("18_hxpn4")]
+[node name="@Node3D@38" type="Node3D" parent="Town" unique_id=1920959920 instance=ExtResource("18_vgv6d")]
 transform = Transform3D(1.299038, 0, 0.75, 0, 1.5, 0, -0.75, 0, 1.299038, 13.4, -0.26, -11.8)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@39" type="Node3D" parent="Town" unique_id=2005420544 instance=ExtResource("18_hxpn4")]
+[node name="@Node3D@39" type="Node3D" parent="Town" unique_id=1548307524 instance=ExtResource("18_vgv6d")]
 transform = Transform3D(1.28025, 0, 0.22574262, 0, 1.3, 0, -0.22574262, 0, 1.28025, 11.2, -0.26, 8.6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@40" type="Node3D" parent="Town" unique_id=681501274 instance=ExtResource("18_hxpn4")]
+[node name="@Node3D@40" type="Node3D" parent="Town" unique_id=1319632364 instance=ExtResource("18_vgv6d")]
 transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -7.9, -0.26, -17)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@41" type="Node3D" parent="Town" unique_id=966126041 instance=ExtResource("18_hxpn4")]
+[node name="@Node3D@41" type="Node3D" parent="Town" unique_id=1316485764 instance=ExtResource("18_vgv6d")]
 transform = Transform3D(0.91925335, 0, 0.77134514, 0, 1.2, 0, -0.77134514, 0, 0.91925335, 15.6, -0.26, 12.6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Plant_Bush" type="Node3D" parent="Town" unique_id=2083560008 instance=ExtResource("19_64nax")]
+[node name="Plant_Bush" type="Node3D" parent="Town" unique_id=1515414220 instance=ExtResource("19_wmb84")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 11.6, -0.26, -13.8)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@42" type="Node3D" parent="Town" unique_id=234041738 instance=ExtResource("19_64nax")]
+[node name="@Node3D@42" type="Node3D" parent="Town" unique_id=906156753 instance=ExtResource("19_wmb84")]
 transform = Transform3D(0.8356239, 0, 0.9958577, 0, 1.3, 0, -0.9958577, 0, 0.8356239, 12.6, -0.26, 14)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@43" type="Node3D" parent="Town" unique_id=975970910 instance=ExtResource("19_64nax")]
+[node name="@Node3D@43" type="Node3D" parent="Town" unique_id=1806659639 instance=ExtResource("19_wmb84")]
 transform = Transform3D(-6.119594e-08, 0, 1.4, 0, 1.4, 0, -1.4, 0, -6.119594e-08, 20.6, -0.26, 7)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@44" type="Node3D" parent="Town" unique_id=1097810078 instance=ExtResource("19_64nax")]
+[node name="@Node3D@44" type="Node3D" parent="Town" unique_id=648934089 instance=ExtResource("19_wmb84")]
 transform = Transform3D(1.1817694, 0, 0.20837782, 0, 1.2, 0, -0.20837782, 0, 1.1817694, -10, -0.26, 9)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@45" type="Node3D" parent="Town" unique_id=1450253676 instance=ExtResource("19_64nax")]
+[node name="@Node3D@45" type="Node3D" parent="Town" unique_id=458685420 instance=ExtResource("19_wmb84")]
 transform = Transform3D(-0.9396926, 0, -0.34202015, 0, 1, 0, 0.34202015, 0, -0.9396926, -9.6, -0.26, 14)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@46" type="Node3D" parent="Town" unique_id=234202772 instance=ExtResource("19_64nax")]
+[node name="@Node3D@46" type="Node3D" parent="Town" unique_id=925833000 instance=ExtResource("19_wmb84")]
 transform = Transform3D(1.0832886, 0, 0.191013, 0, 1.1, 0, -0.191013, 0, 1.0832886, 20, -0.26, -2.6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Town_Fence" type="Node3D" parent="Town" unique_id=1591162666 instance=ExtResource("20_hwqqj")]
+[node name="Town_Fence" type="Node3D" parent="Town" unique_id=1178692823 instance=ExtResource("20_e236e")]
 transform = Transform3D(0.59887403, 0, 0.1604678, 0, 0.62, 0, -0.1604678, 0, 0.59887403, 13.2, -0.26, 1.6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@47" type="Node3D" parent="Town" unique_id=2058006639 instance=ExtResource("20_hwqqj")]
+[node name="@Node3D@47" type="Node3D" parent="Town" unique_id=998110175 instance=ExtResource("20_e236e")]
 transform = Transform3D(0.58965504, 0, 0.19159055, 0, 0.62, 0, -0.19159055, 0, 0.58965504, 9, -0.26, 3.6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@48" type="Node3D" parent="Town" unique_id=1867212226 instance=ExtResource("20_hwqqj")]
+[node name="@Node3D@48" type="Node3D" parent="Town" unique_id=1445409975 instance=ExtResource("20_e236e")]
 transform = Transform3D(0.59598225, 0, 0.17089516, 0, 0.62, 0, -0.17089516, 0, 0.59598225, 17.4, -0.26, 0.8)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@49" type="Node3D" parent="Town" unique_id=1512048389 instance=ExtResource("20_hwqqj")]
+[node name="@Node3D@49" type="Node3D" parent="Town" unique_id=1059911561 instance=ExtResource("20_e236e")]
 transform = Transform3D(0.59598225, 0, 0.17089516, 0, 0.62, 0, -0.17089516, 0, 0.59598225, 15.4, -0.26, -1.6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Rock_Cluster" type="Node3D" parent="Town" unique_id=1446543393 instance=ExtResource("21_1pbds")]
+[node name="Rock_Cluster" type="Node3D" parent="Town" unique_id=109104303 instance=ExtResource("21_y1h0i")]
 transform = Transform3D(-0.9, 0, -7.86805e-08, 0, 0.9, 0, 7.86805e-08, 0, -0.9, -9.8, -0.26, 2.6)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@50" type="Node3D" parent="Town" unique_id=685965009 instance=ExtResource("21_1pbds")]
+[node name="@Node3D@50" type="Node3D" parent="Town" unique_id=1239090118 instance=ExtResource("21_y1h0i")]
 transform = Transform3D(-0.22574256, 0, -1.2802501, 0, 1.3, 0, 1.2802501, 0, -0.22574256, -21, -0.26, -5)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@51" type="Node3D" parent="Town" unique_id=2084587339 instance=ExtResource("21_1pbds")]
+[node name="@Node3D@51" type="Node3D" parent="Town" unique_id=1202235952 instance=ExtResource("21_y1h0i")]
 transform = Transform3D(0.24310741, 0, -1.3787308, 0, 1.4, 0, 1.3787308, 0, 0.24310741, -28, -0.26, 4.4)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="@Node3D@52" type="Node3D" parent="Town" unique_id=1410001230 instance=ExtResource("21_1pbds")]
+[node name="@Node3D@52" type="Node3D" parent="Town" unique_id=174401976 instance=ExtResource("21_y1h0i")]
 transform = Transform3D(-0.30000004, 0, 0.51961523, 0, 0.6, 0, -0.51961523, 0, -0.30000004, 12.9, -0.26, -2.2)
-script = ExtResource("4_62m2m")
+script = ExtResource("4_1vjy0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="Planks46" type="MeshInstance3D" parent="Town" unique_id=328164836]
-material_override = SubResource("ShaderMaterial_78not")
-mesh = ExtResource("23_wmb84")
+[node name="Planks46" type="MeshInstance3D" parent="Town" unique_id=1034016110]
+material_override = SubResource("ShaderMaterial_342we")
+mesh = ExtResource("23_vnlp8")
 
-[node name="Planks47" type="MeshInstance3D" parent="Town" unique_id=623851859]
-material_override = SubResource("ShaderMaterial_8nsib")
-mesh = ExtResource("24_e236e")
+[node name="Planks47" type="MeshInstance3D" parent="Town" unique_id=2072052575]
+material_override = SubResource("ShaderMaterial_81jiy")
+mesh = ExtResource("24_n5vj4")
 
-[node name="Planks48" type="MeshInstance3D" parent="Town" unique_id=412342143]
-material_override = SubResource("ShaderMaterial_sik01")
-mesh = ExtResource("25_y1h0i")
+[node name="Planks48" type="MeshInstance3D" parent="Town" unique_id=153767498]
+material_override = SubResource("ShaderMaterial_g4dn6")
+mesh = ExtResource("25_geay5")
 
-[node name="Wall49" type="MeshInstance3D" parent="Town" unique_id=1549314545]
-material_override = SubResource("ShaderMaterial_6wbio")
-mesh = ExtResource("26_ip73s")
+[node name="Wall49" type="MeshInstance3D" parent="Town" unique_id=1266786193]
+material_override = SubResource("ShaderMaterial_ensr4")
+mesh = ExtResource("26_p4alq")
 
-[node name="Wall50" type="MeshInstance3D" parent="Town" unique_id=1785540941]
-material_override = SubResource("ShaderMaterial_e1w3x")
-mesh = ExtResource("27_vnlp8")
+[node name="Wall50" type="MeshInstance3D" parent="Town" unique_id=323368605]
+material_override = SubResource("ShaderMaterial_4cdcm")
+mesh = ExtResource("27_2p08i")
 
-[node name="Wall51" type="MeshInstance3D" parent="Town" unique_id=891656521]
-material_override = SubResource("ShaderMaterial_gge3p")
-mesh = ExtResource("28_n5vj4")
+[node name="Wall51" type="MeshInstance3D" parent="Town" unique_id=752942994]
+material_override = SubResource("ShaderMaterial_6i2x4")
+mesh = ExtResource("28_aitie")
 
-[node name="ShrineLine" type="Node3D" parent="Town" unique_id=936204139]
-script = ExtResource("4_62m2m")
+[node name="ShrineLine" type="Node3D" parent="Town" unique_id=2044478503]
+script = ExtResource("4_1vjy0")
 
-[node name="Line0" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=655906324]
+[node name="Line0" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=1727647765]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -10.6, 0, -2.6)
-mesh = ExtResource("29_geay5")
+mesh = ExtResource("29_0rh1d")
 
-[node name="Line1" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=1562773758]
+[node name="Line1" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=535269273]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -16.2, 0, -2.21)
-mesh = ExtResource("29_geay5")
+mesh = ExtResource("29_0rh1d")
 
-[node name="Line2" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=1119647793]
+[node name="Line2" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=126872240]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -21.8, 0, -1.82)
-mesh = ExtResource("29_geay5")
+mesh = ExtResource("29_0rh1d")
 
-[node name="Line3" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=948202310]
+[node name="Line3" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=1084820780]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -27.4, 0, -1.43)
-mesh = ExtResource("29_geay5")
+mesh = ExtResource("29_0rh1d")
 
-[node name="Line4" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=742471940]
+[node name="Line4" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=1878270633]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -33, 0, -1.04)
-mesh = ExtResource("29_geay5")
+mesh = ExtResource("29_0rh1d")
 
-[node name="Line5" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=85248185]
+[node name="Line5" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=266014919]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -38.6, 0, -0.65)
-mesh = ExtResource("29_geay5")
+mesh = ExtResource("29_0rh1d")
 
-[node name="Line6" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=2029886621]
+[node name="Line6" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=868280962]
 transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -44.2, 0, -0.26)
-mesh = ExtResource("29_geay5")
+mesh = ExtResource("29_0rh1d")
 
-[node name="GrassTufts" type="MultiMeshInstance3D" parent="Town" unique_id=1549875801]
-material_override = SubResource("ShaderMaterial_lh0dd")
+[node name="GrassTufts" type="MultiMeshInstance3D" parent="Town" unique_id=1183382570]
+material_override = SubResource("ShaderMaterial_7l7ap")
 cast_shadow = 0
-script = ExtResource("31_2p08i")
+script = ExtResource("31_kkqpi")
 
-[node name="Hills0" type="MeshInstance3D" parent="Town" unique_id=164107618]
-material_override = SubResource("StandardMaterial3D_btft8")
+[node name="Hills0" type="MeshInstance3D" parent="Town" unique_id=682106279]
+material_override = SubResource("StandardMaterial3D_sfi8m")
 cast_shadow = 0
-mesh = ExtResource("32_aitie")
+mesh = ExtResource("32_qssdr")
 
-[node name="Hills1" type="MeshInstance3D" parent="Town" unique_id=1506913767]
-material_override = SubResource("StandardMaterial3D_342we")
+[node name="Hills1" type="MeshInstance3D" parent="Town" unique_id=387667596]
+material_override = SubResource("StandardMaterial3D_1w2rb")
 cast_shadow = 0
-mesh = ExtResource("33_0rh1d")
+mesh = ExtResource("33_047ol")
 
-[node name="Hills2" type="MeshInstance3D" parent="Town" unique_id=1034023651]
-material_override = SubResource("StandardMaterial3D_81jiy")
+[node name="Hills2" type="MeshInstance3D" parent="Town" unique_id=436061939]
+material_override = SubResource("StandardMaterial3D_25pvo")
 cast_shadow = 0
-mesh = ExtResource("34_us4y1")
+mesh = ExtResource("34_aty0d")
 
-[node name="SpiritAura" type="Node3D" parent="." unique_id=1108738951]
+[node name="SpiritAura" type="Node3D" parent="." unique_id=457509246]
 
-[node name="FX_SpiritEngine" type="EffekseerEmitter3D" parent="SpiritAura" unique_id=233751278]
-effect = ExtResource("35_kkqpi")
+[node name="Wisps0" type="MeshInstance3D" parent="SpiritAura" unique_id=1496238104]
+material_override = SubResource("ShaderMaterial_hs40o")
+cast_shadow = 0
+extra_cull_margin = 6.0
+mesh = ExtResource("36_h8mvy")
 
-[node name="FX_SpiritCarriage" type="EffekseerEmitter3D" parent="SpiritAura" unique_id=764533951]
-effect = ExtResource("36_qssdr")
+[node name="Wisps1" type="MeshInstance3D" parent="SpiritAura" unique_id=698893179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.8)
+material_override = SubResource("ShaderMaterial_hs40o")
+cast_shadow = 0
+extra_cull_margin = 6.0
+mesh = ExtResource("37_qwo27")
 
-[node name="@EffekseerEmitter3D@53" type="EffekseerEmitter3D" parent="SpiritAura" unique_id=1292012320]
-effect = ExtResource("36_qssdr")
+[node name="Wisps2" type="MeshInstance3D" parent="SpiritAura" unique_id=2104571708]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.6)
+material_override = SubResource("ShaderMaterial_hs40o")
+cast_shadow = 0
+extra_cull_margin = 6.0
+mesh = ExtResource("38_0fhsy")
 
-[node name="@EffekseerEmitter3D@54" type="EffekseerEmitter3D" parent="SpiritAura" unique_id=1096787021]
-effect = ExtResource("36_qssdr")
+[node name="Wisps3" type="MeshInstance3D" parent="SpiritAura" unique_id=906825497]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50.4)
+material_override = SubResource("ShaderMaterial_hs40o")
+cast_shadow = 0
+extra_cull_margin = 6.0
+mesh = ExtResource("39_ahan7")
 
-[node name="Lamp4" type="OmniLight3D" parent="SpiritAura" unique_id=380758840]
+[node name="Wisps4" type="MeshInstance3D" parent="SpiritAura" unique_id=1171439171]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 67.2)
+material_override = SubResource("ShaderMaterial_hs40o")
+cast_shadow = 0
+extra_cull_margin = 6.0
+mesh = ExtResource("40_ejgb4")
+
+[node name="Lamp5" type="OmniLight3D" parent="SpiritAura" unique_id=1700099865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.5, -8)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.55
 omni_range = 3.2
 omni_attenuation = 1.2
 
-[node name="Lamp5" type="OmniLight3D" parent="SpiritAura" unique_id=1946902503]
+[node name="Lamp6" type="OmniLight3D" parent="SpiritAura" unique_id=1210636000]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, -8)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.55
 omni_range = 3.2
 omni_attenuation = 1.2
 
-[node name="Lamp6" type="OmniLight3D" parent="SpiritAura" unique_id=49644898]
+[node name="Lamp7" type="OmniLight3D" parent="SpiritAura" unique_id=1497755749]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.5, 3)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.55
 omni_range = 3.2
 omni_attenuation = 1.2
 
-[node name="Lamp7" type="OmniLight3D" parent="SpiritAura" unique_id=140108465]
+[node name="Lamp8" type="OmniLight3D" parent="SpiritAura" unique_id=1412504638]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, 3)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.55
 omni_range = 3.2
 omni_attenuation = 1.2
 
-[node name="Lamp8" type="OmniLight3D" parent="SpiritAura" unique_id=1193078996]
+[node name="Lamp9" type="OmniLight3D" parent="SpiritAura" unique_id=205186067]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.5, 14)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.55
 omni_range = 3.2
 omni_attenuation = 1.2
 
-[node name="Lamp9" type="OmniLight3D" parent="SpiritAura" unique_id=592646277]
+[node name="Lamp10" type="OmniLight3D" parent="SpiritAura" unique_id=2012443707]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, 14)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.55
 omni_range = 3.2
 omni_attenuation = 1.2
 
-[node name="Lamp10" type="OmniLight3D" parent="SpiritAura" unique_id=515926098]
+[node name="Lamp11" type="OmniLight3D" parent="SpiritAura" unique_id=1322547757]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.5, 25)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.55
 omni_range = 3.2
 omni_attenuation = 1.2
 
-[node name="Lamp11" type="OmniLight3D" parent="SpiritAura" unique_id=42928709]
+[node name="Lamp12" type="OmniLight3D" parent="SpiritAura" unique_id=2057661163]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, 25)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.55
 omni_range = 3.2
 omni_attenuation = 1.2
 
-[node name="Lamp12" type="OmniLight3D" parent="SpiritAura" unique_id=571879414]
+[node name="Lamp13" type="OmniLight3D" parent="SpiritAura" unique_id=1077192697]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.5, 36)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.55
 omni_range = 3.2
 omni_attenuation = 1.2
 
-[node name="Lamp13" type="OmniLight3D" parent="SpiritAura" unique_id=1550213455]
+[node name="Lamp14" type="OmniLight3D" parent="SpiritAura" unique_id=966039531]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, 36)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.55
 omni_range = 3.2
 omni_attenuation = 1.2
 
-[node name="Lamp14" type="OmniLight3D" parent="SpiritAura" unique_id=1669212806]
+[node name="Lamp15" type="OmniLight3D" parent="SpiritAura" unique_id=1555131189]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -12.5)
 light_color = Color(0.16470589, 0.5647059, 1, 1)
 light_energy = 0.6
 omni_attenuation = 1.2
 
-[node name="Effects" type="Node3D" parent="." unique_id=736992390]
-script = ExtResource("37_047ol")
+[node name="Effects" type="Node3D" parent="." unique_id=922425906]
+script = ExtResource("41_jyew4")
 
-[node name="FX_SmokeNight" type="EffekseerEmitter3D" parent="Effects" unique_id=1359444832]
-effect = ExtResource("38_aty0d")
+[node name="FX_SmokeNight" type="EffekseerEmitter3D" parent="Effects" unique_id=104661828]
+effect = ExtResource("42_78not")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.9, -7.3)
 
-[node name="@EffekseerEmitter3D@55" type="EffekseerEmitter3D" parent="Effects" unique_id=704321731]
-effect = ExtResource("38_aty0d")
+[node name="@EffekseerEmitter3D@53" type="EffekseerEmitter3D" parent="Effects" unique_id=1796598334]
+effect = ExtResource("42_78not")
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.3, 9.87, 16.25)
 
-[node name="FX_SteamNight" type="EffekseerEmitter3D" parent="Effects" unique_id=1586689305]
-effect = ExtResource("39_fycl6")
+[node name="FX_SteamNight" type="EffekseerEmitter3D" parent="Effects" unique_id=1752521209]
+effect = ExtResource("43_8nsib")
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -0.65, 7.52, 13.7)
 
-[node name="@EffekseerEmitter3D@56" type="EffekseerEmitter3D" parent="Effects" unique_id=2141238926]
-effect = ExtResource("39_fycl6")
+[node name="@EffekseerEmitter3D@54" type="EffekseerEmitter3D" parent="Effects" unique_id=646986435]
+effect = ExtResource("43_8nsib")
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -0.3, 7.92, 18.85)
 
-[node name="@EffekseerEmitter3D@57" type="EffekseerEmitter3D" parent="Effects" unique_id=1152257356]
-effect = ExtResource("39_fycl6")
+[node name="@EffekseerEmitter3D@55" type="EffekseerEmitter3D" parent="Effects" unique_id=1944925208]
+effect = ExtResource("43_8nsib")
 transform = Transform3D(1.35, 0, 0, 0, 0.8391735, -1.0574914, 0, 1.0574914, 0.8391735, -1.62, 7.5, -6.5)
 
-[node name="ArtCamera" type="Camera3D" parent="." unique_id=1975726279]
+[node name="ArtCamera" type="Camera3D" parent="." unique_id=1932728998]
 transform = Transform3D(-0.766962, -0.236369, 0.596573, 0, 0.929686, 0.368352, -0.641693, 0.282512, -0.713034, 29.783, 20.465, -36.026)
 current = true
 fov = 27.409
 near = 0.5
 far = 600.0
-script = ExtResource("40_h8mvy")
+script = ExtResource("44_sik01")
 
-[node name="InkLines" type="MeshInstance3D" parent="ArtCamera" unique_id=1348151648]
+[node name="InkLines" type="MeshInstance3D" parent="ArtCamera" unique_id=565487995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
-material_override = SubResource("ShaderMaterial_g4dn6")
+material_override = SubResource("ShaderMaterial_5h2gd")
 cast_shadow = 0
 extra_cull_margin = 16384.0
-mesh = SubResource("QuadMesh_ensr4")
+mesh = SubResource("QuadMesh_d31x7")

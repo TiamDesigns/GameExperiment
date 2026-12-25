@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_soo1v"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Town_Fountain.glb" id="2_dr4wk"]
+
+[node name="Town_Fountain" type="Node3D" unique_id=1769511228]
+script = ExtResource("1_soo1v")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Town_Fountain2" type="Node3D" parent="." unique_id=1363709552 instance=ExtResource("2_dr4wk")]

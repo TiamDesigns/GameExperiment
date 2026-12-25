@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_bswek"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_TeaPagoda.glb" id="2_ovbgs"]
+
+[node name="House_TeaPagoda" type="Node3D" unique_id=1405538101]
+script = ExtResource("1_bswek")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_House_TeaPagoda2" type="Node3D" parent="." unique_id=1650813953 instance=ExtResource("2_ovbgs")]

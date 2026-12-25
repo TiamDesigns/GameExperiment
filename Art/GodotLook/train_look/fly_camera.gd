@@ -1,6 +1,6 @@
 extends Camera3D
 ## Look around the scene: hold the right mouse button and move the mouse, W A S D to fly, Q and E for down and up, Shift for faster.
-## R returns to the picture's view. 1 and 2 switch between the day and night scenes.
+## R returns to the picture's view. 1, 2 and 3 switch between the day scene, the night town and the train arriving in town.
 ## G plays from the game's camera with a stand-in hero: arrow keys walk, C changes the camera, T turns it round the train, V switches the smoke's clear view on and off.
 
 @export var speed_metres_per_second := 12.0
@@ -46,6 +46,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				get_tree().change_scene_to_file("res://train_look/scenes/day_sand.tscn")
 			KEY_2:
 				get_tree().change_scene_to_file("res://train_look/scenes/night_town.tscn")
+			KEY_3:
+				get_tree().change_scene_to_file("res://train_look/scenes/town_arrival.tscn")
 
 ## Puts a stand-in hero, 1.8 m tall, on the deck and follows it.
 func game_view(target := Vector3(0, DECK_HEIGHT_M, 8)) -> void:

@@ -8,9 +8,13 @@ var top: Node3D
 
 func _init() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(R + "scenes"))
+	build()
+	quit()
+
+## build_town.gd replaces this to write its own scene with the same helpers.
+func build() -> void:
 	day()
 	night()
-	quit()
 
 func own(n: Node, p: Node = null) -> Node:
 	(p if p else top).add_child(n)
@@ -109,7 +113,7 @@ func ground_mesh(half: float, edge: bool) -> Mesh:
 		for j in n + 1:
 			var x := -half + i * s; var z := -half + j * s; var y := 0.0
 			if edge:
-				var d := EDGE_N.dot(Vector2(x, z)) - EDGE_D
+				var d := EDGE_N.dot(Vector2(x, z)) - edge_d
 				if d > 0.0: y = -d * 0.35 - d * d * 0.02
 			st.set_uv(Vector2(x, z)); st.add_vertex(Vector3(x, y + GY, z))
 	for i in n:
@@ -123,7 +127,7 @@ func ground_mesh(half: float, edge: bool) -> Mesh:
 ## Height of the ground. The track sits on it, with the rail tops at 0.
 const GY := -0.26
 const EDGE_N := Vector2(-0.80, 0.60)
-const EDGE_D := 46.0
+var edge_d := 46.0
 
 func ground(params: Dictionary, half: float, edge := false) -> void:
 	var g := MeshInstance3D.new(); g.name = "Ground"; g.mesh = ground_mesh(half, edge)
@@ -172,10 +176,45 @@ func night() -> void:
 	camera({"ink_color": Color(0.035, 0.03, 0.045), "fade_start": 90.0, "fade_end": 260.0})
 	finish("night_town.tscn")
 
+var _wisp_mat: ShaderMaterial
+## One material for all five cars, so a script can change it in one place.
+func wisp_material() -> ShaderMaterial:
+	if _wisp_mat == null: _wisp_mat = shader_mat("nt_wisp.gdshader")
+	return _wisp_mat
+
+## Ghostly ribbons and motes along the bottom edge of one car. The shader bends and fades them.
+## VERTEX is where a ribbon starts, NORMAL points away from the hull, UV is along and across it,
+## COLOR.r is a random number, COLOR.g its size and COLOR.b is 1 for a mote.
+func wisps(car: int) -> Mesh:
+	var r := RandomNumberGenerator.new(); r.seed = 70 + car
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var roots := []
+	for side in [-1.0, 1.0]:
+		for i in 20: roots.append([Vector3(side * r.randf_range(6.7, 7.5), 0.0, -8.2 + 16.4 * (i + r.randf()) / 20.0), Vector3(side, 0, 0), 0.0])
+		for i in 16: roots.append([Vector3(side * r.randf_range(7.0, 8.8), 0.0, r.randf_range(-8.2, 8.2)), Vector3(side, 0, 0), 1.0])
+		if car == 0:
+			# The pointed front of the engine.
+			for i in 9:
+				var t := (i + r.randf()) / 9.0
+				roots.append([Vector3(side * lerpf(0.5, 6.0, t), 0.0, lerpf(-16.4, -8.4, t)), Vector3(side * 0.82, 0, -0.57), 0.0])
+	var n := 0
+	for q in roots:
+		var steps := 1 if q[2] > 0.5 else 18
+		st.set_normal(q[1]); st.set_color(Color(r.randf(), r.randf(), q[2]))
+		for i in steps + 1:
+			for v in 2: st.set_uv(Vector2(float(i) / steps, v)); st.add_vertex(q[0])
+		for i in steps:
+			var a := n + i * 2
+			for k in [a, a + 1, a + 2, a + 2, a + 1, a + 3]: st.add_index(k)
+		n += (steps + 1) * 2
+	return st.commit()
+
 func aura() -> void:
 	var g := group("SpiritAura")
-	effect("FX_SpiritEngine.efkefc", g, Vector3(0, 0, 0))
-	for i in range(1, 4): effect("FX_SpiritCarriage.efkefc", g, Vector3(0, 0, 16.8 * i))
+	for i in 5:
+		var w := MeshInstance3D.new(); w.mesh = wisps(i); w.position.z = 16.8 * i; w.name = "Wisps%d" % i
+		w.material_override = wisp_material(); w.extra_cull_margin = 6.0; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		own(w, g)
 	for i in 5:
 		for s in [-1, 1]:
 			var z := -8.0 + i * 11.0
@@ -290,7 +329,7 @@ func hills(p: Node) -> void:
 	var dir := Vector2(-EDGE_N.y, EDGE_N.x)
 	for layer in 3:
 		var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var dist: float = EDGE_D + 4.0 + layer * 16.0
+		var dist: float = edge_d + 4.0 + layer * 16.0
 		var base := EDGE_N * dist
 		var drop := -4.0 - layer * 4.0
 		for i in 80:

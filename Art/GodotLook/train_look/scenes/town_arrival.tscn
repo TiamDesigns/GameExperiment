@@ -1,0 +1,3048 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://train_look/arrival.gd" id="1_xhldj"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_night_sky.gdshader" id="2_16nol"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_ground.gdshader" id="3_hm225"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Ground.res" id="4_adeyn"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="5_783m8"]
+[ext_resource type="PackedScene" path="res://train_look/train/Godot/night_train.tscn" id="6_e3o3p"]
+[ext_resource type="PackedScene" path="res://train_look/train/Godot/SM_Track_Straight.glb" id="7_jo1o2"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_wisp.gdshader" id="8_3vdyt"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Wisps0.res" id="9_oofkj"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Wisps1.res" id="10_g7r3x"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Wisps2.res" id="11_72hvk"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Wisps3.res" id="12_6yhxi"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Wisps4.res" id="13_hdrju"]
+[ext_resource type="Script" path="res://train_look/clear_view.gd" id="14_lbdeh"]
+[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SmokeNight.efkefc" id="15_yisf4"]
+[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SteamNight.efkefc" id="16_l8euw"]
+[ext_resource type="PackedScene" path="res://train_look/models/Rail_StationHall.tscn" id="17_ae1ts"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_SignPost.tscn" id="18_7tm8c"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_StreetLamp.tscn" id="19_52rr8"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_Banner.tscn" id="20_oa2b1"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_Cart.tscn" id="21_0xffo"]
+[ext_resource type="PackedScene" path="res://train_look/models/Prop_CrateStack.tscn" id="22_p652o"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_RailTorii.tscn" id="23_5b7t1"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_CornerInn.tscn" id="24_1h13j"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_TeaPagoda.tscn" id="25_1hyde"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_CarriageTenement.tscn" id="26_q6w1t"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_TallGable.tscn" id="27_w2edh"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_LanternString.tscn" id="28_rq8mv"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_DomedBazaar.tscn" id="29_mower"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_CourtyardHall.tscn" id="30_6lysf"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_WindCatcher.tscn" id="31_4bepj"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_StationTower.tscn" id="32_6lva2"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_Fountain.tscn" id="33_sh1i1"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_StallFruit.tscn" id="34_y2qkq"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_StallWares.tscn" id="35_5kaan"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_ClayJars.tscn" id="36_utqg5"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_StoneLantern.tscn" id="37_61oyo"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_PrayerWheels.tscn" id="38_11esi"]
+[ext_resource type="PackedScene" path="res://train_look/models/Shrine_SacredWheel.tscn" id="39_na88r"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_Well.tscn" id="40_v2lvr"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_TicketLine.tscn" id="41_4qxnm"]
+[ext_resource type="PackedScene" path="res://train_look/models/Tree_Oak.tscn" id="42_2se7o"]
+[ext_resource type="PackedScene" path="res://train_look/models/Tree_Blossom.tscn" id="43_shkha"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_Yurt.tscn" id="44_mnu8l"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_Brazier.tscn" id="45_ryb04"]
+[ext_resource type="PackedScene" path="res://train_look/models/Rail_TownGate.tscn" id="46_s41ym"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_WallSegment.tscn" id="47_wbe43"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_WatchTower.tscn" id="48_ff675"]
+[ext_resource type="PackedScene" path="res://train_look/models/Rail_SignalShrine.tscn" id="49_82rtr"]
+[ext_resource type="PackedScene" path="res://train_look/models/Rail_CoalHopper.tscn" id="50_ofx8i"]
+[ext_resource type="PackedScene" path="res://train_look/models/Rail_WaterTower.tscn" id="51_pu1gc"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_Workshop.tscn" id="52_qetiw"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_Pipeworks.tscn" id="53_mmf6l"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_BoilerHearth.tscn" id="54_515ne"]
+[ext_resource type="PackedScene" path="res://train_look/models/Rock_CoalSeam.tscn" id="55_fxw8k"]
+[ext_resource type="PackedScene" path="res://train_look/models/Prop_Canisters.tscn" id="56_1hyko"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_Windmill.tscn" id="57_1urta"]
+[ext_resource type="PackedScene" path="res://train_look/models/Ruin_WheelArch.tscn" id="58_s5io5"]
+[ext_resource type="PackedScene" path="res://train_look/models/Ruin_FlameAltar.tscn" id="59_2ub3v"]
+[ext_resource type="PackedScene" path="res://train_look/models/Ruin_TicketStone.tscn" id="60_au0r5"]
+[ext_resource type="PackedScene" path="res://train_look/models/Ruin_SunkenEngine.tscn" id="61_xxsya"]
+[ext_resource type="PackedScene" path="res://train_look/models/House_CliffShrine.tscn" id="62_61lxq"]
+[ext_resource type="PackedScene" path="res://train_look/models/Town_MoonGate.tscn" id="63_4jl1b"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Line0.res" id="64_l85ua"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_plain.gdshader" id="65_p2tgi"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Planks115.res" id="66_xwbyc"]
+[ext_resource type="PackedScene" path="res://train_look/models/Tree_SpikeWillow.tscn" id="67_uqac6"]
+[ext_resource type="PackedScene" path="res://train_look/models/Tree_TicketBirch.tscn" id="68_q3im3"]
+[ext_resource type="PackedScene" path="res://train_look/models/Tree_Cypress.tscn" id="69_ksf3y"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Wall136.res" id="70_xw05k"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Wall137.res" id="71_eheb4"]
+[ext_resource type="PackedScene" path="res://train_look/models/Plant_EmberBush.tscn" id="72_dkjm4"]
+[ext_resource type="PackedScene" path="res://train_look/models/Plant_Bush.tscn" id="73_7laq5"]
+[ext_resource type="PackedScene" path="res://train_look/models/Plant_Fern.tscn" id="74_vebdp"]
+[ext_resource type="PackedScene" path="res://train_look/models/Plant_GrassTuft.tscn" id="75_af8vu"]
+[ext_resource type="PackedScene" path="res://train_look/models/Rock_Boulder_B.tscn" id="76_u2cmj"]
+[ext_resource type="PackedScene" path="res://train_look/models/Rock_MossyFern.tscn" id="77_h2h28"]
+[ext_resource type="PackedScene" path="res://train_look/models/Tree_Dead.tscn" id="78_e4hgx"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_grass.gdshader" id="79_pppvd"]
+[ext_resource type="Script" path="res://train_look/grass_scatter.gd" id="80_8antu"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Hills0.res" id="81_56ul3"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Hills1.res" id="82_818j3"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Hills2.res" id="83_6qh2p"]
+[ext_resource type="Script" path="res://train_look/fly_camera.gd" id="84_lt63u"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_ink.gdshader" id="85_1lkkf"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vg4kb"]
+shader = ExtResource("2_16nol")
+shader_parameter/zenith = null
+shader_parameter/horizon = null
+shader_parameter/cloud = null
+
+[sub_resource type="Sky" id="Sky_e2j5h"]
+sky_material = SubResource("ShaderMaterial_vg4kb")
+radiance_size = 0
+
+[sub_resource type="Environment" id="Environment_3x6j0"]
+background_mode = 2
+sky = SubResource("Sky_e2j5h")
+ambient_light_source = 2
+ambient_light_color = Color(0.5254902, 0.5411765, 0.6117647, 1)
+ambient_light_energy = 0.6
+reflected_light_source = 1
+ssao_enabled = true
+ssao_radius = 1.6
+ssao_intensity = 2.2
+ssao_light_affect = 0.25
+glow_enabled = true
+glow_intensity = 0.8
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.16470589, 0.22745098, 0.33333334, 1)
+fog_density = 0.75
+fog_sky_affect = 0.0
+fog_depth_begin = 100.0
+fog_depth_end = 320.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_w7pei"]
+render_priority = 0
+shader = ExtResource("3_hm225")
+shader_parameter/nt_paths = PackedVector4Array(-20, 27, -20, 40, -20, 33.6, -46, 33.6, -53, 30, -61, 30, -53, 37.2, -61, 37.2, -61, 33.6, -70, 33.6, -21.5, 42, -21.5, 94, -21.5, 66, -26, 66, -19.5, 26, -19.5, 4, -19.5, 4, -13, -7, -10, -2.6, -46, 0, -57, 22, -57, 2, 14.8, -24, 14.8, 40, -16, -24, 15, -24, -16, -24, -13, -10, 14.8, 40, 31, 52, -61, 46, -66, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/nt_path_info = PackedVector4Array(3.6, 1, 0, 0, 3.6, 1, 0, 0, 8.6, 1, 0, 0, 8.6, 1, 0, 0, 3, 1, 0, 0, 1.8, 0, 0, 0, 3.4, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.8, 0, 0, 0, 1.2, 0, 0, 0, 2.4, 0, 0, 0, 1.8, 0, 0, 0, 1.4, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/nt_path_count = 16
+shader_parameter/base = Color(0.42745098, 0.37254903, 0.3137255, 1)
+shader_parameter/light_stroke = Color(0.49803922, 0.43529412, 0.36078432, 1)
+shader_parameter/dark_stroke = Color(0.32941177, 0.28627452, 0.24705882, 1)
+shader_parameter/speck = Color(0.17254902, 0.14901961, 0.13333334, 1)
+shader_parameter/grass = 1.0
+shader_parameter/grass_dark = null
+shader_parameter/grass_light = null
+shader_parameter/strip = null
+shader_parameter/rail_x = null
+shader_parameter/sett_dark = null
+shader_parameter/sett_light = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sl62q"]
+render_priority = 0
+shader = ExtResource("8_3vdyt")
+shader_parameter/strength = null
+shader_parameter/drag = null
+shader_parameter/life_seconds = null
+shader_parameter/faint = null
+shader_parameter/pale = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0ahdl"]
+render_priority = 0
+shader = ExtResource("65_p2tgi")
+shader_parameter/dark = Color(0.16862746, 0.12156863, 0.105882354, 1)
+shader_parameter/mid = Color(0.3529412, 0.2627451, 0.20784314, 1)
+shader_parameter/pale = Color(0.49019608, 0.3764706, 0.28627452, 1)
+shader_parameter/stroke = Vector2(0.8, 14)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_53h82"]
+render_priority = 0
+shader = ExtResource("65_p2tgi")
+shader_parameter/dark = Color(0.23529412, 0.23921569, 0.27058825, 1)
+shader_parameter/mid = Color(0.37254903, 0.38039216, 0.41960785, 1)
+shader_parameter/pale = Color(0.50980395, 0.5137255, 0.5411765, 1)
+shader_parameter/stroke = Vector2(1.6, 3.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d507q"]
+render_priority = 0
+shader = ExtResource("65_p2tgi")
+shader_parameter/dark = Color(0.23529412, 0.23921569, 0.27058825, 1)
+shader_parameter/mid = Color(0.37254903, 0.38039216, 0.41960785, 1)
+shader_parameter/pale = Color(0.50980395, 0.5137255, 0.5411765, 1)
+shader_parameter/stroke = Vector2(1.6, 3.5)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_72b7y"]
+render_priority = 0
+shader = ExtResource("79_pppvd")
+shader_parameter/nt_paths = PackedVector4Array(-20, 27, -20, 40, -20, 33.6, -46, 33.6, -53, 30, -61, 30, -53, 37.2, -61, 37.2, -61, 33.6, -70, 33.6, -21.5, 42, -21.5, 94, -21.5, 66, -26, 66, -19.5, 26, -19.5, 4, -19.5, 4, -13, -7, -10, -2.6, -46, 0, -57, 22, -57, 2, 14.8, -24, 14.8, 40, -16, -24, 15, -24, -16, -24, -13, -10, 14.8, 40, 31, 52, -61, 46, -66, 62, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/nt_path_info = PackedVector4Array(3.6, 1, 0, 0, 3.6, 1, 0, 0, 8.6, 1, 0, 0, 8.6, 1, 0, 0, 3, 1, 0, 0, 1.8, 0, 0, 0, 3.4, 0, 0, 0, 1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.8, 0, 0, 0, 1.2, 0, 0, 0, 2.4, 0, 0, 0, 1.8, 0, 0, 0, 1.4, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+shader_parameter/nt_path_count = 16
+shader_parameter/low = null
+shader_parameter/high = null
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_r7vch"]
+cull_mode = 2
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(0.10980392, 0.15686275, 0.21960784, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wns7o"]
+cull_mode = 2
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(0.13725491, 0.2, 0.28235295, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3yafa"]
+cull_mode = 2
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(0.16470589, 0.24313726, 0.34509805, 1)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wxnxu"]
+render_priority = -100
+shader = ExtResource("85_1lkkf")
+shader_parameter/ink_color = Color(0.035, 0.03, 0.045, 1)
+shader_parameter/outline_px = null
+shader_parameter/crease_px = null
+shader_parameter/step_metres = null
+shader_parameter/fade_start = 90.0
+shader_parameter/fade_end = 260.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_7fv4y"]
+size = Vector2(2, 2)
+
+[node name="TownArrival" type="Node3D" unique_id=1461800652]
+script = ExtResource("1_xhldj")
+
+[node name="Look" type="WorldEnvironment" parent="." unique_id=183717875]
+environment = SubResource("Environment_3x6j0")
+
+[node name="MainLight" type="DirectionalLight3D" parent="." unique_id=694950603]
+transform = Transform3D(0.59136367, -0.6098441, 0.52761656, 0, 0.6542824, 0.7562504, -0.806405, -0.447219, 0.3869188, 0, 30, 0)
+light_color = Color(0.89411765, 0.8862745, 0.9019608, 1)
+light_energy = 0.8
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 1.2
+shadow_blur = 0.6
+directional_shadow_max_distance = 200.0
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=1542065870]
+material_override = SubResource("ShaderMaterial_w7pei")
+cast_shadow = 0
+mesh = ExtResource("4_adeyn")
+
+[node name="Train" type="Node3D" parent="." unique_id=1532349116]
+script = ExtResource("5_783m8")
+glint = 0.4
+contrast = 1.12
+emission_energy = 1.9
+glass_glow = 3.0
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+weather = 0.9
+
+[node name="NightTrain" type="Node3D" parent="Train" unique_id=1607984282 instance=ExtResource("6_e3o3p")]
+
+[node name="Track" type="Node3D" parent="." unique_id=1133852429]
+script = ExtResource("5_783m8")
+tint = Color(0.8, 0.78, 0.8, 1)
+
+[node name="SM_Track_Straight2" type="Node3D" parent="Track" unique_id=922425422 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -84)
+
+[node name="@Node3D@2" type="Node3D" parent="Track" unique_id=608276019 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -67.2)
+
+[node name="@Node3D@3" type="Node3D" parent="Track" unique_id=641188709 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50.4)
+
+[node name="@Node3D@4" type="Node3D" parent="Track" unique_id=2101489107 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -33.6)
+
+[node name="@Node3D@5" type="Node3D" parent="Track" unique_id=374142764 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.8)
+
+[node name="@Node3D@6" type="Node3D" parent="Track" unique_id=559353000 instance=ExtResource("7_jo1o2")]
+
+[node name="@Node3D@7" type="Node3D" parent="Track" unique_id=857652461 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.8)
+
+[node name="@Node3D@8" type="Node3D" parent="Track" unique_id=540347645 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.6)
+
+[node name="@Node3D@9" type="Node3D" parent="Track" unique_id=1812385804 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50.4)
+
+[node name="@Node3D@10" type="Node3D" parent="Track" unique_id=372379198 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 67.2)
+
+[node name="@Node3D@11" type="Node3D" parent="Track" unique_id=1931531288 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 84)
+
+[node name="@Node3D@12" type="Node3D" parent="Track" unique_id=1125014137 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100.8)
+
+[node name="@Node3D@13" type="Node3D" parent="Track" unique_id=138433581 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 117.6)
+
+[node name="@Node3D@14" type="Node3D" parent="Track" unique_id=2017813824 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -151.2)
+
+[node name="@Node3D@15" type="Node3D" parent="Track" unique_id=1018952761 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -134.4)
+
+[node name="@Node3D@16" type="Node3D" parent="Track" unique_id=1079157856 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -117.6)
+
+[node name="@Node3D@17" type="Node3D" parent="Track" unique_id=616682288 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100.8)
+
+[node name="@Node3D@18" type="Node3D" parent="Track" unique_id=1707168686 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 134.4)
+
+[node name="@Node3D@19" type="Node3D" parent="Track" unique_id=500832154 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 151.2)
+
+[node name="@Node3D@20" type="Node3D" parent="Track" unique_id=1129885467 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 168)
+
+[node name="@Node3D@21" type="Node3D" parent="Track" unique_id=408982317 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 184.8)
+
+[node name="@Node3D@22" type="Node3D" parent="Track" unique_id=1669599957 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 201.6)
+
+[node name="@Node3D@23" type="Node3D" parent="Track" unique_id=1259446395 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 218.4)
+
+[node name="@Node3D@24" type="Node3D" parent="Track" unique_id=241026066 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 235.2)
+
+[node name="@Node3D@25" type="Node3D" parent="Track" unique_id=1615435463 instance=ExtResource("7_jo1o2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 252)
+
+[node name="SpiritAura" type="Node3D" parent="." unique_id=1763386696]
+
+[node name="Wisps0" type="MeshInstance3D" parent="SpiritAura" unique_id=683135535]
+material_override = SubResource("ShaderMaterial_sl62q")
+cast_shadow = 0
+extra_cull_margin = 6.0
+mesh = ExtResource("9_oofkj")
+
+[node name="Wisps1" type="MeshInstance3D" parent="SpiritAura" unique_id=1190199047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.8)
+material_override = SubResource("ShaderMaterial_sl62q")
+cast_shadow = 0
+extra_cull_margin = 6.0
+mesh = ExtResource("10_g7r3x")
+
+[node name="Wisps2" type="MeshInstance3D" parent="SpiritAura" unique_id=1122205891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.6)
+material_override = SubResource("ShaderMaterial_sl62q")
+cast_shadow = 0
+extra_cull_margin = 6.0
+mesh = ExtResource("11_72hvk")
+
+[node name="Wisps3" type="MeshInstance3D" parent="SpiritAura" unique_id=39025450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50.4)
+material_override = SubResource("ShaderMaterial_sl62q")
+cast_shadow = 0
+extra_cull_margin = 6.0
+mesh = ExtResource("12_6yhxi")
+
+[node name="Wisps4" type="MeshInstance3D" parent="SpiritAura" unique_id=909179212]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 67.2)
+material_override = SubResource("ShaderMaterial_sl62q")
+cast_shadow = 0
+extra_cull_margin = 6.0
+mesh = ExtResource("13_hdrju")
+
+[node name="Lamp5" type="OmniLight3D" parent="SpiritAura" unique_id=264856854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.5, -8)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.2
+
+[node name="Lamp6" type="OmniLight3D" parent="SpiritAura" unique_id=2117858040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, -8)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.2
+
+[node name="Lamp7" type="OmniLight3D" parent="SpiritAura" unique_id=1351984778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.5, 3)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.2
+
+[node name="Lamp8" type="OmniLight3D" parent="SpiritAura" unique_id=2025816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, 3)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.2
+
+[node name="Lamp9" type="OmniLight3D" parent="SpiritAura" unique_id=11121396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.5, 14)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.2
+
+[node name="Lamp10" type="OmniLight3D" parent="SpiritAura" unique_id=264843648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, 14)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.2
+
+[node name="Lamp11" type="OmniLight3D" parent="SpiritAura" unique_id=2084962722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.5, 25)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.2
+
+[node name="Lamp12" type="OmniLight3D" parent="SpiritAura" unique_id=992011048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, 25)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.2
+
+[node name="Lamp13" type="OmniLight3D" parent="SpiritAura" unique_id=1473901274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 0.5, 36)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.2
+
+[node name="Lamp14" type="OmniLight3D" parent="SpiritAura" unique_id=391468784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 0.5, 36)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.55
+omni_range = 3.2
+omni_attenuation = 1.2
+
+[node name="Lamp15" type="OmniLight3D" parent="SpiritAura" unique_id=1312372450]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -12.5)
+light_color = Color(0.16470589, 0.5647059, 1, 1)
+light_energy = 0.6
+omni_attenuation = 1.2
+
+[node name="Effects" type="Node3D" parent="." unique_id=543730551]
+script = ExtResource("14_lbdeh")
+
+[node name="FX_SmokeNight" type="EffekseerEmitter3D" parent="Effects" unique_id=1123598651]
+effect = ExtResource("15_yisf4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.9, -7.3)
+
+[node name="@EffekseerEmitter3D@26" type="EffekseerEmitter3D" parent="Effects" unique_id=340986025]
+effect = ExtResource("15_yisf4")
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.3, 9.87, 16.25)
+
+[node name="FX_SteamNight" type="EffekseerEmitter3D" parent="Effects" unique_id=1277299846]
+effect = ExtResource("16_l8euw")
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -0.65, 7.52, 13.7)
+
+[node name="@EffekseerEmitter3D@27" type="EffekseerEmitter3D" parent="Effects" unique_id=1676520923]
+effect = ExtResource("16_l8euw")
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -0.3, 7.92, 18.85)
+
+[node name="@EffekseerEmitter3D@28" type="EffekseerEmitter3D" parent="Effects" unique_id=1145520411]
+effect = ExtResource("16_l8euw")
+transform = Transform3D(1.35, 0, 0, 0, 0.8391735, -1.0574914, 0, 1.0574914, 0.8391735, -1.62, 7.5, -6.5)
+
+[node name="Headlamp" type="Node3D" parent="." unique_id=1028301952]
+
+[node name="Beam" type="SpotLight3D" parent="Headlamp" unique_id=1141083850]
+transform = Transform3D(1, 0, 0, 0, 0.99254614, 0.12186935, 0, -0.12186935, 0.99254614, -1.6, 6.2, -11.5)
+light_color = Color(1, 0.8745098, 0.6509804, 1)
+light_energy = 9.0
+spot_range = 60.0
+spot_attenuation = 0.9
+spot_angle = 24.0
+
+[node name="Town" type="Node3D" parent="." unique_id=1404112935]
+
+[node name="Rail_StationHall" type="Node3D" parent="Town" unique_id=156320528 instance=ExtResource("17_ae1ts")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -11.05, -0.26, 33.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp1" type="OmniLight3D" parent="Town" unique_id=1308891148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 6.4, 29.1)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.8
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="Lamp2" type="OmniLight3D" parent="Town" unique_id=1433697602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 6.4, 38.1)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.8
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="Lamp3" type="OmniLight3D" parent="Town" unique_id=282166508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 3, 33.6)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="Town_SignPost" type="Node3D" parent="Town" unique_id=747346219 instance=ExtResource("18_7tm8c")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -17.6, -0.26, 26.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Town_StreetLamp" type="Node3D" parent="Town" unique_id=936837478 instance=ExtResource("19_52rr8")]
+transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -23.4, -0.26, 27.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp6" type="OmniLight3D" parent="Town" unique_id=221763712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.4, 3.6, 27.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 2.2
+omni_range = 10.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@29" type="Node3D" parent="Town" unique_id=1012181359 instance=ExtResource("19_52rr8")]
+transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -23.4, -0.26, 39.8)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp8" type="OmniLight3D" parent="Town" unique_id=1062611576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.4, 3.6, 39.8)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 2.2
+omni_range = 10.0
+omni_attenuation = 1.2
+
+[node name="Town_Banner" type="Node3D" parent="Town" unique_id=897904903 instance=ExtResource("20_oa2b1")]
+transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -25.2, -0.26, 28.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@30" type="Node3D" parent="Town" unique_id=93235584 instance=ExtResource("20_oa2b1")]
+transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -25.2, -0.26, 38.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Town_Cart" type="Node3D" parent="Town" unique_id=836669923 instance=ExtResource("21_0xffo")]
+transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, -17.4, -0.26, 43.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Prop_CrateStack" type="Node3D" parent="Town" unique_id=1727958636 instance=ExtResource("22_p652o")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -16.4, -0.26, 23.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Town_RailTorii" type="Node3D" parent="Town" unique_id=1787291003 instance=ExtResource("23_5b7t1")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25.4, -0.26, 33.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="House_CornerInn" type="Node3D" parent="Town" unique_id=529460716 instance=ExtResource("24_1h13j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.6, -0.26, 23.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp15" type="OmniLight3D" parent="Town" unique_id=1555628112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 2.4, 29.6)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.6
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="House_TeaPagoda" type="Node3D" parent="Town" unique_id=1405538101 instance=ExtResource("25_1hyde")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.6, -0.26, 22.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp17" type="OmniLight3D" parent="Town" unique_id=379163254]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.6, 2.4, 29.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.6
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="House_CarriageTenement" type="Node3D" parent="Town" unique_id=1110118099 instance=ExtResource("26_q6w1t")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -32.4, -0.26, 43)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp19" type="OmniLight3D" parent="Town" unique_id=515028592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.4, 2.6, 37.6)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="House_TallGable" type="Node3D" parent="Town" unique_id=1852792803 instance=ExtResource("27_w2edh")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -42.6, -0.26, 43.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp21" type="OmniLight3D" parent="Town" unique_id=2110597872]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.6, 2.4, 37.8)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="Town_LanternString" type="Node3D" parent="Town" unique_id=1272858690 instance=ExtResource("28_rq8mv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -37, -0.26, 33.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="House_DomedBazaar" type="Node3D" parent="Town" unique_id=1931468237 instance=ExtResource("29_mower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, -0.26, 14.8)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp24" type="OmniLight3D" parent="Town" unique_id=731815790]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52, 2.4, 21.6)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.8
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="House_CourtyardHall" type="Node3D" parent="Town" unique_id=1437370280 instance=ExtResource("30_6lysf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, -0.26, 14.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp26" type="OmniLight3D" parent="Town" unique_id=1833864377]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 2.6, 21.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.8
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="House_WindCatcher" type="Node3D" parent="Town" unique_id=995951304 instance=ExtResource("31_4bepj")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -52.4, -0.26, 51.2)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp28" type="OmniLight3D" parent="Town" unique_id=704682026]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.4, 2.4, 46.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@31" type="Node3D" parent="Town" unique_id=813627832 instance=ExtResource("27_w2edh")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -61.4, -0.26, 52)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp30" type="OmniLight3D" parent="Town" unique_id=1980485245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -61.4, 2.4, 46.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="House_StationTower" type="Node3D" parent="Town" unique_id=1067298347 instance=ExtResource("32_6lva2")]
+transform = Transform3D(-5.0268095e-08, 0, 1.15, 0, 1.15, 0, -1.15, 0, -5.0268095e-08, -76.2, -0.26, 33.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp32" type="OmniLight3D" parent="Town" unique_id=273225165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -67.6, 3, 33.6)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 2.0
+omni_range = 11.0
+omni_attenuation = 1.2
+
+[node name="Lamp33" type="OmniLight3D" parent="Town" unique_id=2090208486]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.2, 21.5, 33.6)
+light_color = Color(1, 0.47843137, 0.16470589, 1)
+light_energy = 2.0
+omni_range = 16.0
+omni_attenuation = 1.2
+
+[node name="Town_Fountain" type="Node3D" parent="Town" unique_id=1769511228 instance=ExtResource("33_sh1i1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.6, -0.26, 25.2)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp35" type="OmniLight3D" parent="Town" unique_id=190422948]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.6, 2.6, 25.2)
+light_color = Color(0.21960784, 0.78431374, 1, 1)
+light_energy = 0.5
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="Town_StallFruit" type="Node3D" parent="Town" unique_id=1899358597 instance=ExtResource("34_y2qkq")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -50.6, -0.26, 42)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp37" type="OmniLight3D" parent="Town" unique_id=1805827185]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.6, 2, 40.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="Town_StallWares" type="Node3D" parent="Town" unique_id=1107281206 instance=ExtResource("35_5kaan")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -56.4, -0.26, 42.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp39" type="OmniLight3D" parent="Town" unique_id=384056706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.4, 2, 40.8)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@32" type="Node3D" parent="Town" unique_id=260450847 instance=ExtResource("34_y2qkq")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -62.2, -0.26, 42)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp41" type="OmniLight3D" parent="Town" unique_id=1796033651]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.2, 2, 40.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="Town_ClayJars" type="Node3D" parent="Town" unique_id=1453301571 instance=ExtResource("36_utqg5")]
+transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, -59.4, -0.26, 25)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Town_StoneLantern" type="Node3D" parent="Town" unique_id=526848242 instance=ExtResource("37_61oyo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -65.2, -0.26, 30.2)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp44" type="OmniLight3D" parent="Town" unique_id=1129623255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.2, 2, 30.2)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+omni_attenuation = 1.2
+
+[node name="@Node3D@33" type="Node3D" parent="Town" unique_id=622759762 instance=ExtResource("37_61oyo")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -65.2, -0.26, 37)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp46" type="OmniLight3D" parent="Town" unique_id=1990076758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -65.2, 2, 37)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+omni_attenuation = 1.2
+
+[node name="Town_PrayerWheels" type="Node3D" parent="Town" unique_id=1432653861 instance=ExtResource("38_11esi")]
+transform = Transform3D(-0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, -0.70710677, -69.6, -0.26, 43.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Shrine_SacredWheel" type="Node3D" parent="Town" unique_id=213441446 instance=ExtResource("39_na88r")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -69.4, -0.26, 24.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp49" type="OmniLight3D" parent="Town" unique_id=242881937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68, 2, 25.6)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 0.9
+omni_range = 6.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@34" type="Node3D" parent="Town" unique_id=852226564 instance=ExtResource("27_w2edh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -31.6, -0.26, 56.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp51" type="OmniLight3D" parent="Town" unique_id=430697237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 2.4, 56.6)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@35" type="Node3D" parent="Town" unique_id=1059379037 instance=ExtResource("31_4bepj")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -33.6, -0.26, 66)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp53" type="OmniLight3D" parent="Town" unique_id=805004838]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.4, 2.4, 66)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.2
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@36" type="Node3D" parent="Town" unique_id=1490106995 instance=ExtResource("24_1h13j")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -32, -0.26, 76.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp55" type="OmniLight3D" parent="Town" unique_id=519327848]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.4, 2.4, 76.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="Town_Well" type="Node3D" parent="Town" unique_id=2092493233 instance=ExtResource("40_v2lvr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -25, -0.26, 66)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Town_TicketLine" type="Node3D" parent="Town" unique_id=950432979 instance=ExtResource("41_4qxnm")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -16.8, -0.26, 56)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@37" type="Node3D" parent="Town" unique_id=867261745 instance=ExtResource("19_52rr8")]
+transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -18.6, -0.26, 50.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp59" type="OmniLight3D" parent="Town" unique_id=494629828]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, 3.6, 50.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 2.2
+omni_range = 10.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@38" type="Node3D" parent="Town" unique_id=381253374 instance=ExtResource("19_52rr8")]
+transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -18.6, -0.26, 71)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp61" type="OmniLight3D" parent="Town" unique_id=627705688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, 3.6, 71)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 2.2
+omni_range = 10.0
+omni_attenuation = 1.2
+
+[node name="Tree_Oak" type="Node3D" parent="Town" unique_id=1167741341 instance=ExtResource("42_2se7o")]
+transform = Transform3D(0.6928203, 0, 0.4, 0, 0.8, 0, -0.4, 0, 0.6928203, -16.8, -0.26, 64.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Tree_Blossom" type="Node3D" parent="Town" unique_id=23423170 instance=ExtResource("43_shkha")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -41.4, -0.26, 57)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@39" type="Node3D" parent="Town" unique_id=1893378823 instance=ExtResource("43_shkha")]
+transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -41, -0.26, 74)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="House_Yurt" type="Node3D" parent="Town" unique_id=450874418 instance=ExtResource("44_mnu8l")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -29.6, -0.26, 87.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp66" type="OmniLight3D" parent="Town" unique_id=418520334]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 2, 87.6)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@40" type="Node3D" parent="Town" unique_id=1638056289 instance=ExtResource("44_mnu8l")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -39.6, -0.26, 88.2)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@41" type="Node3D" parent="Town" unique_id=408286326 instance=ExtResource("21_0xffo")]
+transform = Transform3D(-0.1736482, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, -0.1736482, -15.8, -0.26, 84)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Town_Brazier" type="Node3D" parent="Town" unique_id=48752893 instance=ExtResource("45_ryb04")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, -0.26, 94)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp70" type="OmniLight3D" parent="Town" unique_id=1382207256]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 2.2, 94)
+light_color = Color(1, 0.5411765, 0.22745098, 1)
+light_energy = 1.8
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="Rail_TownGate" type="Node3D" parent="Town" unique_id=1300067074 instance=ExtResource("46_s41ym")]
+transform = Transform3D(-1.35, 0, -1.1802075e-07, 0, 1.35, 0, 1.1802075e-07, 0, -1.35, 0, -0.26, 100)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp72" type="OmniLight3D" parent="Town" unique_id=689243224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.6, 4.2, 94.6)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 2.2
+omni_range = 11.0
+omni_attenuation = 1.2
+
+[node name="Lamp73" type="OmniLight3D" parent="Town" unique_id=2119141557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.6, 4.2, 94.6)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 2.2
+omni_range = 11.0
+omni_attenuation = 1.2
+
+[node name="Town_WallSegment" type="Node3D" parent="Town" unique_id=249362463 instance=ExtResource("47_wbe43")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -21.3, -0.26, 100)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@42" type="Node3D" parent="Town" unique_id=315168462 instance=ExtResource("47_wbe43")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 21.3, -0.26, 100)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@43" type="Node3D" parent="Town" unique_id=31102396 instance=ExtResource("47_wbe43")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -27.4, -0.26, 100)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@44" type="Node3D" parent="Town" unique_id=425817579 instance=ExtResource("47_wbe43")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 27.4, -0.26, 100)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@45" type="Node3D" parent="Town" unique_id=785471654 instance=ExtResource("47_wbe43")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -33.5, -0.26, 100)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@46" type="Node3D" parent="Town" unique_id=866585268 instance=ExtResource("47_wbe43")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 33.5, -0.26, 100)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="House_WatchTower" type="Node3D" parent="Town" unique_id=1298498026 instance=ExtResource("48_ff675")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -39.4, -0.26, 99.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp81" type="OmniLight3D" parent="Town" unique_id=629514862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.4, 12, 95)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.2
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="Rail_SignalShrine" type="Node3D" parent="Town" unique_id=939226424 instance=ExtResource("49_82rtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.6, -0.26, 92)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Rail_CoalHopper" type="Node3D" parent="Town" unique_id=1288562887 instance=ExtResource("50_ofx8i")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 10.4, -0.26, 0.3)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp84" type="OmniLight3D" parent="Town" unique_id=1390011232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 4.6, 0.3)
+light_color = Color(1, 0.47843137, 0.16470589, 1)
+light_energy = 1.8
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="Rail_WaterTower" type="Node3D" parent="Town" unique_id=1386859766 instance=ExtResource("51_pu1gc")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.4, -0.26, 16.8)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="House_Workshop" type="Node3D" parent="Town" unique_id=99861686 instance=ExtResource("52_qetiw")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.6, -0.26, 3.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp87" type="OmniLight3D" parent="Town" unique_id=1042802025]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2.2, 3.4)
+light_color = Color(1, 0.47843137, 0.16470589, 1)
+light_energy = 2.4
+omni_range = 10.0
+omni_attenuation = 1.2
+
+[node name="House_Pipeworks" type="Node3D" parent="Town" unique_id=1448206468 instance=ExtResource("53_mmf6l")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 23.6, -0.26, 16.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp89" type="OmniLight3D" parent="Town" unique_id=751498628]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.8, 2.4, 16.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="House_BoilerHearth" type="Node3D" parent="Town" unique_id=872992270 instance=ExtResource("54_515ne")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 24.4, -0.26, 30.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp91" type="OmniLight3D" parent="Town" unique_id=1267667113]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 2.4, 30.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.6
+omni_range = 8.0
+omni_attenuation = 1.2
+
+[node name="Rock_CoalSeam" type="Node3D" parent="Town" unique_id=847382778 instance=ExtResource("55_fxw8k")]
+transform = Transform3D(1.1276312, 0, 0.41042417, 0, 1.2, 0, -0.41042417, 0, 1.1276312, 22.4, -0.26, -7.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@47" type="Node3D" parent="Town" unique_id=2005313526 instance=ExtResource("55_fxw8k")]
+transform = Transform3D(0.26047233, 0, 1.4772116, 0, 1.5, 0, -1.4772116, 0, 0.26047233, 28.2, -0.26, -8.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@48" type="Node3D" parent="Town" unique_id=1954687709 instance=ExtResource("55_fxw8k")]
+transform = Transform3D(-0.9958577, 0, 0.8356239, 0, 1.3, 0, -0.8356239, 0, -0.9958577, 23, -0.26, -12.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@49" type="Node3D" parent="Town" unique_id=312022343 instance=ExtResource("21_0xffo")]
+transform = Transform3D(0.34202015, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, 0.34202015, 18.8, -0.26, -8.8)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Prop_Canisters" type="Node3D" parent="Town" unique_id=2041857489 instance=ExtResource("56_1hyko")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18.4, -0.26, 11)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@50" type="Node3D" parent="Town" unique_id=1322334494 instance=ExtResource("22_p652o")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 18, -0.26, 22.8)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@51" type="Node3D" parent="Town" unique_id=628622211 instance=ExtResource("19_52rr8")]
+transform = Transform3D(-3.934025e-08, 0, -0.9, 0, 0.9, 0, 0.9, 0, -3.934025e-08, 11.4, -0.26, 8.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp99" type="OmniLight3D" parent="Town" unique_id=1662944398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 3.6, 8.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 2.2
+omni_range = 10.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@52" type="Node3D" parent="Town" unique_id=290295229 instance=ExtResource("19_52rr8")]
+transform = Transform3D(-3.934025e-08, 0, -0.9, 0, 0.9, 0, 0.9, 0, -3.934025e-08, 11.4, -0.26, 36)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp101" type="OmniLight3D" parent="Town" unique_id=2039084627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 3.6, 36)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 2.2
+omni_range = 10.0
+omni_attenuation = 1.2
+
+[node name="Town_Windmill" type="Node3D" parent="Town" unique_id=886862589 instance=ExtResource("57_1urta")]
+transform = Transform3D(-0.76604444, 0, -0.64278764, 0, 1, 0, 0.64278764, 0, -0.76604444, 35, -0.26, 55)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp103" type="OmniLight3D" parent="Town" unique_id=1595676359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 32.6, 2, 51.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.2
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="Ruin_WheelArch" type="Node3D" parent="Town" unique_id=1091390440 instance=ExtResource("58_s5io5")]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -25.4, -0.26, -1.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp105" type="OmniLight3D" parent="Town" unique_id=2083238507]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.4, 2, -1.6)
+light_color = Color(0.21960784, 0.78431374, 1, 1)
+light_energy = 2.2
+omni_range = 9.0
+omni_attenuation = 1.2
+
+[node name="Ruin_FlameAltar" type="Node3D" parent="Town" unique_id=304649461 instance=ExtResource("59_2ub3v")]
+transform = Transform3D(-0.14760096, 0, 0.8370866, 0, 0.85, 0, -0.8370866, 0, -0.14760096, -13, -0.26, -10.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp107" type="OmniLight3D" parent="Town" unique_id=1514290984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8, 1.4, -11)
+light_color = Color(1, 0.47843137, 0.16470589, 1)
+light_energy = 2.4
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="Ruin_TicketStone" type="Node3D" parent="Town" unique_id=1146329537 instance=ExtResource("60_au0r5")]
+transform = Transform3D(-0.34202012, 0, 0.9396926, 0, 1, 0, -0.9396926, 0, -0.34202012, -12.4, -0.26, -6.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Ruin_SunkenEngine" type="Node3D" parent="Town" unique_id=1980994608 instance=ExtResource("61_xxsya")]
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -49, -0.26, 0.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="House_CliffShrine" type="Node3D" parent="Town" unique_id=148380745 instance=ExtResource("62_61lxq")]
+transform = Transform3D(0.49999997, 0, 0.86602545, 0, 1, 0, -0.86602545, 0, 0.49999997, -31, -0.26, -17.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp111" type="OmniLight3D" parent="Town" unique_id=1692492967]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 2, -14.4)
+light_color = Color(1, 0.64705884, 0.28235295, 1)
+light_energy = 1.4
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="Town_MoonGate" type="Node3D" parent="Town" unique_id=2086652289 instance=ExtResource("63_4jl1b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.5, -0.26, 13.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@53" type="Node3D" parent="Town" unique_id=2056011989 instance=ExtResource("49_82rtr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -10, -0.26, -19.2)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="ShrineLine" type="Node3D" parent="Town" unique_id=1686373482]
+script = ExtResource("5_783m8")
+
+[node name="Line0" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=1531512443]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -10.6, 0, -2.6)
+mesh = ExtResource("64_l85ua")
+
+[node name="Line1" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=498279977]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -16.2, 0, -2.21)
+mesh = ExtResource("64_l85ua")
+
+[node name="Line2" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=597936513]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -21.8, 0, -1.82)
+mesh = ExtResource("64_l85ua")
+
+[node name="Line3" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=2422568]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -27.4, 0, -1.43)
+mesh = ExtResource("64_l85ua")
+
+[node name="Line4" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=848692005]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -33, 0, -1.04)
+mesh = ExtResource("64_l85ua")
+
+[node name="Line5" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=46067112]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -38.6, 0, -0.65)
+mesh = ExtResource("64_l85ua")
+
+[node name="Line6" type="MeshInstance3D" parent="Town/ShrineLine" unique_id=1817875495]
+transform = Transform3D(0.06975651, 0, 0.9975641, 0, 1, 0, -0.9975641, 0, 0.06975651, -44.2, 0, -0.26)
+mesh = ExtResource("64_l85ua")
+
+[node name="Planks115" type="MeshInstance3D" parent="Town" unique_id=1117012564]
+material_override = SubResource("ShaderMaterial_0ahdl")
+mesh = ExtResource("66_xwbyc")
+
+[node name="Tree_SpikeWillow" type="Node3D" parent="Town" unique_id=338317649 instance=ExtResource("67_uqac6")]
+transform = Transform3D(0.68943995, 0, 0.5785088, 0, 0.9, 0, -0.5785088, 0, 0.68943995, -18.6, -0.26, -31)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp117" type="OmniLight3D" parent="Town" unique_id=22180921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16.6, 3.2, -32.4)
+light_color = Color(1, 0.5411765, 0.22745098, 1)
+light_energy = 0.9
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@54" type="Node3D" parent="Town" unique_id=2061741677 instance=ExtResource("67_uqac6")]
+transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, -33, -0.26, 6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp119" type="OmniLight3D" parent="Town" unique_id=337681936]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31, 3.2, 4.6)
+light_color = Color(1, 0.5411765, 0.22745098, 1)
+light_energy = 0.9
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@55" type="Node3D" parent="Town" unique_id=1783918759 instance=ExtResource("67_uqac6")]
+transform = Transform3D(0.9355673, 0, 0.16496576, 0, 0.95, 0, -0.16496576, 0, 0.9355673, -43, -0.26, -10)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp121" type="OmniLight3D" parent="Town" unique_id=1981533159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41, 3.2, -11.4)
+light_color = Color(1, 0.5411765, 0.22745098, 1)
+light_energy = 0.9
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="Tree_TicketBirch" type="Node3D" parent="Town" unique_id=1713340695 instance=ExtResource("68_q3im3")]
+transform = Transform3D(0.84572333, 0, 0.3078181, 0, 0.9, 0, -0.3078181, 0, 0.84572333, -39, -0.26, -21)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@56" type="Node3D" parent="Town" unique_id=108179938 instance=ExtResource("68_q3im3")]
+transform = Transform3D(0.1562834, 0, 0.8863269, 0, 0.9, 0, -0.8863269, 0, 0.1562834, -27, -0.26, 7.4)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@57" type="Node3D" parent="Town" unique_id=629879666 instance=ExtResource("68_q3im3")]
+transform = Transform3D(-0.84572333, 0, -0.30781814, 0, 0.9, 0, 0.30781814, 0, -0.84572333, -43.4, -0.26, 9.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Tree_Cypress" type="Node3D" parent="Town" unique_id=560911626 instance=ExtResource("69_ksf3y")]
+transform = Transform3D(0.9899498, 0, -0.9899492, 0, 1.4, 0, 0.9899492, 0, 0.9899498, -85, -0.26, 27)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@58" type="Node3D" parent="Town" unique_id=1463458873 instance=ExtResource("69_ksf3y")]
+transform = Transform3D(0.7501578, 0, -1.1820589, 0, 1.4, 0, 1.1820589, 0, 0.7501578, -86.4, -0.26, 33.6)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@59" type="Node3D" parent="Town" unique_id=836740288 instance=ExtResource("69_ksf3y")]
+transform = Transform3D(0.9899498, 0, -0.9899492, 0, 1.4, 0, 0.9899492, 0, 0.9899498, -85, -0.26, 40.2)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@60" type="Node3D" parent="Town" unique_id=54520375 instance=ExtResource("67_uqac6")]
+transform = Transform3D(-0.7987387, 0, -0.29071712, 0, 0.85, 0, 0.29071712, 0, -0.7987387, 18, -0.26, -20)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp129" type="OmniLight3D" parent="Town" unique_id=933488281]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4, 3.4, -21.4)
+light_color = Color(1, 0.5411765, 0.22745098, 1)
+light_energy = 0.9
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@61" type="Node3D" parent="Town" unique_id=1694479626 instance=ExtResource("67_uqac6")]
+transform = Transform3D(0.42499998, 0, 0.73612165, 0, 0.85, 0, -0.73612165, 0, 0.42499998, 27, -0.26, 41)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp131" type="OmniLight3D" parent="Town" unique_id=1999925035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.4, 3.4, 39.6)
+light_color = Color(1, 0.5411765, 0.22745098, 1)
+light_energy = 0.9
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@62" type="Node3D" parent="Town" unique_id=1071532495 instance=ExtResource("67_uqac6")]
+transform = Transform3D(0.9355673, 0, 0.16496576, 0, 0.95, 0, -0.16496576, 0, 0.9355673, 20.6, -0.26, 62)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp133" type="OmniLight3D" parent="Town" unique_id=2122567474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19, 3.4, 60.6)
+light_color = Color(1, 0.5411765, 0.22745098, 1)
+light_energy = 0.9
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="@Node3D@63" type="Node3D" parent="Town" unique_id=1602728064 instance=ExtResource("67_uqac6")]
+transform = Transform3D(-3.934025e-08, 0, 0.9, 0, 0.9, 0, -0.9, 0, -3.934025e-08, 20, -0.26, 84)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Lamp135" type="OmniLight3D" parent="Town" unique_id=2064675065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.4, 3.4, 82.6)
+light_color = Color(1, 0.5411765, 0.22745098, 1)
+light_energy = 0.9
+omni_range = 7.0
+omni_attenuation = 1.2
+
+[node name="Wall136" type="MeshInstance3D" parent="Town" unique_id=212005901]
+material_override = SubResource("ShaderMaterial_53h82")
+mesh = ExtResource("70_xw05k")
+
+[node name="Wall137" type="MeshInstance3D" parent="Town" unique_id=1741088718]
+material_override = SubResource("ShaderMaterial_d507q")
+mesh = ExtResource("71_eheb4")
+
+[node name="@Node3D@64" type="Node3D" parent="Town" unique_id=1037617064 instance=ExtResource("42_2se7o")]
+transform = Transform3D(0.7374736, 0, 0.7279286, 0, 1.0362178, 0, -0.7279286, 0, 0.7374736, 43.91989, -0.26, 104.24228)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Plant_EmberBush" type="Node3D" parent="Town" unique_id=1501109575 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.85934544, 0, 0.5834, 0, 1.0386674, 0, -0.5834, 0, 0.85934544, 27.56101, -0.26, 84.33923)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Plant_Bush" type="Node3D" parent="Town" unique_id=1515414220 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.7046459, 0, -0.055907756, 0, 0.7068603, 0, 0.055907756, 0, 0.7046459, 27.139229, -0.26, 80.079666)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@65" type="Node3D" parent="Town" unique_id=1330657883 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(1.1819899, 0, 0.16094309, 0, 1.1928968, 0, -0.16094309, 0, 1.1819899, 31.01858, -0.26, 78.442505)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@66" type="Node3D" parent="Town" unique_id=2024319196 instance=ExtResource("67_uqac6")]
+transform = Transform3D(0.7209773, 0, -0.9364769, 0, 1.1818618, 0, 0.9364769, 0, 0.7209773, -66.09598, -0.26, 108.50563)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@67" type="Node3D" parent="Town" unique_id=470738773 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.965849, 0, 0.3562089, 0, 1.0294411, 0, -0.3562089, 0, 0.965849, 26.41224, -0.26, -14.329269)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Plant_Fern" type="Node3D" parent="Town" unique_id=1320115892 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.8913087, 0, -0.22959723, 0, 0.92040545, 0, 0.22959723, 0, 0.8913087, -12.799878, -0.26, 56.608147)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Plant_GrassTuft" type="Node3D" parent="Town" unique_id=858776125 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.6842277, 0, 1.0308282, 0, 1.2372447, 0, -1.0308282, 0, -0.6842277, 16.395994, -0.26, -30.181576)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@68" type="Node3D" parent="Town" unique_id=87564404 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.83316255, 0, -0.20202571, 0, 0.85730636, 0, 0.20202571, 0, 0.83316255, 18.479681, -0.26, -28.295357)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@69" type="Node3D" parent="Town" unique_id=1625065571 instance=ExtResource("75_af8vu")]
+transform = Transform3D(0.71289396, 0, -0.24518573, 0, 0.7538792, 0, 0.24518573, 0, 0.71289396, 20.721498, -0.26, -32.490765)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@70" type="Node3D" parent="Town" unique_id=202761318 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.7234889, 0, -0.93876183, 0, 1.1852046, 0, 0.93876183, 0, -0.7234889, 20.944483, -0.26, -25.438297)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@71" type="Node3D" parent="Town" unique_id=60553863 instance=ExtResource("68_q3im3")]
+transform = Transform3D(0.33015892, 0, 1.0723329, 0, 1.1220083, 0, -1.0723329, 0, 0.33015892, 33.793076, -0.26, -35.893974)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@72" type="Node3D" parent="Town" unique_id=1640002212 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.80173624, 0, -0.07078009, 0, 0.8048545, 0, 0.07078009, 0, -0.80173624, -92.222694, -0.26, 30.533113)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@73" type="Node3D" parent="Town" unique_id=1248986470 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.7839998, 0, -0.2697277, 0, 0.82910115, 0, 0.2697277, 0, 0.7839998, -91.66484, -0.26, 25.655672)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@74" type="Node3D" parent="Town" unique_id=1741961140 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.7196232, 0, -0.18304184, 0, 0.7425375, 0, 0.18304184, 0, -0.7196232, -67.75271, -0.26, -18.264284)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@75" type="Node3D" parent="Town" unique_id=325304543 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.41064647, 0, 0.9381573, 0, 1.0240946, 0, -0.9381573, 0, -0.41064647, -70.52774, -0.26, -22.687986)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@76" type="Node3D" parent="Town" unique_id=353953356 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.75859445, 0, 0.79016256, 0, 1.0953641, 0, -0.79016256, 0, -0.75859445, -65.19654, -0.26, -17.377186)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@77" type="Node3D" parent="Town" unique_id=395697657 instance=ExtResource("67_uqac6")]
+transform = Transform3D(0.86492366, 0, 0.16481373, 0, 0.8804865, 0, -0.16481373, 0, 0.86492366, 39.651276, -0.26, 8.235329)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@78" type="Node3D" parent="Town" unique_id=155935026 instance=ExtResource("67_uqac6")]
+transform = Transform3D(-0.26586303, 0, -1.0753795, 0, 1.1077564, 0, 1.0753795, 0, -0.26586303, -89.13703, -0.26, 10.683838)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@79" type="Node3D" parent="Town" unique_id=1670433883 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.07166871, 0, -1.0723691, 0, 1.0747613, 0, 1.0723691, 0, 0.07166871, -45.231907, -0.26, 78.09771)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@80" type="Node3D" parent="Town" unique_id=527633606 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.24087879, 0, -0.957323, 0, 0.9871626, 0, 0.957323, 0, -0.24087879, -48.209126, -0.26, 77.255325)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@81" type="Node3D" parent="Town" unique_id=946432577 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.3953781, 0, -0.7021597, 0, 0.80582386, 0, 0.7021597, 0, -0.3953781, -17.058084, -0.26, 108.5154)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@82" type="Node3D" parent="Town" unique_id=1851943470 instance=ExtResource("42_2se7o")]
+transform = Transform3D(-0.06826014, 0, 1.1672423, 0, 1.1692365, 0, -1.1672423, 0, -0.06826014, -88.65714, -0.26, 49.68882)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@83" type="Node3D" parent="Town" unique_id=959203265 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.3127126, 0, 0.9003446, 0, 0.9531052, 0, -0.9003446, 0, -0.3127126, -55.290134, -0.26, 76.66372)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@84" type="Node3D" parent="Town" unique_id=1801525697 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.98758084, 0, -0.7585136, 0, 1.2452545, 0, 0.7585136, 0, -0.98758084, -49.394547, -0.26, 82.48037)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@85" type="Node3D" parent="Town" unique_id=838997687 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.6826129, 0, 0.37386388, 0, 0.7782895, 0, -0.37386388, 0, 0.6826129, 13.632305, -0.26, 66.37112)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Rock_Boulder_B" type="Node3D" parent="Town" unique_id=550878866 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(0.39849243, 0, 0.62203825, 0, 0.7387339, 0, -0.62203825, 0, 0.39849243, -66.99618, -0.26, -24.374296)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@86" type="Node3D" parent="Town" unique_id=1319126187 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.5532301, 0, 1.0918751, 0, 1.2240322, 0, -1.0918751, 0, 0.5532301, -82.56222, -0.26, -1.7038975)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@87" type="Node3D" parent="Town" unique_id=512130746 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.72009474, 0, -0.11667161, 0, 0.7294852, 0, 0.11667161, 0, -0.72009474, -78.07848, -0.26, 0.93545294)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@88" type="Node3D" parent="Town" unique_id=564310131 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.7636519, 0, 0.624747, 0, 0.98664737, 0, -0.624747, 0, -0.7636519, -84.70395, -0.26, 2.2773023)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@89" type="Node3D" parent="Town" unique_id=1059630461 instance=ExtResource("42_2se7o")]
+transform = Transform3D(-0.6929333, 0, -0.529903, 0, 0.8723266, 0, 0.529903, 0, -0.6929333, 36.483948, -0.26, 89.70068)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Rock_MossyFern" type="Node3D" parent="Town" unique_id=1688785445 instance=ExtResource("77_h2h28")]
+transform = Transform3D(1.0257112, 0, 0.71423715, 0, 1.2498872, 0, -0.71423715, 0, 1.0257112, -77.05923, -0.26, 9.730312)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@90" type="Node3D" parent="Town" unique_id=1861585552 instance=ExtResource("75_af8vu")]
+transform = Transform3D(0.9168378, 0, -0.37004775, 0, 0.9886996, 0, 0.37004775, 0, 0.9168378, -73.61374, -0.26, 17.736195)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@91" type="Node3D" parent="Town" unique_id=1979220306 instance=ExtResource("75_af8vu")]
+transform = Transform3D(0.17485918, 0, -0.69722146, 0, 0.71881396, 0, 0.69722146, 0, 0.17485918, 30.416786, -0.26, 0.9553747)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@92" type="Node3D" parent="Town" unique_id=93303358 instance=ExtResource("77_h2h28")]
+transform = Transform3D(-0.93394274, 0, 0.1250552, 0, 0.942278, 0, -0.1250552, 0, -0.93394274, 27.192696, -0.26, -4.839201)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@93" type="Node3D" parent="Town" unique_id=211149355 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(1.0832564, 0, -0.21695329, 0, 1.1047684, 0, 0.21695329, 0, 1.0832564, -41.158756, -0.26, 13.97927)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@94" type="Node3D" parent="Town" unique_id=164072206 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.15521316, 0, -0.8422176, 0, 0.8564004, 0, 0.8422176, 0, -0.15521316, -64.18081, -0.26, 91.39948)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@95" type="Node3D" parent="Town" unique_id=1023650167 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-1.1377007, 0, -0.48322678, 0, 1.2360708, 0, 0.48322678, 0, -1.1377007, -68.53472, -0.26, 87.483574)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@96" type="Node3D" parent="Town" unique_id=1372647262 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.99305475, 0, 0.54814506, 0, 1.1342931, 0, -0.54814506, 0, -0.99305475, -64.23421, -0.26, 85.06341)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@97" type="Node3D" parent="Town" unique_id=245043889 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.10046801, 0, 0.99732697, 0, 1.0023746, 0, -0.99732697, 0, -0.10046801, -67.78629, -0.26, 83.48409)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@98" type="Node3D" parent="Town" unique_id=1272876531 instance=ExtResource("42_2se7o")]
+transform = Transform3D(0.7807486, 0, -0.7378842, 0, 1.0742632, 0, 0.7378842, 0, 0.7807486, -92.25933, -0.26, 94.96767)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@99" type="Node3D" parent="Town" unique_id=1447474812 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.8262057, 0, 0.55551845, 0, 0.99559855, 0, -0.55551845, 0, 0.8262057, -90.69892, -0.26, 101.32547)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@100" type="Node3D" parent="Town" unique_id=147255491 instance=ExtResource("42_2se7o")]
+transform = Transform3D(-0.8453271, 0, -0.31590894, 0, 0.90242803, 0, 0.31590894, 0, -0.8453271, 20.619904, -0.26, 109.18956)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@101" type="Node3D" parent="Town" unique_id=1011398524 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.8043431, 0, -0.56574494, 0, 0.9833795, 0, 0.56574494, 0, -0.8043431, 22.696163, -0.26, 104.32348)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@102" type="Node3D" parent="Town" unique_id=704931267 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.3043301, 0, -1.2069821, 0, 1.244758, 0, 1.2069821, 0, -0.3043301, 20.878212, -0.26, 95.93437)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="Tree_Dead" type="Node3D" parent="Town" unique_id=1867416735 instance=ExtResource("78_e4hgx")]
+transform = Transform3D(-1.128687, 0, -0.28173903, 0, 1.1633191, 0, 0.28173903, 0, -1.128687, -94.79643, -0.26, 47.61841)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@103" type="Node3D" parent="Town" unique_id=1030746873 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.16658412, 0, 1.1447939, 0, 1.1568506, 0, -1.1447939, 0, -0.16658412, -101.49999, -0.26, 49.150932)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@104" type="Node3D" parent="Town" unique_id=444368375 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-1.0391891, 0, 0.09196906, 0, 1.0432508, 0, -0.09196906, 0, -1.0391891, -96.10589, -0.26, 52.58842)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@105" type="Node3D" parent="Town" unique_id=223010696 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-1.1297166, 0, -0.03643523, 0, 1.1303041, 0, 0.03643523, 0, -1.1297166, -97.780365, -0.26, 46.816986)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@106" type="Node3D" parent="Town" unique_id=168555946 instance=ExtResource("78_e4hgx")]
+transform = Transform3D(0.56057805, 0, -0.9859805, 0, 1.1341981, 0, 0.9859805, 0, 0.56057805, -26.215012, -0.26, -35.566044)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@107" type="Node3D" parent="Town" unique_id=982500990 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.10935721, 0, -0.8399822, 0, 0.84707093, 0, 0.8399822, 0, -0.10935721, -29.099136, -0.26, -35.679455)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@108" type="Node3D" parent="Town" unique_id=1467737810 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-1.0503796, 0, -0.33228785, 0, 1.1016862, 0, 0.33228785, 0, -1.0503796, -34.158413, -0.26, 16.30869)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@109" type="Node3D" parent="Town" unique_id=2057824674 instance=ExtResource("73_7laq5")]
+transform = Transform3D(1.0007119, 0, -0.022269038, 0, 1.0009596, 0, 0.022269038, 0, 1.0007119, 31.302097, -0.26, 18.0475)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@110" type="Node3D" parent="Town" unique_id=1141934677 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(-0.08386743, 0, -0.7292994, 0, 0.7341059, 0, 0.7292994, 0, -0.08386743, -64.80846, -0.26, 74.7073)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@111" type="Node3D" parent="Town" unique_id=847875662 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.7306462, 0, 0.83992296, 0, 1.113245, 0, -0.83992296, 0, -0.7306462, -67.6541, -0.26, 78.11779)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@112" type="Node3D" parent="Town" unique_id=764204688 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.6117289, 0, 0.40882406, 0, 0.73576444, 0, -0.40882406, 0, -0.6117289, -71.4853, -0.26, 77.46881)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@113" type="Node3D" parent="Town" unique_id=2086838329 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.61348104, 0, 0.5937757, 0, 0.8537731, 0, -0.5937757, 0, -0.61348104, -75.81751, -0.26, 15.5060835)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@114" type="Node3D" parent="Town" unique_id=31761569 instance=ExtResource("77_h2h28")]
+transform = Transform3D(-0.18483189, 0, 0.8098516, 0, 0.8306759, 0, -0.8098516, 0, -0.18483189, -43.953857, -0.26, 71.1027)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@115" type="Node3D" parent="Town" unique_id=1670606383 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.4534499, 0, 0.72123617, 0, 0.85193807, 0, -0.72123617, 0, -0.4534499, -39.2671, -0.26, 78.50284)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@116" type="Node3D" parent="Town" unique_id=1061227680 instance=ExtResource("67_uqac6")]
+transform = Transform3D(-0.6518488, 0, 0.5624717, 0, 0.86097693, 0, -0.5624717, 0, -0.6518488, -58.131763, -0.26, -31.124363)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@117" type="Node3D" parent="Town" unique_id=578129900 instance=ExtResource("42_2se7o")]
+transform = Transform3D(-0.49114355, 0, 0.7977814, 0, 0.9368443, 0, -0.7977814, 0, -0.49114355, -92.69473, -0.26, 41.952774)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@118" type="Node3D" parent="Town" unique_id=2130467033 instance=ExtResource("77_h2h28")]
+transform = Transform3D(0.14434578, 0, -0.9736379, 0, 0.98427963, 0, 0.9736379, 0, 0.14434578, -98.39173, -0.26, 42.44752)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@119" type="Node3D" parent="Town" unique_id=432349685 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.19471164, 0, -0.85354674, 0, 0.875474, 0, 0.85354674, 0, -0.19471164, 20.880693, -0.26, 93.49115)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@120" type="Node3D" parent="Town" unique_id=254702887 instance=ExtResource("77_h2h28")]
+transform = Transform3D(0.6446923, 0, 0.81289506, 0, 1.0375098, 0, -0.81289506, 0, 0.6446923, 24.368513, -0.26, 91.056015)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@121" type="Node3D" parent="Town" unique_id=2096738241 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.6930726, 0, -0.86278296, 0, 1.1066816, 0, 0.86278296, 0, -0.6930726, 27.549452, -0.26, 92.811005)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@122" type="Node3D" parent="Town" unique_id=1726344536 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(-0.5807152, 0, 0.52864915, 0, 0.7853025, 0, -0.52864915, 0, -0.5807152, -71.72805, -0.26, 102.11473)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@123" type="Node3D" parent="Town" unique_id=1544412745 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.6935756, 0, 1.0146946, 0, 1.2290859, 0, -1.0146946, 0, 0.6935756, -71.47045, -0.26, 98.4632)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@124" type="Node3D" parent="Town" unique_id=1987826204 instance=ExtResource("42_2se7o")]
+transform = Transform3D(0.76379704, 0, 0.4963612, 0, 0.91091186, 0, -0.4963612, 0, 0.76379704, 35.53334, -0.26, 20.556358)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@125" type="Node3D" parent="Town" unique_id=1473066223 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.4467363, 0, -0.63967913, 0, 0.7802325, 0, 0.63967913, 0, 0.4467363, 37.68499, -0.26, 13.927508)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@126" type="Node3D" parent="Town" unique_id=44380552 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(-0.5165961, 0, 0.8926215, 0, 1.0313315, 0, -0.8926215, 0, -0.5165961, 30.377552, -0.26, 81.83148)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@127" type="Node3D" parent="Town" unique_id=1969068815 instance=ExtResource("78_e4hgx")]
+transform = Transform3D(-0.09848976, 0, -1.0900488, 0, 1.0944892, 0, 1.0900488, 0, -0.09848976, -82.0885, -0.26, -9.766418)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@128" type="Node3D" parent="Town" unique_id=1725735388 instance=ExtResource("77_h2h28")]
+transform = Transform3D(-0.44803324, 0, 1.1528418, 0, 1.2368419, 0, -1.1528418, 0, -0.44803324, -79.67171, -0.26, -5.964456)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@129" type="Node3D" parent="Town" unique_id=2056060697 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-1.0800098, 0, -0.5487301, 0, 1.2114148, 0, 0.5487301, 0, -1.0800098, -66.54257, -0.26, 100.95159)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@130" type="Node3D" parent="Town" unique_id=1815318632 instance=ExtResource("67_uqac6")]
+transform = Transform3D(0.56933534, 0, -0.8009581, 0, 0.9826884, 0, 0.8009581, 0, 0.56933534, -95.58919, -0.26, -31.443365)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@131" type="Node3D" parent="Town" unique_id=1117060078 instance=ExtResource("67_uqac6")]
+transform = Transform3D(-0.9823033, 0, -0.67671406, 0, 1.1928377, 0, 0.67671406, 0, -0.9823033, 42.9944, -0.26, 89.56047)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@132" type="Node3D" parent="Town" unique_id=2027322104 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.6387528, 0, -0.6079517, 0, 0.8818222, 0, 0.6079517, 0, 0.6387528, -75.94398, -0.26, -23.669601)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@133" type="Node3D" parent="Town" unique_id=1773061434 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.446599, 0, -1.020394, 0, 1.1138468, 0, 1.020394, 0, 0.446599, -75.796776, -0.26, -18.994902)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@134" type="Node3D" parent="Town" unique_id=1176617252 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.87889993, 0, -0.28094238, 0, 0.92270994, 0, 0.28094238, 0, 0.87889993, -72.37938, -0.26, -19.45722)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@135" type="Node3D" parent="Town" unique_id=486044472 instance=ExtResource("68_q3im3")]
+transform = Transform3D(-0.856566, 0, 0.5377498, 0, 1.0113754, 0, -0.5377498, 0, -0.856566, -55.82333, -0.26, 115.14006)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@136" type="Node3D" parent="Town" unique_id=941801858 instance=ExtResource("68_q3im3")]
+transform = Transform3D(0.67721707, 0, -0.6477116, 0, 0.9370983, 0, 0.6477116, 0, 0.67721707, 41.20169, -0.26, 39.41456)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@137" type="Node3D" parent="Town" unique_id=1303415929 instance=ExtResource("73_7laq5")]
+transform = Transform3D(1.0310699, 0, 0.67135805, 0, 1.2303767, 0, -0.67135805, 0, 1.0310699, -81.12169, -0.26, -13.012003)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@138" type="Node3D" parent="Town" unique_id=558854125 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.3804255, 0, 0.6777212, 0, 0.7771934, 0, -0.6777212, 0, -0.3804255, -80.55642, -0.26, -17.927847)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@139" type="Node3D" parent="Town" unique_id=104734022 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.737547, 0, 0.19823258, 0, 0.7637223, 0, -0.19823258, 0, -0.737547, 33.215607, -0.26, -31.682905)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@140" type="Node3D" parent="Town" unique_id=1664251861 instance=ExtResource("77_h2h28")]
+transform = Transform3D(0.27869907, 0, -0.8144096, 0, 0.8607765, 0, 0.8144096, 0, 0.27869907, -64.38117, -0.26, 76.9384)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@141" type="Node3D" parent="Town" unique_id=1782875822 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.626378, 0, 0.39766568, 0, 0.74194837, 0, -0.39766568, 0, -0.626378, -21.202845, -0.26, -13.343767)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@142" type="Node3D" parent="Town" unique_id=1056735967 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.20665339, 0, -1.0246826, 0, 1.0453135, 0, 1.0246826, 0, 0.20665339, -77.50228, -0.26, -13.833501)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@143" type="Node3D" parent="Town" unique_id=1780027636 instance=ExtResource("42_2se7o")]
+transform = Transform3D(0.091728225, 0, -0.920493, 0, 0.92505217, 0, 0.920493, 0, 0.091728225, -87.93322, -0.26, -17.051283)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@144" type="Node3D" parent="Town" unique_id=2082343616 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-1.114203, 0, -0.220429, 0, 1.135798, 0, 0.220429, 0, -1.114203, -92.77936, -0.26, -18.465374)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@145" type="Node3D" parent="Town" unique_id=1556176712 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.7756873, 0, 0.93317103, 0, 1.2134657, 0, -0.93317103, 0, -0.7756873, -85.06009, -0.26, -11.49602)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@146" type="Node3D" parent="Town" unique_id=1131469585 instance=ExtResource("42_2se7o")]
+transform = Transform3D(-0.957293, 0, 0.29375446, 0, 1.0013498, 0, -0.29375446, 0, -0.957293, -83.9384, -0.26, -34.36662)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@147" type="Node3D" parent="Town" unique_id=2058425732 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.5337375, 0, -0.59844977, 0, 0.80188394, 0, 0.59844977, 0, -0.5337375, -84.32043, -0.26, -39.492672)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@148" type="Node3D" parent="Town" unique_id=1304501230 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.7940991, 0, -0.17050385, 0, 0.81219757, 0, 0.17050385, 0, 0.7940991, -78.590836, -0.26, -33.786575)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@149" type="Node3D" parent="Town" unique_id=2058936293 instance=ExtResource("68_q3im3")]
+transform = Transform3D(0.06306772, 0, 1.0073577, 0, 1.00933, 0, -1.0073577, 0, 0.06306772, -32.217472, -0.26, 113.03464)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@150" type="Node3D" parent="Town" unique_id=1465921436 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.7761473, 0, 0.8213221, 0, 1.130033, 0, -0.8213221, 0, -0.7761473, -34.958023, -0.26, 119.56479)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@151" type="Node3D" parent="Town" unique_id=116331004 instance=ExtResource("78_e4hgx")]
+transform = Transform3D(-0.18526284, 0, 0.8613528, 0, 0.88105106, 0, -0.8613528, 0, -0.18526284, -81.4176, -0.26, 53.44542)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@152" type="Node3D" parent="Town" unique_id=2061740198 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.17120801, 0, 1.019724, 0, 1.0339967, 0, -1.019724, 0, 0.17120801, -80.39443, -0.26, 49.408203)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@153" type="Node3D" parent="Town" unique_id=1126140487 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.53293073, 0, 1.113666, 0, 1.2346122, 0, -1.113666, 0, 0.53293073, -81.29969, -0.26, 56.00562)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@154" type="Node3D" parent="Town" unique_id=1702224656 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.22995453, 0, 1.2273924, 0, 1.2487478, 0, -1.2273924, 0, 0.22995453, -77.7205, -0.26, 52.76333)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@155" type="Node3D" parent="Town" unique_id=2099333052 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.7616348, 0, 0.7233432, 0, 1.050387, 0, -0.7233432, 0, 0.7616348, -42.578793, -0.26, -25.49514)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@156" type="Node3D" parent="Town" unique_id=146621635 instance=ExtResource("68_q3im3")]
+transform = Transform3D(-0.9721984, 0, -0.5870606, 0, 1.135698, 0, 0.5870606, 0, -0.9721984, -84.99199, -0.26, 90.52995)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@157" type="Node3D" parent="Town" unique_id=1604218746 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.13400854, 0, 0.7554347, 0, 0.7672287, 0, -0.7554347, 0, -0.13400854, -80.09582, -0.26, 94.4601)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@158" type="Node3D" parent="Town" unique_id=1011530454 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.39390564, 0, 1.0013653, 0, 1.0760549, 0, -1.0013653, 0, 0.39390564, -49.047195, -0.26, -31.064766)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@159" type="Node3D" parent="Town" unique_id=1062849930 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.9358975, 0, 0.17165257, 0, 0.9515087, 0, -0.17165257, 0, -0.9358975, -56.007183, -0.26, -38.371216)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@160" type="Node3D" parent="Town" unique_id=1323648875 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.56316227, 0, 0.64994276, 0, 0.8599868, 0, -0.64994276, 0, -0.56316227, -53.251396, -0.26, -37.037605)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@161" type="Node3D" parent="Town" unique_id=1904881744 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.62427384, 0, -0.5616165, 0, 0.8397207, 0, 0.5616165, 0, -0.62427384, -50.845795, -0.26, -34.17388)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@162" type="Node3D" parent="Town" unique_id=1374999503 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.24874002, 0, -0.9998775, 0, 1.0303527, 0, 0.9998775, 0, -0.24874002, -50.671745, -0.26, -38.906094)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@163" type="Node3D" parent="Town" unique_id=1666732674 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.40994713, 0, -0.57293963, 0, 0.70449734, 0, 0.57293963, 0, 0.40994713, -78.17973, -0.26, 58.36522)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@164" type="Node3D" parent="Town" unique_id=1192407579 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.68681556, 0, 0.5774441, 0, 0.89730555, 0, -0.5774441, 0, 0.68681556, -71.76445, -0.26, 68.85229)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@165" type="Node3D" parent="Town" unique_id=81580533 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.96993256, 0, -0.6670497, 0, 1.177168, 0, 0.6670497, 0, -0.96993256, -84.63926, -0.26, -8.061575)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@166" type="Node3D" parent="Town" unique_id=1775567786 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.55721194, 0, 0.4576002, 0, 0.72102916, 0, -0.4576002, 0, 0.55721194, -72.379845, -0.26, -5.956953)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@167" type="Node3D" parent="Town" unique_id=221362669 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.70261484, 0, -0.12428315, 0, 0.7135222, 0, 0.12428315, 0, -0.70261484, -68.93706, -0.26, -9.741554)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@168" type="Node3D" parent="Town" unique_id=42704025 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.040844742, 0, 1.1738572, 0, 1.1745676, 0, -1.1738572, 0, 0.040844742, 35.671318, -0.26, 84.02547)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@169" type="Node3D" parent="Town" unique_id=497029108 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.41856208, 0, 0.740436, 0, 0.8505526, 0, -0.740436, 0, 0.41856208, 36.386875, -0.26, 80.063354)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@170" type="Node3D" parent="Town" unique_id=888148112 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.8343389, 0, -0.0038928038, 0, 0.834348, 0, 0.0038928038, 0, -0.8343389, 30.927454, -0.26, 21.934822)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@171" type="Node3D" parent="Town" unique_id=353875963 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(-0.7987226, 0, -0.48909235, 0, 0.9365731, 0, 0.48909235, 0, -0.7987226, -67.20934, -0.26, -26.401812)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@172" type="Node3D" parent="Town" unique_id=1998583644 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-1.0409342, 0, 0.6343015, 0, 1.2189678, 0, -0.6343015, 0, -1.0409342, -62.76729, -0.26, -25.062057)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@173" type="Node3D" parent="Town" unique_id=774820870 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.03592851, 0, -1.0163033, 0, 1.0169382, 0, 1.0163033, 0, -0.03592851, -12.516857, -0.26, 64.52854)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@174" type="Node3D" parent="Town" unique_id=1338086947 instance=ExtResource("75_af8vu")]
+transform = Transform3D(0.6962657, 0, -0.41303918, 0, 0.80955994, 0, 0.41303918, 0, 0.6962657, -12.908992, -0.26, 69.70549)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@175" type="Node3D" parent="Town" unique_id=859884456 instance=ExtResource("42_2se7o")]
+transform = Transform3D(-0.9288582, 0, -0.7292729, 0, 1.1809388, 0, 0.7292729, 0, -0.9288582, -93.801544, -0.26, 69.75445)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@176" type="Node3D" parent="Town" unique_id=1101453124 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.69249946, 0, -0.6071574, 0, 0.9209754, 0, 0.6071574, 0, -0.69249946, -83.17164, -0.26, 15.315168)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@177" type="Node3D" parent="Town" unique_id=1902851305 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.8442963, 0, -0.36728394, 0, 0.9207246, 0, 0.36728394, 0, -0.8442963, -88.748146, -0.26, 4.5203805)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@178" type="Node3D" parent="Town" unique_id=493550884 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(0.5803546, 0, -0.7665902, 0, 0.9614946, 0, 0.7665902, 0, 0.5803546, -82.427666, -0.26, 12.005381)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@179" type="Node3D" parent="Town" unique_id=591129940 instance=ExtResource("68_q3im3")]
+transform = Transform3D(0.8118165, 0, -0.82836896, 0, 1.1598454, 0, 0.82836896, 0, 0.8118165, -87.242775, -0.26, 78.2601)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@180" type="Node3D" parent="Town" unique_id=991419959 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.11365589, 0, -0.90689045, 0, 0.91398466, 0, 0.90689045, 0, 0.11365589, -89.62433, -0.26, 83.28415)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@181" type="Node3D" parent="Town" unique_id=255905242 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.74609107, 0, 0.4436343, 0, 0.8680226, 0, -0.4436343, 0, -0.74609107, -45.696068, -0.26, -29.231625)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@182" type="Node3D" parent="Town" unique_id=1863276685 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.041888606, 0, 0.7789969, 0, 0.7801223, 0, -0.7789969, 0, -0.041888606, -52.147034, -0.26, -25.239246)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@183" type="Node3D" parent="Town" unique_id=634488591 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.6094123, 0, -0.5722201, 0, 0.83595407, 0, 0.5722201, 0, 0.6094123, -46.252167, -0.26, -24.456503)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@184" type="Node3D" parent="Town" unique_id=566870093 instance=ExtResource("77_h2h28")]
+transform = Transform3D(0.37214023, 0, 0.65814584, 0, 0.7560716, 0, -0.65814584, 0, 0.37214023, 29.944214, -0.26, 5.1020303)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@185" type="Node3D" parent="Town" unique_id=192987385 instance=ExtResource("75_af8vu")]
+transform = Transform3D(0.8397514, 0, 0.04761462, 0, 0.8411002, 0, -0.04761462, 0, 0.8397514, -78.45202, -0.26, 43.052284)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@186" type="Node3D" parent="Town" unique_id=830054894 instance=ExtResource("74_vebdp")]
+transform = Transform3D(1.117029, 0, -0.4256138, 0, 1.1953664, 0, 0.4256138, 0, 1.117029, -77.59445, -0.26, 47.12143)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@187" type="Node3D" parent="Town" unique_id=1331079846 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-1.1899421, 0, -0.28151017, 0, 1.2227879, 0, 0.28151017, 0, -1.1899421, 23.432981, -0.26, 83.44251)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@188" type="Node3D" parent="Town" unique_id=803132288 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-1.0998836, 0, 0.0928329, 0, 1.1037942, 0, -0.0928329, 0, -1.0998836, 20.170237, -0.26, 89.301506)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@189" type="Node3D" parent="Town" unique_id=1525539988 instance=ExtResource("42_2se7o")]
+transform = Transform3D(-0.3184569, 0, -0.8071342, 0, 0.8676868, 0, 0.8071342, 0, -0.3184569, -81.05206, -0.26, 108.116165)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@190" type="Node3D" parent="Town" unique_id=678406355 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.7414849, 0, -0.3493612, 0, 0.81966645, 0, 0.3493612, 0, 0.7414849, -85.22226, -0.26, 108.735435)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@191" type="Node3D" parent="Town" unique_id=309795937 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.80779696, 0, -0.0020251796, 0, 0.8077995, 0, 0.0020251796, 0, 0.80779696, -35.359253, -0.26, 13.694982)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@192" type="Node3D" parent="Town" unique_id=545634419 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.9495338, 0, -0.30420902, 0, 0.99707454, 0, 0.30420902, 0, -0.9495338, 30.804884, -0.26, 66.42249)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@193" type="Node3D" parent="Town" unique_id=1877614683 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.567415, 0, 1.0298446, 0, 1.1758145, 0, -1.0298446, 0, 0.567415, 36.86744, -0.26, 66.38189)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@194" type="Node3D" parent="Town" unique_id=42940603 instance=ExtResource("77_h2h28")]
+transform = Transform3D(0.60858476, 0, -0.4531881, 0, 0.75878507, 0, 0.4531881, 0, 0.60858476, -22.060963, -0.26, 105.68794)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@195" type="Node3D" parent="Town" unique_id=758228097 instance=ExtResource("77_h2h28")]
+transform = Transform3D(-0.876869, 0, -0.3438426, 0, 0.9418742, 0, 0.3438426, 0, -0.876869, -19.72958, -0.26, 107.108734)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@196" type="Node3D" parent="Town" unique_id=1096096754 instance=ExtResource("42_2se7o")]
+transform = Transform3D(0.73409617, 0, 0.7819241, 0, 1.0725216, 0, -0.7819241, 0, 0.73409617, -89.60962, -0.26, 115.927536)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@197" type="Node3D" parent="Town" unique_id=25703354 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.113097854, 0, -0.9724383, 0, 0.978993, 0, 0.9724383, 0, -0.113097854, -92.15719, -0.26, 122.349846)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@198" type="Node3D" parent="Town" unique_id=2093750207 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(1.1007687, 0, 0.50991315, 0, 1.2131376, 0, -0.50991315, 0, 1.1007687, -41.399208, -0.26, 81.1961)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@199" type="Node3D" parent="Town" unique_id=1570522197 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(1.2064909, 0, 0.019673517, 0, 1.2066512, 0, -0.019673517, 0, 1.2064909, -31.733988, -0.26, -28.678736)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@200" type="Node3D" parent="Town" unique_id=687457218 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(1.0550071, 0, 0.41536844, 0, 1.1338302, 0, -0.41536844, 0, 1.0550071, -36.966278, -0.26, -26.728386)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@201" type="Node3D" parent="Town" unique_id=414678370 instance=ExtResource("67_uqac6")]
+transform = Transform3D(0.36640745, 0, -0.89532685, 0, 0.96740097, 0, 0.89532685, 0, 0.36640745, -89.58506, -0.26, -3.9185562)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@202" type="Node3D" parent="Town" unique_id=444260584 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(-0.7144525, 0, -0.67945534, 0, 0.9859523, 0, 0.67945534, 0, -0.7144525, -88.334435, -0.26, 1.9566169)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@203" type="Node3D" parent="Town" unique_id=1682399968 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.9020475, 0, -0.80340856, 0, 1.2079549, 0, 0.80340856, 0, -0.9020475, -45.68746, -0.26, 51.950253)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@204" type="Node3D" parent="Town" unique_id=2119566473 instance=ExtResource("68_q3im3")]
+transform = Transform3D(-0.43204612, 0, 0.86145467, 0, 0.9637261, 0, -0.86145467, 0, -0.43204612, -36.803577, -0.26, 113.84352)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@205" type="Node3D" parent="Town" unique_id=2036190487 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.49670854, 0, 1.0277805, 0, 1.1415131, 0, -1.0277805, 0, 0.49670854, -75.25293, -0.26, 96.29293)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@206" type="Node3D" parent="Town" unique_id=1955063551 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.4631374, 0, 0.94924724, 0, 1.0562038, 0, -0.94924724, 0, -0.4631374, 18.38198, -0.26, 66.918526)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@207" type="Node3D" parent="Town" unique_id=1455213829 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.24776725, 0, -0.9263213, 0, 0.9588847, 0, 0.9263213, 0, -0.24776725, -54.327168, -0.26, 82.47351)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@208" type="Node3D" parent="Town" unique_id=484431365 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.7802936, 0, 0.32004237, 0, 0.84337723, 0, -0.32004237, 0, -0.7802936, 26.782146, -0.26, 107.02144)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@209" type="Node3D" parent="Town" unique_id=883316520 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-1.124396, 0, 0.080607556, 0, 1.1272817, 0, -0.080607556, 0, -1.124396, 36.137257, -0.26, 103.991234)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@210" type="Node3D" parent="Town" unique_id=1313324866 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.99536943, 0, -0.1871238, 0, 1.0128058, 0, 0.1871238, 0, -0.99536943, -90.59216, -0.26, 54.98982)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@211" type="Node3D" parent="Town" unique_id=1446775544 instance=ExtResource("75_af8vu")]
+transform = Transform3D(0.8613545, 0, 0.39541855, 0, 0.9477802, 0, -0.39541855, 0, 0.8613545, -88.8248, -0.26, 57.088814)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@212" type="Node3D" parent="Town" unique_id=289896410 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.7365521, 0, -0.43281627, 0, 0.85430616, 0, 0.43281627, 0, -0.7365521, -93.41337, -0.26, 51.49229)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@213" type="Node3D" parent="Town" unique_id=742798841 instance=ExtResource("78_e4hgx")]
+transform = Transform3D(0.82631075, 0, 0.28364095, 0, 0.873637, 0, -0.28364095, 0, 0.82631075, 42.733704, -0.26, -34.55866)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@214" type="Node3D" parent="Town" unique_id=1473828481 instance=ExtResource("77_h2h28")]
+transform = Transform3D(-1.0197461, 0, -0.48890465, 0, 1.1308889, 0, 0.48890465, 0, -1.0197461, 47.81914, -0.26, -35.164715)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@215" type="Node3D" parent="Town" unique_id=209982598 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-1.2243658, 0, 0.123078756, 0, 1.2305365, 0, -0.123078756, 0, -1.2243658, -86.48596, -0.26, -27.371593)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@216" type="Node3D" parent="Town" unique_id=773939343 instance=ExtResource("75_af8vu")]
+transform = Transform3D(0.02538598, 0, -1.1083125, 0, 1.1086031, 0, 1.1083125, 0, 0.02538598, -89.09446, -0.26, -38.197117)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@217" type="Node3D" parent="Town" unique_id=1502781348 instance=ExtResource("77_h2h28")]
+transform = Transform3D(-0.9362208, 0, 0.6074156, 0, 1.1160032, 0, -0.6074156, 0, -0.9362208, -16.734585, -0.26, 75.94613)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@218" type="Node3D" parent="Town" unique_id=217655737 instance=ExtResource("68_q3im3")]
+transform = Transform3D(-0.48400262, 0, -0.7912346, 0, 0.9275294, 0, 0.7912346, 0, -0.48400262, -48.64923, -0.26, 114.15961)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@219" type="Node3D" parent="Town" unique_id=1517157489 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.7175945, 0, -0.90588707, 0, 1.15567, 0, 0.90588707, 0, -0.7175945, -43.291435, -0.26, 114.91705)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@220" type="Node3D" parent="Town" unique_id=681786873 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.7090499, 0, -0.512471, 0, 0.874859, 0, 0.512471, 0, 0.7090499, -46.45902, -0.26, 96.66366)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@221" type="Node3D" parent="Town" unique_id=1218829320 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.99334514, 0, 0.35353073, 0, 1.0543807, 0, -0.35353073, 0, -0.99334514, -74.7894, -0.26, 77.67904)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@222" type="Node3D" parent="Town" unique_id=1036971129 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.758193, 0, -0.0107454145, 0, 0.7582692, 0, 0.0107454145, 0, -0.758193, -77.48318, -0.26, 81.602844)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@223" type="Node3D" parent="Town" unique_id=266264103 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.11365714, 0, 0.7466272, 0, 0.7552285, 0, -0.7466272, 0, -0.11365714, -78.137474, -0.26, 75.37223)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@224" type="Node3D" parent="Town" unique_id=2062647762 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.72124887, 0, 0.12758659, 0, 0.7324468, 0, -0.12758659, 0, -0.72124887, -97.44595, -0.26, -7.5920353)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@225" type="Node3D" parent="Town" unique_id=446846383 instance=ExtResource("77_h2h28")]
+transform = Transform3D(1.120482, 0, -0.42622662, 0, 1.1988115, 0, 0.42622662, 0, 1.120482, -94.88173, -0.26, -13.652085)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@226" type="Node3D" parent="Town" unique_id=1948536184 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.5413337, 0, 0.526728, 0, 0.7553043, 0, -0.526728, 0, 0.5413337, -67.26778, -0.26, 1.1640921)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@227" type="Node3D" parent="Town" unique_id=1572418805 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.8600678, 0, -0.061576463, 0, 0.8622692, 0, 0.061576463, 0, 0.8600678, -61.46455, -0.26, -2.7007337)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@228" type="Node3D" parent="Town" unique_id=153136617 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.84603727, 0, 0.5784503, 0, 1.0248823, 0, -0.5784503, 0, -0.84603727, -66.48895, -0.26, -6.532937)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@229" type="Node3D" parent="Town" unique_id=687378288 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.4318471, 0, -0.7156192, 0, 0.8358246, 0, 0.7156192, 0, -0.4318471, -64.77902, -0.26, -2.281526)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@230" type="Node3D" parent="Town" unique_id=64214427 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.83315, 0, 0.1456808, 0, 0.8457907, 0, -0.1456808, 0, -0.83315, -62.898384, -0.26, 2.784543)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@231" type="Node3D" parent="Town" unique_id=1499765832 instance=ExtResource("67_uqac6")]
+transform = Transform3D(-0.90626806, 0, 0.5643183, 0, 1.0676033, 0, -0.5643183, 0, -0.90626806, 43.796265, -0.26, -9.537014)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@232" type="Node3D" parent="Town" unique_id=385269094 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.014906723, 0, 1.1503255, 0, 1.1504221, 0, -1.1503255, 0, -0.014906723, 29.821651, -0.26, 104.354614)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@233" type="Node3D" parent="Town" unique_id=651246435 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.05543691, 0, -1.1192176, 0, 1.1205897, 0, 1.1192176, 0, -0.05543691, 34.069065, -0.26, 80.99679)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@234" type="Node3D" parent="Town" unique_id=514592380 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.3575868, 0, 1.094324, 0, 1.151266, 0, -1.094324, 0, 0.3575868, -93.34069, -0.26, 83.08174)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@235" type="Node3D" parent="Town" unique_id=1163872117 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.5303038, 0, -0.66166633, 0, 0.8479531, 0, 0.66166633, 0, -0.5303038, -95.316895, -0.26, 85.82203)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@236" type="Node3D" parent="Town" unique_id=2091443939 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(-0.77133584, 0, -0.14328833, 0, 0.78453207, 0, 0.14328833, 0, -0.77133584, -88.62743, -0.26, -11.382824)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@237" type="Node3D" parent="Town" unique_id=141063908 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.27657133, 0, -0.9867124, 0, 1.0247405, 0, 0.9867124, 0, -0.27657133, -80.63194, -0.26, -20.109344)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@238" type="Node3D" parent="Town" unique_id=1579928891 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.02429051, 0, -0.7250005, 0, 0.7254073, 0, 0.7250005, 0, -0.02429051, 34.28381, -0.26, 9.120703)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@239" type="Node3D" parent="Town" unique_id=1460536236 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.2847872, 0, 0.6888165, 0, 0.745367, 0, -0.6888165, 0, 0.2847872, 22.162683, -0.26, 39.526455)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@240" type="Node3D" parent="Town" unique_id=1106277194 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.8037818, 0, 0.9142188, 0, 1.2173172, 0, -0.9142188, 0, -0.8037818, -84.175026, -0.26, 83.35681)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@241" type="Node3D" parent="Town" unique_id=1047544047 instance=ExtResource("42_2se7o")]
+transform = Transform3D(0.40482873, 0, -0.80433315, 0, 0.9004655, 0, 0.80433315, 0, 0.40482873, 16.012726, -0.26, -32.903915)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@242" type="Node3D" parent="Town" unique_id=768836006 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(0.060984217, 0, 0.9159356, 0, 0.9179635, 0, -0.9159356, 0, 0.060984217, 21.644539, -0.26, -31.158976)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@243" type="Node3D" parent="Town" unique_id=1584626247 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.7621333, 0, 0.2903224, 0, 0.81555766, 0, -0.2903224, 0, -0.7621333, 37.429115, -0.26, 46.520977)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@244" type="Node3D" parent="Town" unique_id=1891781756 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.8887473, 0, 0.22221377, 0, 0.9161063, 0, -0.22221377, 0, -0.8887473, -53.029488, -0.26, 95.28056)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@245" type="Node3D" parent="Town" unique_id=242341390 instance=ExtResource("72_dkjm4")]
+transform = Transform3D(-0.65408516, 0, -0.9839481, 0, 1.1815165, 0, 0.9839481, 0, -0.65408516, -58.605743, -0.26, 99.163345)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@246" type="Node3D" parent="Town" unique_id=900228316 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-0.95352197, 0, -0.3424241, 0, 1.0131428, 0, 0.3424241, 0, -0.95352197, 27.606506, -0.26, 113.83528)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@247" type="Node3D" parent="Town" unique_id=1741129374 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(-1.2000673, 0, 0.12939648, 0, 1.2070231, 0, -0.12939648, 0, -1.2000673, -20.975853, -0.26, 113.02363)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@248" type="Node3D" parent="Town" unique_id=2036331048 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.27833265, 0, -1.1077939, 0, 1.1422243, 0, 1.1077939, 0, -0.27833265, -22.769869, -0.26, 113.93699)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@249" type="Node3D" parent="Town" unique_id=1550951125 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.8037784, 0, -0.8037924, 0, 1.1367242, 0, 0.8037924, 0, 0.8037784, -18.158945, -0.26, 111.058235)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@250" type="Node3D" parent="Town" unique_id=2032747382 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(1.0391042, 0, -0.47662657, 0, 1.1432018, 0, 0.47662657, 0, 1.0391042, -27.42642, -0.26, 110.05129)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@251" type="Node3D" parent="Town" unique_id=1212570103 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-1.061476, 0, -0.3668238, 0, 1.1230721, 0, 0.3668238, 0, -1.061476, 37.110733, -0.26, -12.920764)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@252" type="Node3D" parent="Town" unique_id=1421553802 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.13986476, 0, -1.0734057, 0, 1.0824796, 0, 1.0734057, 0, -0.13986476, 43.970764, -0.26, -16.645895)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@253" type="Node3D" parent="Town" unique_id=1615992326 instance=ExtResource("75_af8vu")]
+transform = Transform3D(0.9021445, 0, -0.5720677, 0, 1.068235, 0, 0.5720677, 0, 0.9021445, -38.089733, -0.26, 9.128316)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@254" type="Node3D" parent="Town" unique_id=919344055 instance=ExtResource("77_h2h28")]
+transform = Transform3D(-0.19759113, 0, -0.82876015, 0, 0.8519892, 0, 0.82876015, 0, -0.19759113, -35.169827, -0.26, 11.811533)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@255" type="Node3D" parent="Town" unique_id=883110276 instance=ExtResource("77_h2h28")]
+transform = Transform3D(-0.6300615, 0, -0.45300916, 0, 0.7760121, 0, 0.45300916, 0, -0.6300615, 17.982674, -0.26, 52.903297)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@256" type="Node3D" parent="Town" unique_id=1867202792 instance=ExtResource("77_h2h28")]
+transform = Transform3D(0.43431747, 0, 0.8830866, 0, 0.9841106, 0, -0.8830866, 0, 0.43431747, -61.300022, -0.26, 63.536617)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@257" type="Node3D" parent="Town" unique_id=1853941977 instance=ExtResource("77_h2h28")]
+transform = Transform3D(-1.1404477, 0, 0.13997906, 0, 1.1490061, 0, -0.13997906, 0, -1.1404477, -76.45644, -0.26, 109.85663)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@258" type="Node3D" parent="Town" unique_id=874249777 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.95835716, 0, -0.27416974, 0, 0.99680364, 0, 0.27416974, 0, 0.95835716, -76.92849, -0.26, 105.70863)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@259" type="Node3D" parent="Town" unique_id=1552532271 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-1.1233023, 0, -0.30342692, 0, 1.1635618, 0, 0.30342692, 0, -1.1233023, -54.84975, -0.26, 90.725716)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@260" type="Node3D" parent="Town" unique_id=118559371 instance=ExtResource("77_h2h28")]
+transform = Transform3D(0.17573808, 0, -0.9367932, 0, 0.95313454, 0, 0.9367932, 0, 0.17573808, -56.257908, -0.26, 95.50576)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@261" type="Node3D" parent="Town" unique_id=901082078 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.9685979, 0, 0.7113077, 0, 1.2017239, 0, -0.7113077, 0, 0.9685979, 34.285175, -0.26, -8.194802)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@262" type="Node3D" parent="Town" unique_id=806211120 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.3282857, 0, 0.77402097, 0, 0.84076154, 0, -0.77402097, 0, -0.3282857, -32.866634, -0.26, -8.91413)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@263" type="Node3D" parent="Town" unique_id=1774086559 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.30732313, 0, 0.7810794, 0, 0.83936435, 0, -0.7810794, 0, 0.30732313, 32.265663, -0.26, -3.166287)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@264" type="Node3D" parent="Town" unique_id=678531927 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(1.0918149, 0, -0.11669356, 0, 1.0980333, 0, 0.11669356, 0, 1.0918149, 38.502995, -0.26, -3.0309455)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@265" type="Node3D" parent="Town" unique_id=756541352 instance=ExtResource("74_vebdp")]
+transform = Transform3D(-1.1146828, 0, -0.05100145, 0, 1.115849, 0, 0.05100145, 0, -1.1146828, 40.745228, -0.26, -2.2170942)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@266" type="Node3D" parent="Town" unique_id=985727895 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.71979403, 0, 0.14178348, 0, 0.73362523, 0, -0.14178348, 0, -0.71979403, -41.34064, -0.26, 6.09575)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@267" type="Node3D" parent="Town" unique_id=1911646946 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.52366626, 0, 0.674817, 0, 0.85416883, 0, -0.674817, 0, 0.52366626, -103.90895, -0.26, 83.64224)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@268" type="Node3D" parent="Town" unique_id=858623825 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.66664904, 0, 0.8965651, 0, 1.117251, 0, -0.8965651, 0, 0.66664904, -27.73738, -0.26, 14.81343)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@269" type="Node3D" parent="Town" unique_id=1087321750 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.054729983, 0, 1.1049755, 0, 1.10633, 0, -1.1049755, 0, 0.054729983, 30.061455, -0.26, 73.87702)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@270" type="Node3D" parent="Town" unique_id=336570224 instance=ExtResource("75_af8vu")]
+transform = Transform3D(-0.7079243, 0, -0.21848135, 0, 0.7408717, 0, 0.21848135, 0, -0.7079243, 25.352373, -0.26, 71.54761)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@271" type="Node3D" parent="Town" unique_id=933928839 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.9208355, 0, 0.68806845, 0, 1.1495113, 0, -0.68806845, 0, 0.9208355, 27.702875, -0.26, 75.633995)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@272" type="Node3D" parent="Town" unique_id=591098562 instance=ExtResource("76_u2cmj")]
+transform = Transform3D(0.69812524, 0, -1.0085574, 0, 1.2266079, 0, 1.0085574, 0, 0.69812524, -53.48365, -0.26, 107.13586)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@273" type="Node3D" parent="Town" unique_id=1135750070 instance=ExtResource("75_af8vu")]
+transform = Transform3D(0.463464, 0, -0.9602188, 0, 1.0662172, 0, 0.9602188, 0, 0.463464, -50.022373, -0.26, 107.72486)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@274" type="Node3D" parent="Town" unique_id=1637503345 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.69063044, 0, 0.98087573, 0, 1.1996198, 0, -0.98087573, 0, 0.69063044, -58.25152, -0.26, 87.74431)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@275" type="Node3D" parent="Town" unique_id=2025838037 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.7909054, 0, 0.5676128, 0, 0.9735069, 0, -0.5676128, 0, 0.7909054, -60.40477, -0.26, 90.82671)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@276" type="Node3D" parent="Town" unique_id=2113141054 instance=ExtResource("74_vebdp")]
+transform = Transform3D(0.8398539, 0, -0.91269463, 0, 1.2403089, 0, 0.91269463, 0, 0.8398539, -50.44374, -0.26, 93.75403)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@277" type="Node3D" parent="Town" unique_id=293922088 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.3892326, 0, -0.88826406, 0, 0.96980155, 0, 0.88826406, 0, -0.3892326, -12.896303, -0.26, 5.914036)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@278" type="Node3D" parent="Town" unique_id=852151313 instance=ExtResource("73_7laq5")]
+transform = Transform3D(0.7671726, 0, 0.5036528, 0, 0.9177254, 0, -0.5036528, 0, 0.7671726, 40.46532, -0.26, 115.90047)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@279" type="Node3D" parent="Town" unique_id=289836054 instance=ExtResource("73_7laq5")]
+transform = Transform3D(-0.31360132, 0, -0.7655479, 0, 0.82729036, 0, 0.7655479, 0, -0.31360132, 43.079834, -0.26, 114.893326)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="@Node3D@280" type="Node3D" parent="Town" unique_id=583137097 instance=ExtResource("77_h2h28")]
+transform = Transform3D(-0.42195937, 0, 1.0104315, 0, 1.0949985, 0, -1.0104315, 0, -0.42195937, -73.92473, -0.26, -14.978083)
+script = ExtResource("5_783m8")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="GrassTufts" type="MultiMeshInstance3D" parent="Town" unique_id=358504558]
+material_override = SubResource("ShaderMaterial_72b7y")
+cast_shadow = 0
+script = ExtResource("80_8antu")
+tufts = 22000
+area = Rect2(-100, -50, 145, 165)
+
+[node name="Hills0" type="MeshInstance3D" parent="Town" unique_id=366402155]
+material_override = SubResource("StandardMaterial3D_r7vch")
+cast_shadow = 0
+mesh = ExtResource("81_56ul3")
+
+[node name="Hills1" type="MeshInstance3D" parent="Town" unique_id=1606979080]
+material_override = SubResource("StandardMaterial3D_wns7o")
+cast_shadow = 0
+mesh = ExtResource("82_818j3")
+
+[node name="Hills2" type="MeshInstance3D" parent="Town" unique_id=796039114]
+material_override = SubResource("StandardMaterial3D_3yafa")
+cast_shadow = 0
+mesh = ExtResource("83_6qh2p")
+
+[node name="ArtCamera" type="Camera3D" parent="." unique_id=892107279]
+transform = Transform3D(-0.766962, -0.236369, 0.596573, 0, 0.929686, 0.368352, -0.641693, 0.282512, -0.713034, 29.783, 20.465, -36.026)
+current = true
+fov = 27.409
+near = 0.5
+far = 600.0
+script = ExtResource("84_lt63u")
+
+[node name="InkLines" type="MeshInstance3D" parent="ArtCamera" unique_id=1675827714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+material_override = SubResource("ShaderMaterial_wxnxu")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_7fv4y")
