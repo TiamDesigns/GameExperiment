@@ -25,6 +25,16 @@ window/size/viewport_height=900
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/effekseer/plugin.cfg")
+
+[effekseer]
+
+instance_max_count=8000
+square_max_count=32000
+draw_max_count=512
+
 [input]
 
 move_left={
