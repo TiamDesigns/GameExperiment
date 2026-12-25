@@ -18,7 +18,7 @@ The models, textures and pictures are in Git LFS. If one opens as a few lines of
 git lfs pull --include="Art/**"
 ```
 
-That downloads about 250 MB. For the pictures only, use `--include="Art/**/*.jpg"`.
+That downloads about 275 MB. For the pictures only, about 30 MB, use `--include="Art/**/*.jpg"`.
 
 ## Find a model
 
