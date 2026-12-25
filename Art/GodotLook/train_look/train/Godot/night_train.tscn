@@ -1,0 +1,412 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="train_aura.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="../Textures/T_Train_Aura.png" id="2_aura"]
+[ext_resource type="PackedScene" path="SM_Engine_Hull.glb" id="10_SM_Engine_Hull"]
+[ext_resource type="PackedScene" path="SM_Train_Bogie.glb" id="11_SM_Train_Bogie"]
+[ext_resource type="PackedScene" path="SM_Train_Wheelset.glb" id="12_SM_Train_Wheelset"]
+[ext_resource type="PackedScene" path="SM_Aura_Engine.glb" id="13_SM_Aura_Engine"]
+[ext_resource type="PackedScene" path="SM_Train_Gangway.glb" id="14_SM_Train_Gangway"]
+[ext_resource type="PackedScene" path="SM_Carriage_Hull.glb" id="15_SM_Carriage_Hull"]
+[ext_resource type="PackedScene" path="SM_Aura_Carriage.glb" id="16_SM_Aura_Carriage"]
+[ext_resource type="PackedScene" path="SM_Carriage_Door.glb" id="17_SM_Carriage_Door"]
+[ext_resource type="PackedScene" path="SM_Carriage_Ramp.glb" id="18_SM_Carriage_Ramp"]
+[ext_resource type="PackedScene" path="SM_Train_SignalLamp.glb" id="19_SM_Train_SignalLamp"]
+[ext_resource type="PackedScene" path="SM_Train_DeckBoiler.glb" id="20_SM_Train_DeckBoiler"]
+[ext_resource type="PackedScene" path="SM_Train_Crates.glb" id="21_SM_Train_Crates"]
+[ext_resource type="PackedScene" path="SM_Station_Camp.glb" id="22_SM_Station_Camp"]
+[ext_resource type="PackedScene" path="SM_Station_Forge.glb" id="23_SM_Station_Forge"]
+[ext_resource type="PackedScene" path="SM_Station_Workshop.glb" id="24_SM_Station_Workshop"]
+[ext_resource type="PackedScene" path="SM_Train_EndRail.glb" id="25_SM_Train_EndRail"]
+[ext_resource type="PackedScene" path="SM_Train_Ballista_Base.glb" id="26_SM_Train_Ballista_Base"]
+[ext_resource type="PackedScene" path="SM_Train_Ballista_Head.glb" id="27_SM_Train_Ballista_Head"]
+
+[sub_resource type="ShaderMaterial" id="aura"]
+shader = ExtResource("1_shader")
+shader_parameter/aura_texture = ExtResource("2_aura")
+shader_parameter/strength = 1.0
+shader_parameter/stream_speed = 0.06
+
+[node name="NightTrain" type="Node3D"]
+
+[node name="Car1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Engine_Hull" parent="Car1" instance=ExtResource("10_SM_Engine_Hull")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Train_Bogie" parent="Car1" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 4.9)
+
+[node name="Train_Wheelset" parent="Car1" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, 5.75)
+
+[node name="Train_Wheelset2" parent="Car1" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, 4.05)
+
+[node name="Train_Bogie2" parent="Car1" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 4.9)
+
+[node name="Train_Wheelset3" parent="Car1" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, 5.75)
+
+[node name="Train_Wheelset4" parent="Car1" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, 4.05)
+
+[node name="Train_Bogie3" parent="Car1" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -4.9)
+
+[node name="Train_Wheelset5" parent="Car1" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, -4.05)
+
+[node name="Train_Wheelset6" parent="Car1" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, -5.75)
+
+[node name="Train_Bogie4" parent="Car1" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -4.9)
+
+[node name="Train_Wheelset7" parent="Car1" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, -4.05)
+
+[node name="Train_Wheelset8" parent="Car1" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, -5.75)
+
+[node name="Aura_Engine" parent="Car1" instance=ExtResource("13_SM_Aura_Engine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SM_Aura_Engine" parent="Car1/Aura_Engine" index="0"]
+cast_shadow = 0
+lod_bias = 128.0
+surface_material_override/0 = SubResource("aura")
+
+[node name="Train_Gangway" parent="Car1" instance=ExtResource("14_SM_Train_Gangway")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1e-06, 4.42, 8.4)
+
+[node name="Car2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1e-06, 0, 16.8)
+
+[node name="Carriage_Hull" parent="Car2" instance=ExtResource("15_SM_Carriage_Hull")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Train_Bogie" parent="Car2" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 4.9)
+
+[node name="Train_Wheelset" parent="Car2" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, 5.75)
+
+[node name="Train_Wheelset2" parent="Car2" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, 4.05)
+
+[node name="Train_Bogie2" parent="Car2" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 4.9)
+
+[node name="Train_Wheelset3" parent="Car2" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, 5.75)
+
+[node name="Train_Wheelset4" parent="Car2" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, 4.05)
+
+[node name="Train_Bogie3" parent="Car2" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -4.9)
+
+[node name="Train_Wheelset5" parent="Car2" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, -4.05)
+
+[node name="Train_Wheelset6" parent="Car2" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, -5.75)
+
+[node name="Train_Bogie4" parent="Car2" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -4.9)
+
+[node name="Train_Wheelset7" parent="Car2" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, -4.05)
+
+[node name="Train_Wheelset8" parent="Car2" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, -5.75)
+
+[node name="Aura_Carriage" parent="Car2" instance=ExtResource("16_SM_Aura_Carriage")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SM_Aura_Carriage" parent="Car2/Aura_Carriage" index="0"]
+cast_shadow = 0
+lod_bias = 128.0
+surface_material_override/0 = SubResource("aura")
+
+[node name="Train_Gangway" parent="Car2" instance=ExtResource("14_SM_Train_Gangway")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1e-06, 4.42, 8.4)
+
+[node name="Carriage_Door" parent="Car2" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 1.32, 0.799999)
+
+[node name="Carriage_Door2" parent="Car2" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 1.32, -0.800001)
+
+[node name="Carriage_Ramp" parent="Car2" instance=ExtResource("18_SM_Carriage_Ramp")]
+transform = Transform3D(0.139173, -0.990268, 0, 0.990268, 0.139173, 0, 0, 0, 1, -6.96, 1.28, -1e-06)
+
+[node name="Carriage_Door3" parent="Car2" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.82, 1.32, 2.08)
+
+[node name="Carriage_Door4" parent="Car2" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.82, 1.32, -2.08)
+
+[node name="Carriage_Ramp2" parent="Car2" instance=ExtResource("18_SM_Carriage_Ramp")]
+transform = Transform3D(-0.927184, 0.374607, 0, 0.374607, 0.927184, 0, 0, 0, -1, 6.96, 1.28, 1e-06)
+
+[node name="Train_SignalLamp" parent="Car2" instance=ExtResource("19_SM_Train_SignalLamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, 4.4, -6.2)
+
+[node name="Train_DeckBoiler" parent="Car2" instance=ExtResource("20_SM_Train_DeckBoiler")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 4.415, -0.200001)
+
+[node name="Car3" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3e-06, 0, 33.6)
+
+[node name="Carriage_Hull" parent="Car3" instance=ExtResource("15_SM_Carriage_Hull")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Train_Bogie" parent="Car3" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 4.9)
+
+[node name="Train_Wheelset" parent="Car3" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, 5.75)
+
+[node name="Train_Wheelset2" parent="Car3" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, 4.05)
+
+[node name="Train_Bogie2" parent="Car3" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 4.9)
+
+[node name="Train_Wheelset3" parent="Car3" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, 5.75)
+
+[node name="Train_Wheelset4" parent="Car3" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, 4.05)
+
+[node name="Train_Bogie3" parent="Car3" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -4.9)
+
+[node name="Train_Wheelset5" parent="Car3" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, -4.05)
+
+[node name="Train_Wheelset6" parent="Car3" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, -5.75)
+
+[node name="Train_Bogie4" parent="Car3" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -4.9)
+
+[node name="Train_Wheelset7" parent="Car3" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, -4.05)
+
+[node name="Train_Wheelset8" parent="Car3" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, -5.75)
+
+[node name="Aura_Carriage" parent="Car3" instance=ExtResource("16_SM_Aura_Carriage")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SM_Aura_Carriage" parent="Car3/Aura_Carriage" index="0"]
+cast_shadow = 0
+lod_bias = 128.0
+surface_material_override/0 = SubResource("aura")
+
+[node name="Train_Gangway" parent="Car3" instance=ExtResource("14_SM_Train_Gangway")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1e-06, 4.42, 8.4)
+
+[node name="Carriage_Door" parent="Car3" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 1.32, 0.799999)
+
+[node name="Carriage_Door2" parent="Car3" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 1.32, -0.8)
+
+[node name="Carriage_Ramp" parent="Car3" instance=ExtResource("18_SM_Carriage_Ramp")]
+transform = Transform3D(0.139173, -0.990268, 0, 0.990268, 0.139173, 0, 0, 0, 1, -6.96, 1.28, -1e-06)
+
+[node name="Carriage_Door3" parent="Car3" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.82, 1.32, 2.08)
+
+[node name="Carriage_Door4" parent="Car3" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.82, 1.32, -2.08)
+
+[node name="Carriage_Ramp2" parent="Car3" instance=ExtResource("18_SM_Carriage_Ramp")]
+transform = Transform3D(-0.927184, 0.374607, 0, 0.374607, 0.927184, 0, 0, 0, -1, 6.96, 1.28, 1e-06)
+
+[node name="Train_SignalLamp" parent="Car3" instance=ExtResource("19_SM_Train_SignalLamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, 4.4, -6.2)
+
+[node name="Train_Crates" parent="Car3" instance=ExtResource("21_SM_Train_Crates")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.1, 4.415, -3.2)
+
+[node name="Station_Camp" parent="Car3" instance=ExtResource("22_SM_Station_Camp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.415, 4.6)
+
+[node name="Car4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4e-06, 0, 50.4)
+
+[node name="Carriage_Hull" parent="Car4" instance=ExtResource("15_SM_Carriage_Hull")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Train_Bogie" parent="Car4" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 4.9)
+
+[node name="Train_Wheelset" parent="Car4" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, 5.75)
+
+[node name="Train_Wheelset2" parent="Car4" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, 4.05)
+
+[node name="Train_Bogie2" parent="Car4" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 4.9)
+
+[node name="Train_Wheelset3" parent="Car4" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, 5.75)
+
+[node name="Train_Wheelset4" parent="Car4" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, 4.05)
+
+[node name="Train_Bogie3" parent="Car4" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -4.9)
+
+[node name="Train_Wheelset5" parent="Car4" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, -4.05)
+
+[node name="Train_Wheelset6" parent="Car4" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, -5.75)
+
+[node name="Train_Bogie4" parent="Car4" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -4.9)
+
+[node name="Train_Wheelset7" parent="Car4" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, -4.05)
+
+[node name="Train_Wheelset8" parent="Car4" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, -5.75)
+
+[node name="Aura_Carriage" parent="Car4" instance=ExtResource("16_SM_Aura_Carriage")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SM_Aura_Carriage" parent="Car4/Aura_Carriage" index="0"]
+cast_shadow = 0
+lod_bias = 128.0
+surface_material_override/0 = SubResource("aura")
+
+[node name="Train_Gangway" parent="Car4" instance=ExtResource("14_SM_Train_Gangway")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1e-06, 4.42, 8.4)
+
+[node name="Carriage_Door" parent="Car4" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 1.32, 0.799999)
+
+[node name="Carriage_Door2" parent="Car4" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 1.32, -0.8)
+
+[node name="Carriage_Ramp" parent="Car4" instance=ExtResource("18_SM_Carriage_Ramp")]
+transform = Transform3D(0.139173, -0.990268, 0, 0.990268, 0.139173, 0, 0, 0, 1, -6.96, 1.28, -1e-06)
+
+[node name="Carriage_Door3" parent="Car4" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.82, 1.32, 2.08)
+
+[node name="Carriage_Door4" parent="Car4" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.82, 1.32, -2.08)
+
+[node name="Carriage_Ramp2" parent="Car4" instance=ExtResource("18_SM_Carriage_Ramp")]
+transform = Transform3D(-0.927184, 0.374607, 0, 0.374607, 0.927184, 0, 0, 0, -1, 6.96, 1.28, 1e-06)
+
+[node name="Train_SignalLamp" parent="Car4" instance=ExtResource("19_SM_Train_SignalLamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, 4.4, -6.2)
+
+[node name="Station_Forge" parent="Car4" instance=ExtResource("23_SM_Station_Forge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.415, 4.6)
+
+[node name="Car5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5e-06, 0, 67.2)
+
+[node name="Carriage_Hull" parent="Car5" instance=ExtResource("15_SM_Carriage_Hull")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Train_Bogie" parent="Car5" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 4.9)
+
+[node name="Train_Wheelset" parent="Car5" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, 5.75)
+
+[node name="Train_Wheelset2" parent="Car5" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, 4.05)
+
+[node name="Train_Bogie2" parent="Car5" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, 4.9)
+
+[node name="Train_Wheelset3" parent="Car5" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, 5.75)
+
+[node name="Train_Wheelset4" parent="Car5" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, 4.05)
+
+[node name="Train_Bogie3" parent="Car5" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, -4.9)
+
+[node name="Train_Wheelset5" parent="Car5" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, -4.05)
+
+[node name="Train_Wheelset6" parent="Car5" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0.47, -5.75)
+
+[node name="Train_Bogie4" parent="Car5" instance=ExtResource("11_SM_Train_Bogie")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0, -4.9)
+
+[node name="Train_Wheelset7" parent="Car5" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, -4.05)
+
+[node name="Train_Wheelset8" parent="Car5" instance=ExtResource("12_SM_Train_Wheelset")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 0.47, -5.75)
+
+[node name="Aura_Carriage" parent="Car5" instance=ExtResource("16_SM_Aura_Carriage")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="SM_Aura_Carriage" parent="Car5/Aura_Carriage" index="0"]
+cast_shadow = 0
+lod_bias = 128.0
+surface_material_override/0 = SubResource("aura")
+
+[node name="Carriage_Door" parent="Car5" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 1.32, 0.800003)
+
+[node name="Carriage_Door2" parent="Car5" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.82, 1.32, -0.800004)
+
+[node name="Carriage_Ramp" parent="Car5" instance=ExtResource("18_SM_Carriage_Ramp")]
+transform = Transform3D(0.139173, -0.990268, 0, 0.990268, 0.139173, 0, 0, 0, 1, -6.96, 1.28, -1e-06)
+
+[node name="Carriage_Door3" parent="Car5" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.82, 1.32, 2.08)
+
+[node name="Carriage_Door4" parent="Car5" instance=ExtResource("17_SM_Carriage_Door")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.82, 1.32, -2.08)
+
+[node name="Carriage_Ramp2" parent="Car5" instance=ExtResource("18_SM_Carriage_Ramp")]
+transform = Transform3D(-0.927184, 0.374607, 0, 0.374607, 0.927184, 0, 0, 0, -1, 6.96, 1.28, 1e-06)
+
+[node name="Train_SignalLamp" parent="Car5" instance=ExtResource("19_SM_Train_SignalLamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.45, 4.4, -6.2)
+
+[node name="Station_Workshop" parent="Car5" instance=ExtResource("24_SM_Station_Workshop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.415, 0)
+
+[node name="Train_EndRail" parent="Car5" instance=ExtResource("25_SM_Train_EndRail")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1e-06, 4.4, 7.62545)
+
+[node name="Train_Ballista_Base" parent="Car5" instance=ExtResource("26_SM_Train_Ballista_Base")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3, 4.415, 6.1)
+
+[node name="Train_Ballista_Head" parent="Car5" instance=ExtResource("27_SM_Train_Ballista_Head")]
+transform = Transform3D(-0.978148, -0.028936, -0.205888, 0, 0.990268, -0.139173, 0.207912, -0.136132, -0.968628, -3.3, 6.02, 6.1)
+
+[node name="Train_Ballista_Base2" parent="Car5" instance=ExtResource("26_SM_Train_Ballista_Base")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.3, 4.415, 6.1)
+
+[node name="Train_Ballista_Head2" parent="Car5" instance=ExtResource("27_SM_Train_Ballista_Head")]
+transform = Transform3D(-0.978148, 0.028936, 0.205888, 0, 0.990268, -0.139173, -0.207912, -0.136132, -0.968628, 3.3, 6.02, 6.1)
+
+[editable path="Car1/Aura_Engine"]
+[editable path="Car2/Aura_Carriage"]
+[editable path="Car3/Aura_Carriage"]
+[editable path="Car4/Aura_Carriage"]
+[editable path="Car5/Aura_Carriage"]

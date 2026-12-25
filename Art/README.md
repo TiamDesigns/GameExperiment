@@ -7,6 +7,7 @@ Start here to use, match or add 3D models. These are source files made in Blende
 | [Style](Style/README.md) | The look: art direction, colors, outlines, and rules for the game camera |
 | [Train](Train/README.md) | The five-car train: 18 parts and a track piece as Godot files, a ready scene, textures, sizes, collision and attachment points |
 | [Environment](Environment/README.md) | 110 buildings, shrines, ruins, trees, plants, rocks and props as Godot files, with textures and pictures |
+| [GodotLook](GodotLook/README.md) | A Godot 4.8 project that shows the train and town in the concept art's look, with smoke, steam and glow |
 
 ![Train and town together](Environment/pictures/town-night.jpg)
 
@@ -18,7 +19,7 @@ The models, textures and pictures are in Git LFS. If one opens as a few lines of
 git lfs pull --include="Art/**"
 ```
 
-That downloads about 390 MB. For the pictures only, about 25 MB, use `--include="Art/**/*.jpg"`.
+That downloads about 535 MB, or about 300 MB for `Art/Environment` alone. For the pictures only, about 25 MB, use `--include="Art/**/*.jpg"`.
 
 ## Find a model
 

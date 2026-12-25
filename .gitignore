@@ -19,3 +19,6 @@ CLAUDE.local.md
 
 # Python
 __pycache__/
+
+# Made by Godot, different on each PC
+.godot/

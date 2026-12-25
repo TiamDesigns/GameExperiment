@@ -59,4 +59,4 @@ MODELS OK 110  BAD 0  TRIANGLES 509048
 
 ## Next
 
-Copy models into the game as `Art/Environment/README.md` describes. Pull request 7 holds the look script that paints them, `nt_look.gd`.
+Copy models into the game as `Art/Environment/README.md` describes. `Art/GodotLook` holds the look script that paints them, `nt_look.gd`, and a town that uses 24 of them.

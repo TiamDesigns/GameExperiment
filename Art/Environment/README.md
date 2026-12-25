@@ -7,7 +7,7 @@
 ## Use a model in Godot
 
 1. Copy the `SM_<Name>.glb` files you want from `Godot/` and their pictures from `Textures/` into the game, keeping the two folders next to each other. The models look for their pictures in `../Textures`. `T_Env_Leaves.png` and `T_Env_Glow.png` are shared, so always take them.
-2. Put the model under a node that has the painted look script, `nt_look.gd`. It adds the stepped light, the shiny brass and the leaf shader, the same way as for the train. The script and its shaders are in the Godot look project, `Art/GodotLook/train_look/` (added by pull request 7).
+2. Put the model under a node that has the painted look script, `nt_look.gd`. It adds the stepped light, the shiny brass and the leaf shader, the same way as for the train. The script and its shaders are in the Godot look project, [`Art/GodotLook`](../GodotLook/README.md), under `train_look/`. That project already shows 24 of these models in a town.
 3. Without that script the models still show up with their colors, leaves and lights, but flatter.
 
 - 1 unit = 1 m, a person is 1.8 m. Doors face +Z in Godot (-Y in Blender). The origin is on the ground.

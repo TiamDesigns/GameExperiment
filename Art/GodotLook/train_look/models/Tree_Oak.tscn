@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_uqpwf"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Tree_Oak.glb" id="2_qoo8i"]
+
+[node name="Tree_Oak" type="Node3D" unique_id=986954379]
+script = ExtResource("1_uqpwf")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Tree_Oak2" type="Node3D" parent="." unique_id=400889303 instance=ExtResource("2_qoo8i")]
