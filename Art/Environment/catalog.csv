@@ -1,0 +1,111 @@
+name,group,description,width_m,depth_m,height_m,triangles,texture_px,railway_signs
+House_TallGable,Buildings,Tall gable house (European),7.91,9.04,12.11,9458,2048,signs added
+House_Pipeworks,Buildings,Pipework house (European),9.42,9.44,11.53,11160,2048,signs added
+House_CornerInn,Buildings,Corner inn (European),9.98,9.34,11.16,12686,2048,signs added
+House_WatchTower,Buildings,Watchtower (European),5.42,7.4,18.57,5792,2048,signs added
+House_Workshop,Buildings,Steam workshop (Western),8.17,9.69,11.39,6496,2048,signs added
+House_TeaPagoda,Buildings,Tea pagoda (East Asian),8.53,11.42,13.97,18432,2048,signs added
+House_CourtyardHall,Buildings,Courtyard hall (Chinese),12.81,11.14,9.35,8876,2048,signs added
+House_WindCatcher,Buildings,Windcatcher house (Persian),6.7,7.47,12.04,6406,2048,signs added
+House_DomedBazaar,Buildings,Domed bazaar (Central Asian),9.38,10.86,11.22,6900,2048,signs added
+House_Yurt,Buildings,Trader yurt (steppe),5.8,8.27,4.75,4052,2048,signs added
+House_CliffShrine,Buildings,Stepped shrine (South Asian),6.41,9.8,10.65,4008,2048,signs added
+Town_Windmill,Buildings,Windmill (European),6.87,7.42,10.24,3942,2048,signs added
+House_BoilerHearth,Buildings of the sacred railway,Boiler-hearth house,9.73,12.1,12.25,14246,2048,new sacred or warped piece
+House_CarriageTenement,Buildings of the sacred railway,Carriage tenement,11.78,8.06,11.39,13116,2048,new sacred or warped piece
+House_StationTower,Buildings of the sacred railway,Sacred station tower,11.0,9.87,17.01,13588,2048,new sacred or warped piece
+Ruin_WheelArch,Ruins of the first line,Sacred wheel arch,10.78,7.04,6.57,5862,2048,new sacred or warped piece
+Ruin_FlameAltar,Ruins of the first line,Altar of the flame,5.88,5.41,4.45,4954,2048,new sacred or warped piece
+Ruin_Viaduct,Ruins of the first line,Viaduct remnant,13.9,4.05,5.77,10540,2048,new sacred or warped piece
+Ruin_SunkenEngine,Ruins of the first line,Sunken first engine,8.24,10.85,6.19,12976,2048,new sacred or warped piece
+Ruin_TicketStone,Ruins of the first line,Ticket stone,1.81,1.07,1.91,1198,512,new sacred or warped piece
+Shrine_SacredFlame,Shrines and signs of the faith,Shrine of the flame,3.39,3.4,4.44,1530,1024,new sacred or warped piece
+Shrine_SacredWheel,Shrines and signs of the faith,Shrine of the wheel,3.81,3.62,4.36,1732,1024,new sacred or warped piece
+Shrine_SacredTicket,Shrines and signs of the faith,Shrine of the ticket,2.99,2.91,3.63,1572,1024,new sacred or warped piece
+Shrine_Smokestack,Shrines and signs of the faith,Smokestack shrine,3.53,3.0,4.39,2632,1024,new sacred or warped piece
+Shrine_SpikeCairn,Shrines and signs of the faith,Spike cairn,2.79,2.48,2.34,3618,1024,new sacred or warped piece
+Town_RailTorii,Shrines and signs of the faith,Rail torii (Japanese),8.38,1.52,7.62,3794,2048,new sacred or warped piece
+Town_PrayerWheels,Shrines and signs of the faith,Boiler prayer wheels (Himalayan),7.02,2.43,4.82,6516,1024,new sacred or warped piece
+Town_TicketLine,Shrines and signs of the faith,Ticket prayer flags,7.68,0.76,5.08,3330,1024,new sacred or warped piece
+Rail_SignalShrine,Shrines and signs of the faith,Signal shrine,3.11,2.12,7.69,1836,1024,new sacred or warped piece
+Plant_Bush,Shrubs and small plants,Glowberry bush,2.0,1.6,1.22,2024,512,
+Plant_VioletShrub,Shrubs and small plants,Violet bud shrub,1.58,1.94,1.06,2500,512,
+Plant_Fern,Shrubs and small plants,Teal fern,2.09,2.0,0.55,3960,512,
+Plant_GlowShrooms,Shrubs and small plants,Glow mushrooms,1.02,0.78,0.71,2184,512,
+Plant_ThornBramble,Shrubs and small plants,Thorn bramble,1.67,1.69,1.12,2388,1024,
+Plant_Sagebrush,Shrubs and small plants,Sagebrush,1.47,1.45,1.04,1616,512,
+Plant_Agave,Shrubs and small plants,Agave,1.92,1.95,0.89,864,512,
+Plant_BarrelCactus,Shrubs and small plants,Barrel cactus,1.66,0.95,0.93,996,512,
+Plant_ColumnCactus,Shrubs and small plants,Column cactus,2.14,0.65,4.16,876,1024,
+Plant_DesertFlowers,Shrubs and small plants,Desert flowers,1.09,0.93,0.73,2024,512,
+Plant_GrassTuft,Shrubs and small plants,Dry grass,1.14,1.33,0.83,1088,512,
+Plant_Tumbleweed,Shrubs and small plants,Tumbleweed,0.9,0.87,0.94,1088,512,
+Plant_Reeds,Shrubs and small plants,Oasis reeds,1.07,1.23,2.49,1768,512,
+Plant_Bamboo,Shrubs and small plants,Bamboo,2.7,2.81,5.03,10044,1024,
+Town_StallFruit,Town details and containers,Fruit stall,4.75,3.07,3.12,2514,1024,
+Town_StallWares,Town details and containers,Pottery stall,4.75,3.07,3.12,2176,1024,
+Town_LanternString,Town details and containers,Lantern string,6.7,0.7,4.0,1742,512,
+Town_StreetLamp,Town details and containers,Street lamp,1.71,0.85,4.69,1410,512,signs added
+Town_StoneLantern,Town details and containers,Stone lantern,1.7,1.47,3.36,1084,512,signs added
+Town_Brazier,Town details and containers,Brazier,1.44,1.37,2.22,452,512,
+Town_Banner,Town details and containers,Banner,1.7,0.84,6.0,1200,512,signs added
+Town_SignPost,Town details and containers,Signpost,2.87,1.13,4.17,1140,512,signs added
+Town_Cart,Town details and containers,Handcart,4.51,2.35,2.01,1272,1024,
+Town_ClayJars,Town details and containers,Clay jars,2.32,1.46,1.27,896,512,
+Town_Fence,Town details and containers,Fence,5.23,0.46,1.77,616,512,signs added
+Prop_RuneCrate,Town details and containers,Rune crate,1.9,1.91,1.77,1872,1024,signs added
+Prop_CrateStack,Town details and containers,Crates and barrel,3.12,1.44,2.0,4046,1024,signs added
+Prop_Chests,Town details and containers,Chests,2.42,2.5,1.06,944,1024,
+Prop_Canisters,Town details and containers,Canisters,2.95,1.15,1.91,1048,1024,
+Rock_Boulder_A,Rocks and minerals,Sandstone boulder,2.27,1.59,1.97,1800,1024,
+Rock_Cluster,Rocks and minerals,Boulder cluster,3.6,2.45,1.47,6264,1024,
+Rock_SlabStack,Rocks and minerals,Balanced slabs,3.13,2.81,1.83,4400,1024,
+Rock_Arch,Rocks and minerals,Stone arch,10.43,4.24,6.82,5566,2048,
+Rock_Butte,Rocks and minerals,Desert butte,12.41,11.1,12.12,7322,2048,
+Rock_CliffWall,Rocks and minerals,"Cliff wall, repeatable",11.73,2.73,7.23,6924,2048,
+Rock_Boulder_B,Rocks and minerals,Grey boulder,1.07,1.26,1.59,1414,1024,
+Rock_MossyFern,Rocks and minerals,Mossy rocks and fern,3.89,2.25,1.8,7400,1024,
+Rock_KarstSpire,Rocks and minerals,Karst spires,6.98,4.51,11.05,7898,2048,
+Rock_RuneStone,Rocks and minerals,Rune stone,1.97,0.93,3.33,2904,1024,
+Rock_Crystals,Rocks and minerals,Glow crystals,2.22,1.34,2.52,1392,1024,
+Rock_CoalSeam,Rocks and minerals,Coal seam,2.68,2.6,1.76,5186,1024,
+Ruin_Portal,Ruins and ancient stonework,Portal,10.17,2.74,5.76,4148,2048,
+Ruin_CrystalPillar,Ruins and ancient stonework,Crystal pillar,2.86,2.45,4.15,2052,1024,
+Ruin_BrokenPillar,Ruins and ancient stonework,Broken pillar and pipe,2.62,2.12,2.74,2598,1024,
+Ruin_Column,Ruins and ancient stonework,Column,1.98,2.14,4.27,1420,1024,
+Ruin_Stairs,Ruins and ancient stonework,Broken stairs,5.69,8.56,3.11,3208,2048,signs added
+Ruin_RuneBlock,Ruins and ancient stonework,Carved block,2.6,2.2,1.46,2010,1024,
+Ruin_GuardianHead,Ruins and ancient stonework,Guardian head,5.74,4.21,5.71,5656,1024,signs added
+Rail_StationHall,Town and railway structures,"Station, deck-height platform",17.56,7.53,15.93,15640,2048,signs added
+Rail_TownGate,Town and railway structures,"Town gate, clears the train",26.87,6.29,17.79,10592,2048,signs added
+Rail_CoalHopper,Town and railway structures,Coal hopper,5.44,6.09,10.19,4566,2048,signs added
+Rail_WaterTower,Town and railway structures,Water tower,5.05,6.53,12.18,3472,2048,signs added
+Town_WallSegment,Town and railway structures,Wall section,6.2,1.74,4.27,1552,2048,signs added
+Town_Paifang,Town and railway structures,Memorial arch (Chinese),11.3,3.4,10.28,8670,2048,signs added
+Town_MoonGate,Town and railway structures,Moon gate (Chinese),7.61,1.78,5.79,3528,2048,signs added
+Town_FootBridge,Town and railway structures,Arched footbridge,9.43,2.7,3.57,2240,2048,
+Town_Fountain,Town and railway structures,Fountain,4.61,4.61,4.0,1260,1024,signs added
+Town_Well,Town and railway structures,Well,3.66,2.92,4.62,2124,1024,signs added
+Tree_Sapwood,Trees,"Sapwood, from your sheet",7.67,5.29,7.19,9154,2048,
+Tree_HollowStump,Trees,Hollow stump,2.99,2.62,3.34,3840,1024,
+Tree_FallenBranch,Trees,Fallen branch,4.61,2.68,1.97,916,512,
+Tree_Oak,Trees,Old oak,6.08,4.63,5.87,5970,1024,
+Tree_Cypress,Trees,Cypress,1.74,1.68,7.08,1722,1024,
+Tree_CloudPine,Trees,Cloud pine,5.77,2.3,6.05,4070,1024,
+Tree_Blossom,Trees,Blossom tree,5.02,3.36,4.94,4626,1024,
+Tree_Maple,Trees,Red maple,4.43,3.33,5.71,4144,1024,
+Tree_DatePalm,Trees,Date palm,5.66,5.72,7.55,3598,1024,
+Tree_Acacia,Trees,Acacia,6.5,4.06,5.19,4424,1024,
+Tree_Baobab,Trees,Baobab,5.44,5.62,6.62,8428,1024,
+Tree_Juniper,Trees,Desert juniper,3.88,2.52,4.08,2608,1024,
+Tree_Dead,Trees,Fog-dead tree,2.64,2.5,4.09,6116,1024,
+Tree_GlowMushroom,Trees,Giant mushrooms,4.2,3.55,5.49,6722,1024,
+Tree_SpikeWillow,Nature warped by the railway,Rail-spike willow,8.03,5.62,6.64,14750,2048,new sacred or warped piece
+Tree_Smokestack,Nature warped by the railway,Smokestack tree,5.59,4.76,4.71,6748,2048,new sacred or warped piece
+Tree_TicketBirch,Nature warped by the railway,Ticket birch,4.05,3.73,5.92,12440,2048,new sacred or warped piece
+Plant_EmberBush,Nature warped by the railway,Ember bush,2.01,1.52,1.24,1616,512,new sacred or warped piece
+Plant_WheelBloom,Nature warped by the railway,Wheel bloom,1.7,1.42,1.39,2936,512,new sacred or warped piece
+Plant_SpikeThorn,Nature warped by the railway,Spike thorn,1.68,1.66,1.37,1320,512,new sacred or warped piece
+Rock_FossilWheel,Nature warped by the railway,Fossil wheel,4.68,3.23,3.49,3930,1024,new sacred or warped piece
+Rock_RailRibs,Nature warped by the railway,Rail ribs,7.77,4.33,3.29,5048,2048,new sacred or warped piece
+Rock_Boiler,Nature warped by the railway,Boiler boulder,4.65,3.1,2.71,4340,1024,new sacred or warped piece
