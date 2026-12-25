@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://train_look/scenes/day_sand.tscn" id="1_hilm3"]
+[ext_resource type="Script" path="res://battle/battle.gd" id="2_q0qee"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_2gkff"]
+
+[node name="BattleSandDay" type="Node3D" unique_id=448818280]
+
+[node name="Level" type="Node3D" parent="." unique_id=1782864379 instance=ExtResource("1_hilm3")]
+
+[node name="Battle" type="Node3D" parent="." unique_id=356428024]
+transform = Transform3D(0.7880108, 0, -0.6156615, 0, 1, 0, 0.6156615, 0, 0.7880108, -17.5, -0.26, 24)
+script = ExtResource("2_q0qee")
+
+[node name="SandFloor" type="StaticBody3D" parent="." unique_id=66083139]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.26, 0)
+
+[node name="@CollisionShape3D@2" type="CollisionShape3D" parent="SandFloor" unique_id=306871374]
+shape = SubResource("WorldBoundaryShape3D_2gkff")
