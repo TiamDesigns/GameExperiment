@@ -1,14 +1,14 @@
 # Model assets and styles
 
-Start here to use, match or add 3D models. These are source files made in Blender. **The game is moving to Godot, and so far only the train is ready for it**: its parts open in Godot 4.8. TiamDesigns has not reviewed the finished models, so shapes and colors may still change.
+Start here to use, match or add 3D models. These are source files made in Blender. **The train and all the environment models open in Godot 4.8.** TiamDesigns has not reviewed the finished models, so shapes and colors may still change.
 
 | Folder | What is in it |
 |---|---|
 | [Style](Style/README.md) | The look: art direction, colors, outlines, and rules for the game camera |
 | [Train](Train/README.md) | The five-car train: 18 parts and a track piece as Godot files, a ready scene, textures, sizes, collision and attachment points |
-| [Environment](Environment/README.md) | 110 buildings, shrines, ruins, trees, plants, rocks and props |
+| [Environment](Environment/README.md) | 110 buildings, shrines, ruins, trees, plants, rocks and props as Godot files, with textures and pictures |
 
-![Train and town together](Environment/pictures/board.jpg)
+![Train and town together](Environment/pictures/town-night.jpg)
 
 ## Get the files
 
@@ -18,11 +18,11 @@ The models, textures and pictures are in Git LFS. If one opens as a few lines of
 git lfs pull --include="Art/**"
 ```
 
-That downloads about 275 MB. For the pictures only, about 30 MB, use `--include="Art/**/*.jpg"`.
+That downloads about 390 MB. For the pictures only, about 25 MB, use `--include="Art/**/*.jpg"`.
 
 ## Find a model
 
-[Environment/catalog.csv](Environment/catalog.csv) lists every environment model with its size in meters, triangles and texture size. The overview pictures are in [Environment/pictures/sheets](Environment/pictures/sheets), and each model's folder has a picture from the side and one from the game camera's angle (`_top`). The train's parts are in [Train/asset-manifest.json](Train/asset-manifest.json).
+[Environment/catalog.csv](Environment/catalog.csv) lists every environment model with its size in meters, triangles and texture size. The overview pictures are in [Environment/pictures/sheets](Environment/pictures/sheets), and [Environment/previews](Environment/previews) has a picture of each model from the side and one from the game camera's angle (`_top`). The train's parts are in [Train/asset-manifest.json](Train/asset-manifest.json).
 
 ## Make a model that matches
 
@@ -34,6 +34,6 @@ That downloads about 275 MB. For the pictures only, about 30 MB, use `--include=
 
 ## Before you change or import anything
 
-- `.blend`, `.fbx`, `.png` and `.jpg` files are lockable. Lock a file before you edit it (`AGENTS.md` section 4).
+- `.blend`, `.glb`, `.png` and `.jpg` files are lockable. Lock a file before you edit it (`AGENTS.md` section 4).
 - The train's cars touch at a 23 degree bend, so track curves need a radius of about 42 m or more. The Unreal test loop is too tight for it.
 - There are no normal maps, and no lighter versions for distance (LODs). Godot makes its own LODs on import. Only the train has collision shapes.

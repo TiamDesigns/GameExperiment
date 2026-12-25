@@ -35,13 +35,13 @@ PAINTS = {
  'paving':    ('5f5660','938588','c4b4a6','blocks',.8,None),
  'adobe':     ('97593f','d08f5f','f0c48e','none',1,None),     'plaster':   ('9b8272','d6c1a0','f3e6c8','none',1,None),
  'whitewash': ('8d8ea6','cfcbc8','f5eee0','none',1,None),     'redwall':   ('5e1f2a','9c3634','cf6048','none',1,None),
- 'wood':      ('3b2430','6d4438','a8734f','grain',.2,None),  'wooddark':  ('241a2a','44303a','76534a','grain',.2,None),
+ 'wood':      ('38241f','6e4a34','aa7c54','grain',.2,None),  'wooddark':  ('2a1c1a','503629','86634a','grain',.2,None),
  'woodpale':  ('6b5148','a58465','d6b88a','grain',.2,None),  'woodred':   ('541a26','942f30','cf5a40','grain',.2,None),
  'woodteal':  ('163f4a','2b7175','6bada0','grain',.2,None),
- 'bark':      ('38283a','6b4c4a','a47c62','grain',.26,None),  'barkpale':  ('6d5c66','a39088','d8c6ae','grain',.26,None),
- 'barkblack': ('1f1a2a','40343f','75605c','grain',.26,None),
+ 'bark':      ('33241e','6a4d39','a88460','grain',.26,None),  'barkpale':  ('5c5048','97887a','d2c2a6','grain',.26,None),
+ 'barkblack': ('231c22','463938','7e6a5c','grain',.26,None),
  'tilered':   ('5d2430','a3473a','dd7c50','shingle',.52,None),'tileteal':  ('123f50','25787f','66b8a6','shingle',.52,None),
- 'tileslate': ('2b2e48','4d5674','8790a4','shingle',.52,None), 'tilejade':('24443c','48775a','8db07c','shingle',.52,None),'tilegold':  ('6e3c22','b07a34','dcb05a','shingle',.52,None),
+ 'tileslate': ('222a48','4b608e','9db0d0','shingle',.52,None), 'tilejade':('24443c','48775a','8db07c','shingle',.52,None),'tilegold':  ('6e3c22','b07a34','dcb05a','shingle',.52,None),
  'thatch':    ('6f4a35','b18349','e3bd72','grain',.1,None),
  'domeblue':  ('17456b','2583a0','7dd0c4','blocks',.38,None), 'trimgold':  ('74431f','c0842f','f5cf70','none',1,None),
  'iron':      ('1f2030','3f4256','7c8296','none',1,None),     'rust':      ('4b2428','8f4a32','cf8048','none',1,None),
@@ -50,7 +50,7 @@ PAINTS = {
  'clothgold': ('8a4a20','d59132','f7d272','weave',.5,None),   'clothcream':('6f5b55','a48b72','c2a988','weave',.5,None),
  'clothviolet':('3a2358','6b4794','a884c4','weave',.5,None),
  'clay':      ('6d3030','b45c42','e59a6a','none',1,None),     'glaze':     ('173a66','2b6fa0','84c4d0','none',1,None),
- 'mossrock':  ('474852','7d7c78','b4aea0','none',1,'76854a'), 'ruin':    ('55524f','8f887c','c9bfa9','none',1,None),
+ 'mossrock':  ('474852','7d7c78','b4aea0','none',1,'76854a'), 'ruin':    ('4f4d4c','827c72','aea593','none',1,None),
  'brick':     ('5b2c2c','9c5040','cc8060','blocks',.36,None),  'brass':     ('5e3a22','a8783a','e8c06a','none',1,None),
  'pipe':      ('4d2622','96553a','dc9460','none',1,None),      'leafteal':  ('16383c','2f6a5e','7fae7c','none',1,None),
  'fernteal':  ('174a52','2f8c88','8fd8c0','none',1,None),
@@ -62,12 +62,12 @@ PAINTS = {
  'bamboo':    ('3e5a30','7b9a45','cbd277','none',1,None),     'grass':     ('6c5a35','b0944f','e7d288','none',1,None),
  'mushcap':   ('43206a','8444a0','d98cc4','none',1,None),     'mushstem':  ('6a5f82','a99db0','e4d9cf','none',1,None),
  'petal':     ('8c2a4a','e0584f','fbb25e','none',1,None),     'water':     ('123f5e','23809a','80d3cc','none',1,None),
- 'roofmetal':('2c3a44','54676f','97aaa8','none',1,None),    'ticket':    ('8a5a34','d6a860','f8e2a4','none',1,None),
+ 'roofmetal':('232f3c','465866','8b9ea6','none',1,None),    'ticket':    ('8a5a34','d6a860','f8e2a4','none',1,None),
  'willow':    ('3f4a2c','838a3e','d8c862','none',1,None),    'ember':     ('5a2430','a8562f','eda650','none',1,None),
  'soil':      ('5b3a3a','94614a','c99868','none',1,None),     'ground':    ('a5674a','cc9058','e6b57a','none',1,None),
 }
 FOLIAGE = {'willow','ember','leafteal','fernteal','leaf','leafdry','sage','pine','cypress','palm','blossom','maple','grass','petal','bamboo'}
-GLOWS = {'glowamber':('ffb347',1.0),'glowteal':('5fe6f0',1.0),'glowdim':('3b8f9c',.45),'glowdimviolet':('7d5a9c',.45),'glowviolet':('c58bff',1.0),'glowmist':('2b9fb0',.8),'glowfire':('ff7a32',1.0)}
+GLOWS = {'glowberry':('ff8a2c',.8),'glowamber':('ffb347',1.0),'glowteal':('5fe6f0',1.0),'glowdim':('3b8f9c',.45),'glowdimviolet':('7d5a9c',.45),'glowviolet':('c58bff',1.0),'glowmist':('2b9fb0',.8),'glowfire':('ff7a32',1.0)}
 
 class _N:
     """Small helper so node maths reads like maths."""
@@ -101,73 +101,114 @@ def calm(h, k=1.0):
     c = [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]; g = .3*c[0]+.59*c[1]+.11*c[2]
     return hexlin('%02x%02x%02x' % tuple(int(255*min(1, max(0, g+(x-g)*SATURATION*k))) for x in c))
 
+# How each paint behaves as metal: (metal, roughness). Everything else is 0 metal, 0.95 rough.
+# Same rule as the train: brass and copper 1.0, iron and steel about 0.5.
+METAL = {'brass': (1.0, .42), 'trimgold': (1.0, .36), 'pipe': (1.0, .48), 'copper': (.5, .66), 'iron': (.5, .74), 'rust': (.35, .85), 'roofmetal': (.55, .62)}
+# The train's own bronze, gold and copper, from deep shade to polished edge.
+SHINY = {'brass': ('33211a', '5e3f24', '8a5f30', 'b5824a', 'e6bc7a'), 'trimgold': ('2e1d16', '553718', '7e5626', 'b98439', 'f2cd80'), 'pipe': ('30211c', '543a28', '7a5736', 'a87a4a', 'deb47e'), 'copper': ('1d2a2a', '35524c', '5a7a68', '86a487', 'cfd3a4')}
+RENDERED = {'adobe', 'plaster', 'whitewash', 'redwall', 'clay'}
+
 def paint_material(name, size=2.0):
-    """Hand-painted colour as an emission shader, ready to bake. size is the asset's height in metres."""
+    """Hand-painted colour as an emission shader, ready to bake. size is the asset's height in metres.
+    The nodes named PAINT and ORM hold the colour and the metal map; wire() picks one."""
     import bpy
     key = f'P_{name}_{size:.1f}'
     if key in bpy.data.materials: return bpy.data.materials[key]
     d, md, l, pat, ps, dust = PAINTS[name]
     d, md, l = [(*calm(x, CALMER.get(name, 1)), 1) for x in (d, md, l)]
     mat = bpy.data.materials.new(key); mat.use_nodes = True
-    nt = mat.node_tree; nt.nodes.clear(); N = _N(nt)
-    pos = N.new('ShaderNodeTexCoord').outputs['Object']; geo = N.new('ShaderNodeNewGeometry')
+    nt = mat.node_tree; nt.nodes.clear(); N = _N(nt); C = lambda h: (*hexlin(h), 1)
+    pos = N.new('ShaderNodeTexCoord').outputs['Object']; geo = N.new('ShaderNodeNewGeometry'); nor = geo.outputs['Normal']
     attr = lambda a: N.new('ShaderNodeAttribute', attribute_name=a).outputs['Fac']
+    def sep(v): n = N.new('ShaderNodeSeparateXYZ'); N.set(n.inputs[0], v); return n.outputs
+    def noise(v, scale, detail=2, rough=.5, out=0):
+        n = N.new('ShaderNodeTexNoise'); N.set(n.inputs['Vector'], v); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = detail; n.inputs['Roughness'].default_value = rough; return n.outputs[out]
+    mul = lambda a, b: N.m('MULTIPLY', a, b); add = lambda a, b: N.m('ADD', a, b); off = lambda v, o: N.vm('ADD', v, o)
     k = max(.35, min(1.6, size/3))                   # Brush size grows slowly with the asset.
-    nz = N.new('ShaderNodeTexNoise'); N.set(nz.inputs['Vector'], pos); nz.inputs['Scale'].default_value = 2.2/k; nz.inputs['Detail'].default_value = 2
-    warp = N.vm('ADD', pos, N.vm('SCALE', nz.outputs['Color'], (0, 0, 0)))
-    warp.node.inputs[1].links[0].from_node.inputs['Scale'].default_value = .5*k
-    def patch(scale, squash):
+    nzc = noise(pos, 2.2/k, 2, .5, 1)
+    def scaled(v, f): n = N.new('ShaderNodeVectorMath', operation='SCALE'); N.set(n.inputs[0], v); n.inputs['Scale'].default_value = f; return n.outputs[0]
+    warp = N.vm('ADD', pos, scaled(nzc, .5*k))
+    def pv(scale, squash):
         v = N.new('ShaderNodeTexVoronoi', feature='SMOOTH_F1'); v.inputs['Smoothness'].default_value = .12
         N.set(v.inputs['Vector'], N.vm('MULTIPLY', warp, squash)); v.inputs['Scale'].default_value = scale
-        return N.new('ShaderNodeSeparateColor') , v
-    def pv(scale, squash):
-        sep, v = patch(scale, squash); N.set(sep.inputs[0], v.outputs['Color']); return sep.outputs[0]
+        c = N.new('ShaderNodeSeparateColor'); N.set(c.inputs[0], v.outputs['Color']); return c.outputs[0]
     p1, p2, p3 = pv(1.1/k, (1, 1, .55)), pv(min(5, 3.2/k), (1, .8, .45)), pv(min(8, 7/k), (.6, 1, .7))
-    t = N.m('ADD', N.m('MULTIPLY', p1, .34), N.m('ADD', N.m('MULTIPLY', p2, .30), N.m('MULTIPLY', p3, .14)))
-    t = N.m('ADD', t, N.m('MULTIPLY', N.m('SUBTRACT', attr('rnd'), .5), .30))
-    t = N.m('ADD', t, N.m('MULTIPLY', N.m('SUBTRACT', attr('grad'), .45), 1.0 if name in FOLIAGE else .60))
-    crack = None
-    uv = N.new('ShaderNodeUVMap', uv_map='puv').outputs[0]
-    uvw = N.vm('ADD', uv, N.vm('SCALE', N.vm('SUBTRACT', nz.outputs['Color'], (.5, .5, .5)), (0, 0, 0)))
-    uvw.node.inputs[1].links[0].from_node.inputs['Scale'].default_value = .09
-    if pat in ('blocks', 'shingle'):
-        b = N.new('ShaderNodeTexBrick', offset=.5); N.set(b.inputs['Vector'], uvw)
-        for a, v in dict(Scale=1, Bias=0).items(): b.inputs[a].default_value = v
-        b.inputs['Mortar Size'].default_value = ps*.055; b.inputs['Mortar Smooth'].default_value = .4
-        b.inputs['Brick Width'].default_value = ps*(1.9 if pat == 'blocks' else .85); b.inputs['Row Height'].default_value = ps
-        b.inputs['Color1'].default_value = (0, 0, 0, 1); b.inputs['Color2'].default_value = (1, 1, 1, 1); b.inputs['Mortar'].default_value = (.5,)*3+(1,)
-        t = N.m('ADD', t, N.m('MULTIPLY', N.m('SUBTRACT', b.outputs['Color'], .5), .42)); crack = b.outputs['Fac']
-        if pat == 'shingle':                         # Each row darkens under the row above it.
-            sx = N.new('ShaderNodeSeparateXYZ'); N.set(sx.inputs[0], uvw)
-            t = N.m('ADD', t, N.m('MULTIPLY', N.m('SUBTRACT', .5, N.m('FRACT', N.m('DIVIDE', sx.outputs[1], ps))), .5))
-    elif pat in ('grain', 'weave'):
-        g = N.new('ShaderNodeTexNoise'); N.set(g.inputs['Vector'], N.vm('MULTIPLY', uvw, (.9, 1/ps*.9, 1))); g.inputs['Detail'].default_value = 1; g.inputs['Scale'].default_value = 1
-        if pat == 'grain':
-            f = N.step(g.outputs[0], .38, .62); t = N.m('ADD', t, N.m('MULTIPLY', N.m('SUBTRACT', f, .5), .34))
-            crack = N.m('MULTIPLY', N.step(g.outputs[0], .36, .31), .55)
-        else: t = N.m('ADD', t, N.m('MULTIPLY', N.m('SUBTRACT', g.outputs[0], .5), .4))
-    elif pat == 'strata':
-        sx = N.new('ShaderNodeSeparateXYZ'); N.set(sx.inputs[0], warp)
-        g = N.new('ShaderNodeTexNoise', noise_dimensions='1D'); N.set(g.inputs['W'], N.m('DIVIDE', sx.outputs[2], ps*k)); g.inputs['Scale'].default_value = 1.3; g.inputs['Detail'].default_value = 1
-        t = N.m('ADD', t, N.m('MULTIPLY', N.m('SUBTRACT', N.step(g.outputs[0], .40, .60), .5), .36))
-    r = N.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
-    e[0].position, e[0].color = .12, d; e[1].position, e[1].color = .95, l; m_ = e.new(.50); m_.color = md
-    N.set(r.inputs[0], t); col = r.outputs[0]
-    if dust:
-        nzs = N.new('ShaderNodeSeparateXYZ'); N.set(nzs.inputs[0], geo.outputs['Normal'])
-        f = N.step(N.m('ADD', nzs.outputs[2], N.m('MULTIPLY', N.m('SUBTRACT', p2, .5), .35)), .66, .80, 0, .72)
-        col = N.mix(f, col, (*calm(dust), 1))
-    ink = (*hexlin('2a1a34'), 1)
-    if crack is not None: col = N.mix(N.m('MULTIPLY', crack, .62), col, ink)
-    ao = N.new('ShaderNodeAmbientOcclusion', samples=6); ao.inputs['Distance'].default_value = min(.9, .16*size+.05)
-    shade = N.step(N.m('ADD', ao.outputs['AO'], N.m('MULTIPLY', N.m('SUBTRACT', p3, .5), .25)), .15, .82, .62 if name not in FOLIAGE else .5, 0)
-    col = N.mix(shade, col, (*hexlin('3a2350'), 1), 'MULTIPLY')
-    if name not in FOLIAGE:                           # Worn edges, broken up so they look brushed on.
-        ed = N.new('ShaderNodeAmbientOcclusion', samples=6, inside=True, only_local=True); ed.inputs['Distance'].default_value = max(.012, min(.07, .014*size))
-        f = N.m('MULTIPLY', N.step(ed.outputs['AO'], .80, .50), N.step(p2, .30, .55, .15, .75))
-        col = N.mix(f, col, tuple(min(1, x*1.22+.03) for x in l[:3])+(1,))
-    em = N.new('ShaderNodeEmission'); N.set(em.inputs[0], col)
-    nt.links.new(em.outputs[0], N.new('ShaderNodeOutputMaterial').inputs[0])
+    rnd, grad = attr('rnd'), attr('grad')
+    an = N.new('ShaderNodeVectorMath', operation='ABSOLUTE'); N.set(an.inputs[0], nor); ax = sep(an.outputs[0]); nz = sep(nor)[2]
+    side = N.m('GREATER_THAN', ax[1], ax[0]); along = lambda f, q: N.mix(side, N.vm('MULTIPLY', pos, (q, f, q)), N.vm('MULTIPLY', pos, (f, q, q)))       # Streaks run down the face.
+    # A rounded normal: where it leaves the true one, there is an edge.
+    bev = N.new('ShaderNodeBevel', samples=4); bev.inputs['Radius'].default_value = max(.012, min(.05, .012*size)); bd = N.new('ShaderNodeVectorMath', operation='DISTANCE'); N.set(bd.inputs[0], bev.outputs[0]); N.set(bd.inputs[1], nor); bd = bd.outputs['Value']
+    tight = N.new('ShaderNodeAmbientOcclusion', samples=3); tight.inputs['Distance'].default_value = .07; tight = tight.outputs['AO']
+    edge = mul(N.step(bd, .12, .42), N.step(tight, .55, .85))
+    m0, r0 = METAL.get(name, (0., .95)); ink = C('2a1a34')
+    if name in SHINY:
+        # The train's metal: light that follows the shape and breaks into brush strokes, tarnish in patches, bright worn edges.
+        q = SHINY[name]; sm = noise(along(2.4, .9), 1.9, 4, .65); L_ = N.new('ShaderNodeVectorMath', operation='DOT_PRODUCT'); N.set(L_.inputs[0], nor); L_.inputs[1].default_value = (-.40, -.48, .78)
+        t = add(add(mul(L_.outputs['Value'], .34), .235), add(mul(N.m('SUBTRACT', sm, .5), .7), mul(N.m('SUBTRACT', rnd, .5), .12)))
+        r = N.new('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position, e[0].color = .08, C(q[0]); e[1].position, e[1].color = .92, C(q[4])
+        for p_, c in ((.3, q[1]), (.52, q[2]), (.73, q[3])): e.new(p_).color = C(c)
+        N.set(r.inputs[0], t); col = r.outputs[0]
+        tn = N.step(noise(pos, 2.1, 4), .56, .64); col = N.mix(mul(tn, .60), col, C('4c3820'))
+        vg = N.step(add(noise(off(pos, (9, 4, 2)), 2.6, 4, .6), mul(N.m('SUBTRACT', 1., tight), .16)), .62, .68); col = N.mix(mul(vg, .55), col, C('4f7566' if name != 'trimgold' else '5d6a48'))   # Green where water sits.
+        sc = noise(along(9., 1.6), 2.2, 2); col = N.mix(mul(N.step(sc, .62, .68), .45), col, C(q[4]))
+        col = N.mix(mul(N.step(mul(nz, -1.), .05, .9), .55), col, C(q[0]))
+        col = N.mix(mul(edge, .80), col, N.mix(N.step(nz, -.2, .3), C('5a3a1e'), C('f8dca0')))
+        dirt = add(mul(tn, .22), mul(vg, .30)); rough = N.m('SUBTRACT', add(r0, dirt), mul(edge, .16), clamp=True); metal = N.m('SUBTRACT', m0, mul(vg, .45), clamp=True)
+    else:
+        t = add(mul(p1, .34), add(mul(p2, .30), mul(p3, .14)))
+        t = add(t, mul(N.m('SUBTRACT', rnd, .5), .30)); t = add(t, mul(N.m('SUBTRACT', grad, .45), .52))
+        crack = None; lit = None; tile = None
+        uv = N.new('ShaderNodeUVMap', uv_map='puv').outputs[0]; uvw = N.vm('ADD', uv, scaled(N.vm('SUBTRACT', nzc, (.5, .5, .5)), .09))
+        def brick(m, sm):
+            b = N.new('ShaderNodeTexBrick', offset=.5); N.set(b.inputs['Vector'], uvw)
+            for a, v in {'Scale': 1, 'Bias': 0, 'Mortar Size': m, 'Mortar Smooth': sm, 'Brick Width': ps*(1.9 if pat == 'blocks' else .85), 'Row Height': ps}.items(): b.inputs[a].default_value = v
+            b.inputs['Color1'].default_value = (0, 0, 0, 1); b.inputs['Color2'].default_value = (1, 1, 1, 1); b.inputs['Mortar'].default_value = (.5,)*3+(1,); return b
+        if pat in ('blocks', 'shingle'):
+            b = brick(ps*.05, .4); tile = b.outputs['Color']; crack = b.outputs['Fac']; t = add(t, mul(N.m('SUBTRACT', tile, .5), .50 if pat == 'blocks' else .66))
+            if pat == 'shingle':                     # Each slate darkens under the row above, and its lower lip catches light.
+                fy = N.m('FRACT', N.m('DIVIDE', sep(uvw)[1], ps)); t = add(t, mul(N.m('SUBTRACT', .5, fy), .55)); lit = mul(N.step(fy, .34, .16), N.m('SUBTRACT', 1., crack))
+                st = noise(N.vm('MULTIPLY', uvw, (6, 1.6, 1)), 1.4, 2); t = add(t, mul(N.m('SUBTRACT', N.step(st, .4, .6), .5), .10))
+            else: w = brick(ps*.17, .9); lit = mul(N.step(w.outputs['Fac'], .15, .75), N.m('SUBTRACT', 1., N.step(crack, .0, .5)))
+        elif pat in ('grain', 'weave'):
+            g = noise(N.vm('MULTIPLY', uvw, (.9, .9/ps, 1)), 1, 1)
+            if pat == 'grain':
+                t = add(t, mul(N.m('SUBTRACT', N.step(g, .38, .62), .5), .34)); fine = noise(N.vm('MULTIPLY', uvw, (1.3, 4.2/ps, 1)), 1, 3, .6)
+                t = add(t, mul(N.m('SUBTRACT', fine, .5), .75)); crack = add(mul(N.step(g, .36, .31), .55), mul(N.step(fine, .36, .30), .60)); lit = mul(N.step(fine, .62, .70), .8)
+            else: t = add(t, mul(N.m('SUBTRACT', g, .5), .4))
+        elif pat == 'strata':
+            g = N.new('ShaderNodeTexNoise', noise_dimensions='1D'); N.set(g.inputs['W'], N.m('DIVIDE', sep(warp)[2], ps*k)); g.inputs['Scale'].default_value = 1.3; g.inputs['Detail'].default_value = 1
+            t = add(t, mul(N.m('SUBTRACT', N.step(g.outputs[0], .40, .60), .5), .36))
+        r = N.new('ShaderNodeValToRGB'); e = r.color_ramp.elements
+        e[0].position, e[0].color = .12, d; e[1].position, e[1].color = .95, l; m_ = e.new(.50); m_.color = md
+        N.set(r.inputs[0], t); col = r.outputs[0]; pale = tuple(min(1, x*1.22+.03) for x in l[:3])+(1,)
+        if tile is not None:                         # Some stones and slates lean cool, some warm.
+            q = noise(N.vm('ADD', N.vm('MULTIPLY', scaled(uvw, 1/ps), (.5, 1, 1)), (0, 0, 0)), .9, 0); col = N.mix(mul(N.step(q, .52, .62), .30), col, C('5d6f86'), 'SOFT_LIGHT'); col = N.mix(mul(N.step(q, .46, .36), .35), col, C('b0713c'), 'SOFT_LIGHT')
+        if dust: col = N.mix(N.step(add(nz, mul(N.m('SUBTRACT', p2, .5), .35)), .66, .80, 0, .72), col, (*calm(dust), 1))
+        if lit is not None: col = N.mix(mul(lit, .42), col, pale)
+        if crack is not None: col = N.mix(mul(crack, .32 if name == 'paving' else .62), col, ink)
+        wide = min(1., max(.35, size/5))             # Small props get smaller stains.
+        if name in RENDERED or pat == 'blocks':
+            run = noise(along(2.2/wide, .34/wide), 1.2, 3, .6); col = N.mix(mul(N.step(run, .53, .66), .46 if name in RENDERED else .30), col, tuple(x*.55 for x in d[:3])+(1,))
+            v = N.new('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); N.set(v.inputs['Vector'], N.vm('ADD', scaled(warp, 1), scaled(noise(pos, 4/wide, 2, .5, 1), .25*wide))); v.inputs['Scale'].default_value = .9/wide
+            gate = N.step(noise(off(pos, (3, 8, 1)), .7/wide, 1), .50, .58); col = N.mix(mul(mul(N.step(v.outputs['Distance'], .022, .008), gate), .62), col, ink)
+        if name in RENDERED:                         # Render that has fallen off shows dark brick with a pale broken lip.
+            ch = add(noise(off(pos, (5, 1, 7)), 1.0/wide, 4, .55), mul(N.m('SUBTRACT', 1., N.step(grad, .0, .30)), .07)); col = N.mix(mul(mul(N.step(ch, .615, .625), N.step(ch, .650, .640)), .55), col, pale); col = N.mix(mul(N.step(ch, .640, .648), .72), col, C('6e4a3c'))
+        if pat == 'shingle': col = N.mix(mul(N.step(noise(off(pos, (2, 6, 3)), .9, 4, .6), .60, .68), .45), col, C('5f6b45'))     # Lichen.
+        if pat == 'blocks' and size > 1.2: col = N.mix(mul(N.step(add(noise(off(pos, (2, 6, 3)), 1.1, 4, .6), mul(N.m('SUBTRACT', 1., N.step(grad, 0., .22)), .12)), .62, .70), .42), col, C('5d6844'))
+        if m0:                                       # Iron: worn blue steel, rust runs and scratches, as on the train's hull.
+            crowd = mul(N.m('SUBTRACT', 1., tight), .16); cn = noise(off(pos, (7.1, 3.3, 9.2)), 1.3, 3); col = N.mix(mul(N.step(cn, .5, .64), .40), col, C('596a70'))
+            rn = add(noise(along(3.4, .5), 1.5, 4, .62), crowd); col = N.mix(mul(N.step(rn, .55, .62), .70), col, C('66401f')); col = N.mix(mul(N.step(rn, .63, .68), .85), col, C('a0602f'))
+            sc = noise(along(9., .9), 1.8, 2); col = N.mix(mul(mul(N.step(sc, .6, .66), N.step(noise(pos, .9, 1), .48, .6)), .5), col, C('9a9f9c')); metal = N.m('SUBTRACT', m0, mul(N.step(rn, .55, .62), .30), clamp=True); rough = N.m('SUBTRACT', add(r0, mul(N.step(rn, .55, .62), .2)), mul(edge, .25), clamp=True)
+        else: metal, rough = 0., r0
+        # Tops catch warm light and undersides fall to violet, then worn, broken edges.
+        col = N.mix(mul(N.step(nz, .45, .95), .16), col, pale); col = N.mix(mul(N.step(mul(nz, -1.), .05, .9), .50), col, C('241a36'))
+        col = N.mix(mul(edge, N.step(p2, .25, .55, .30, .85)), col, pale)
+    ao = N.new('ShaderNodeAmbientOcclusion', samples=3); ao.inputs['Distance'].default_value = min(.9, .16*size+.05)
+    shade = N.step(add(ao.outputs['AO'], mul(N.m('SUBTRACT', p3, .5), .25)), .15, .82, .66, 0)
+    col = N.mix(shade, col, C('3a2350'), 'MULTIPLY'); col = N.mix(mul(N.m('SUBTRACT', 1., N.step(tight, .40, .78)), .62), col, C('1a1220'))
+    em = N.new('ShaderNodeEmission', name='PAINT'); N.set(em.inputs[0], col)
+    cc = N.new('ShaderNodeCombineColor'); cc.inputs[0].default_value = 1; N.set(cc.inputs[1], rough); N.set(cc.inputs[2], metal); eo = N.new('ShaderNodeEmission', name='ORM'); N.set(eo.inputs[0], cc.outputs[0])
+    nt.links.new(em.outputs[0], N.new('ShaderNodeOutputMaterial', name='OUT').inputs[0])
     return mat
 
 def _cycles(samples):
@@ -188,21 +229,41 @@ def final_material(name, image, kind):
         m.node_tree.links.new(t.outputs[0], b.inputs['Base Color'])
     return m
 
+def brush(im, r=3, keep=.35):
+    """Kuwahara filter: flat dabs with crisp borders and no bake noise. keep leaves some of the finer strokes in."""
+    import cv2
+    im = cv2.medianBlur(im, 3); H = im.shape[0]; res = np.empty_like(im); band = 512; pad = 2*r+2
+    for y in range(0, H, band):
+        y0, y1 = max(0, y-pad), min(H, y+band+pad); f = im[y0:y1].astype(np.float32); g = f @ np.float32([.11, .59, .3]); m, v = cv2.blur(f, (r+1, r+1)), cv2.blur(g*g, (r+1, r+1))-cv2.blur(g, (r+1, r+1))**2
+        best = np.full(g.shape, 1e9, np.float32); o = f.copy(); h = r//2+r % 2
+        for dy in (-h, h):
+            for dx in (-h, h): mv, vv = np.roll(m, (dy, dx), (0, 1)), np.roll(v, (dy, dx), (0, 1)); q = vv < best; best[q] = vv[q]; o[q] = mv[q]
+        o = o*(1-keep)+f*keep; res[y:y+band] = np.clip(o[y-y0:y-y0+min(band, H-y)], 0, 255).astype(np.uint8)
+    return res
+
 def bake_paint(obj, png, size=1024, samples=6):
-    """Bakes every paint slot of obj into one texture, then swaps in the delivery materials."""
-    import bpy
+    """Bakes the colour of every paint slot into T_x_D.png and, if anything is metal, the metal map into T_x_ORM.png at half size."""
+    import bpy, cv2
     s = _cycles(samples); s.render.bake.margin = max(4, size//256); s.render.bake.use_clear = True
-    me = obj.data; me.uv_layers.active = me.uv_layers['UVMap']; me.uv_layers['UVMap'].active_render = True
-    img = bpy.data.images.new(os.path.splitext(os.path.basename(png))[0], size, size)
-    names = [m.name for m in me.materials]
-    for m in me.materials:
-        n = m.node_tree.nodes.new('ShaderNodeTexImage'); n.image = img; m.node_tree.nodes.active = n
-    bpy.ops.object.select_all(action='DESELECT'); obj.select_set(True); bpy.context.view_layer.objects.active = obj
-    bpy.ops.object.bake(type='EMIT')
-    img.filepath_raw = png; img.file_format = 'PNG'; img.save()
-    from PIL import Image, ImageFilter                 # Occlusion grain goes, brush strokes stay.
-    Image.open(png).convert('RGB').filter(ImageFilter.MedianFilter(5)).save(png); img.source = 'FILE'; img.filepath = png; img.reload()
-    return img
+    me = obj.data; me.uv_layers.active = me.uv_layers['UVMap']; me.uv_layers['UVMap'].active_render = True; stem = os.path.splitext(os.path.basename(png))[0]
+    bpy.ops.object.select_all(action='DESELECT'); obj.select_set(True); bpy.context.view_layer.objects.active = obj; out = []
+    for tag in ('PAINT', 'ORM') if any(m.name[2:].rsplit('_', 1)[0] in METAL for m in me.materials) else ('PAINT',):
+        px = size if tag == 'PAINT' else size//2; img = bpy.data.images.new(stem if tag == 'PAINT' else stem[:-1]+'ORM', px, px); path = png if tag == 'PAINT' else png[:-5]+'ORM.png'
+        if tag == 'ORM': img.colorspace_settings.name = 'Non-Color'; s.cycles.samples = 1
+        for m in me.materials:
+            T = m.node_tree; n = T.nodes.get('IMG') or T.nodes.new('ShaderNodeTexImage'); n.name = 'IMG'; n.image = img; T.nodes.active = n; T.links.new(T.nodes[tag].outputs[0], T.nodes['OUT'].inputs[0])
+        bpy.ops.object.bake(type='EMIT'); img.filepath_raw = path; img.file_format = 'PNG'; img.save(); a = cv2.imread(path)
+        cv2.imwrite(path, brush(a) if tag == 'PAINT' else cv2.medianBlur(a, 3)); img.source = 'FILE'; img.filepath = path; img.reload(); out.append(img)
+    return out+[None]*(2-len(out))
+
+def leaves_material(img):
+    """Shared by every plant: painted cards cut out by the texture, tinted by vertex colours."""
+    import bpy
+    m = final_material('M_Env_Leaves', None, 2); T = m.node_tree; b = T.nodes['Principled BSDF']; t = T.nodes.new('ShaderNodeTexImage'); t.image = img; c = T.nodes.new('ShaderNodeVertexColor'); c.layer_name = 'Col'; x = T.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; x.inputs[0].default_value = 1
+    T.links.new(t.outputs[0], x.inputs[6]); T.links.new(c.outputs[0], x.inputs[7]); T.links.new(x.outputs[2], b.inputs['Base Color']); g = T.nodes.new('ShaderNodeMath'); g.operation = 'GREATER_THAN'; g.inputs[1].default_value = .4; T.links.new(t.outputs[1], g.inputs[0]); T.links.new(g.outputs[0], b.inputs['Alpha']); return m
+
+def glow_texture_material(name, img):
+    m = final_material(name, img, 3); b = m.node_tree.nodes['Principled BSDF']; m.node_tree.links.new(b.inputs['Base Color'].links[0].from_socket, b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1; return m
 
 def glow_material(name):
     m = final_material('M_'+name, None, 3); b = m.node_tree.nodes['Principled BSDF']
