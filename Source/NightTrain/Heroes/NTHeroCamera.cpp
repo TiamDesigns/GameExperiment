@@ -2,21 +2,16 @@
 
 #include "Camera/CameraComponent.h"
 
-namespace
-{
-	// Aim at the body instead of the feet, so the hero sits in the middle of the picture.
-	constexpr float AimHeightCm = 100.0f;
-}
-
 ANTHeroCamera::ANTHeroCamera(const FObjectInitializer& ObjectInitializer)
 	: Super(ObjectInitializer)
 {
 	PrimaryActorTick.bCanEverTick = true;
 
-	// TODO(2.6): Move these to TrainCameraSettings.csv once both owners agree on this camera.
+	// TODO(2.6): Move these to TrainCameraSettings.csv. That also means importing its Data Table again in the editor.
 	Settings.DistanceCm = 2500.0f;
-	// Heroes run faster than the train and turn suddenly, so the train camera's speed of 3 trails too far behind.
+	// Heroes run and turn suddenly, so the train camera's speed of 3 trails too far behind.
 	Settings.FollowSpeed = 6.0f;
+	WantedDistanceCm = DistanceCm = Settings.DistanceCm;
 
 	// Fill the whole screen instead of adding black bars.
 	GetCameraComponent()->SetConstraintAspectRatio(false);
@@ -39,7 +34,7 @@ void ANTHeroCamera::SetHeroes(const TArray<AActor*>& NewHeroes)
 {
 	for (AActor* Hero : Heroes)
 	{
-		if (Hero)
+		if (IsValid(Hero))
 		{
 			RemoveTickPrerequisiteActor(Hero);
 		}
@@ -47,7 +42,7 @@ void ANTHeroCamera::SetHeroes(const TArray<AActor*>& NewHeroes)
 	Heroes.Reset();
 	for (AActor* Hero : NewHeroes)
 	{
-		if (Hero)
+		if (IsValid(Hero))
 		{
 			// Moving after the heroes keeps the picture from shaking.
 			AddTickPrerequisiteActor(Hero);
@@ -55,23 +50,47 @@ void ANTHeroCamera::SetHeroes(const TArray<AActor*>& NewHeroes)
 		}
 	}
 
-	FVector Wanted;
-	if (FindWantedLocation(Wanted))
+	if (FindMiddle(LookAt))
 	{
-		SetActorLocation(Wanted);
+		SetActorLocation(LookAt - GetActorForwardVector() * DistanceCm);
 	}
+}
+
+bool ANTHeroCamera::IsFollowing(const TArray<AActor*>& Others) const
+{
+	if (Heroes.Num() != Others.Num())
+	{
+		return false;
+	}
+	for (int32 Index = 0; Index < Others.Num(); ++Index)
+	{
+		if (Heroes[Index] != Others[Index])
+		{
+			return false;
+		}
+	}
+	return true;
 }
 
 void ANTHeroCamera::FollowHeroes(float DeltaSeconds)
 {
-	FVector Wanted;
-	if (FindWantedLocation(Wanted))
+	FVector Middle;
+	if (FindMiddle(Middle))
 	{
-		SetActorLocation(FMath::VInterpTo(GetActorLocation(), Wanted, DeltaSeconds, Settings.FollowSpeed));
+		LookAt = FMath::VInterpTo(LookAt, Middle, DeltaSeconds, Settings.FollowSpeed);
+		DistanceCm = FMath::FInterpTo(DistanceCm, WantedDistanceCm, DeltaSeconds, Settings.FollowSpeed);
+		SetActorLocation(LookAt - GetActorForwardVector() * DistanceCm);
 	}
 }
 
-bool ANTHeroCamera::FindWantedLocation(FVector& OutLocation) const
+void ANTHeroCamera::AddZoomSteps(float Steps)
+{
+	// Each step is a share of the distance, so zooming feels the same up close and far away.
+	constexpr float ZoomPerStep = 1.2f;
+	WantedDistanceCm = FMath::Clamp(WantedDistanceCm * FMath::Pow(ZoomPerStep, -Steps), ClosestDistanceCm, FurthestDistanceCm);
+}
+
+bool ANTHeroCamera::FindMiddle(FVector& OutMiddle) const
 {
 	FVector Sum = FVector::ZeroVector;
 	int32 Count = 0;
@@ -87,6 +106,6 @@ bool ANTHeroCamera::FindWantedLocation(FVector& OutLocation) const
 	{
 		return false;
 	}
-	OutLocation = Sum / Count + FVector::UpVector * AimHeightCm - GetActorForwardVector() * Settings.DistanceCm;
+	OutMiddle = Sum / Count;
 	return true;
 }
