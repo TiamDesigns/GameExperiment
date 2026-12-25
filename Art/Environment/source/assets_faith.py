@@ -77,7 +77,7 @@ def ticket_string(k, a, b, n=6, sag=.5, w=.36, h=.58, line='barkblack', yaw=0):
     a, b = Vector(a), Vector(b); f = lambda t: a.lerp(b, t)-Vector((0, 0, sag*4*t*(1-t))); k.tube([f(i/12) for i in range(13)], [.035]*13, 5, line)
     for i in range(n): p = f((i+.5)/n); ticket(k, p-Vector((0, .03, h/2)), w, h, (k.u(-8, 8), k.u(-7, 7), yaw), ('ticket', 'clothcream', 'ticket', 'clothred')[i % 4] if i % 4 != 3 else 'clothred', 'pipe' if i % 4 != 3 else 'trimgold')
 def _tree(k):
-    if getattr(k, '_dn', 0) != len(k.f): k._dt = BVHTree.FromPolygons(k.v, k.f); k._dn = len(k.f)
+    if getattr(k, '_dn', 0) != (len(k.f), len(k.L.pf)): o = len(k.v); k._dt = BVHTree.FromPolygons(k.v+k.L.pv, k.f+[tuple(i+o for i in f) for f in k.L.pf]); k._dn = (len(k.f), len(k.L.pf))
     return k._dt
 def drop(k, x, y):
     h = _tree(k).ray_cast(Vector((x, y, 60)), Vector((0, 0, -1))); return (h[0], h[1] if h[1].z > 0 else -h[1]) if h[0] else (Vector((x, y, 0)), Vector((0, 0, 1)))
@@ -97,8 +97,8 @@ def vane(k, x, y, r=.45, h=.9, z=None, rays=8, z0=.15):
     z = drop(k, x, y)[0].z if z is None else z; k.cyl(max(.05, r*.13), h+z0, (x, y, z-z0), 'iron', 7); wheel(k, (x, y, z+h+r*.9), r, rays=rays, d=max(.1, r*.24), n=6 if r < .5 else 8)
 def plinth(k, w, h=.55, n=8, p='ruin'): k.lathe([(w, -.08), (w, h*.45), (w*.86, h*.5), (w*.86, h*.92), (w*.8, h)], n, p, a0=180/n)
 def votive(k, n, r0, r1, seed=0, h=(.3, .6)):
-    """Spikes pushed into the ground as offerings."""
-    for i in range(n): a = seed+i*2.399; r = k.u(r0, r1); spike(k, (r*math.cos(a), r*math.sin(a), -.08), k.u(*h), .09, (k.u(-16, 16), k.u(-16, 16), k.u(0, 360)), head='rust' if i % 3 else 'brass')
+    """Spikes pushed into the ground as offerings. Kept few: loose spikes look like things to pick up."""
+    for i in range(max(1, n//4)): a = seed+i*2.399; r = k.u(r0, r1); spike(k, (r*math.cos(a), r*math.sin(a), -.08), k.u(*h), .09, (k.u(-16, 16), k.u(-16, 16), k.u(0, 360)), head='rust' if i % 3 else 'brass')
 
 # --- new buildings, after the second concept sheet ----------------------------------
 @asset('House_BoilerHearth', 2048)
@@ -157,13 +157,13 @@ def f():
         k.grid(lambda u, v, s=s: (s*(5.5-3.7*v), -2.45+5.9*u, 2.8+1.9*v), 5, 4, 'tileslate', .2, 'wooddark')
         for x in (2.7, 4.2): k.arch(.6, 1.3, .16, 'ruin', 'glaze' if x < 3 else 'glowamber', .16, (s*x, -2.05, 1.0), point=1.4)
         k.prism([(s*1.8, 2.8), (s*5.1, 2.8), (s*1.8, 4.5)], .2, 'plaster', (0, -1.95, 0)); k.beam((s*5.45, -2.2, 2.8), (s*1.8, -2.2, 4.75), .22, .28, 'wooddark')
-    k.box((w+.7, .9, 4.6), (0, -2.2, -.1), 'stoneblock', base=True, b=.09); k.lathe([(2.2, 0), (2.2, .9)], 20, 'ruin', (0, -1.75, 4.4), (90, 0, 0)); k.lathe([(1.85, 0), (1.85, .06)], 20, 'copper', (0, -2.66, 4.4), (90, 0, 0)); wheel(k, (0, -2.85, 4.4), 1.6, rays=0, glow='glowamber'); stone_door(k, 1.9, 2.8, (0, -2.7, 0)); track(k, (0, -3.0, 0), 3.4, 0, 1.3, .52)
+    k.box((w+.7, .9, 4.6), (0, -2.2, -.1), 'stoneblock', base=True, b=.09); k.lathe([(2.2, 0), (2.2, .9)], 20, 'ruin', (0, -1.75, 4.4), (90, 0, 0)); k.lathe([(1.85, 0), (1.85, .06)], 20, 'roofmetal', (0, -2.66, 4.4), (90, 0, 0)); wheel(k, (0, -2.85, 4.4), 1.6, rays=0, glow='glowamber'); stone_door(k, 1.9, 2.8, (0, -2.7, 0)); track(k, (0, -3.0, 0), 3.4, 0, 1.3, .52)
     for z in (5.9, 8.2, 11.1): k.box((w+.45, w+.45, .34), (0, 0, z), 'brass' if z == 8.2 else 'wooddark', b=.07)
     for sx in (-1, 1):
         for sy in (-1, 1): k.box((.42, .42, 5.2), (sx*1.82, sy*1.82, 6), 'wooddark', base=True, b=.05); k.lathe([(.24, 0), (.3, .3), (.04, 1.0)], 7, 'brass', (sx*1.85, sy*1.85, 11.2))
     for a in range(4):
-        with k.at(R(0, 0, a*90)): k.lathe([(1.3, 0), (1.3, .16)], 20, 'brass', (0, -1.76, 9.7), (90, 0, 0)); k.lathe([(1.08, 0), (1.08, .06)], 20, 'clothcream', (0, -1.92, 9.7), (90, 0, 0)); k.beam((0, -2.02, 9.7), (0, -2.02, 10.5), .13, .07, 'barkblack'); k.beam((0, -2.02, 9.7), (.5, -2.02, 9.45), .13, .07, 'barkblack'); [k.box((.1, .08, .22), (.9*math.sin(q*math.pi/2), -1.99, 9.7+.9*math.cos(q*math.pi/2)), 'barkblack', (0, 90*q, 0), b=.01) for q in range(4)]; k.arch(.7, 1.4, .2, 'brass', 'glowamber', .14, (0, -1.84, 6.3), point=1.2)
-    k.lathe([(2.05, 11.25), (2.1, 11.6), (1.85, 12.5), (1.2, 13.2), (.85, 13.35)], 12, 'copper', a0=15); k.lathe([(.7, 13.3), (.55, 13.6), (.95, 14.1), (1.1, 14.6), (.95, 14.6), (.8, 14.2)], 12, 'pipe', caps=False)
+        with k.at(R(0, 0, a*90)): k.lathe([(1.3, 0), (1.3, .16)], 20, 'brass', (0, -1.76, 9.7), (90, 0, 0)); k.lathe([(1.08, 0), (1.08, .06)], 20, 'glowamber', (0, -1.92, 9.7), (90, 0, 0)); k.beam((0, -2.02, 9.7), (0, -2.02, 10.5), .13, .07, 'barkblack'); k.beam((0, -2.02, 9.7), (.5, -2.02, 9.45), .13, .07, 'barkblack'); [k.box((.1, .08, .22), (.9*math.sin(q*math.pi/2), -1.99, 9.7+.9*math.cos(q*math.pi/2)), 'barkblack', (0, 90*q, 0), b=.01) for q in range(4)]; k.arch(.7, 1.4, .2, 'brass', 'glowamber', .14, (0, -1.84, 6.3), point=1.2)
+    k.lathe([(2.05, 11.25), (2.1, 11.6), (1.85, 12.5), (1.2, 13.2), (.85, 13.35)], 22, 'roofmetal', a0=8); k.lathe([(.7, 13.3), (.55, 13.6), (.95, 14.1), (1.1, 14.6), (.95, 14.6), (.8, 14.2)], 12, 'pipe', caps=False)
     for i in range(8): a = i*math.pi/4; k.tube([(.9*math.cos(a), .9*math.sin(a), 14.0), (1.35*math.cos(a), 1.35*math.sin(a), 14.6), (1.2*math.cos(a), 1.2*math.sin(a), 15.3)], [.1, .09, .03], 6, 'iron')
     k.lathe([(.85, 0), (.85, .05)], 10, 'glowfire', (0, 0, 14.3)); flame(k, (0, 0, 14.3), 2.6)
     for i in range(3): x = 2.9+i*.75; pipe(k, [(x, 1.6, 3.4), (x, 1.6, 5.4-.4*i), (x, .7, 5.9-.4*i), (x, -.3, 5.2-.4*i), (x, -.3, 3.4)], .2)
@@ -281,7 +281,10 @@ def f():
     votive(k, 9, 3.6, 4.4, 4.0, (.5, .9)); return k, .03
 
 # --- nature warped by the railway ----------------------------------------------------------
-def droplet(k, p, s=.16, glow='glowfire'): k.tube([p, (p[0], p[1], p[2]+s*.7), (p[0]+.02, p[1], p[2]+s*1.6), (p[0]-.02, p[1], p[2]+s*2.5)], [s*.55, s, s*.5, .005], 6, glow)
+def droplet(k, p, s=.16, glow='glowfire', sides=7):
+    """A flame bud: fat hot foot, drawn-out tip."""
+    k.lathe([(s*.18, -s*.25), (s*.62, s*.12), (s*.66, s*.55), (s*.42, s*1.15), (s*.17, s*1.8), (.004, s*2.5)], sides, glow, tuple(p), (k.u(-9, 9), k.u(-9, 9), k.u(0, 50)))
+def berry(k, p, q, glow='glowberry'): k.lathe([(q*.45, -q*.85), (q*.95, -q*.3), (q*.95, q*.35), (q*.45, q*.9)], 8, glow, tuple(p))
 @asset('Tree_SpikeWillow', 2048)
 def f():
     k = Kit(230); s = Kit(230); s.tube([(0, 0, -.1), (.1, 0, .9), (-.3, 0, 1.8), (-.15, 0, 2.7), (.3, 0, 3.5)], [.7, .5, .42, .36, .28], 11)
@@ -289,16 +292,14 @@ def f():
     B = [((.2, 0, 3.3), (2.3, -.3, 4.3), 1.15), ((-.1, 0, 2.9), (-2.2, -.2, 4.0), 1.15), ((.3, 0, 3.5), (.2, .3, 5.3), 1.5), ((.3, 0, 3.4), (1.3, 1.5, 4.7), 1.1), ((0, 0, 3.2), (-1.1, 1.4, 4.6), 1.1), ((.3, 0, 3.4), (.3, -1.6, 4.4), 1.05)]
     for a, b, r in B: a, b = Vector(a), Vector(b); s.tube([a, a.lerp(b, .5)+Vector((0, 0, .2)), b], [.24, .16, .06], 7)
     k.organic(s, 2100, 'bark', voxel=.07, deform=twist(.09, 5))
-    for a, b, r in B:
-        k.leaves(b, (r, r*.95, r*.62), 'willow', int(150*r), .34, wide=.45, droop=1.0, flat_bottom=.5, lump=.18)
-        for i in range(int(11*r)):                                     # Hanging strands, made as overlapping blades.
-            q = i*2*math.pi/int(11*r)+r; e = Vector(b)+Vector((math.cos(q)*r*.88, math.sin(q)*r*.85, -.05)); L = k.u(.9, 1.7)*r
-            for j in range(4): k.blade(e+Vector((math.cos(q)*.05*j, math.sin(q)*.05*j, -L*j/4)), (math.cos(q)*.35, math.sin(q)*.35, -1), L*.46, .36, 'willow', .35, 2, .15, .15, .75-.17*j)
+    CL = [(Vector(b), r*.93) for a, b, r in B]+[(Vector((-1.45, -1.25, 3.6)), .72), (Vector((1.5, -1.45, 3.75)), .74)]
+    for b, r in CL: k.leaves(b, (r*1.05, r, r*.66), 'willow', flat_bottom=.55, lump=.14); k.L.strands(b, (r*1.02, r*.97, r*.4), 'willow', int(12*r), 1.55*r+.30, .42)
     track(k, (0, 1.9, 0), 4.6, 62, 1.5, .62); wheel(k, (.15, -.75, .42), .8, (8, 4, 0), 8, .16, p='iron')
     k.tubes_done = 1
-    for x, y, z in ((1.0, -1.1, 3.9), (-1.7, -1.0, 3.6), (2.6, -1.1, 3.8)): k.tube([(x, y, z), (x, y, z-1.0)], [.03]*2, 5, 'iron'); oil_lantern(k, (x, y, z-1.65), .55, True)
-    for x, y in ((.2, -.4), (1.1, -.9), (-1.5, -.9), (2.6, -.4), (-2.6, .1), (-.6, .9), (1.4, 1.6), (.3, -2.0), (-1.3, 1.9)): p = drop(k, x, y)[0]; droplet(k, (p.x, p.y, p.z-.03), .19)
-    for i in range(7): a = 3.4+i*.45; spike(k, (1.7*math.cos(a), 1.5*math.sin(a), -.05), k.u(.3, .5), .1, (k.u(-20, 20), k.u(-20, 20), 0))
+    for x, y, z, L in ((1.0, -1.75, 3.5, .7), (-1.75, -1.55, 3.3, .55), (2.75, -.95, 3.7, 1.0), (-2.75, .2, 3.4, .8), (.1, -1.9, 3.7, 1.15)):      # Lanterns on chains, hung from the rim.
+        for q in range(int(L/.13)): k.lathe([(.045, -.07), (.06, 0), (.045, .07)], 5, 'iron', (x, y, z-.13*q-.05), (0, 0, 90*(q % 2)), caps=False)
+        oil_lantern(k, (x, y, z-L-.62), .55, True)
+    for x, y in ((.2, -.4), (.85, -.55), (-.5, -.35), (1.5, -1.3), (-1.4, -1.2), (2.5, -.4), (2.1, .3), (-2.5, .1), (-2.0, -.5), (-.6, .7), (1.4, 1.6), (.3, -1.8), (-1.3, 1.9), (.4, .9)): p = drop(k, x, y)[0]; droplet(k, (p.x, p.y, p.z), k.u(.13, .20))
     return k
 @asset('Tree_Smokestack', 2048)
 def f():
@@ -318,15 +319,19 @@ def f():
     for x, y, z, r in C: k.leaves((x, y, z), (r, r*.95, r*.72), 'leafdry', int(150*r), .26, wide=.5, lump=.2)
     for x, y, z, r in C:                                               # Its fruit is tickets, turned to the sky.
         for i in range(8):
-            a = i*2.399+x; e = .25+.16*i; d = Vector((math.cos(a)*math.cos(e), math.sin(a)*math.cos(e), math.sin(e))); q = Vector((x, y, z))+Vector((d.x*r, d.y*r*.95, d.z*r*.72))*1.12; u = d.to_track_quat('-Y', 'Z').to_euler(); ticket(k, q, .34, .56, [math.degrees(v)+k.u(-9, 9) for v in u], ('ticket', 'ticket', 'clothred')[i % 3], 'pipe' if i % 3 < 2 else 'trimgold', .04)
+            a = i*2.399+x; e = .25+.16*i; d = Vector((math.cos(a)*math.cos(e), math.sin(a)*math.cos(e), math.sin(e))); q = Vector((x, y, z))+Vector((d.x*r, d.y*r*.95, d.z*r*.72))*1.30; u = d.to_track_quat('-Y', 'Z').to_euler(); ticket(k, q, .34, .56, [math.degrees(v)+k.u(-9, 9) for v in u], ('ticket', 'ticket', 'clothred')[i % 3], 'pipe' if i % 3 < 2 else 'trimgold', .04)
     for z in (.7, 1.3, 1.9, 2.7): y = k.front(.03, z); k.box((.24, .08, .07), (.04, y, z), 'barkblack', b=.01)
     for i in range(6): a = i*1.1+3.4; ticket(k, (1.1*math.cos(a), 1.0*math.sin(a), .04), .3, .46, (-88, 0, k.u(0, 360)))
     return k
 @asset('Plant_EmberBush', 512)
 def f():
-    k = Kit(233)
-    for x, y, z, r in ((0, 0, .5, .62), (.55, -.1, .36, .45), (-.5, -.15, .34, .42), (.1, -.45, .28, .36)): k.leaves((x, y, z), (r, r, r*.85), 'ember', 120, .22, lump=.2)
-    for i in range(12): a = i*2.399; r = .09+.06*i; p = drop(k, r*math.cos(a), r*math.sin(a)*.8)[0]; droplet(k, (p.x, p.y, p.z-.03), .075, 'glowfire' if i % 3 else 'glowamber')
+    k = Kit(233); C = ((0, 0, .46, .60), (.58, -.1, .32, .44), (-.52, -.12, .32, .42), (.08, -.48, .26, .36), (.1, .45, .34, .42))
+    for x, y, z, r in C: k.leaves((x, y, z), (r, r, r*.86), 'ember', lump=.12, flat_bottom=.35, up=.12)
+    for i in range(26):                                        # Glowing berries on the clumps' own surface, and a few flame buds on top.
+        a = i*2.399; r = .16*math.sqrt(i); p, m = drop(k, r*math.cos(a), r*math.sin(a)*.9)
+        if p.z < .12: continue
+        if i in (1, 7, 12): droplet(k, (p.x, p.y, p.z+.02), .085)
+        else: berry(k, tuple(p+m*.11), k.u(.066, .092))
     return k
 @asset('Plant_WheelBloom', 512)
 def f():

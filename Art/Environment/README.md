@@ -1,24 +1,58 @@
 # Environment assets for The Night Train
 
-110 models in `models/<Name>/`: `SM_<Name>.blend`, `SM_<Name>.fbx`, `T_<Name>_D.png` (painted colour), two pictures (`<Name>.jpg` and `<Name>_top.jpg`) and `check.json` (mesh numbers). `catalog.csv` lists them all with size, triangles and group.
+110 models for Godot 4.8: buildings, shrines, ruins, trees, plants, rocks and props. This is the second version, repainted and with new plants to match TiamDesigns' picture of the night town. `catalog.csv` lists them all with size, triangles and group.
 
-![The sample town](pictures/far.jpg)
+![The night town](pictures/town-night.jpg)
 
-TiamDesigns has not reviewed these models yet. The concept sheets they came from are AI-made pictures, so they are not in the repo (`AGENTS.md` section 6).
+## Use a model in Godot
 
-- 1 unit = 1 m, a person is 1.8 m. Doors face -Y, towards the game camera. The origin is on the ground.
-- The outline and the light bands are not in the models. They come from `source/nt_look.py` in Blender, and need an Unreal post-process material.
-- Build or change a model: install Python 3.13 and `pip install bpy==5.2.6 pillow scipy numpy OpenEXR`, then run `python source/run.py --fast Town_Well`. The result goes to an `nt_out` folder, or the one named in `NT_OUT`. Leave out `--fast` for full quality. Each model is one function in `source/assets_town.py`, `assets_nature.py` or `assets_faith.py`.
-- `python source/town.py out.jpg far 1920 1080` draws the sample town with the train.
-- `source/assets_faith.py` holds the railway signs (wheel, spike, ticket, track, stack, lantern, flame), so any model can use them.
+1. Copy the `SM_<Name>.glb` files you want from `Godot/` and their pictures from `Textures/` into the game, keeping the two folders next to each other. The models look for their pictures in `../Textures`. `T_Env_Leaves.png` and `T_Env_Glow.png` are shared, so always take them.
+2. Put the model under a node that has the painted look script, `nt_look.gd`. It adds the stepped light, the shiny brass and the leaf shader, the same way as for the train. The script and its shaders are in the Godot look project, [`Art/GodotLook`](../GodotLook/README.md), under `train_look/`. That project already shows 24 of these models in a town.
+3. Without that script the models still show up with their colors, leaves and lights, but flatter.
+
+- 1 unit = 1 m, a person is 1.8 m. Doors face +Z in Godot (-Y in Blender). The origin is on the ground.
+- The game camera is 25 m away and looks down 50 degrees. Each model has a picture from that angle, `<Name>_top.jpg`.
+
+![A town square by day and by night, from the ground and from the game camera](pictures/town-square-day-night.jpg)
+
+## What is in the folders
+
+| Folder | What is in it |
+|---|---|
+| `Godot/` | `SM_<Name>.glb`, the models for Godot |
+| `Textures/` | `T_<Name>_D.png` color, `T_<Name>_ORM.png` metal map (green = roughness, blue = metal), and two shared pictures: `T_Env_Leaves.png` and `T_Env_Glow.png` |
+| `Blender/` | `SM_<Name>.blend`, to edit a model by hand |
+| `previews/` | Two pictures of every model, made in Godot |
+| `pictures/` | Overview sheets, the town and before and after |
+| `source/` | The Python that builds everything |
+
+## Materials
+
+| Name | On | Notes |
+|---|---|---|
+| `M_Painted_<Name>` | Walls, wood, stone, metal | One color texture per model |
+| `M_Env_Leaves` | All leaves, grass and ferns | Cut-out cards with one shared neutral texture. The color is in the vertex colors. |
+| `M_Env_Glow` | Windows, flames, berries, runes | One shared texture |
+| `M_Env_Veil` | The light inside `Ruin_WheelArch` and `Ruin_Portal` | `nt_look.gd` gives it moving light |
+
 - Glow rule: bright cyan means a player can use it. Decoration uses the dim version.
-- Not done: Unreal import, collision, lighter versions for distance (LODs), normal maps.
+- The roof of `Rail_StationHall` is its own part, `SM_Rail_StationHall_Roof`, so the game can fade it when a hero walks under it.
+- Brass follows the train: the same bronze colors, tarnish and polished edges.
 
-## If the set changes again
+## Build or change a model
 
-Notes from the top-down readability check, which the town passed (marked picture: `../Style/town-check.jpg`):
+Install Python 3.13 and `pip install bpy==5.2.6 pillow scipy numpy opencv-python-headless`. Then:
 
-- Soften the dark paving cracks by about half, because heroes stand on them.
-- Scatter fewer loose spikes, because they look like pickups.
-- Bring the palest ruin stone from L* 80 to about 70.
-- Keep roofs over walkable space, such as the station canopy, as separate parts so the game can fade them.
+```
+cd source
+python atlas.py ../Textures                      # the shared leaf and glow pictures
+NT_OUT=out NT_SHARED=../Textures python run.py --fast Town_Well
+```
+
+Leave out `--fast` for full quality. Each model is one function in `assets_town.py`, `assets_nature.py` or `assets_faith.py`. `foliage.py` makes leaf clumps, `nt_look.py` holds the colors and paint, and `assets_faith.py` holds the railway signs (wheel, spike, ticket, track, stack, lantern, flame).
+
+## Not done
+
+The version 1 models for Unreal (`.fbx`) are gone from this folder, but Git still has them in its history.
+
+There is no collision, and there are no lighter versions for distance (LODs, though Godot makes its own on import) and no normal maps. Frame rate on the RX 6700 XT hasn't been measured.

@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://1wa1pp37f703"
+path="res://.godot/imported/FX_SmokeDay.efkefc-b8c3a46e83ccaef932e100bedccf151c.res"
+
+[deps]
+
+source_file="res://train_look/effects/FX_SmokeDay.efkefc"
+dest_files=["res://.godot/imported/FX_SmokeDay.efkefc-b8c3a46e83ccaef932e100bedccf151c.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

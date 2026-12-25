@@ -13,15 +13,15 @@ def world(turn):
     col = assemble(hull=("SM_Engine_Hull", None, "SM_Carriage_Hull", None))
     # Bend the straight train: every gap turns by the same angle, gangways by half of it.
     X = [Matrix.Identity(4)]; G = []
-    for i in range(3):
+    for i in range(4):
         J = X[-1] @ T((-i * 2 * P - P, 0, 0)); R = lambda a: Matrix.Rotation(math.radians(a), 4, "Z"); Ji = T((i * 2 * P + P, 0, 0))
         G.append(J @ R(turn / 2) @ Ji); X.append(J @ R(turn) @ Ji)
     for o in col.objects:
         x = o.matrix_world.translation.x
         gang = "Gangway" in o.name; i = round(-x / (2 * P)) if not gang else round((-x - P) / (2 * P))
-        A = (G if gang else X)[max(0, min(3, i))] @ o.matrix_world; k = len(vs)
+        A = (G if gang else X)[max(0, min(4, i))] @ o.matrix_world; k = len(vs)
         vs += [A @ v.co for v in o.data.vertices]; fs += [[k + q for q in p.vertices] for p in o.data.polygons]
-    mids = [X[i] @ Vector((-i * 2 * P + (0 if i else -3.0), 0, 0)) for i in range(4)]
+    mids = [X[i] @ Vector((-i * 2 * P + (0 if i > 1 else -6.6), 0, 0)) for i in range(5)]
     return BVHTree.FromPolygons(vs, fs), mids
 out = []
 for turn in (0, 20):

@@ -2,7 +2,7 @@
 
 This is TiamDesigns's art direction from 2026-12-24, plus the rules worked out from it. It is a starting point for the shared art style guide (task 6.1, `docs/design/art-style.md`), not that guide. Both owners review it at playtests, and anything here can change.
 
-![The look](../Environment/pictures/wide.jpg)
+![The look](../Environment/pictures/town-night.jpg)
 
 ## What TiamDesigns asked for
 
@@ -29,7 +29,7 @@ This is TiamDesigns's art direction from 2026-12-24, plus the rules worked out f
 
 `nt_look.py` and `assets_faith.py` are in [`../Environment/source/`](../Environment/source/).
 
-The paint is inside each model's `_D` texture. **The outline and light bands are not in the models.** Blender adds them to the pictures, so Unreal needs its own material for them, and nobody has made it yet.
+The paint is inside each model's `_D` texture. **The outline and light bands are not in the models.** In Godot, `nt_look.gd` in the look project (`Art/GodotLook`) adds them.
 
 ## Read before making a model
 

@@ -3,7 +3,7 @@ import math
 import bpy
 from mathutils import Matrix, Vector
 from nt_dims import *
-STATIONS = {1: "SM_Station_Camp", 2: "SM_Station_Forge", 3: "SM_Station_Workshop"}
+STATIONS = {2: "SM_Station_Camp", 3: "SM_Station_Forge", 4: "SM_Station_Workshop"}
 
 
 def inst(col, name, M, tag=""):
@@ -13,7 +13,7 @@ def inst(col, name, M, tag=""):
     return ob
 
 
-def assemble(cars=4, hull=("Engine_SHELL", "Engine_PARTS", "Carriage_SHELL", "Carriage_PARTS"), door_open=0.8, spread=0.0, track=True):
+def assemble(cars=5, hull=("Engine_SHELL", "Engine_PARTS", "Carriage_SHELL", "Carriage_PARTS"), door_open=0.8, spread=0.0, track=True):
     col = bpy.data.collections.new("SCENE")
     bpy.context.scene.collection.children.link(col)
     T = Matrix.Translation
@@ -31,12 +31,12 @@ def assemble(cars=4, hull=("Engine_SHELL", "Engine_PARTS", "Carriage_SHELL", "Ca
                 inst(col, "SM_Train_Bogie", B)
                 for ax in (-0.85, 0.85):
                     inst(col, "SM_Train_Wheelset", B @ T((ax, 0, WHEEL_R - 0.03)))
+        if "SM_Aura_Engine" in bpy.data.objects:
+            inst(col, "SM_Aura_Engine" if i == 0 else "SM_Aura_Carriage", C)
         if i < cars - 1:
             inst(col, "SM_Train_Gangway", C @ T((-(CAR_LEN + GAP) / 2, 0, DECK_Z + 0.02)))
         if i == 0:
-            for a, s in ((0, 1), (180, -1)):
-                inst(col, "SM_Engine_HatchLid", C @ T((HATCH_X, 0, DECK_Z + 0.16)) @ Rz(a - 90) @ T((0, HATCH_HW + 0.42, 0)) @ Rx(-6))
-            mounts = [(7.0, 2.4, 0), (7.0, -2.4, 0)]
+            mounts = []
         else:
             for s in (1, -1):
                 for sx in (-1, 1):
@@ -44,8 +44,13 @@ def assemble(cars=4, hull=("Engine_SHELL", "Engine_PARTS", "Carriage_SHELL", "Ca
                     inst(col, "SM_Carriage_Door", C @ T((sx * (DOOR_HW / 2 + o * DOOR_HW), s * (DORMER_Y + 0.1), DOOR_Z0 + 0.02)) @ Rz(0 if s > 0 else 180))
                 a = -22 if s < 0 else 83
                 inst(col, "SM_Carriage_Ramp", C @ T((0, s * (DORMER_Y + 0.24), DOOR_Z0 - 0.02)) @ Rz(0 if s > 0 else 180) @ Rx(a if s < 0 else -82))
+            inst(col, "SM_Train_SignalLamp", C @ T((6.2, 4.45, DECK_Z)))
+            if i == 1:
+                inst(col, "SM_Train_DeckBoiler", C @ T((0.2, 0.3, DECK_Z + 0.015)))
+            if i == 2:
+                inst(col, "SM_Train_Crates", C @ T((3.2, 4.1, DECK_Z + 0.015)))
             if i in STATIONS:
-                inst(col, STATIONS[i], C @ T((-4.6 if i < 3 else 0.0, 0, DECK_Z + 0.015)))
+                inst(col, STATIONS[i], C @ T((-4.6 if i < 4 else 0.0, 0, DECK_Z + 0.015)))
             last = i == cars - 1
             if last:
                 inst(col, "SM_Train_EndRail", C @ T((-end_x(OPEN_HW) + 0.12, 0, DECK_Z)))
