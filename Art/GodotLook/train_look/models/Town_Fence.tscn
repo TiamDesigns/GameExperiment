@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Town_Fence.res" id="1_c4tqb"]
+
+[node name="Town_Fence" type="Node3D" unique_id=1035916145]
+
+[node name="SM_Town_Fence" type="MeshInstance3D" parent="." unique_id=1704477617]
+mesh = ExtResource("1_c4tqb")

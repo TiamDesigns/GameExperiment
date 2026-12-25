@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Tree_Oak.res" id="1_vn8pi"]
+
+[node name="Tree_Oak" type="Node3D" unique_id=521814868]
+
+[node name="SM_Tree_Oak" type="MeshInstance3D" parent="." unique_id=1654360334]
+mesh = ExtResource("1_vn8pi")

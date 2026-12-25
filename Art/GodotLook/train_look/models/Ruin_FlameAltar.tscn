@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Ruin_FlameAltar.res" id="1_x1pog"]
+
+[node name="Ruin_FlameAltar" type="Node3D" unique_id=2003852075]
+
+[node name="SM_Ruin_FlameAltar" type="MeshInstance3D" parent="." unique_id=1010852056]
+mesh = ExtResource("1_x1pog")

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Tree_SpikeWillow.res" id="1_fc7t0"]
+
+[node name="Tree_SpikeWillow" type="Node3D" unique_id=753672600]
+
+[node name="SM_Tree_SpikeWillow" type="MeshInstance3D" parent="." unique_id=376618732]
+mesh = ExtResource("1_fc7t0")

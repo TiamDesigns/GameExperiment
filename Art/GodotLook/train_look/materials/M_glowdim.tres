@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://train_look/shaders/nt_glow.gdshader" id="1_ptu5d"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_ptu5d")
+shader_parameter/glow_color = Color(0.23137255, 0.56078434, 0.6117647, 1)
+shader_parameter/energy = 0.8
+shader_parameter/flicker = null

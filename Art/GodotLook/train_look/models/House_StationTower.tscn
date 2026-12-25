@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/House_StationTower.res" id="1_pqlc7"]
+
+[node name="House_StationTower" type="Node3D" unique_id=1573995279]
+
+[node name="SM_House_StationTower" type="MeshInstance3D" parent="." unique_id=1571679151]
+mesh = ExtResource("1_pqlc7")

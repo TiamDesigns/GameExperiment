@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Ruin_TicketStone.res" id="1_mrlsf"]
+
+[node name="Ruin_TicketStone" type="Node3D" unique_id=301554512]
+
+[node name="SM_Ruin_TicketStone" type="MeshInstance3D" parent="." unique_id=1294518174]
+mesh = ExtResource("1_mrlsf")

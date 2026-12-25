@@ -1,0 +1,192 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://train_look/shaders/nt_ground.gdshader" id="1_rgpww"]
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_day_sand_Ground.res" id="2_myx1w"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="3_0hycx"]
+[ext_resource type="PackedScene" path="res://train_look/train/Godot/night_train.tscn" id="4_k0821"]
+[ext_resource type="PackedScene" path="res://train_look/train/Godot/SM_Track_Straight.glb" id="5_otfnv"]
+[ext_resource type="Script" path="res://train_look/clear_view.gd" id="6_jso75"]
+[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SmokeDay.efkefc" id="7_x7ak4"]
+[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SteamDay.efkefc" id="8_0er42"]
+[ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_Dust.efkefc" id="9_b25ii"]
+[ext_resource type="Script" path="res://train_look/fly_camera.gd" id="10_1vat4"]
+[ext_resource type="Shader" path="res://train_look/shaders/nt_ink.gdshader" id="11_oy1db"]
+
+[sub_resource type="Environment" id="Environment_nhdxp"]
+background_mode = 1
+background_color = Color(0.8235294, 0.6627451, 0.4392157, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6627451, 0.6039216, 0.6117647, 1)
+ambient_light_energy = 0.62
+ssao_enabled = true
+ssao_radius = 1.6
+ssao_intensity = 2.2
+ssao_light_affect = 0.25
+glow_enabled = true
+glow_intensity = 0.55
+glow_strength = 0.9
+fog_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.8117647, 0.6509804, 0.42745098, 1)
+fog_density = 0.75
+fog_sky_affect = 0.0
+fog_depth_begin = 60.0
+fog_depth_end = 200.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lea4q"]
+render_priority = 0
+shader = ExtResource("1_rgpww")
+shader_parameter/base = Color(0.7647059, 0.63529414, 0.47843137, 1)
+shader_parameter/light_stroke = Color(0.8156863, 0.6862745, 0.5176471, 1)
+shader_parameter/dark_stroke = Color(0.64705884, 0.49803922, 0.3372549, 1)
+shader_parameter/speck = null
+shader_parameter/grass = null
+shader_parameter/grass_dark = null
+shader_parameter/grass_light = null
+shader_parameter/strip = null
+shader_parameter/rail_x = null
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fm8pp"]
+render_priority = -100
+shader = ExtResource("11_oy1db")
+shader_parameter/ink_color = null
+shader_parameter/outline_px = null
+shader_parameter/crease_px = null
+shader_parameter/step_metres = null
+shader_parameter/fade_start = null
+shader_parameter/fade_end = null
+
+[sub_resource type="QuadMesh" id="QuadMesh_66qgn"]
+size = Vector2(2, 2)
+
+[node name="DaySand" type="Node3D" unique_id=1566445970]
+
+[node name="Look" type="WorldEnvironment" parent="." unique_id=1870174493]
+environment = SubResource("Environment_nhdxp")
+
+[node name="MainLight" type="DirectionalLight3D" parent="." unique_id=1775572577]
+transform = Transform3D(0.59136367, -0.6098441, 0.52761656, 0, 0.6542824, 0.7562504, -0.806405, -0.447219, 0.3869188, 0, 30, 0)
+light_color = Color(1, 0.96862745, 0.93333334, 1)
+light_energy = 1.12
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 1.2
+shadow_blur = 0.6
+directional_shadow_max_distance = 160.0
+
+[node name="Ground" type="MeshInstance3D" parent="." unique_id=841616176]
+material_override = SubResource("ShaderMaterial_lea4q")
+cast_shadow = 0
+mesh = ExtResource("2_myx1w")
+
+[node name="Train" type="Node3D" parent="." unique_id=800865581]
+script = ExtResource("3_0hycx")
+glint = 0.5
+contrast = 1.12
+emission_energy = 1.4
+glass_glow = 2.0
+shine = 1.35
+shine_color = Color(1, 0.88, 0.66, 1)
+weather = 0.9
+aura_strength = 0.0
+
+[node name="NightTrain" type="Node3D" parent="Train" unique_id=160180418 instance=ExtResource("4_k0821")]
+
+[node name="Track" type="Node3D" parent="." unique_id=2016372696]
+script = ExtResource("3_0hycx")
+tint = Color(0.8, 0.78, 0.8, 1)
+
+[node name="SM_Track_Straight2" type="Node3D" parent="Track" unique_id=1896137698 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -84)
+
+[node name="@Node3D@2" type="Node3D" parent="Track" unique_id=1278777014 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -67.2)
+
+[node name="@Node3D@3" type="Node3D" parent="Track" unique_id=926909401 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50.4)
+
+[node name="@Node3D@4" type="Node3D" parent="Track" unique_id=1802410722 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -33.6)
+
+[node name="@Node3D@5" type="Node3D" parent="Track" unique_id=468954165 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -16.8)
+
+[node name="@Node3D@6" type="Node3D" parent="Track" unique_id=1470529434 instance=ExtResource("5_otfnv")]
+
+[node name="@Node3D@7" type="Node3D" parent="Track" unique_id=980017880 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.8)
+
+[node name="@Node3D@8" type="Node3D" parent="Track" unique_id=1226371516 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.6)
+
+[node name="@Node3D@9" type="Node3D" parent="Track" unique_id=284817837 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50.4)
+
+[node name="@Node3D@10" type="Node3D" parent="Track" unique_id=522622736 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 67.2)
+
+[node name="@Node3D@11" type="Node3D" parent="Track" unique_id=1845896173 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 84)
+
+[node name="@Node3D@12" type="Node3D" parent="Track" unique_id=1293291109 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100.8)
+
+[node name="@Node3D@13" type="Node3D" parent="Track" unique_id=232694612 instance=ExtResource("5_otfnv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 117.6)
+
+[node name="Effects" type="Node3D" parent="." unique_id=1049212924]
+script = ExtResource("6_jso75")
+
+[node name="FX_SmokeDay" type="EffekseerEmitter3D" parent="Effects" unique_id=306853797]
+effect = ExtResource("7_x7ak4")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.9, -7.3)
+
+[node name="@EffekseerEmitter3D@14" type="EffekseerEmitter3D" parent="Effects" unique_id=461653168]
+effect = ExtResource("7_x7ak4")
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -0.3, 9.87, 16.25)
+
+[node name="FX_SteamDay" type="EffekseerEmitter3D" parent="Effects" unique_id=1194980451]
+effect = ExtResource("8_0er42")
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -0.65, 7.52, 13.7)
+
+[node name="@EffekseerEmitter3D@15" type="EffekseerEmitter3D" parent="Effects" unique_id=485191317]
+effect = ExtResource("8_0er42")
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -0.3, 7.92, 18.85)
+
+[node name="@EffekseerEmitter3D@16" type="EffekseerEmitter3D" parent="Effects" unique_id=472341854]
+effect = ExtResource("8_0er42")
+transform = Transform3D(1.35, 0, 0, 0, 0.8391735, -1.0574914, 0, 1.0574914, 0.8391735, -1.62, 7.5, -6.5)
+
+[node name="FX_Dust" type="EffekseerEmitter3D" parent="Effects" unique_id=641568851]
+effect = ExtResource("9_b25ii")
+
+[node name="@EffekseerEmitter3D@17" type="EffekseerEmitter3D" parent="Effects" unique_id=259397794]
+effect = ExtResource("9_b25ii")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 16.8)
+
+[node name="@EffekseerEmitter3D@18" type="EffekseerEmitter3D" parent="Effects" unique_id=990117449]
+effect = ExtResource("9_b25ii")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 33.6)
+
+[node name="@EffekseerEmitter3D@19" type="EffekseerEmitter3D" parent="Effects" unique_id=1812854992]
+effect = ExtResource("9_b25ii")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50.4)
+
+[node name="@EffekseerEmitter3D@20" type="EffekseerEmitter3D" parent="Effects" unique_id=390601902]
+effect = ExtResource("9_b25ii")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 67.2)
+
+[node name="ArtCamera" type="Camera3D" parent="." unique_id=1709896442]
+transform = Transform3D(-0.766962, -0.236369, 0.596573, 0, 0.929686, 0.368352, -0.641693, 0.282512, -0.713034, 29.783, 20.465, -36.026)
+current = true
+fov = 27.409
+near = 0.5
+far = 600.0
+script = ExtResource("10_1vat4")
+
+[node name="InkLines" type="MeshInstance3D" parent="ArtCamera" unique_id=289353115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1)
+material_override = SubResource("ShaderMaterial_fm8pp")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+mesh = SubResource("QuadMesh_66qgn")

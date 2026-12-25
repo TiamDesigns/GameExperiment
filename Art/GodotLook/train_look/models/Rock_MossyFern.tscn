@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Rock_MossyFern.res" id="1_3g2wj"]
+
+[node name="Rock_MossyFern" type="Node3D" unique_id=1938655843]
+
+[node name="SM_Rock_MossyFern" type="MeshInstance3D" parent="." unique_id=385643115]
+mesh = ExtResource("1_3g2wj")

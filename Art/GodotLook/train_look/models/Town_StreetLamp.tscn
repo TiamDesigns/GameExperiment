@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Town_StreetLamp.res" id="1_4nqed"]
+
+[node name="Town_StreetLamp" type="Node3D" unique_id=560566484]
+
+[node name="SM_Town_StreetLamp" type="MeshInstance3D" parent="." unique_id=755953714]
+mesh = ExtResource("1_4nqed")

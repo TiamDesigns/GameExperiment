@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Rock_Boulder_B.res" id="1_xptmu"]
+
+[node name="Rock_Boulder_B" type="Node3D" unique_id=1331525802]
+
+[node name="SM_Rock_Boulder_B" type="MeshInstance3D" parent="." unique_id=1532080143]
+mesh = ExtResource("1_xptmu")

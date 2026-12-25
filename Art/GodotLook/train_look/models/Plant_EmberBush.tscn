@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Plant_EmberBush.res" id="1_1ugcb"]
+
+[node name="Plant_EmberBush" type="Node3D" unique_id=1180901936]
+
+[node name="SM_Plant_EmberBush" type="MeshInstance3D" parent="." unique_id=560475485]
+mesh = ExtResource("1_1ugcb")

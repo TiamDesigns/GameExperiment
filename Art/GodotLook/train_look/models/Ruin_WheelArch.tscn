@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://train_look/meshes/Ruin_WheelArch.res" id="1_l1vsb"]
+
+[node name="Ruin_WheelArch" type="Node3D" unique_id=1630169080]
+
+[node name="SM_Ruin_WheelArch" type="MeshInstance3D" parent="." unique_id=1369391427]
+mesh = ExtResource("1_l1vsb")
