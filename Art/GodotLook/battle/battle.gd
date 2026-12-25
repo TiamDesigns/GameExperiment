@@ -261,7 +261,7 @@ func _act(h: Dictionary, a: NTBattleActor, action: String, target: Dictionary, r
 			a.play("cast", 0.9)
 			await _wait(0.8)
 			if run != _run: return
-			camera.show_shot("impact", a, b)
+			camera.show_shot("target_all" if d.get("all", false) else "impact", a, b)
 			await _wait(0.4)
 		_:
 			camera.show_shot("target_ally", b if d.kind == "ally" else a, _foe_mark)
