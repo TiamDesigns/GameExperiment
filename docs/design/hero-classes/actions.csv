@@ -1,0 +1,17 @@
+Key,Class,Action,Resource,Cost,Effect
+Mage.CinderWave,Mage,Cinder Wave,Mana,45 Mana,12 damage to every enemy
+Mage.Firebox,Mage,Firebox,Mana,40 Mana,28 damage
+Mage.Spark,Mage,Spark,Mana,Gains 10 Mana,6 damage
+Mage.TakeOnWater,Mage,Take On Water,Mana,Gains 45 Mana,Heal 8 and halve the next attack
+Priest.Mend,Priest,Mend,Mana,30 Mana,Heal 24
+Priest.Searchlight,Priest,Searchlight,Mana,45 Mana,27 damage
+Priest.Smite,Priest,Smite,Mana,15 Mana,9 damage and heal 3
+Priest.Vigil,Priest,Vigil,Mana,40 Mana,10 damage to every enemy and heal 6
+Rogue.Backstab,Rogue,Backstab,Energy,60 Energy,30 damage
+Rogue.QuickCut,Rogue,Quick Cut,Energy,20 Energy,10 damage
+Rogue.SmokeSlip,Rogue,Smoke Slip,Energy,35 Energy,Heal 10 and avoid the next attack
+Rogue.TossFuse,Rogue,Toss Fuse,Energy,45 Energy,11 damage to every enemy
+Warrior.BanktheFire,Warrior,Bank the Fire,Grit,20 Grit,Heal 14 and halve the next attack
+Warrior.HammerDown,Warrior,Hammer Down,Grit,40 Grit,36 damage
+Warrior.ShovelSwing,Warrior,Shovel Swing,Grit,Gains 20 Grit,10 damage
+Warrior.WideSwing,Warrior,Wide Swing,Grit,30 Grit,15 damage to every enemy
