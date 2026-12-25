@@ -25,6 +25,10 @@ The whole train before and after. The colored figures are the size of a hero.
 The fuel hole and a battle deck from the game camera, 24 to 25 m away.
 
 ![The other four cars](stations.jpg)
+Cars 2 to 5: boiler, hero camp, armor forge and train workshop.
+
+![Night, with the aura](night.jpg)
+The spirit aura at night, drawn in Blender.
 
 **It opens in Godot 4.8.** `Art/Train/build/check_godot.gd` compared every part with its listed size, triangles, collision and attachment points, checked its texture, and dropped rays along the deck of the assembled train.
 
