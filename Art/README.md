@@ -1,11 +1,11 @@
 # Model assets and styles
 
-Start here to use, match or add 3D models. These are source files made in Blender. **None of them has been imported into Unreal yet**, and TiamDesigns has not reviewed the finished models, so shapes and colors may still change.
+Start here to use, match or add 3D models. These are source files made in Blender. **The game is moving to Godot, and so far only the train is ready for it**: its parts open in Godot 4.8. TiamDesigns has not reviewed the finished models, so shapes and colors may still change.
 
 | Folder | What is in it |
 |---|---|
 | [Style](Style/README.md) | The look: art direction, colors, outlines, and rules for the game camera |
-| [Train](Train/README.md) | The four-car train: 14 parts, textures, sizes, collision and attachment points |
+| [Train](Train/README.md) | The five-car train: 18 parts and a track piece as Godot files, a ready scene, textures, sizes, collision and attachment points |
 | [Environment](Environment/README.md) | 110 buildings, shrines, ruins, trees, plants, rocks and props |
 | [GodotLook](GodotLook/README.md) | A Godot 4.8 project that shows the train and town in the concept art's look, with smoke, steam and glow |
 
@@ -36,6 +36,5 @@ That downloads about 275 MB. For the pictures only, about 30 MB, use `--include=
 ## Before you change or import anything
 
 - `.blend`, `.fbx`, `.png` and `.jpg` files are lockable. Lock a file before you edit it (`AGENTS.md` section 4).
-- Imported Unreal assets belong in `Content/NightTrain/<Feature>/`, not here.
-- The train's cars touch at a 23 degree bend, so track curves need a radius of about 42 m or more. The current test loop is too tight for it.
-- There are no lighter versions for distance (LODs) or normal maps. Only the train has collision shapes.
+- The train's cars touch at a 23 degree bend, so track curves need a radius of about 42 m or more. The Unreal test loop is too tight for it.
+- There are no normal maps, and no lighter versions for distance (LODs). Godot makes its own LODs on import. Only the train has collision shapes.

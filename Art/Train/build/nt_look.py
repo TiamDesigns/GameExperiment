@@ -25,9 +25,10 @@ def hexlin(h):
 
 # name: dark, mid, light, pattern, pattern size (m), dust colour or None
 SAND = 'd3a878'
+DUST = 'b98f66'
 SATURATION = .74                       # Keeps the environment calmer than heroes and enemies.
 PAINTS = {
- 'sandstone': ('7a3f3a','b9694a','e6a467','strata',.9,SAND), 'sandstone2':('85503f','c98a58','efc182','strata',.7,SAND),
+ 'sandstone': ('6e3836','a85e45','cf8c58','strata',.9,DUST), 'sandstone2':('74463a','b17a50','d0a06b','strata',.7,DUST),
  'greyrock':  ('454258','77748a','b3aeb4','none',1,None),     'karst':     ('3c4a58','6f8286','b4bda9','strata',.8,'6f8a4e'),
  'coal':      ('17151f','2e2b3c','6a6a86','none',1,None),     'crystal':   ('1f6f86','45b6bf','b8f2e4','none',1,None),
  'stoneblock':('55505a','8c8580','c4baa9','blocks',.55,None), 'warmblock': ('7d5344','b98562','e2ba8a','blocks',.55,SAND),
@@ -40,13 +41,13 @@ PAINTS = {
  'bark':      ('38283a','6b4c4a','a47c62','grain',.26,None),  'barkpale':  ('6d5c66','a39088','d8c6ae','grain',.26,None),
  'barkblack': ('1f1a2a','40343f','75605c','grain',.26,None),
  'tilered':   ('5d2430','a3473a','dd7c50','shingle',.52,None),'tileteal':  ('123f50','25787f','66b8a6','shingle',.52,None),
- 'tileslate': ('2b2e48','4d5674','8790a4','shingle',.52,None),'tilegold':  ('83491f','cb8a31','f6cf6a','shingle',.52,None),
+ 'tileslate': ('2b2e48','4d5674','8790a4','shingle',.52,None), 'tilejade':('24443c','48775a','8db07c','shingle',.52,None),'tilegold':  ('6e3c22','b07a34','dcb05a','shingle',.52,None),
  'thatch':    ('6f4a35','b18349','e3bd72','grain',.1,None),
  'domeblue':  ('17456b','2583a0','7dd0c4','blocks',.38,None), 'trimgold':  ('74431f','c0842f','f5cf70','none',1,None),
  'iron':      ('1f2030','3f4256','7c8296','none',1,None),     'rust':      ('4b2428','8f4a32','cf8048','none',1,None),
  'copper':    ('1c5350','3f8f80','93cdb0','none',1,None),
  'clothred':  ('5c1830','a82f3c','e2684f','weave',.5,None),   'clothteal': ('14424f','24808a','70c2b0','weave',.5,None),
- 'clothgold': ('8a4a20','d59132','f7d272','weave',.5,None),   'clothcream':('8d7466','cfb795','f2e3c0','weave',.5,None),
+ 'clothgold': ('8a4a20','d59132','f7d272','weave',.5,None),   'clothcream':('6f5b55','a48b72','c2a988','weave',.5,None),
  'clothviolet':('3a2358','6b4794','a884c4','weave',.5,None),
  'clay':      ('6d3030','b45c42','e59a6a','none',1,None),     'glaze':     ('173a66','2b6fa0','84c4d0','none',1,None),
  'mossrock':  ('474852','7d7c78','b4aea0','none',1,'76854a'), 'ruin':    ('55524f','8f887c','c9bfa9','none',1,None),
@@ -61,10 +62,12 @@ PAINTS = {
  'bamboo':    ('3e5a30','7b9a45','cbd277','none',1,None),     'grass':     ('6c5a35','b0944f','e7d288','none',1,None),
  'mushcap':   ('43206a','8444a0','d98cc4','none',1,None),     'mushstem':  ('6a5f82','a99db0','e4d9cf','none',1,None),
  'petal':     ('8c2a4a','e0584f','fbb25e','none',1,None),     'water':     ('123f5e','23809a','80d3cc','none',1,None),
+ 'roofmetal':('2c3a44','54676f','97aaa8','none',1,None),    'ticket':    ('8a5a34','d6a860','f8e2a4','none',1,None),
+ 'willow':    ('3f4a2c','838a3e','d8c862','none',1,None),    'ember':     ('5a2430','a8562f','eda650','none',1,None),
  'soil':      ('5b3a3a','94614a','c99868','none',1,None),     'ground':    ('a5674a','cc9058','e6b57a','none',1,None),
 }
-FOLIAGE = {'leafteal','fernteal','leaf','leafdry','sage','pine','cypress','palm','blossom','maple','grass','petal','bamboo'}
-GLOWS = {'glowamber':('ffb347',1.0),'glowteal':('5fe6f0',1.0),'glowviolet':('c58bff',1.0),'glowmist':('2b9fb0',.8),'glowfire':('ff7a32',1.0)}
+FOLIAGE = {'willow','ember','leafteal','fernteal','leaf','leafdry','sage','pine','cypress','palm','blossom','maple','grass','petal','bamboo'}
+GLOWS = {'glowamber':('ffb347',1.0),'glowteal':('5fe6f0',1.0),'glowdim':('3b8f9c',.45),'glowdimviolet':('7d5a9c',.45),'glowviolet':('c58bff',1.0),'glowmist':('2b9fb0',.8),'glowfire':('ff7a32',1.0)}
 
 class _N:
     """Small helper so node maths reads like maths."""
@@ -91,11 +94,12 @@ class _N:
         n = s.new('ShaderNodeMix', data_type='RGBA', blend_type=mode)
         s.set(n.inputs[0], f); s.set(n.inputs[6], a); s.set(n.inputs[7], b); return n.outputs[2]
 
-def calm(h):
+CALMER = {'sandstone': .80, 'maple': .74, 'clay': .84, 'adobe': .88, 'tilered': .90, 'tileteal': .88}
+def calm(h, k=1.0):
     """Palette colour with the environment's saturation limit applied."""
     import colorsys
     c = [int(h[i:i+2], 16)/255 for i in (0, 2, 4)]; g = .3*c[0]+.59*c[1]+.11*c[2]
-    return hexlin('%02x%02x%02x' % tuple(int(255*min(1, max(0, g+(x-g)*SATURATION))) for x in c))
+    return hexlin('%02x%02x%02x' % tuple(int(255*min(1, max(0, g+(x-g)*SATURATION*k))) for x in c))
 
 def paint_material(name, size=2.0):
     """Hand-painted colour as an emission shader, ready to bake. size is the asset's height in metres."""
@@ -103,7 +107,7 @@ def paint_material(name, size=2.0):
     key = f'P_{name}_{size:.1f}'
     if key in bpy.data.materials: return bpy.data.materials[key]
     d, md, l, pat, ps, dust = PAINTS[name]
-    d, md, l = [(*calm(x), 1) for x in (d, md, l)]
+    d, md, l = [(*calm(x, CALMER.get(name, 1)), 1) for x in (d, md, l)]
     mat = bpy.data.materials.new(key); mat.use_nodes = True
     nt = mat.node_tree; nt.nodes.clear(); N = _N(nt)
     pos = N.new('ShaderNodeTexCoord').outputs['Object']; geo = N.new('ShaderNodeNewGeometry')
@@ -196,6 +200,8 @@ def bake_paint(obj, png, size=1024, samples=6):
     bpy.ops.object.select_all(action='DESELECT'); obj.select_set(True); bpy.context.view_layer.objects.active = obj
     bpy.ops.object.bake(type='EMIT')
     img.filepath_raw = png; img.file_format = 'PNG'; img.save()
+    from PIL import Image, ImageFilter                 # Occlusion grain goes, brush strokes stay.
+    Image.open(png).convert('RGB').filter(ImageFilter.MedianFilter(5)).save(png); img.source = 'FILE'; img.filepath = png; img.reload()
     return img
 
 def glow_material(name):
@@ -209,9 +215,10 @@ def render_passes(exr, w, h, samples=4):
     import bpy
     s = _cycles(samples); s.cycles.max_bounces = 0; s.cycles.pixel_filter_type = 'BOX'; s.cycles.filter_width = 1
     s.render.resolution_x, s.render.resolution_y, s.render.resolution_percentage = w, h, 100
-    s.render.film_transparent = True; s.world.use_nodes = True
+    s.render.film_transparent = True; s.world.use_nodes = True; s.world.cycles.sampling_method = 'NONE'   # A sampled black sky adds grain.
     for n in s.world.node_tree.nodes:
         if n.type == 'BACKGROUND': n.inputs[1].default_value = 0
+    for m in bpy.data.materials: m.cycles.emission_sampling = 'NONE'        # Glow is painted by ink(), so it must not add grain either.
     v = bpy.context.view_layer
     for p in ('diffuse_color', 'diffuse_direct', 'normal', 'z', 'emit', 'material_index', 'object_index'): setattr(v, 'use_pass_'+p, True)
     f = s.render.image_settings
@@ -235,12 +242,19 @@ def read_passes(exr):
 
 def _ss(x, a, b): t = np.clip((x-a)/(b-a), 0, 1); return t*t*(3-2*t)
 
-def ink(p, view, out_w, bg=((.72,.71,.68),(.60,.585,.56)), ambient=1.0, sun=1.55, ground_flat=True, fog=None, lines=True, px=None, glow=1.0):
+def ink(p, view, out_w, bg=((.72,.71,.68),(.60,.585,.56)), ambient=1.0, sun=1.40, ground_flat=True, fog=None, lines=True, px=None, glow=1.0, smooth=False):
     """Turns passes into the final picture. view is the camera's forward vector. Object id 0 is backdrop ground."""
     from PIL import Image
     from scipy import ndimage as ni
     H, W = p['z'].shape; ss = W/out_w; px = px or max(1., out_w/1920)
-    col, n = p['col'], p['n']; L = p['light']; lum = L.max(-1)
+    col, n = p['col'], p['n']; L = p['light']
+    if smooth:                                              # Many lamps leave grain, so average each surface with itself only.
+        acc = np.zeros_like(L); tot = np.zeros(L.shape[:2], np.float32); lo = L/(1+L)
+        for dy in range(-6, 7, 3):
+            for dx in range(-6, 7, 3):
+                sh = lambda a: np.roll(a, (dy, dx), (0, 1)); w = np.exp(-24*np.clip(1-(sh(n)*n).sum(-1), 0, 2))*(sh(p['oi']) == p['oi'])*np.exp(-(dx*dx+dy*dy)/40); acc += sh(lo)*w[..., None]; tot += w
+        lo = acc/np.maximum(tot, 1e-6)[..., None]; L = lo/np.maximum(1-lo, 1e-3)
+    lum = L.max(-1)
     v = -np.asarray(view, np.float32)
     det = col.mean(-1); det = det/(ni.uniform_filter(det, int(14*ss))+1e-4)-1        # Paint strokes nudge the light edge.
     q = np.zeros_like(lum); lj = np.where(lum > .02, lum+.10*np.clip(det, -1, 1), 0)
@@ -252,7 +266,7 @@ def ink(p, view, out_w, bg=((.72,.71,.68),(.60,.585,.56)), ambient=1.0, sun=1.55
     rgb = col*(amb+hue*((q+over)*sun)[..., None])
     rim = _ss(1-np.abs((n*v).sum(-1)), .62, .74)*np.clip(n[..., 2]*.7+.45, 0, 1)*(p['mi'] != 2)*(1-q*.8)
     rgb += (col*.9+.05)*np.array(RIM_RGB)*(rim*.55*min(1, ambient+.25))[..., None]
-    gm = p['mi'] == 3
+    gm = (p['mi'] == 3)|(p['emit'].max(-1) > .12)      # Glow slots, and glowing parts of an emission texture.
     rgb = np.where(gm[..., None], np.maximum(p['emit'], 0)*1.0+.06, rgb)
     alpha = np.clip(p['a'], 0, 1)
     yy = np.linspace(0, 1, H)[:, None, None]

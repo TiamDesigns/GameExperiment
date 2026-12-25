@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="night_train.tscn" id="1"]
+[ext_resource type="PackedScene" path="SM_Track_Straight.glb" id="2"]
+
+[node name="TrainOnTrack" type="Node3D"]
+
+[node name="NightTrain" parent="." instance=ExtResource("1")]
+
+[node name="Track0" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4e-06, 0, -50.4)
+
+[node name="Track1" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3e-06, 0, -33.6)
+
+[node name="Track2" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1e-06, 0, -16.8)
+
+[node name="Track3" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Track4" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1e-06, 0, 16.8)
+
+[node name="Track5" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3e-06, 0, 33.6)
+
+[node name="Track6" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4e-06, 0, 50.4)
+
+[node name="Track7" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5e-06, 0, 67.2)
+
+[node name="Track8" parent="." instance=ExtResource("2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6e-06, 0, 84)
+
+[node name="ArtCamera" type="Camera3D" parent="."]
+transform = Transform3D(-0.766962, -0.236369, 0.596573, -5.34705e-08, 0.929686, 0.368352, -0.641693, 0.282512, -0.713034, 29.783, 20.465, -36.026)
+fov = 27.409
+far = 500.0
