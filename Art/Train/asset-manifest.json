@@ -47,13 +47,13 @@
   },
   {
    "name": "SM_Carriage_Hull",
-   "tris": 22874,
-   "quads": 9752,
-   "faces": 13122,
+   "tris": 24889,
+   "quads": 10647,
+   "faces": 14242,
    "size_m": [
     16.16,
-    14.34,
-    4.92
+    14.36,
+    5.25
    ],
    "material": "M_Train_Carriage",
    "collision": 13,
@@ -92,12 +92,12 @@
   },
   {
    "name": "SM_Engine_Hull",
-   "tris": 40277,
-   "quads": 17427,
-   "faces": 22850,
+   "tris": 45627,
+   "quads": 19709,
+   "faces": 25918,
    "size_m": [
     24.7,
-    13.6,
+    14.05,
     9.96
    ],
    "material": "M_Train_Engine",
@@ -115,9 +115,9 @@
   },
   {
    "name": "SM_Station_Camp",
-   "tris": 3811,
+   "tris": 3823,
    "quads": 1794,
-   "faces": 2017,
+   "faces": 2029,
    "size_m": [
     5.26,
     9.43,
@@ -129,9 +129,9 @@
   },
   {
    "name": "SM_Station_Forge",
-   "tris": 2600,
-   "quads": 1079,
-   "faces": 1521,
+   "tris": 2636,
+   "quads": 1097,
+   "faces": 1539,
    "size_m": [
     5.05,
     9.2,
@@ -143,9 +143,9 @@
   },
   {
    "name": "SM_Station_Workshop",
-   "tris": 4282,
-   "quads": 2028,
-   "faces": 2254,
+   "tris": 4292,
+   "quads": 2033,
+   "faces": 2259,
    "size_m": [
     5.09,
     9.22,
@@ -173,13 +173,13 @@
   },
   {
    "name": "SM_Train_Ballista_Head",
-   "tris": 466,
-   "quads": 209,
-   "faces": 257,
+   "tris": 552,
+   "quads": 249,
+   "faces": 303,
    "size_m": [
     3.55,
     3.73,
-    1.35
+    1.39
    ],
    "material": "M_Train_TrainParts",
    "collision": 1,
@@ -218,9 +218,9 @@
   },
   {
    "name": "SM_Train_DeckBoiler",
-   "tris": 9170,
-   "quads": 4042,
-   "faces": 5128,
+   "tris": 10038,
+   "quads": 4464,
+   "faces": 5574,
    "size_m": [
     7.72,
     3.86,
@@ -236,9 +236,9 @@
   },
   {
    "name": "SM_Train_EndRail",
-   "tris": 272,
-   "quads": 102,
-   "faces": 170,
+   "tris": 294,
+   "quads": 113,
+   "faces": 181,
    "size_m": [
     0.48,
     5.16,
