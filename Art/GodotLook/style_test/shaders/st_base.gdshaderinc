@@ -1,7 +1,7 @@
 // Shared by all six style shaders: what color a surface has before the style lights it.
 #include "res://train_look/shaders/nt_noise.gdshaderinc"
 
-/** 0 train, 1 ground, 2 plain color (track), 3 smoke. */
+/** 0 models, 1 ground, 2 plain color (track), 3 smoke, 4 leaves, 5 ice. */
 uniform int role = 0;
 uniform sampler2D albedo_tex : source_color, hint_default_white, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D metal_tex : hint_default_black, filter_linear_mipmap_anisotropic, repeat_enable;
@@ -10,6 +10,18 @@ uniform sampler2D emission_tex : source_color, hint_default_black, filter_linear
 uniform float detail : hint_range(0.0, 1.0) = 0.5;
 /** Higher smears small marks in the texture away. */
 uniform float blur : hint_range(0.0, 6.0) = 0.0;
+/** The train's parts carry a flat color on each face. Other models don't, so theirs comes from a very blurred texture. */
+uniform bool face_colors = true;
+/** Pulls every color toward this one, so a whole forest fits the style. The alpha says how far. */
+uniform vec4 wash : source_color = vec4(0.5, 0.5, 0.5, 0.0);
+/** Colors grass by itself, because the shared grass is dry gold. The alpha says how far. */
+uniform vec4 grass_color : source_color = vec4(0.4, 0.5, 0.2, 0.0);
+/** How far leaves sway, in meters. */
+uniform float sway : hint_range(0.0, 0.3) = 0.035;
+/** Leaves only: shows the solid middle of each clump instead of its small leaf cards, for simple round crowns. */
+uniform bool blobs = false;
+/** How far the solid middle is pushed out to fill the space of the hidden cards, in meters. */
+uniform float blob_grow = 0.14;
 uniform bool hide_rivets = false;
 uniform vec4 bronze : source_color = vec4(0.72, 0.48, 0.18, 1.0);
 uniform vec4 steel : source_color = vec4(0.30, 0.31, 0.35, 1.0);
@@ -32,12 +44,18 @@ uniform float ground_rough : hint_range(0.0, 1.0) = 1.0;
 uniform float mist : hint_range(0.0, 1.0) = 0.0;
 uniform vec4 mist_color : source_color = vec4(0.5, 0.65, 0.7, 1.0);
 
+/** The part of the shared leaf texture that covers the solid middle of a clump. */
+bool st_is_core(vec2 uv) { return uv.x > 0.625 && uv.y > 0.5 && uv.y < 0.875; }
+
 varying vec3 v_world;
 varying vec3 v_face;
 varying float v_rivet;
 
 vec3 st_to_linear(vec3 c) { return pow(c, vec3(2.2)); }
 float st_lum(vec3 c) { return dot(c, vec3(0.3, 0.59, 0.11)); }
+
+/** Tints a color with the style's wash and keeps how light it is. */
+vec3 st_washed(vec3 c) { return mix(c, wash.rgb * st_lum(c) / max(st_lum(wash.rgb), 0.01), wash.a); }
 
 vec3 st_ground(vec2 p) {
 	float wander = (fbm(p * vec2(0.22, 0.09)) - 0.5) * 9.0 * ground_rough;
@@ -62,7 +80,29 @@ vec2 st_metal(vec2 uv, vec4 face_color) {
 /** face_color is the flat color of the face from make_style_meshes.py, with the material type in alpha. */
 vec3 st_color(vec2 uv, vec4 face_color) {
 	if (role == 1) { return st_ground(v_world.xz); }
-	if (role >= 2) { return plain.rgb; }
+#ifdef ST_LEAVES
+	// The leaf texture is a neutral gray and the real color is in the vertex colors.
+	float shade = mix(0.55, dot(texture(albedo_tex, uv).rgb, vec3(0.3333)), detail);
+	vec3 leaf = face_color.rgb * shade * other_tint.rgb;
+	bool grass = uv.x > 0.375 && uv.x < 0.625 && uv.y > 0.75;
+	if (grass) { leaf = mix(leaf, grass_color.rgb * st_lum(leaf) / 0.16, grass_color.a); }
+	return max(st_washed(mix(vec3(st_lum(leaf)), leaf, saturation)), vec3(0.0));
+#endif
+	if (role == 2 || role == 3) { return plain.rgb; }
+	if (role == 5) {
+		// Ice: pale cracks and deeper pools, from the world position, so it needs no texture.
+		vec2 q = vec2(v_world.x + v_world.y * 0.6, v_world.z - v_world.y * 0.8);
+		float vein = abs(fbm(q * 0.9) - 0.5);
+		return plain.rgb * mix(0.72, 1.15, smoothstep(0.35, 0.65, fbm(q * 0.45 + 9.0))) + vec3(0.35) * smoothstep(0.03, 0.0, vein) * (0.4 + detail);
+	}
+	if (!face_colors) {
+		vec2 kind = st_metal(uv, vec4(0.0));
+		vec3 calm = textureLod(albedo_tex, uv, 5.0).rgb;
+		vec3 mixed = mix(calm, texture(albedo_tex, uv, blur).rgb, detail) * plain.rgb;
+		mixed = mix(mixed, bronze.rgb * clamp(st_lum(mixed) / 0.13, 0.5, 1.5), kind.x);
+		mixed = mix(mixed, steel.rgb * clamp(st_lum(mixed) / 0.075, 0.5, 1.5), kind.y * 0.6);
+		return max(st_washed(mix(vec3(st_lum(mixed)), mixed * other_tint.rgb, saturation)), vec3(0.0));
+	}
 	vec2 metal = st_metal(uv, face_color);
 	vec3 own = st_to_linear(face_color.rgb);
 	// Yellow paint on steel, around the fuel hole, keeps its own color.
@@ -93,8 +133,10 @@ float st_shine(float bronze_amount, vec3 up_dir, float soft) {
 }
 
 vec3 st_glow(vec2 uv) {
+	if (role == 5) { return plain.rgb * 0.16; }
 	if (role != 0 || uv.x < -0.5) { return vec3(0.0); }
 	vec3 e = texture(emission_tex, uv).rgb * emission_energy;
+	if (!face_colors) { return e; }
 	// Amber glass without a mark in the glow map still gets some light. It is the only strong amber that is not metal.
 	vec3 g = texture(albedo_tex, uv).rgb;
 	float amber = step(g.b, g.r * 0.085) * step(g.r * 0.24, g.g) * step(g.g, g.r * 0.46) * step(0.09, g.r) * step(texture(metal_tex, uv).b, 0.1);
@@ -104,3 +146,26 @@ vec3 st_glow(vec2 uv) {
 }
 
 float st_step(float x, float at, float soft) { return smoothstep(at - soft, at + soft, x); }
+
+#define ST_VERTEX_BASE if (role == 0 && hide_rivets && UV2.x > 0.5) { VERTEX = vec3(0.0); } \
+	v_world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; \
+	v_face = normalize(mat3(MODEL_MATRIX) * NORMAL);
+
+#ifdef ST_LEAVES
+// Leaves sway, and a card seen edge-on is dropped, because it would only be a broken row of dots.
+#define ST_VERTEX if (blobs) { if (st_is_core(UV)) { VERTEX += NORMAL * blob_grow; } else if (UV.y < 0.5) { VERTEX = vec3(0.0); } } \
+	vec3 at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; \
+	float swing = TIME * 1.1 + at.x * 0.55 + at.z * 0.4; \
+	VERTEX.x += (sin(swing) + 0.4 * sin(swing * 2.7 + at.y * 2.0)) * sway * clamp(VERTEX.y * 0.6, 0.0, 1.0); \
+	ST_VERTEX_BASE
+#define ST_CUT vec2 leaf_px = UV * vec2(textureSize(albedo_tex, 0)); \
+	float leaf_lod = max(0.0, 0.5 * log2(max(dot(dFdx(leaf_px), dFdx(leaf_px)), dot(dFdy(leaf_px), dFdy(leaf_px))))); \
+	if (!(blobs && st_is_core(UV)) && texture(albedo_tex, UV).a * (1.0 + leaf_lod * 0.35) < 0.4) { discard; } \
+	if (!blobs && abs(dot(normalize(cross(dFdx(VERTEX), dFdy(VERTEX))), normalize(VERTEX))) < 0.16) { discard; } \
+	if (!FRONT_FACING) { NORMAL = -NORMAL; }
+#define ST_LEAF_END ROUGHNESS = 0.5;
+#else
+#define ST_VERTEX ST_VERTEX_BASE
+#define ST_CUT
+#define ST_LEAF_END
+#endif
