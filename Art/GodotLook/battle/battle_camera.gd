@@ -67,7 +67,7 @@ func shake(strength := 1.0) -> void:
 func _best_side(shot: String, a: Node3D, b: Node3D) -> float:
 	var best := 1.0
 	var least := INF
-	for side: float in [1.0, -1.0, 0.6, -0.6, 1.4, -1.4]:
+	for side: float in [1.0, -1.0, 0.7, -0.7, 0.4, -0.4, 1.4, -1.4]:
 		# The usual place, over the right shoulder, wins ties.
 		var cost := absf(side - 1.0) * 0.1
 		var at := place(shot, a, b, side)
@@ -76,6 +76,10 @@ func _best_side(shot: String, a: Node3D, b: Node3D) -> float:
 				cost += (1.0 - (share_seen(at.eye, f) if _in_frame(at, f) else 0.0)) * (4.0 if f == b else 1.0)
 		if a is NTBattleActor:
 			cost += (1.0 - share_seen(at.eye, a)) * 2.0
+		# Too close to a fighter is as bad as hiding one. This happens where a railing holds the camera in.
+		for f: NTBattleActor in _foes + _party:
+			if not f.is_down:
+				cost += clampf(1.6 - at.eye.distance_to(f.global_position + Vector3.UP * minf(at.eye.y - f.global_position.y, f.height)), 0.0, 1.0) * 2.0
 		if _crowded(at.eye):
 			cost += 1.5
 		if cost < least:
@@ -157,14 +161,21 @@ func _tall(n: Node3D) -> float:
 func _clear(anchor: Vector3, eye: Vector3) -> Vector3:
 	if not is_inside_tree() or eye.distance_to(anchor) > 12.0:
 		return eye
+	# First at knee height, so the camera stays inside railings and doesn't film through them.
+	var knee := Vector3(anchor.x, anchor.y - 0.7, anchor.z)
+	var share := _free_share(knee, Vector3(eye.x, knee.y, eye.z))
+	eye = Vector3(lerpf(anchor.x, eye.x, share), eye.y, lerpf(anchor.z, eye.z, share))
+	return anchor.lerp(eye, _free_share(anchor, eye))
+
+## How far a ball can move from one point to another before it touches scenery, from 0 to 1.
+func _free_share(from: Vector3, to: Vector3) -> float:
 	var ball := SphereShape3D.new()
 	ball.radius = _data.clear_radius
 	var q := PhysicsShapeQueryParameters3D.new()
 	q.shape = ball
-	q.transform = Transform3D(Basis.IDENTITY, anchor)
-	q.motion = eye - anchor
-	var free := get_world_3d().direct_space_state.cast_motion(q)
-	return anchor + (eye - anchor) * free[0]
+	q.transform = Transform3D(Basis.IDENTITY, from)
+	q.motion = to - from
+	return get_world_3d().direct_space_state.cast_motion(q)[0]
 
 ## Moves the camera sideways out of any fighter it would pass through.
 func _keep_off(eye: Vector3) -> Vector3:

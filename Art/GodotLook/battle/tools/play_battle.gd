@@ -168,6 +168,8 @@ func _look(delta: float, arena: String) -> void:
 			s.where = arena
 	if _shot_time < 0.7 and shot != "impact": return
 	s.frames += 1
+	# On the deck, the railings are 4.8 m from the middle. Outside them the camera would film through a fence.
+	if arena != "sand_day" and absf(eye.x) > 4.8: s.outside = s.get("outside", 0) + 1
 	for who: String in ["a", "b"]:
 		var f: Node3D = cam._a if who == "a" else cam._b
 		if f is NTBattleActor and not f.is_down:
@@ -195,6 +197,8 @@ func _report() -> void:
 		print("%-13s %6d  %15s  %10s  %11s  %8.2f m (%s)" % [k, s.frames, _share(s.a, s.a_frames), _share(s.b, s.b_frames), _share(s.foes_seen, s.foes), s.near, s.where])
 	var c: Dictionary = _seen.command
 	print("\nenemies behind the menu: ", _share(c.get("covered", 0), c.foes))
+	for k: String in _seen:
+		if _seen[k].has("outside"): print("outside the railings: ", k, " ", _share(_seen[k].outside, _seen[k].frames))
 	print("fails: ", fails)
 
 func _share(part: int, whole: int) -> String:
