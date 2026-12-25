@@ -1,8 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Rock_MossyFern.res" id="1_3g2wj"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_r0gbu"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Rock_MossyFern.glb" id="2_ppaiw"]
 
-[node name="Rock_MossyFern" type="Node3D" unique_id=1938655843]
+[node name="Rock_MossyFern" type="Node3D" unique_id=2088668267]
+script = ExtResource("1_r0gbu")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="SM_Rock_MossyFern" type="MeshInstance3D" parent="." unique_id=385643115]
-mesh = ExtResource("1_3g2wj")
+[node name="SM_Rock_MossyFern2" type="Node3D" parent="." unique_id=1456585283 instance=ExtResource("2_ppaiw")]

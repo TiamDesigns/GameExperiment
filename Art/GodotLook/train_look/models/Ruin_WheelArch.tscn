@@ -1,8 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Ruin_WheelArch.res" id="1_l1vsb"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_gl15w"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Ruin_WheelArch.glb" id="2_e8f7r"]
 
-[node name="Ruin_WheelArch" type="Node3D" unique_id=1630169080]
+[node name="Ruin_WheelArch" type="Node3D" unique_id=1366720549]
+script = ExtResource("1_gl15w")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="SM_Ruin_WheelArch" type="MeshInstance3D" parent="." unique_id=1369391427]
-mesh = ExtResource("1_l1vsb")
+[node name="SM_Ruin_WheelArch2" type="Node3D" parent="." unique_id=1025378826 instance=ExtResource("2_e8f7r")]

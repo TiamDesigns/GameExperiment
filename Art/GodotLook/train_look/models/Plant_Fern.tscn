@@ -1,8 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Plant_Fern.res" id="1_e0ukj"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_p566k"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Plant_Fern.glb" id="2_l8vpl"]
 
-[node name="Plant_Fern" type="Node3D" unique_id=488712841]
+[node name="Plant_Fern" type="Node3D" unique_id=251613497]
+script = ExtResource("1_p566k")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="SM_Plant_Fern" type="MeshInstance3D" parent="." unique_id=1498875293]
-mesh = ExtResource("1_e0ukj")
+[node name="SM_Plant_Fern2" type="Node3D" parent="." unique_id=2081548116 instance=ExtResource("2_l8vpl")]

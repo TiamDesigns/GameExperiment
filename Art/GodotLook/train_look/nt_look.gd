@@ -26,6 +26,8 @@ extends Node3D
 
 const AURA := preload("res://train_look/shaders/nt_aura.gdshader")
 const PAINT := preload("res://train_look/shaders/nt_paint.gdshader")
+const LEAVES := preload("res://train_look/shaders/nt_leaves.gdshader")
+const VEIL := preload("res://train_look/shaders/nt_veil.gdshader")
 var _made := {}
 
 func _ready() -> void:
@@ -46,6 +48,20 @@ func _painted(old: BaseMaterial3D) -> ShaderMaterial:
 	if _made.has(old):
 		return _made[old]
 	var m := ShaderMaterial.new()
+	if old.resource_name == "M_Env_Veil":
+		# The sheet of light inside a gateway.
+		m.shader = VEIL
+		_made[old] = m
+		return m
+	if old.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+		# Cut-out leaves: shared texture, tinted by the model's vertex colors.
+		m.shader = LEAVES
+		m.set_shader_parameter("albedo_tex", old.albedo_texture)
+		m.set_shader_parameter("tint", old.albedo_color * tint)
+		m.set_shader_parameter("contrast", contrast)
+		m.set_shader_parameter("saturation", saturation)
+		_made[old] = m
+		return m
 	m.shader = PAINT
 	m.set_shader_parameter("albedo_tex", old.albedo_texture)
 	m.set_shader_parameter("tint", old.albedo_color * tint)
@@ -58,6 +74,9 @@ func _painted(old: BaseMaterial3D) -> ShaderMaterial:
 	m.set_shader_parameter("shine_color", shine_color)
 	if old.metallic_texture:
 		m.set_shader_parameter("metal_tex", old.metallic_texture)
+		m.set_shader_parameter("has_metal_map", true)
+	elif old.resource_name.begins_with("M_Painted_") or old.resource_name.begins_with("M_Env_"):
+		# Environment models without a map have no metal, so their warm wood must not be taken for bronze.
 		m.set_shader_parameter("has_metal_map", true)
 	m.set_shader_parameter("weather", weather)
 	m.set_shader_parameter("contrast", contrast)

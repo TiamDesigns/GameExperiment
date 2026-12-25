@@ -1,8 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/Ruin_TicketStone.res" id="1_mrlsf"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_ewsww"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Ruin_TicketStone.glb" id="2_fo0v1"]
 
-[node name="Ruin_TicketStone" type="Node3D" unique_id=301554512]
+[node name="Ruin_TicketStone" type="Node3D" unique_id=1347576054]
+script = ExtResource("1_ewsww")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="SM_Ruin_TicketStone" type="MeshInstance3D" parent="." unique_id=1294518174]
-mesh = ExtResource("1_mrlsf")
+[node name="SM_Ruin_TicketStone2" type="Node3D" parent="." unique_id=901072291 instance=ExtResource("2_fo0v1")]

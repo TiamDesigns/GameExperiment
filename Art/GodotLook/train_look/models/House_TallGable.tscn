@@ -1,8 +1,12 @@
 [gd_scene format=3]
 
-[ext_resource type="ArrayMesh" path="res://train_look/meshes/House_TallGable.res" id="1_p4eif"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_5lkca"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_TallGable.glb" id="2_7kbok"]
 
-[node name="House_TallGable" type="Node3D" unique_id=1891232922]
+[node name="House_TallGable" type="Node3D" unique_id=1900604376]
+script = ExtResource("1_5lkca")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="SM_House_TallGable" type="MeshInstance3D" parent="." unique_id=1366344121]
-mesh = ExtResource("1_p4eif")
+[node name="SM_House_TallGable2" type="Node3D" parent="." unique_id=2070802594 instance=ExtResource("2_7kbok")]

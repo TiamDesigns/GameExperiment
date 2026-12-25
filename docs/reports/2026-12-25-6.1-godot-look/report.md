@@ -23,6 +23,10 @@ Main files: `train_look/nt_look.gd` (materials), `train_look/clear_view.gd` (smo
 
 ![Night town and day sand](day-and-night.jpg)
 
+**The game's camera**, 25 m away, with the finished train and town models.
+
+![Game camera](game-camera.jpg)
+
 **Smoke no longer hides the hero.** The red capsule is a stand-in, 1.8 m tall. Left is the smoke as in the concept art, right is the clear view.
 
 ![Smoke before and after](smoke-before-after.jpg)
@@ -36,6 +40,8 @@ Main files: `train_look/nt_look.gd` (materials), `train_look/clear_view.gd` (smo
 | Far, 55 m, 50 degrees | 12% | 0% | 70% / 75% |
 | Close, 12 m, 45 degrees | 12% | 0% | 79% / 88% |
 | Low, 8 m, 22 degrees | 4% | 0% | 78% / 78% |
+
+**Opens from GitHub.** A fresh clone imported twice in Godot 4.8 on Linux and ran, with no errors.
 
 **Keys.** A script pressed G, the arrows, C, T, V and R, and checked the hero, camera and smoke after each. All did what the README says.
 
@@ -52,7 +58,7 @@ Main files: `train_look/nt_look.gd` (materials), `train_look/clear_view.gd` (smo
 - This is a look test, not the game's Godot project, so it can't clash with the testing environment that is being made.
 - The Effekseer for Godot 4 plugin 1.80.5.1 (MIT license) is included. TiamDesigns said both owners chose Effekseer.
 - `.gitattributes` now sends `.so` and `.dll` files to Git LFS, and `.gitignore` skips Godot's `.godot` folder.
-- The measurements were taken with the train's third version. The fourth changes rivets, plates and textures, and its smoke points are in the same places.
+- The before and after pictures of the smoke show earlier train and town models. The numbers don't depend on the models, because only the smoke, steam, dust and glow are drawn for them.
 
 ## Next
 
