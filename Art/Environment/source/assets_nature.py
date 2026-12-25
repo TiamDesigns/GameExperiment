@@ -131,11 +131,8 @@ def f():
     def frond(a, el, L, bend):
         d = Vector((math.cos(a)*math.cos(el), math.sin(a)*math.cos(el), math.sin(el))); p = top.copy(); seg = 6; P = [p.copy()]; D = []
         for i in range(seg): D.append(d.copy()); p = p+d*L/seg; P.append(p.copy()); d = (d+Vector((0, 0, -bend/seg*(.6+i/seg*1.3)))).normalized()
-        k.tube(P, [.075*(1-i/seg*.7) for i in range(seg+1)], 4, 'bamboo')
-        for i in range(1, seg+1):
-            t = i/seg; dd = D[min(i, seg-1)]; sd = dd.cross(Vector((0, 0, 1))).normalized(); l = .95*math.sin(math.pi*(.18+.72*t))+.1
-            for sg in (-1, 1): k.blade(P[i], dd*.75+sd*sg*.85+Vector((0, 0, .12)), l*1.05, .40, 'palm', .55, 2, .3)
-    for i in range(9): frond(i*2.399, .95-.09*i+(.1 if i % 2 else 0), 2.9, 1.5)
+        k.tube(P, [.075*(1-i/seg*.7) for i in range(seg+1)], 4, 'bamboo'); k.L.frond(tuple(top), D[0], L*1.08, 1.35, 'palm', 'palm', bend, 7, .2, .95, .45)
+    for i in range(13): frond(i*2.399, 1.0-.075*i+(.1 if i % 2 else 0), 2.9, 1.5)
     for a in (.5, 2.4, 4.2):
         for j in range(9): k.lathe([(.02, -.09), (.075, 0), (.02, .09)], 5, 'maple', (top.x+math.cos(a)*(.34+k.u(-.1, .1)), math.sin(a)*(.34+k.u(-.1, .1)), 5.75-j*.05+k.u(-.05, .05)))
     return k
@@ -153,6 +150,7 @@ def f():
         a = i*math.pi/4+s.u(-.2, .2); P = limb(s, (math.cos(a)*.45, math.sin(a)*.45, 3.9), (math.cos(a), math.sin(a), .75), 2.2+s.u(-.3, .4), .36, 5, .35, .12, .2); E.append(P[-1])
         E.append(limb(s, P[2], (math.cos(a+.8), math.sin(a+.8), .7), 1.2, .15, 4, .4, .1, .3)[-1])
     k.organic(s, 2200, 'barkpale', voxel=.09, deform=twist(.06, 9))
+    for x, y, z, r in ((0, 0, 5.75, 1.15), (.8, -.7, 5.5, .8), (-.8, .6, 5.6, .85)): k.leaves((x, y, z), (r, r, r*.42), 'leaf', flat_bottom=.5)
     for i, p in enumerate(E): k.leaves(p+Vector((0, 0, .12)), (.72 if i % 2 == 0 else .5,)*2+(.3,), 'leaf', 70, .27, flat_bottom=.4)
     return k
 @asset('Tree_Dead')
@@ -229,14 +227,16 @@ def f():
 def f():
     k = Kit(52); j = lambda P, r, n: k.tube(P, r, n)
     j([(-2.1, 0, .33), (-1.6, .05, .36), (-1, -.03, .42), (-.4, .06, .55), (.1, .1, .62), (.6, .05, .56), (1.1, 0, .58), (1.7, -.08, .8), (2.2, -.2, 1.05)], [.37, .33, .31, .25, .24, .19, .17, .1, .04], 10); j([(-.9, 0, .45), (-.75, .3, .8), (-.6, .5, 1.05), (-.5, .7, 1.5)], [.19, .13, .1, .03], 7); j([(.6, 0, .6), (.85, -.4, .72), (1.0, -.7, .7), (1.5, -1.2, .4)], [.15, .12, .1, .03], 7); j([(1.2, 0, .6), (1.4, .25, .9), (1.6, .5, 1.1), (1.7, .9, 1.7)], [.12, .1, .08, .02], 6); j([(-1.5, 0, .6), (-1.62, -.1, .85)], [.13, .09], 7)
-    for c in ((2.2, -.2, 1.1), (1.5, -1.2, .5), (1.7, .9, 1.7), (-.5, .7, 1.5)): k.leaves(c, .24, 'leaf', 24, .2)
+    for c in ((2.2, -.2, 1.1), (1.5, -1.2, .5), (1.7, .9, 1.7), (-.5, .7, 1.5)): c = Vector(c); k.L.tuft(c-Vector((0, 0, .12)), .62, 'leaf', 3, 'round_a', .3, .2, .9); k.L.tuft(c+Vector((-.12, .05, -.2)), .5, 'leaf', 2, 'point_a', .5, .15, .8)
     for x in (-1.3, -.2, .5): sap(k, [(x, -.2, .62), (x+.1, -.28, .4), (x+.05, -.3, .1)], .06)
     return k
 @asset('Rock_MossyFern')
 def f():
     k = Kit(53)
     for r, sd, x, y, a in ((.95, 110, .3, .1, 0), (.6, 111, 1.25, -.35, 40), (.5, 112, -.5, -.65, 80), (.3, 113, .6, -1.0, 10)): stone(k, r, sd, 'mossrock', int(300+500*r), (1.15, .95, .85), (x, y, 0), a)
-    for i in range(8):
+    for i in range(11): a = i*2.399; k.L.frond((-1.15, -.1, .02), (math.cos(a)*.8, math.sin(a)*.7, 1.5-.09*i), 1.15, .42, 'fernteal', 'frond', 1.3, 6, .05, .95)
+    k.L.clump((.35, .1, .92), (.55, .45, .10), 'sage', .22, 'point', .1, .8, lift=.35); k.L.clump((1.2, -.35, .5), (.36, .3, .08), 'sage', .18, 'point', .1, .8, lift=.35)
+    for i in ():
         a = i*.8; d = Vector((math.cos(a)*.8, math.sin(a)*.7, 1.25)).normalized(); p = Vector((-1.15, -.1, .02)); L = 1.15
         for j in range(5):
             p2 = p+d*L/5; k.beam(p, p2, .045, .035, 'bamboo', round_=5); sd = d.cross(Vector((0, 0, 1))).normalized()
@@ -247,20 +247,18 @@ def f():
 @asset('Plant_VioletShrub', 512)
 def f():
     k = Kit(54)
-    for i in range(10):
-        a = i*2.399; el = .55+.09*(i % 5); L = .75+.1*(i % 4); d = Vector((math.cos(a)*math.cos(el), math.sin(a)*math.cos(el), math.sin(el))); p = d*L; k.tube([(0, 0, 0), p*.55+Vector((0, 0, .05)), p*1.25], [.035, .028, .014], 5, 'mushcap')
-        for t in (.35, .55, .75, .95):
-            for sg in (-1, 1): sd = d.cross(Vector((0, 0, 1))).normalized(); k.blade(p*t, sd*sg+d*.5, .34*(1.15-t*.4), .2, 'leafteal', .5, 3, .25, .03, .1+.6*t)
-        k.lathe([(.02, -.05), (.06, 0), (.02, .06)], 6, 'glowviolet', tuple(p*1.27))
+    for i in range(13):
+        a = i*2.399; el = .45+.12*(i % 5); d = Vector((math.cos(a)*math.cos(el), math.sin(a)*math.cos(el), math.sin(el))); L = .85+.1*(i % 4); k.L.frond((0, 0, 0), d, L, .42, 'leafteal', 'frond', .9, 5)
+    for i in range(6): a = i*1.05+.3; p = Vector((math.cos(a)*.34, math.sin(a)*.3, .62+.1*(i % 3))); k.tube([(0, 0, .05), p*.6+Vector((0, 0, .12)), p], [.03, .024, .012], 5, 'mushcap'); [k.lathe([(.02, -.05), (.06, 0), (.02, .06)], 6, 'glowviolet', tuple(p+Vector((.07*math.cos(q), .07*math.sin(q), .05*(q > 1))))) for q in (0, 2.1, 4.2)]
     return k
 # --- plants -----------------------------------------------------------------
 @asset('Plant_Bush', 512)
 def f():
-    k = Kit(30)
-    for x, y, z, r in ((0, 0, .5, .62), (.55, -.1, .36, .45), (-.5, -.15, .34, .42), (.1, -.45, .28, .36)): k.leaves((x, y, z), (r, r, r*.85), 'leafteal', 120, .22, lump=.2)
-    for i in range(18):                                        # Berries sit on a clump's own surface, so none can float.
-        x, y, z, r = ((0, 0, .5, .62), (.55, -.1, .36, .45), (-.5, -.15, .34, .42), (.1, -.45, .28, .36))[(0, 0, 1, 2, 3, 0)[i % 6]]; a, e = i*2.399, .45+.75*((i*.618) % 1); q = .062*k.u(.85, 1.25)
-        k.lathe([(q*.3, -q), (q, -q*.4), (q, q*.4), (q*.3, q)], 7, 'glowteal' if i % 4 else 'glowviolet', (x+math.cos(a)*math.cos(e)*r*.87, y+math.sin(a)*math.cos(e)*r*.87, z+math.sin(e)*r*.78))
+    k = Kit(30); C = ((0, 0, .50, .62), (.60, -.1, .36, .45), (-.55, -.12, .34, .43), (.1, -.50, .28, .36), (-.1, .48, .36, .44))
+    for x, y, z, r in C: k.leaves((x, y, z), (r, r, r*.86), 'leafteal', lump=.12, flat_bottom=.35, up=.12)
+    for i in range(20):                                        # Berries sit on a clump's own surface, so none can float.
+        x, y, z, r = C[(0, 1, 2, 0, 3, 4, 0)[i % 7]]; a, e = i*2.399, .35+.85*((i*.618) % 1); q = .075*k.u(.85, 1.25); f = 1.32
+        k.lathe([(q*.45, -q*.85), (q*.95, -q*.3), (q*.95, q*.35), (q*.45, q*.9)], 8, 'glowteal' if i % 5 else 'glowviolet', (x+math.cos(a)*math.cos(e)*r*f, y+math.sin(a)*math.cos(e)*r*f, z+math.sin(e)*r*.86*f))
     return k
 @asset('Plant_Sagebrush', 512)
 def f():
@@ -269,7 +267,7 @@ def f():
     return k
 @asset('Plant_Agave', 512)
 def f():
-    k = Kit(32)
+    k = Kit(32); k.lathe([(.16, -.02), (.13, .12), (.02, .2)], 8, 'cactus')
     for ring, (n, el, L) in enumerate(((9, .28, .95), (8, .7, .95), (6, 1.08, .85), (4, 1.38, .7))):
         for i in range(n): a = 2*math.pi*i/n+ring*.4; k.blade((math.cos(a)*.08, math.sin(a)*.08, .05+ring*.05), (math.cos(a)*math.cos(el), math.sin(a)*math.cos(el), math.sin(el)), L, .24, 'agave', -.25, 4, .32, .02, thick=.03)
     return k
@@ -294,14 +292,14 @@ def f():
 @asset('Plant_GrassTuft', 512)
 def f():
     k = Kit(35)
-    for i in range(34): a = k.u(0, 6.28); e = k.u(.75, 1.4); r = k.u(0, .14); k.blade((r*math.cos(a), r*math.sin(a), -.02), (math.cos(a)*math.cos(e), math.sin(a)*math.cos(e), math.sin(e)), k.u(.45, .95), .075, 'grass', .8, 4, .2, .02)
+    for i, (x, y, h) in enumerate(((0, 0, .85), (.22, -.1, .62), (-.2, -.08, .66), (.05, .2, .7), (.02, -.24, .5))): k.L.tuft((x, y, 0), h, 'grass', 3, 'grass', .22)
     return k
 @asset('Plant_Reeds', 512)
 def f():
     k = Kit(36)
     for i in range(12):
         x, y, h = k.u(-.45, .45), k.u(-.3, .3), k.u(1.3, 2.2); t = k.u(-.15, .15); k.tube([(x, y, -.02), (x+t*.4, y, h*.5), (x+t, y, h)], [.022, .02, .014], 5, 'bamboo'); k.lathe([(.02, 0), (.055, .05), (.055, .27), (.015, .33)], 7, 'bark', (x+t, y, h-.05))
-    for i in range(26): a = k.u(0, 6.28); k.blade((k.u(-.45, .45), k.u(-.3, .3), -.02), (math.cos(a)*.25, math.sin(a)*.25, 1), k.u(.8, 1.6), .08, 'grass', .6, 4, .2, .02)
+    for i in range(7): k.L.tuft((k.u(-.45, .45), k.u(-.3, .3), 0), k.u(.9, 1.5), 'grass', 2, 'grass', .15, w=.62)
     return k
 @asset('Plant_Bamboo')
 def f():
@@ -311,17 +309,12 @@ def f():
         for j in range(n): q = j/n; p = Vector((x+t*q*q, y, h*q)); q2 = (j+1)/n; e = Vector((x+t*q2*q2, y, h*q2)); k.beam(p, e, r*2*(1-.4*q), r*2*(1-.4*q2), 'bamboo', round_=7); k.lathe([(r*1.25*(1-.4*q2), 0), (r*1.25*(1-.4*q2), .03)], 7, 'leafdry', tuple(e-Vector((0, 0, .015))))
         for j in range(4, n+1):
             q = j/n; p = Vector((x+t*q*q, y, h*q))
-            for _ in range(3): a = k.u(0, 6.28); k.blade(p, (math.cos(a), math.sin(a), .45), k.u(.7, 1.05), .24, 'leaf', 1.0, 3, .2, .02, .3)
+            for _ in range(3): a = k.u(0, 6.28); L = k.u(.8, 1.1); k.L.frond(p, (math.cos(a), math.sin(a), .5), L, L*.95, 'bamboo', 'bamboo', 1.0, 3, .25, .95, .2)
     return k
 @asset('Plant_Fern', 512)
 def f():
     k = Kit(38)
-    for i in range(11):
-        a = i*2.399; d = Vector((math.cos(a)*.7, math.sin(a)*.7, 1.7)).normalized(); p = Vector((0, 0, 0)); L = k.u(1.0, 1.3); seg = 6
-        for j in range(seg):
-            p2 = p+d*L/seg; k.beam(p, p2, .022, .022, 'bamboo', round_=4); sd = d.cross(Vector((0, 0, 1))).normalized(); l = .27*math.sin(math.pi*(.15+.8*j/seg))
-            for sg in (-1, 1): k.blade(p2, sd*sg+d*.45, l*1.15, .17, 'fernteal', .3, 2, .2, .05, .2+.07*j)
-            p = p2; d = (d+Vector((0, 0, -.42))).normalized()
+    for i in range(15): a = i*2.399; el = 1.25-.06*i; k.L.frond((0, 0, 0), (math.cos(a)*math.cos(el), math.sin(a)*math.cos(el), math.sin(el)), k.u(1.05, 1.35), .46, 'fernteal', 'frond', 1.5, 6, .05, .95)
     return k
 @asset('Plant_ThornBramble', 1024)
 def f():
@@ -331,11 +324,11 @@ def f():
         k.tube(P, [.065-.004*j for j in range(10)], 7, 'barkblack')
         for j in range(1, 9):
             for _ in range(2): d = Vector((k.u(-1, 1), k.u(-1, 1), k.u(-.2, 1))).normalized(); q = d.to_track_quat('Z', 'Y').to_euler(); k.lathe([(.028, 0), (.003, .17)], 4, 'mushcap', tuple(P[j]+d*.04), [math.degrees(x) for x in q], caps=False)
-    for i in range(5): a = i*1.3; k.leaves((math.cos(a)*.5, math.sin(a)*.4, .45+.1*(i % 2)), .09, 'petal', 16, .11, lump=0)
+    for i in range(5): a = i*1.3; k.leaves((math.cos(a)*.5, math.sin(a)*.4, .45+.1*(i % 2)), .085, 'petal', tuft=.13, lump=0)
     return k
 @asset('Plant_DesertFlowers', 512)
 def f():
-    k = Kit(40); k.leaves((0, 0, .1), (.5, .42, .15), 'sage', 110, .18, wide=.3)
+    k = Kit(40); k.leaves((0, 0, .10), (.44, .38, .20), 'sage', tuft=.34, low=1.15, up=.25)
     for i in range(13):
         a, r, h = k.u(0, 6.28), k.u(.05, .42), k.u(.3, .62); p = Vector((r*math.cos(a), r*math.sin(a), 0)); e = p*1.35+Vector((0, 0, h)); k.tube([p, (p+e)/2, e], [.013]*3, 4, 'bamboo'); c = ('petal', 'blossom', 'clothgold')[i % 3]
         for j in range(6): b = j*1.047; k.blade(e, (math.cos(b), math.sin(b), .45), .12, .085, 'petal' if c == 'clothgold' else c, .3, 2, .1, .3, .35)

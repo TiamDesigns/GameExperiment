@@ -2,7 +2,7 @@
 import math, random
 import numpy as np
 from mathutils import Matrix, Vector, Euler, noise
-import nt_look as look
+import nt_look as look, foliage
 
 def R(x=0, y=0, z=0): return Euler([math.radians(a) for a in (x, y, z)]).to_matrix().to_4x4()
 def T(x=0, y=0, z=0): return Matrix.Translation((x, y, z))
@@ -11,7 +11,7 @@ def S(x=1, y=None, z=None): return Matrix.Diagonal((x, x if y is None else y, x 
 class Kit:
     def __init__(s, seed=1):
         s.v, s.f, s.paint, s.uv, s.rnd, s.cn, s.grad = [], [], [], [], [], [], []
-        s.stack = [Matrix()]; s.r = random.Random(seed); s.tubes = []
+        s.stack = [Matrix()]; s.r = random.Random(seed); s.tubes = []; s.part, s.np = [], 0; s.L = foliage.Leaves(s)
     def at(s, m): return _At(s, m)
     def u(s, a, b): return s.r.uniform(a, b)
     def add(s, V, F, paint, uv=None, smooth=False, fix=False, normal=None, grad=None, rnd=None, wood=None):
@@ -24,7 +24,7 @@ class Kit:
                 G.append(f if nn.dot(fc-c) >= 0 else f[::-1])
             F = G
         if M.determinant() < 0: F = [f[::-1] for f in F]; uv = [x[::-1] for x in uv] if uv else None
-        rd = s.r.random() if rnd is None else rnd
+        rd = s.r.random() if rnd is None else rnd; s.np += 1
         for i, f in enumerate(F):
             if uv: q = uv[i]
             else:
@@ -32,7 +32,7 @@ class Kit:
                 ax = [(1, 2), (0, 2), (0, 1)][a]
                 if wood is not None and wood in ax: ax = (wood, ax[0] if ax[1] == wood else ax[1])
                 q = [(V[j][ax[0]]+rd*7, V[j][ax[1]]+(rd*5 if wood is not None else 0)) for j in f]
-            s.f.append(tuple(j+o for j in f)); s.paint.append(paint); s.uv.append(q); s.rnd.append(rd); s.cn.append(normal[i] if normal else None)
+            s.f.append(tuple(j+o for j in f)); s.paint.append(paint); s.part.append(s.np); s.uv.append(q); s.rnd.append(rd); s.cn.append(normal[i] if normal else None)
         s.v += [M@p for p in V]; s.grad += list(grad) if grad else [None]*len(V)
     # --- hard-surface parts -------------------------------------------------
     def box(s, size, loc=(0, 0, 0), paint='wood', rot=(0, 0, 0), b=.03, taper=1.0, base=False):
@@ -220,32 +220,12 @@ class Kit:
                     for y in (-1, 1): s.box((.035, .035, h), (x*r*.8, y*r*.8, 0), frame, b=.006)
                 s.box((r*2.1, r*2.1, .05), (0, 0, -h/2), frame, b=.01); s.lathe([(r*1.6, h/2-.03), (r*1.5, h/2+.02), (r*.4, h/2+.16), (.03, h/2+.24)], 4, frame, a0=45)
     # --- plants -------------------------------------------------------------
-    def leaves(s, c, rad, paint, n=130, size=.22, core=True, droop=.0, wide=.5, lump=.12, flat_bottom=.0):
-        """A clump: solid core plus leaf blades that break up its outline. Normals follow the clump, so light bands stay broad."""
-        n = max(14, int(n*.8)); size *= 1.28; wide = min(.95, wide*1.35); c = Vector(c); rad = Vector((rad,)*3 if isinstance(rad, (int, float)) else rad); sd = s.u(0, 99); g = math.pi*(3-5**.5)
-        def bump(d): return 1+lump*2*noise.noise(d*1.7+Vector((sd, 0, 0)))
-        if core:
-            V, F = _ico(2); P = []
-            for q in V:
-                d = Vector(q); p = Vector([d[i]*rad[i] for i in range(3)])*bump(d)*.96
-                if d.z < 0: p.z *= 1-flat_bottom
-                P.append(c+p)
-            s.add(P, F, paint, grad=[.05+.6*(q[2]*.5+.5) for q in V], rnd=.35, normal=[tuple(((Vector(V[f[0]])+Vector(V[f[1]])+Vector(V[f[2]])).normalized())) for f in F])
-        V, F, G, NN = [], [], [], []
-        for i in range(n):
-            z = 1-2*(i+.5)/n; r = math.sqrt(1-z*z); a = i*g+s.u(-.2, .2); d = Vector((r*math.cos(a), r*math.sin(a), z))
-            p = Vector([d[k]*rad[k] for k in range(3)])*bump(d)*.86
-            if d.z < 0: p.z *= 1-flat_bottom
-            nn = Vector([d[k]/rad[k] for k in range(3)]).normalized(); nn = (nn+Vector((0, 0, .25))).normalized()
-            t = nn.cross(Vector((s.u(-1, 1), s.u(-1, 1), s.u(-1, 1)))).normalized()
-            t = (t+nn*s.u(.08, .5)+Vector((0, 0, -droop))).normalized(); sdv = t.cross(nn).normalized(); L = size*s.u(.75, 1.35); w = L*wide
-            b = c+p-t*L*.38; o = len(V); V += [b, b+t*L*.5+sdv*w*.5, b+t*L, b+t*L*.5-sdv*w*.5]
-            f = (o, o+1, o+2, o+3)
-            if _norm(V, f).dot(nn) < 0: f = f[::-1]
-            F.append(f); NN.append(tuple(nn)); q = .15+.75*(d.z*.5+.5)+s.u(-.12, .12); G += [q-.12, q, q+.14, q]
-        s.add(V, F, paint, normal=NN, grad=G, rnd=.5)
+    def leaves(s, c, rad, paint, n=130, size=None, core=True, droop=None, wide=.5, lump=.16, flat_bottom=.0, **kw):
+        """A clump of painted leaves. See foliage.py; n, size and wide only mattered for the old solid leaves."""
+        s.L.clump(c, rad, paint, kw.pop('tuft', None), None, min(.2, lump), max(.2, flat_bottom), None, core=core, **kw)
     def blade(s, base, dir_, L, w, paint, bend=.5, seg=4, fold=.25, tip=.05, grad0=.1, thick=0):
         """One long leaf or frond spine, folded down the middle."""
+        if paint in foliage.RAMP and (paint == 'agave' or not thick): return s.L.frond(base, dir_, L, w*1.25, paint, 'petal' if paint in ('petal', 'blossom') else 'blade', bend, max(2, seg), grad0, grad0+.7, fold)
         b = Vector(base); d = Vector(dir_).normalized(); sd = d.cross(Vector((0, 0, 1))); sd = sd.normalized() if sd.length > .01 else Vector((1, 0, 0)); V, G = [], []; p = b.copy()
         for i in range(seg+1):
             t = i/seg; ww = w*(tip+(1-tip)*math.sin(math.pi*min(1, .22+t*.78)))*.5; up = sd.cross(d).normalized()
@@ -270,16 +250,47 @@ class Kit:
         from mathutils.bvhtree import BVHTree
         if getattr(s, '_n', 0) != len(s.f) and not getattr(s, '_lock', 0): s._t = BVHTree.FromPolygons(s.v, s.f); s._n = len(s.f)
         h = s._t.ray_cast(Vector((x, -20, z)), Vector((0, 1, 0))); return h[0].y if h[0] else 0
-    def build(s, name, wonk=.0, smooth_angle=32):
+    def finish(s, wonk):
+        """Splits glow faces from painted ones and bends everything a little, so nothing looks machine-made."""
+        zs = [p.z for p in s.v]+[p.z for p in s.L.v]; H = s.H = max(zs)-min(0, min(zs))
+        def w(p): q = p/max(1.5, H*.35); return p+Vector((noise.noise(q+Vector((3, 0, 0))), noise.noise(q+Vector((0, 7, 0))), .6*noise.noise(q+Vector((0, 0, 11)))))*wonk*min(1, max(p.z, 0)/.6)
+        if wonk: s.v = [w(p) for p in s.v]; s.L.v = [w(p) for p in s.L.v]
+        g = [p in look.GLOWS for p in s.paint]; s.glow = [(s.f[i], s.paint[i], s.part[i]) for i in range(len(g)) if g[i]]; s.gv = s.v
+        for n in ('f', 'uv', 'rnd', 'cn', 'part', 'paint'): setattr(s, n, [x for x, y in zip(getattr(s, n), g) if not y])
+    def build_glow(s, name):
+        """Every glowing part gets a place in the shared glow texture: hot at its foot, darker at its tip."""
         import bpy
-        zs = [p.z for p in s.v]; H = max(zs)-min(0, min(zs))
-        if wonk:
-            for i, p in enumerate(s.v):
-                q = p/ max(1.5, H*.35); s.v[i] = p+Vector((noise.noise(q+Vector((3, 0, 0))), noise.noise(q+Vector((0, 7, 0))), .6*noise.noise(q+Vector((0, 0, 11)))))*wonk*min(1, max(p.z, 0)/.6)
+        from atlas import GLOW
+        if not s.glow: return None
+        B = {}
+        for f, p, n in s.glow:
+            q = B.setdefault(n, [Vector((1e9,)*3), Vector((-1e9,)*3)])
+            for i in f:
+                for a in range(3): q[0][a] = min(q[0][a], s.gv[i][a]); q[1][a] = max(q[1][a], s.gv[i][a])
+        V, F, U, veil = [], [], [], []
+        for f, p, n in s.glow:
+            lo, hi = B[n]; z = hi-lo; ax = (0 if z.x >= z.y else 1, 2) if z.z > .25*max(z.x, z.y) else (0, 1); c = GLOW[{'glowdim': 'dim', 'glowdimviolet': 'dimviolet'}.get(p, p[4:])]; e = .03
+            F.append(tuple(range(len(V), len(V)+len(f)))); V += [s.gv[i] for i in f]; veil.append(p == 'glowmist')
+            for i in f: u, v = [min(1, max(0, (s.gv[i][a]-lo[a])/max(1e-4, z[a]))) for a in ax]; U += [(c[0]+c[2]*(e+(1-2*e)*u))/1024, 1-(c[1]+c[3]*(1-e-(1-2*e)*v))/1024]
+        me = bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in V], [], F); me.uv_layers.new(name='UVMap').data.foreach_set('uv', U); ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); ob['veil'] = any(veil)
+        import bmesh
+        b = bmesh.new(); b.from_mesh(me); bmesh.ops.remove_doubles(b, verts=b.verts, dist=1e-5); b.to_mesh(me); b.free(); me.shade_smooth(); s.veil = [veil[i] for i in range(len(veil))]; return ob
+    def lights(s):
+        """Fires near leaves: (middle, reach)."""
+        P = {}
+        for f, p, n in s.glow:
+            if p in ('glowfire', 'glowamber', 'glowberry'): P.setdefault(n, []).extend(s.gv[i] for i in f)
+        out = []
+        for q in P.values(): c = sum(q, Vector())/len(q); r = max((v-c).length for v in q); out.append((c, max(.16, min(1.1, r*2.6))))
+        return out
+    def build(s, name, smooth_angle=32):
+        import bpy
+        H = s.H
+        if not s.f: return None
         used = sorted({i for f in s.f for i in f}); at = {j: i for i, j in enumerate(used)}
         s.v = [s.v[i] for i in used]; s.grad = [s.grad[i] for i in used]; s.f = [tuple(at[i] for i in f) for f in s.f]
         me = bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in s.v], [], s.f)
-        for p in dict.fromkeys(s.paint): me.materials.append(look.glow_material(p) if p in look.GLOWS else look.paint_material(p, H))
+        for p in dict.fromkeys(s.paint): me.materials.append(look.paint_material(p, H))
         idx = {p: i for i, p in enumerate(dict.fromkeys(s.paint))}
         me.polygons.foreach_set('material_index', [idx[p] for p in s.paint])
         uv = me.uv_layers.new(name='UVMap'); q = me.uv_layers.new(name='puv'); q.data.foreach_set('uv', [c for f in s.uv for u in f for c in u])
