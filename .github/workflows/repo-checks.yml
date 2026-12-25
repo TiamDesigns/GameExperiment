@@ -1,7 +1,7 @@
 name: Repo checks
 
-# These checks run on GitHub's own computers, which don't have Unreal Engine.
-# They never compile the game. AGENTS.md section 12 says what to run on a PC.
+# These checks run on GitHub's own computers, which have no graphics card.
+# They test the rules of the game. Looks and feel still need a person (AGENTS.md section 12).
 on:
   push:
   pull_request:
@@ -22,3 +22,18 @@ jobs:
         run: python3 -m unittest discover -s Tools/ci -v
       - name: Check the repo
         run: python3 Tools/ci/check_repo.py
+
+  game-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Get Godot 4.8
+        run: |
+          curl -fsSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          echo "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893  godot.zip" | sha256sum --check
+          unzip -q godot.zip -d "$RUNNER_TEMP"
+      - name: Run the game's tests
+        run: GODOT="$RUNNER_TEMP/Godot_v4.8-stable_linux.x86_64" python3 Tools/test_game.py

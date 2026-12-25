@@ -1,4 +1,6 @@
-# GameExperiment
+# The Night Train
+
+The game is in `Game/`. Install [Godot 4.8](https://godotengine.org/download/archive/4.8-stable/) (the standard version, not .NET), open `Game/project.godot` and press F5. Agents: read [AGENTS.md](AGENTS.md) first.
 
 3D models and the art style are in [Art](Art/README.md). Agents: read it before making, changing or importing a model.
 

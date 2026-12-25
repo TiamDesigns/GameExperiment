@@ -6,7 +6,7 @@ Closes #
 
 <!-- Which level to open and what to do. -->
 
-## Unreal files changed
+## Scenes and art changed
 
 <!-- One line each. Add a screenshot if the change is visible. Write "None" if there are none. -->
 

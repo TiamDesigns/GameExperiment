@@ -5,18 +5,20 @@ These rules apply to both owners and to every AI agent working in this repo: Cla
 The three rules that matter most:
 
 1. **One task, one owner, one branch.** Never work on a task the other person has claimed.
-2. **Lock an Unreal file before you edit it.** `.uasset` and `.umap` files can't be merged, so if two people edit one, somebody's work is lost.
+2. **Lock a model, picture or sound before you edit it.** These files can't be merged, so if two people edit one, somebody's work is lost. Godot scenes and scripts are text and need no lock.
 3. **Never push to `main`, force-push, or break a lock.** Work reaches `main` only through a pull request that the other person has approved.
 
 If a rule stops you from finishing, stop and tell your person. Don't work around it.
 
 ## 1. Project facts
 
-- 3D train game in Unreal Engine **5.9**, C++ plus Blueprints. Don't upgrade the engine or add plugins unless both people agree.
+- 3D train game in **Godot 4.8**, written in GDScript. Forward+ renderer and Jolt physics. Don't upgrade the engine or add plugins unless both people agree.
+- The game is the Godot project in `Game/`. Open `Game/project.godot`.
+- The Unreal 5.9 version in `Source/`, `Content/`, `Config/` and `NightTrain.uproject` is kept to look things up. Don't change it.
 - The first goal is a 15-minute solo test in the Desert theme. Two-player comes later.
 - It must run well on an RX 6700 XT with 16 GB of RAM.
 - All player-facing text exists in English and Chinese.
-- The code prefix is `NT`, and the main module and content folder are both named `NightTrain`.
+- One unit is one meter and Y is up. The train and its models face +X, and its right side is +Z. The top of the rails is at height 0.
 - Agreed design lives in `docs/design/`, and decisions in `docs/decisions/`. If code and design disagree, ask your person which is right.
 
 ## 2. Before you start
@@ -24,7 +26,7 @@ If a rule stops you from finishing, stop and tell your person. Don't work around
 1. Read the GitHub issue. Check that every task it needs is already merged into `main`.
 2. Check that the issue is assigned to your person. If it's unassigned, ask them to claim it. If it's assigned to the other person, stop.
 3. Run `git status`. If there are changes you didn't make, stop and ask. Don't stash, commit or discard them.
-4. Close the Unreal Editor before you pull, merge or switch branches.
+4. Save your scenes and close the Godot editor before you pull, merge or switch branches.
 5. Start from the latest `main`:
 
    ```
@@ -46,9 +48,9 @@ Only one agent works in a project folder at a time. A second agent needs its own
 - To catch up, run `git fetch` and then `git merge origin/main`. Don't rebase a branch you have pushed.
 - Delete the branch after it merges, and don't reuse it.
 
-## 4. Locking Unreal files
+## 4. Locking files that can't be merged
 
-This covers `.uasset`, `.umap` and every other type marked `lockable` in `.gitattributes`. These files are read-only until you lock them.
+This covers models, pictures and sounds: every type marked `lockable` in `.gitattributes`, such as `.blend`, `.fbx`, `.glb`, `.png` and `.wav`. These files are read-only until you lock them. Godot's own files (`.gd`, `.tscn`, `.tres`, `.gdshader`) are text and are never locked.
 
 **Before editing an existing file:**
 
@@ -60,7 +62,7 @@ This covers `.uasset`, `.umap` and every other type marked `lockable` in `.gitat
 
 - Lock only what you need, just before you need it.
 - Locks cover the file on every branch.
-- If the editor offers **Make Writable**, refuse. It bypasses the lock.
+- Don't make a read-only file writable by hand. That bypasses the lock.
 - If you'll be away for more than two days, merge or hand over the work so the lock can be released.
 
 **After the pull request merges:** switch to `main`, pull, then run `git lfs unlock <path>`. Unlocking before the merge lets the other person edit an old copy. If you abandon a change, restore the file to the version on `main`, then unlock.
@@ -69,12 +71,14 @@ Never use `git lfs unlock --force`. Only the two people can decide to do that, t
 
 ## 5. Avoiding clashes
 
-- Write game rules in C++ and keep tunable numbers in text files (`.csv` or `.json`). Use Blueprints for looks and simple connections.
-- If a Data Table asset is imported from a text file, the text file is the original. Edit the text, re-import, and commit both.
+- Keep tunable numbers in a settings resource: a `.gd` class with `@export` values, and a `.tres` file with the numbers. Don't put them in the middle of the code.
 - Give each feature its own folder and its own test level.
-- In shared levels, keep **Use External Actors** on, so each object has its own file. Never rename, move or hand-edit files in `__ExternalActors__` or `__ExternalObjects__`.
-- Rename, move or delete assets only inside the Unreal Editor, then run **Fix Up Redirectors**. Lock the asset and everything that refers to it first. Do this in its own pull request.
-- Save only the assets you meant to change, never **Save All** without reading the list.
+- Build big scenes from small ones. Two people can work on two small scenes, but one large scene causes conflicts.
+- Put each new object of a shared level in its own scene, and only place that scene in the level.
+- Rename, move or delete files inside the Godot editor, so it updates every scene that uses them. Do this in its own pull request.
+- Commit the `.uid` and `.import` files that Godot makes next to your files. Never commit the `.godot/` folder.
+- Godot can rewrite a scene or `project.godot` when it saves. Read the diff and commit only the changes you meant to make.
+- Don't edit a scene file as text while it is open in the editor, because the editor will save over it.
 - Change only the lines your task needs. Don't reformat, reorder or tidy nearby code.
 - Keep rows in shared `.csv` files sorted by key. Adding rows at the end causes conflicts.
 
@@ -84,85 +88,79 @@ Both people build against these. Agree on a change in its GitHub issue first, th
 
 | What | Path | Task |
 |---|---|---|
-| Track data | `Source/NightTrain/Shared/NTTrackData.h` | 2.1 |
+| Track and train | `Game/track/nt_track.gd`, `Game/train/nt_train.gd`, `Game/train/nt_train_drive.gd` | 2.1 |
 | Class and enemy sheets | `docs/design/classes-and-enemies.md` | 4.1 |
-| Track and battle hand-off | `Source/NightTrain/Shared/NTBattleHandoff.h` | 5.1 |
+| Track and battle hand-off | `Game/shared/`, not made yet | 5.1 |
 | Art style guide | `docs/design/art-style.md` | 6.1 |
-| Text table | `Content/NightTrain/Text/` | 7.1 |
-| Project settings | `Config/`, `*.uproject`, `*.Build.cs` | any |
+| Text table | `Game/shared/text/game_text.csv` | 7.1 |
+| Project settings | `Game/project.godot`, `Game/addons/` | any |
 | These rules | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.gitattributes`, `.gitignore` | any |
-
-The editor may rewrite files in `Config/` by itself. Commit only the lines you meant to change.
 
 ### If there is a conflict anyway
 
-- **Text or code:** read both sides and keep what both were trying to do. If they want different behavior, ask both people. Then build and test again.
-- **Unreal or other binary file:** don't choose a side yourself. Tell your person. The usual fix is to keep the version on `main` and redo the smaller change on top of it.
+- **Text or code:** read both sides and keep what both were trying to do. If they want different behavior, ask both people. Then test again.
+- **Scene or resource file:** keep the nodes and values from both sides. Then open it in Godot and play its test level, because a scene can load and still be wrong.
+- **Model, picture or other binary file:** don't choose a side yourself. Tell your person. The usual fix is to keep the version on `main` and redo the smaller change on top of it.
 
 ## 6. Folders
 
 ```
-Source/NightTrain/<Feature>/         C++ for one feature
-Source/NightTrain/<Feature>/Tests/   its automated tests
-Source/NightTrain/Shared/            data shared between features
-Content/NightTrain/<Feature>/        assets and test level for one feature
-Content/NightTrain/Data/             tunable numbers as text
-Content/NightTrain/Text/             English and Chinese text
-docs/design/                         agreed design
-docs/decisions/                      one file per decision
+Game/<feature>/          scripts, scenes, settings and assets of one feature
+Game/<feature>/tests/    its automatic tests
+Game/shared/             things used by several features: look, text, data
+Game/levels/             levels that put features together
+Game/tests/              the test runner
+Game/addons/             plugins both people agreed on
+Art/                     Blender source files (Art/README.md)
+Tools/                   scripts for tests and checks
+docs/design/             agreed design
+docs/decisions/          one file per decision
 ```
 
-Features are `Track`, `Train`, `Fog`, `Battle`, `Heroes`, `Enemies`, `Town`, `UI` and `Audio`. Ask before adding one. Keep raw AI images, rejected models and working files out of the repo, because every saved version uses up the 10 GB of large-file storage.
+Features are `track`, `train`, `coal`, `fog`, `battle`, `heroes`, `enemies`, `town`, `camera`, `ui`, `audio`, `effects`, `track_laying` and `testing_area`. Ask before adding one. Put only the finished `.glb` or `.fbx` and its textures in `Game/`, and leave the `.blend` in `Art/`. Keep raw AI images, rejected models and working files out of the repo, because every saved version uses up the 10 GB of large-file storage.
 
 ## 7. Naming
 
-Use English, PascalCase and no spaces. Use a full word instead of an unclear abbreviation. Use the same game words everywhere: `Track`, `Carriage`, `Engine` (the locomotive), `Fog`, `Coal`, `Citizen`, `Traveler`, `Hero`, `CityOfLight`.
+Use English and no spaces. Use a full word instead of an unclear abbreviation. Use the same game words everywhere: `Track`, `Carriage`, `Engine` (the locomotive), `Fog`, `Coal`, `Citizen`, `Traveler`, `Hero`, `CityOfLight`.
 
-### C++
+### GDScript
 
 | Kind | Pattern | Example |
 |---|---|---|
-| Actor class | `ANT…` | `ANTTrain` |
-| Component or other object | `UNT…` | `UNTFogComponent` |
-| Struct | `FNT…` | `FNTTrackPiece` |
-| Enum | `ENT…` | `ENTPieceType::CurveLeft` |
-| Interface | `INT…` | `INTTrainJob` |
-| File | class name without its first letter | `NTTrain.h`, `NTTrain.cpp` |
-| Function | verb first | `PlaceTrackPiece()` |
-| Yes/no variable | `b` plus a statement | `bIsOnTrack` |
-| Number with a unit | unit at the end | `FogDelaySeconds`, `SpeedCmPerSecond` |
-| Event | `On…` | `OnCarriageLost` |
-| Test | `NightTrain.<Feature>.<WhatItProves>` | `NightTrain.Fog.TakesLastCarriageFirst` |
+| Class | `NT` and PascalCase | `class_name NTTrain` |
+| File | the class name in snake_case | `nt_train.gd` |
+| Settings class | `NT…Settings` | `NTHeroSettings` in `nt_hero_settings.gd` |
+| Function | snake_case, verb first | `place_track_piece()` |
+| Variable | snake_case | `front_distance` |
+| Yes/no variable | a statement | `is_on_track`, `controls_enabled` |
+| Private function or variable | starts with `_` | `_place_cars()` |
+| Constant | capitals | `BRAKING` |
+| Signal | what happened, in the past | `carriage_lost` |
+| Test | `test_` and what it proves | `test_land_where_they_jumped()` |
 
-Otherwise follow Epic's C++ coding standard: tabs, and braces on their own line.
+- Give every variable, parameter and return value a type.
+- Values are in meters, seconds and degrees. Say so in the comment, and use the name if another unit is needed, such as `width_pixels`.
+- Otherwise follow Godot's GDScript style guide, with tabs.
 
-### Unreal assets
+### Scenes and assets
 
-Pattern: `Prefix_Name_Detail_Variant`, such as `SM_Carriage_Damaged_A`. Leave out the parts you don't need.
+| File | Pattern | Example |
+|---|---|---|
+| Scene | snake_case | `hero_camera.tscn` |
+| Test level | `test_<feature>.tscn` | `test_heroes.tscn` |
+| Settings | `<thing>_settings.tres` | `train_settings.tres` |
+| Node in a scene | PascalCase | `HeroCamera` |
+| Model | `SM_`, or `SK_` if it has bones | `SM_Carriage_Damaged_A.glb` |
+| Texture | `T_`, ending with its use | `T_Train_Engine_D.png` |
+| Sound | `SW_` | `SW_Whistle.wav` |
 
-| Asset | Prefix | Asset | Prefix |
-|---|---|---|---|
-| Blueprint | `BP_` | Material | `M_` |
-| Widget Blueprint | `WBP_` | Material Instance | `MI_` |
-| Animation Blueprint | `ABP_` | Texture | `T_` |
-| Blueprint Interface | `BI_` | Static Mesh | `SM_` |
-| Actor Component | `AC_` | Skeletal Mesh | `SK_` |
-| Data Table | `DT_` | Skeleton | `SKEL_` |
-| Data Asset | `DA_` | Animation Sequence | `AS_` |
-| Blueprint Enum | `E_` | Animation Montage | `AM_` |
-| Blueprint Structure | `F_` | Niagara System | `FXS_` |
-| Input Action | `IA_` | Niagara Emitter | `FXE_` |
-| Input Mapping Context | `IMC_` | Sound Wave | `SW_` |
-| Level | `L_` | MetaSound Source | `MSS_` |
-| Level Sequence | `LS_` | Physics Asset | `PHYS_` |
-
-- Test levels are `L_Test_<Feature>`, such as `L_Test_Fog`.
-- Textures end with their use: `_D` color, `_N` normal, `_ORM` packed occlusion, roughness and metallic.
-- Never leave names like `NewBlueprint`, `Cube2` or `Final_v3`.
+- Models, textures and sounds keep the names they have in `Art/`, so a file is easy to follow from Blender to the game.
+- Texture endings: `_D` color, `_E` glow, `_N` normal, `_ORM` packed occlusion, roughness and metallic.
+- Never leave names like `Node3D2`, `new_scene` or `final_v3`.
 
 ### Data and text
 
-- Data files: `PascalCase.csv`, such as `FogSettings.csv`.
+- Tables: snake_case, such as `game_text.csv`.
 - Text keys: `Area.Screen.Item`, such as `Battle.Hud.ParryHint`.
 - Docs: lowercase with hyphens, such as `art-style.md`.
 
@@ -170,22 +168,21 @@ Pattern: `Prefix_Name_Detail_Variant`, such as `SM_Carriage_Damaged_A`. Leave ou
 
 - Write comments in English, in full sentences.
 - Explain **why**, or a limit the reader can't see. Don't repeat what the code says.
-- Put a short `/** … */` comment on every class and public function in a header. Include units and what happens on failure.
-- Give every variable designers can edit a tooltip that says what a higher value does.
+- Put a short `##` comment on every class and public function. Include units and what happens on failure. Godot shows these in its help and in the Inspector.
+- Give every `@export` value a `##` comment that says what a higher value does, and an `@export_range` so it gets a slider.
 - Mark unfinished work with a task number, so it can be searched:
 
-  ```cpp
-  // TODO(2.4): Fade the fog out when the run ends.
-  // FAKE(5.1): Always returns a win until the battle hand-off is merged.
+  ```gdscript
+  # TODO(2.4): Fade the fog out when the run ends.
+  # FAKE(5.1): Always returns a win until the battle hand-off is merged.
   ```
 
-- In Blueprints, put a comment box around each group of nodes that says what the group is for.
 - Update or delete a comment when you change the code it describes.
 - Don't leave commented-out code, author names, dates or change history. Git keeps those.
 
 ## 9. Player-facing text
 
-Never type player-facing text directly into C++ or a Blueprint. Add a key to the text table with both English and Chinese. If you can't check one of the translations, say so in the pull request.
+Never type player-facing text directly into a script or scene. Add a key to `Game/shared/text/game_text.csv` with both English and Chinese, and show it with `tr("Battle.Hud.ParryHint")`. If you can't check one of the translations, say so in the pull request.
 
 ## 10. Commits
 
@@ -200,7 +197,7 @@ Task: 2.4
 - Types: `feat`, `fix`, `balance` (numbers only), `art`, `audio`, `text`, `refactor`, `test`, `docs`, `chore`.
 - The area is a feature name in lowercase, such as `fog`, or `repo` or `shared`.
 - Start the summary with a verb such as "add" or "stop". Keep the first line under 72 characters, with no period at the end.
-- One purpose per commit. The project should still open and build after each one.
+- One purpose per commit. The project should still open and run after each one.
 - Stage files by name. Don't use `git add .` or `git add -A`.
 - For binary files, say in the body what changed, because nobody can see it in the diff.
 - An agent may add its usual `Co-Authored-By` line.
@@ -211,11 +208,11 @@ Bad: `update files`, `fix stuff`, `WIP`
 
 ## 11. Pull requests
 
-Before you open one, merge `origin/main` into your branch, build, run the tests and read your own diff. Write the title like a commit summary. In the description, include:
+Before you open one, merge `origin/main` into your branch, run the tests and read your own diff. Write the title like a commit summary. In the description, include:
 
 - **What changed**, and the issue it closes (`Closes #12`).
 - **How to try it:** which level to open and what to do.
-- **Unreal files changed**, with one line each on what changed, and a screenshot if it's visible.
+- **Scenes and art changed**, with one line each on what changed, and a screenshot if it's visible.
 - **Proof:** what you ran and the result, as section 12 asks. If you didn't run something, say so.
 - **Still fake or unfinished.**
 
@@ -227,12 +224,19 @@ Then:
 4. **Squash and merge**, one pull request at a time. An agent merges only when its person tells it to and the other person has approved.
 5. Unlock the files, delete the branch, and write the hand-over in the issue: what changed, where it is, and what is still fake.
 
-## 12. Build and test
+## 12. Test
 
-<!-- Task 1.5 replaces this line with the real commands. -->
-There is no build command yet. Until task 1.5 is merged, build and test by hand in the editor and say so in the pull request.
+Godot needs no build. Run every automatic test, without opening a window:
 
-- New game rules need an automated test. Looks and feel need a person to play them.
+```
+python Tools/test_game.py
+```
+
+To run some of them, add part of a name, such as `python Tools/test_game.py heroes`. If Godot isn't on the PATH, set the `GODOT` environment variable to its program file. On Windows, use the one that ends in `_console.exe`.
+
+- Tests are `test_*.gd` files in a feature's `tests` folder and extend `NTTest`.
+- New game rules need an automatic test. Looks and feel need a person to play them.
+- Godot can report success although a script has an error. `test_game.py` looks for those, so use it instead of starting Godot by hand.
 - Never delete, skip or weaken a test to make it pass.
 - Never say something works if you haven't run it.
 
@@ -240,7 +244,7 @@ There is no build command yet. Until task 1.5 is merged, build and test by hand 
 
 An agent tests its own work before it calls a task done, and shows proof in its work report and to its person. Proof comes from running the final version of the change:
 
-- **Code:** the build and test commands, the commit they ran on, and the lines that show the result.
+- **Code:** the test command, the commit they ran on, and the lines that show the result.
 - **Anything visible or that moves:** a screenshot or short clip from the running game.
 - **A bug fix:** a test or steps that fail without the fix and pass with it.
 - **Anything not tested:** say what and why.
@@ -263,13 +267,14 @@ The repo is public and large-file storage is limited, so:
 
 ### Automatic checks
 
-GitHub runs `Tools/ci/check_repo.py` on every push and pull request. Run it yourself first, after staging your files:
+GitHub runs the game's tests and `Tools/ci/check_repo.py` on every push and pull request. Run both yourself first, after staging your files:
 
 ```
+python Tools/test_game.py
 python Tools/ci/check_repo.py
 ```
 
-It checks large-file storage, asset and class names, data files, leaked secrets, work reports, the pull request title and that Proof links a report. It can't compile the C++ or open Unreal, so a green check doesn't replace proof. Don't merge while it is red.
+The second one checks large-file storage, file and class names, data files, leaked secrets, work reports, the pull request title and that Proof links a report. Neither can judge how the game looks or feels, so a green check doesn't replace proof. Don't merge while it is red.
 
 ## 13. What an agent must never do
 
