@@ -14,7 +14,8 @@ for m in man:
     if tris != m["tris"]: e.append("tris %d" % tris)
     if any(abs(a - b) > .02 for a, b in zip(ws, m["size_m"])): e.append("size %s" % ws)
     uv = o.data.uv_layers.active
-    if not uv or any(not (-.001 <= l.uv.x <= 1.001 and -.001 <= l.uv.y <= 1.001) for l in uv.data): e.append("uv")
+    tile = m["name"].startswith("SM_Aura")                       # the aura texture repeats along U on purpose
+    if not uv or not tile and any(not (-.001 <= l.uv.x <= 1.001 and -.001 <= l.uv.y <= 1.001) for l in uv.data): e.append("uv")
     ux = [q for q in O if q.name.startswith("UCX_")]; so = [q for q in O if q.name.startswith("SOCKET_")]
     if len(ux) != m["collision"] or len(so) != len(m["sockets"]): e.append("ucx %d sockets %d" % (len(ux), len(so)))
     for q in ux:

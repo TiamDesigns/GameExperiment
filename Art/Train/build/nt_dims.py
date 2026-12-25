@@ -19,7 +19,11 @@ WHEEL_R = 0.5
 LADDER_X = 5.1
 DOOR_HW, DOOR_Z0, DOOR_Z1 = 1.6, 1.3, 3.4
 DORMER_HW, DORMER_Y, DORMER_Z0, DORMER_Z1 = 3.35, 6.72, 1.05, 3.62
-HATCH_X, HATCH_HW = 3.4, 1.2   # fuel hole in the engine deck
+HATCH_X, HATCH_LX, HATCH_HW = -0.3, 3.0, 1.38   # fuel hole in the engine deck: centre, half length, half width. The width leaves 3 m to walk on each side
+HATCH_RIM = 0.42
+RIM_H = 0.1          # how far the rim stands above the deck
+PIT_Z = 2.35          # bottom of the fuel pit
+STACK_X = 7.3         # main chimney, measured from the second concept through its fitted camera
 
 H = CAR_LEN / 2
 

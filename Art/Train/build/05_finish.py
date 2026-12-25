@@ -9,7 +9,7 @@ from nt_dims import *
 WORK, OUT = [os.path.abspath(p) for p in sys.argv[sys.argv.index("--") + 1:][:2]]
 TEX, FBX = OUT + "/Textures", OUT + "/FBX"
 os.makedirs(FBX, exist_ok=True)
-SETS = ["Engine", "Carriage", "TrainParts", "StationCamp", "StationForge", "StationWorkshop"]
+SETS = ["Engine", "Carriage", "TrainParts", "DeckParts", "StationCamp", "StationForge", "StationWorkshop"]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.context.scene.unit_settings.system = "METRIC"
 low, col_c, soc_c = collection("LOW"), collection("COLLISION"), collection("SOCKETS")
@@ -34,6 +34,11 @@ def game_material(s):
     p = "%s/T_Train_%s_E.png" % (TEX, s)
     if os.path.exists(p):
         e = t.nodes.new("ShaderNodeTexImage"); e.image = bpy.data.images.load(p); t.links.new(e.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 1.0
+    p = "%s/T_Train_%s_ORM.png" % (TEX, s)
+    if os.path.exists(p):                                     # green is roughness, blue is metal, as glTF wants it
+        o = t.nodes.new("ShaderNodeTexImage"); o.image = bpy.data.images.load(p); o.image.colorspace_settings.name = "Non-Color"
+        q = t.nodes.new("ShaderNodeSeparateColor"); t.links.new(o.outputs[0], q.inputs[0])
+        t.links.new(q.outputs[1], b.inputs["Roughness"]); t.links.new(q.outputs[2], b.inputs["Metallic"])
     return m
 
 
@@ -54,6 +59,12 @@ for s in SETS:
     mat = game_material(s)
     for o in obs:
         me = o.data
+        bm = bmesh.new(); bm.from_mesh(me)                   # triangles whose corners lie on one line cover nothing, and engines warn about them
+        def flat(f):                                            # does this face hold a corner that lies on the line between its neighbours?
+            return len(f.verts) > 3 and any((l.link_loop_prev.vert.co - l.vert.co).cross(l.link_loop_next.vert.co - l.vert.co).length < 4e-7 for l in f.loops)
+        bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if flat(f)], quad_method="BEAUTY", ngon_method="BEAUTY")
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.calc_area() < 1e-7], context="FACES")
+        bm.to_mesh(me); bm.free()
         me.materials.clear(); me.materials.append(mat)
         for q in me.polygons:
             q.material_index = 0
@@ -62,6 +73,45 @@ for s in SETS:
         bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.context.view_layer.objects.active = o
         bpy.ops.object.shade_smooth_by_angle(angle=math.radians(35))
         o.data.name = o.name
+
+
+# ---------------------------------------------------------------- spirit aura: flat glowing ribbons on the ground, separate so the game can animate or hide them
+def aura(name, edge):
+    """edge lists (inner, hull edge, outer) points for the +Y side. The texture slides along U, so it can stream past the train."""
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new("UVMap"); z = -0.1
+    mid = [Vector(e[1]) for e in edge]; run = [0.0]
+    for a, b in zip(mid, mid[1:]):
+        run.append(run[-1] + (b - a).length)
+    for s in (1, -1):
+        rows = []
+        for (i, m, o), u in zip(edge, run):
+            i, m, o = Vector(i), Vector(m), Vector(o)
+            pts = [(Vector((i.x, 0)), 0.0), (i, 0.02), (i.lerp(m, 0.5), 0.2), (m, 0.4), (m.lerp(o, 0.35), 0.61), (m.lerp(o, 0.7), 0.82), (o, 1.0)]
+            rows.append([(bm.verts.new((q.x, s * q.y, z)), (u / 16.8, 1 - v)) for q, v in pts])
+        for A, B in zip(rows, rows[1:]):
+            for k in range(6):
+                q = [A[k], B[k], B[k + 1], A[k + 1]]
+                if s < 0: q = q[::-1]
+                if len({tuple(round(c, 4) for c in x[0].co) for x in q}) < 3: continue
+                f = bm.faces.new([x[0] for x in q])
+                for l, x in zip(f.loops, q): l[uv].uv = x[1]
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=1e-4)
+    for f in bm.faces:
+        if f.normal.z < 0: f.normal_flip()
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); low.objects.link(o)
+    if "M_Train_Aura" not in bpy.data.materials:
+        m = bpy.data.materials.new("M_Train_Aura"); t = m.node_tree; b = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
+        i = t.nodes.new("ShaderNodeTexImage"); i.image = bpy.data.images.load(TEX + "/T_Train_Aura.png")
+        b.inputs["Base Color"].default_value = (0, 0, 0, 1)
+        t.links.new(i.outputs[0], b.inputs["Emission Color"]); t.links.new(i.outputs[1], b.inputs["Alpha"]); b.inputs["Emission Strength"].default_value = 1.0
+    me.materials.append(bpy.data.materials["M_Train_Aura"])
+
+
+L2 = (CAR_LEN + GAP) / 2
+aura("SM_Aura_Carriage", [((x, 3.0), (x, 6.0), (x, 10.5)) for x in [-L2 + 2 * L2 * i / 4 for i in range(5)]])
+aura("SM_Aura_Engine", [((x, 3.0), (x, 6.0), (x, 10.5)) for x in (-L2, -L2 / 2, 0.0, 4.2, 7.0)] +
+     [((7.6, 2.4), (8.8, 5.4), (9.8, 10.1)), ((8.6, 1.7), (11.0, 3.9), (13.2, 8.6)), ((9.5, 0.9), (13.3, 2.3), (16.6, 6.2)), ((10.2, 0.4), (15.2, 0.9), (18.9, 3.2)), ((10.4, 0.0), (15.9, 0.0), (19.7, 0.0))])
 for m in list(bpy.data.materials):
     if m.name.startswith("R_"):
         bpy.data.materials.remove(m)
@@ -91,25 +141,30 @@ def ubox(owner, x0, x1, y0, y1, z0, z1):
 
 E, C = "SM_Engine_Hull", "SM_Carriage_Hull"
 b, w, d = engine_rings()
-cut = 3.0
+cut = PIT_Z + 0.3
 lerp_ring = lambda lo, hi, z: [p.lerp(q, (z - p.z) / (q.z - p.z)) for p, q in zip(lo, hi)]
 mid = lerp_ring(w, d, cut)
 ucx(E, b + w + mid)                                          # hull below the coal bed
-hx0, hx1, hw = HATCH_X - HATCH_HW, HATCH_X + HATCH_HW, HATCH_HW
+hx0, hx1, hw = HATCH_X - HATCH_LX, HATCH_X + HATCH_LX, HATCH_HW
 clip = lambda pts, f: [p for p in pts if f(p)]
 rear = [p for p in mid + d if p.x < 0]
 ucx(E, rear + [V(hx0, s * DECK_HW, DECK_Z) for s in (1, -1)] + [V(hx0, s * 5.8, cut) for s in (1, -1)])
 ucx(E, [p for p in mid + d if p.x > 0] + [V(hx1, s * DECK_HW, DECK_Z) for s in (1, -1)] + [V(hx1, s * 5.8, cut) for s in (1, -1)])
 for s in (1, -1):
     ucx(E, [V(x, s * y, z) for x in (hx0, hx1) for y, z in ((hw, cut), (5.8, cut), (DECK_HW, DECK_Z), (hw, DECK_Z))])
-    r = HATCH_HW + 0.42
-    ubox(E, HATCH_X - r, HATCH_X + r, *sorted((s * hw, s * r)), DECK_Z, DECK_Z + 0.26)
-    ubox(E, *sorted((HATCH_X + s * hw, HATCH_X + s * r)), -hw, hw, DECK_Z, DECK_Z + 0.26)
+    rx, ry = HATCH_LX + HATCH_RIM, hw + HATCH_RIM
+    ubox(E, HATCH_X - rx, HATCH_X + rx, *sorted((s * hw, s * ry)), DECK_Z, DECK_Z + RIM_H)
+    ubox(E, *sorted((HATCH_X + s * HATCH_LX, HATCH_X + s * rx)), -hw, hw, DECK_Z, DECK_Z + RIM_H)
+    k = HATCH_RIM / 2                                         # the fence stands on the middle of the rim, on all four sides
+    ubox(E, HATCH_X - HATCH_LX - k - 0.08, HATCH_X + HATCH_LX + k + 0.08, *sorted((s * (hw + k - 0.08), s * (hw + k + 0.08))), DECK_Z, DECK_Z + 1.02)
+    ubox(E, *sorted((HATCH_X + s * (HATCH_LX + k - 0.08), HATCH_X + s * (HATCH_LX + k + 0.08))), -hw, hw, DECK_Z, DECK_Z + 1.02)
 both = lambda pts: [q for p in pts for q in (p, mir(p))]
 ucx(E, both([HEAD_To, HEAD_Tc, HEAD_Bo, HEAD_Bc, V(6.4, 3.6, DECK_Z), V(6.4, 4.3, 2.9)]))
 ucx(E, both([HEAD_Bo, HEAD_Bc, BEAK_TIP, BEAK_TIP2, BEAK_Co, BEAK_Co2, V(6.4, 4.3, 2.9), V(6.4, 5.35, 0.8)]))
+ucx(E, [V(STACK_X + r * math.cos(k * math.pi / 5), r * math.sin(k * math.pi / 5), z) for k in range(10) for r, z in ((1.3, DECK_Z), (1.2, 9.9))])
 for s in (1, -1):
-    ucx(E, [V(x, s * 5.72 + r * math.sin(a), z) for x, r, a, z in ((-6.2 + 0.7 * math.cos(q), 0.7, q, z) for q in [k * math.pi / 4 for k in range(8)] for z in (2.4, 6.6))])
+    ubox(E, STACK_X - 1.85, STACK_X - 0.4, *sorted((s * 0.6, s * 1.95)), DECK_Z, DECK_Z + 2.6)      # elbow pipes
+ubox(E, STACK_X + 1.2, STACK_X + 2.35, -0.42, 0.42, DECK_Z, DECK_Z + 1.0)                            # head lamp
 b, w, d = car_rings()
 ucx(C, b + w + d)
 for s in (1, -1):
@@ -131,7 +186,12 @@ for s in (1, -1):
 ubox("SM_Train_EndRail", -0.1, 0.1, -OPEN_HW, OPEN_HW, 0, 1.0)
 ubox("SM_Carriage_Door", -0.8, 0.8, -0.04, 0.09, 0, 2.1)
 ubox("SM_Carriage_Ramp", -1.55, 1.55, 0, 2.5, -0.06, 0.08)
-ubox("SM_Engine_HatchLid", -1.3, 1.3, 0, 1.25, 0, 0.16)
+G = "SM_Train_DeckBoiler"
+ucx(G, [V(x, 1.5 * math.cos(k * math.pi / 5), max(0.0, 0.86 + 1.5 * math.sin(k * math.pi / 5))) for x in (-3.8, 3.8) for k in range(10)])
+ucx(G, [V(0.35 + 0.85 * math.cos(k * math.pi / 4), 0.85 * math.sin(k * math.pi / 4), z) for k in range(8) for z in (2.1, 5.45)])
+ubox(G, 1.8, 3.05, -1.95, 1.95, 0, 1.4); ubox(G, -2.9, -1.6, -0.62, 0.62, 2.0, 3.4)
+ubox("SM_Train_SignalLamp", -0.24, 0.24, -0.24, 0.24, 0, 2.4)
+ubox("SM_Train_Crates", -1.1, 1.06, -0.6, 0.52, 0, 0.95)
 ucx("SM_Train_Ballista_Base", [V(1.0 * math.cos(k * math.pi / 4), 1.0 * math.sin(k * math.pi / 4), z) for k in range(8) for z in (0, 1.05)])
 ubox("SM_Train_Ballista_Head", -1.0, 1.4, -0.5, 0.5, -0.5, 0.6)
 ubox("SM_Train_Bogie", -1.5, 1.5, -1.15, 1.15, 0.1, 0.9)
@@ -156,12 +216,12 @@ def socket(owner, name, loc, yaw=0.0):
     soc_c.objects.link(o); o.parent = bpy.data.objects[owner]; o["owner"] = owner
 
 
-sockets = {E: [("FuelDrop", (HATCH_X, 0, DECK_Z + 0.3), 0), ("FuelLid_F", (HATCH_X + HATCH_HW + 0.42, 0, DECK_Z + 0.16), -90), ("FuelLid_R", (HATCH_X - HATCH_HW - 0.42, 0, DECK_Z + 0.16), 90),
-               ("Ballista_L", (7.0, 2.4, DECK_Z + 0.015), 0), ("Ballista_R", (7.0, -2.4, DECK_Z + 0.015), 0), ("Smoke_L", (-6.2, 5.72, 6.6), 0), ("Smoke_R", (-6.2, -5.72, 6.6), 0),
+sockets = {E: [("FuelDrop", (HATCH_X, 0, DECK_Z + 0.3), 0), ("MainSmoke", (STACK_X, 0, 9.9), 0), ("Steam", (STACK_X - 0.7, 1.62, DECK_Z + 3.05), 0),
                ("Engine_Gangway", (-(CAR_LEN + GAP) / 2, 0, DECK_Z + 0.02), 0)],
-           C: [("Station", (-4.6, 0, DECK_Z + 0.015), 0), ("Carriage_Gangway", (-(CAR_LEN + GAP) / 2, 0, DECK_Z + 0.02), 0), ("EndRail", (-end_x(OPEN_HW) + 0.12, 0, DECK_Z), 0),
+           C: [("DeckBoiler", (0.2, 0.3, DECK_Z + 0.015), 0), ("SignalLamp", (6.2, 4.45, DECK_Z), 0), ("Crates", (3.2, 4.1, DECK_Z + 0.015), 0), ("Station", (-4.6, 0, DECK_Z + 0.015), 0), ("Carriage_Gangway", (-(CAR_LEN + GAP) / 2, 0, DECK_Z + 0.02), 0), ("EndRail", (-end_x(OPEN_HW) + 0.12, 0, DECK_Z), 0),
                ("RearBallista_L", (-6.1, 3.3, DECK_Z + 0.015), 180), ("RearBallista_R", (-6.1, -3.3, DECK_Z + 0.015), 180),
                ("Door_L", (0, DORMER_Y + 0.1, DOOR_Z0 + 0.02), 0), ("Door_R", (0, -DORMER_Y - 0.1, DOOR_Z0 + 0.02), 180), ("Ramp_L", (0, DORMER_Y + 0.24, DOOR_Z0 - 0.02), 0), ("Ramp_R", (0, -DORMER_Y - 0.24, DOOR_Z0 - 0.02), 180)],
+           "SM_Train_DeckBoiler": [("Smoke", (0.35, 0, 5.45), 0), ("Steam_F", (2.9, 0.35, 3.1), 0), ("Steam_R", (-2.25, 0, 3.5), 0)],
            "SM_Train_Bogie": [("Axle_F", (0.85, 0, WHEEL_R - 0.03), 0), ("Axle_R", (-0.85, 0, WHEEL_R - 0.03), 0)],
            "SM_Train_Ballista_Base": [("BallistaHead", (0, 0, 1.605), 0)]}
 for o, pre in ((E, "Engine"), (C, "Carriage")):
