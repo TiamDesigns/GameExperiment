@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="NTTrainSettings" format=3]
+
+[ext_resource type="Script" path="res://train/nt_train_settings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+speed = 4.0
+carriage_count = 3
+width = 5.0
+carriage_length = 8.0
+engine_length = 10.5
+engine_nose = 2.5
+gap = 1.5
+platform_height = 3.0

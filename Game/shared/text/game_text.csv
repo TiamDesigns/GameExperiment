@@ -1,0 +1,11 @@
+keys,en,zh
+Hero.Use.ClimbDown,Climb down,爬下
+Hero.Use.ClimbUp,Climb up,爬上
+Test.Heroes.Climb,Climb a yellow ladder,爬上黄色梯子
+Test.Heroes.Controls,"WASD or left stick: run    Space or A: jump, let go
+E or X: use    R or Y: back to the train    Mouse wheel: zoom","WASD 或左摇杆：跑    空格或 A：跳跃、松手
+E 或 X：使用    R 或 Y：回到火车    鼠标滚轮：缩放"
+Test.Heroes.Done,Test done,测试完成
+Test.Heroes.LeaveAndReturn,Leave the moving train and get back on,离开行驶中的火车，再回到车上
+Test.Heroes.Title,Train test,火车测试
+Test.Heroes.WalkEveryPlatform,Walk on every platform while moving,在行驶中走过每节车顶平台

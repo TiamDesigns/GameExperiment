@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://camera/nt_hero_camera.gd" id="1"]
+[ext_resource type="Resource" path="res://camera/hero_camera_settings.tres" id="2"]
+
+[node name="HeroCamera" type="Camera3D"]
+script = ExtResource("1")
+settings = ExtResource("2")
