@@ -4,7 +4,7 @@ import bpy, bmesh
 from mathutils import Vector, Matrix
 
 ROLES = ["Iron", "IronDark", "Bronze", "Wood", "WoodDark", "Canvas", "Glow", "Coal", "Stone", "ClothRed", "Leather",
-         "Steel", "Deck", "Dark", "Flame", "Hazard", "ClothTeal", "AccentRed", "AccentOrange", "AccentTeal", "RailTop", "Plate", "Copper"]
+         "Steel", "Deck", "Dark", "Flame", "Hazard", "ClothTeal", "AccentRed", "AccentOrange", "AccentTeal", "RailTop", "Plate", "Copper", "RivetGold", "RivetIron", "Glass"]
 R = {n: i for i, n in enumerate(ROLES)}
 
 
@@ -164,7 +164,9 @@ class Part:
         return self.prism([Vector(p) + n * (lift - 0.02) for p in poly], [Vector(p) + n * (lift + th) for p in poly], role, bev, tint)
 
     def rivet(self, p, n, r=0.05, role="Iron", tint=None):
-        self.lathe(p, n, [(r, -0.01), (r * 0.85, r * 0.45), (0, r * 0.7)], role, n=6, tint=tint)
+        """Domed head. It gets its own darker metal, so it stands out from the plate under it the way it does in the art."""
+        role = {"Bronze": "RivetGold", "Copper": "RivetGold", "RailTop": "RivetGold", "Iron": "RivetIron", "IronDark": "RivetIron", "Plate": "RivetIron"}.get(role, role)
+        self.lathe(p, n, [(r, -0.01), (r * 0.8, r * 0.42), (0, r * 0.72)], role, n=8 if r > 0.055 else 6, tint=tint)
 
     def rivets(self, a, b, n, step=0.45, r=0.05, role="Iron", inset=0.15):
         a, b = Vector(a), Vector(b)

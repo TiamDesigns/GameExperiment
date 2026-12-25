@@ -47,9 +47,9 @@
   },
   {
    "name": "SM_Carriage_Hull",
-   "tris": 16927,
-   "quads": 7683,
-   "faces": 9244,
+   "tris": 21994,
+   "quads": 9425,
+   "faces": 12569,
    "size_m": [
     16.16,
     14.33,
@@ -92,16 +92,16 @@
   },
   {
    "name": "SM_Engine_Hull",
-   "tris": 33623,
-   "quads": 15102,
-   "faces": 18521,
+   "tris": 43706,
+   "quads": 18464,
+   "faces": 25242,
    "size_m": [
     24.7,
     13.6,
     9.9
    ],
    "material": "M_Train_Engine",
-   "collision": 25,
+   "collision": 27,
    "sockets": [
     "SOCKET_Engine_Bogie_FL",
     "SOCKET_Engine_Bogie_FR",
@@ -109,14 +109,15 @@
     "SOCKET_Engine_Bogie_RR",
     "SOCKET_Engine_Gangway",
     "SOCKET_FuelDrop",
-    "SOCKET_MainSmoke"
+    "SOCKET_MainSmoke",
+    "SOCKET_Steam"
    ]
   },
   {
    "name": "SM_Station_Camp",
-   "tris": 3791,
-   "quads": 1784,
-   "faces": 2007,
+   "tris": 3811,
+   "quads": 1794,
+   "faces": 2017,
    "size_m": [
     5.26,
     9.43,
@@ -156,9 +157,9 @@
   },
   {
    "name": "SM_Train_Ballista_Base",
-   "tris": 448,
-   "quads": 192,
-   "faces": 256,
+   "tris": 496,
+   "quads": 208,
+   "faces": 288,
    "size_m": [
     2.12,
     2.12,
@@ -217,11 +218,11 @@
   },
   {
    "name": "SM_Train_DeckBoiler",
-   "tris": 7004,
-   "quads": 3318,
-   "faces": 3686,
+   "tris": 9997,
+   "quads": 4315,
+   "faces": 5682,
    "size_m": [
-    7.7,
+    7.71,
     3.86,
     6.09
    ],

@@ -44,6 +44,10 @@ def pack(gltf, glb):
     j = json.load(open(gltf)); raw = open(os.path.dirname(gltf) + "/" + j["buffers"][0].pop("uri"), "rb").read()
     for i in j.get("images", []):
         i["uri"] = "../Textures/" + re.sub(r"-\d+(?=\.png$)", "", os.path.basename(i["uri"])); i.pop("mimeType", None)
+    # Fully metal bronze is black wherever a scene has no sky to reflect. The map keeps the true mask; this factor keeps the paint visible.
+    for m in j.get("materials", []):
+        r = m.get("pbrMetallicRoughness", {})
+        if "metallicRoughnessTexture" in r: r["metallicFactor"] = 0.35
     a = json.dumps(j, separators=(",", ":")).encode(); a += b" " * (-len(a) % 4); raw += b"\0" * (-len(raw) % 4)
     with open(glb, "wb") as f:
         f.write(struct.pack("<III", 0x46546C67, 2, 28 + len(a) + len(raw)) + struct.pack("<II", len(a), 0x4E4F534A) + a + struct.pack("<II", len(raw), 0x004E4942) + raw)

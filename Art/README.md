@@ -35,5 +35,5 @@ That downloads about 275 MB. For the pictures only, about 30 MB, use `--include=
 ## Before you change or import anything
 
 - `.blend`, `.fbx`, `.png` and `.jpg` files are lockable. Lock a file before you edit it (`AGENTS.md` section 4).
-- The train's cars touch at a 22 degree bend, so track curves need a radius of about 44 m or more. The Unreal test loop is too tight for it.
+- The train's cars touch at a 23 degree bend, so track curves need a radius of about 42 m or more. The Unreal test loop is too tight for it.
 - There are no normal maps, and no lighter versions for distance (LODs). Godot makes its own LODs on import. Only the train has collision shapes.

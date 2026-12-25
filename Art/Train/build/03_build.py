@@ -3,6 +3,7 @@ LOW holds the game meshes. HIGH holds plates, seams and rivets that are only pai
 import sys, os, math, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy, bmesh
+from mathutils.bvhtree import BVHTree
 from nt_kit import *
 from nt_dims import *
 WORK = sys.argv[sys.argv.index("--") + 1]
@@ -31,7 +32,7 @@ def load_quads(name):
 
 # ------------------------------------------------------------------ shared pieces
 
-def panels(p, quad, rng, size=2.8, th=0.035, gap=0.075, role="Iron", rivet=0.08, lift=0.0, step=1.0):
+def panels(p, quad, rng, size=2.8, th=0.035, gap=0.065, role="Iron", rivet=0.055, lift=0.0, step=0.62):
     """Covers a flat four-sided area with uneven riveted plates, as the sheet shows."""
     a, b, c, d = [Vector(q) for q in quad]
     n = (b - a).cross(d - a).normalized()
@@ -49,9 +50,9 @@ def panels(p, quad, rng, size=2.8, th=0.035, gap=0.075, role="Iron", rivet=0.08,
             p.slab(q, n, t, role, bev=0.014, lift=lift, tint=rng.random())
             if rivet and min(w, h) > 0.5:
                 m = sum(q, Vector()) / 4
-                iq = [x + (m - x).normalized() * 0.26 for x in q]
+                iq = [x + (m - x).normalized() * min(0.22, 0.3 * min(w, h)) for x in q]
                 for i in range(4):
-                    if rng.random() < 0.8:
+                    if rng.random() < 0.9:
                         p.rivets(iq[i] + n * (t + lift), iq[(i + 1) % 4] + n * (t + lift), n, step, rivet, role, inset=0.0)
             return
         k = 0.38 + 0.24 * rng.random()
@@ -221,6 +222,93 @@ def lantern(p, at, h=0.42):
             p.box(at + V(sx * 0.085, sy * 0.085, h / 2), (0.03, 0.03, h - 0.1), "Bronze")
 
 
+# ------------------------------------------------------------------ mitred bronze work
+
+def _at(n, d, m, e, z):
+    """Point at height z on two planes n.p = d and m.p = e."""
+    a, b = d - n.z * z, e - m.z * z
+    k = n.x * m.y - n.y * m.x
+    return V((a * m.y - n.y * b) / k, (n.x * b - a * m.x) / k, z)
+
+
+def mitred(p, line, prof, role="Bronze", ends=None):
+    """One unbroken bar round several corners. `line` is a level row of points and `prof` lists (height, plane) pairs, where plane(i)
+    gives the normal and distance of the plane that point of the section slides on along stretch i. Neighbouring stretches share corners."""
+    n = len(line) - 1
+    rows = []
+    for k in range(n + 1):
+        row = []
+        for z, plane in prof:
+            if 0 < k < n:
+                a, b = plane(k - 1), plane(k)
+            else:
+                i = 0 if k == 0 else n - 1
+                e = ends[0 if k == 0 else 1] if ends and ends[0 if k == 0 else 1] else (line[i + 1] - line[i]).normalized()
+                a, b = plane(i), (e, e.dot(line[k]))
+            row.append(_at(*a, *b, z))
+        rows.append(p._verts(row))
+    m = len(prof)
+    fs = [p.bm.faces.new((a[i], a[(i + 1) % m], b[(i + 1) % m], b[i])) for a, b in zip(rows, rows[1:]) for i in range(m)]
+    for r in (rows[0], rows[-1]):
+        fs += [p.bm.faces.new((r[0], r[i], r[i + 1])) for i in range(1, m - 1)]
+    p._closed(fs); p._finish(fs, role)
+    return rows
+
+
+def frame(p, pts, n, w, th, role="Bronze", lift=0.0, bev=0.03, rivet=0.085, step=0.9):
+    """Flat picture frame with mitred corners round a planar polygon. w reaches outwards from the points."""
+    n = Vector(n).normalized(); P = [Vector(q) for q in pts]; c = sum(P, Vector()) / len(P); k = len(P)
+    def off(d):
+        out = []
+        for i in range(k):
+            a, b = (P[i] - P[i - 1]).normalized(), (P[(i + 1) % k] - P[i]).normalized()
+            na, nb = a.cross(n), b.cross(n)
+            if na.dot(P[i] - c) < 0: na, nb = -na, -nb
+            s = (na + nb).normalized(); out.append(P[i] + s * (d / max(0.3, s.dot(na))))
+        return out
+    prof = [(0.0, lift - 0.12), (0.0, lift + th - bev), (bev, lift + th), (w - bev, lift + th), (w, lift + th - bev), (w, lift - 0.12)]
+    R_ = [p._verts([q + n * h for q in off(d)]) for d, h in prof]
+    fs = [p.bm.faces.new((a[i], a[(i + 1) % k], b[(i + 1) % k], b[i])) for a, b in zip(R_, R_[1:]) for i in range(k)]
+    v = (fs[2 * k].calc_center_median() - c)
+    for f in fs: f.normal_update()
+    if fs[2 * k].normal.dot(n) < 0: bmesh.ops.reverse_faces(p.bm, faces=fs)
+    p._finish(fs, role)
+    mid = off(w / 2)
+    for i in range(k):
+        a, b = mid[i] + n * (lift + th), mid[(i + 1) % k] + n * (lift + th)
+        m = max(1, round((b - a).length / step))
+        for j in range(m): p.rivet(a.lerp(b, j / m), n, rivet, role)
+
+
+def seam(p, tree, a, b, step=0.62, r=0.058, off=0.16, w=0.045, rows=(1, -1)):
+    """Drawn plate seam across the hull: a dark line that hugs the surface, with a row of rivets down each side."""
+    a, b = Vector(a), Vector(b); n = max(2, round((b - a).length / 0.5))
+    on = lambda q: tree.find_nearest(q)[:2]
+    pts = [on(a.lerp(b, i / n)) for i in range(n + 1)]
+    for (q, nq), (r_, nr) in zip(pts, pts[1:]):
+        s = (r_ - q).normalized().cross((nq + nr).normalized()) * w / 2
+        f = [q - s + nq * 0.012, r_ - s + nr * 0.012, r_ + s + nr * 0.012, q + s + nq * 0.012]
+        p.poly(f if (f[1] - f[0]).cross(f[3] - f[0]).dot(nq) > 0 else f[::-1], "Dark")
+    d = (b - a).normalized(); m = max(1, round(((b - a).length - 0.3) / step))
+    for i in range(m + 1):
+        q, nq = on(a + d * (0.15 + ((b - a).length - 0.3) * i / m))
+        for k in rows:
+            c, nc = on(q + d.cross(nq).normalized() * off * k)
+            p.rivet(c, nc, r, "Iron", tint=0.5)
+
+
+def knuckle(p, node, arms, th=0.1, role="Bronze"):
+    """Cast joint over a corner where several edge irons meet. Each arm is (direction, normal, normal, length, width)."""
+    pts = []
+    for e, n1, n2, l, w in arms:
+        e = e.normalized(); q = node + e * l
+        t1 = e.cross(n1); t1 = t1 if t1.dot(n2) < 0 else -t1
+        t2 = e.cross(n2); t2 = t2 if t2.dot(n1) < 0 else -t2
+        m = (n1 + n2).normalized() * (th / max(0.35, (n1 + n2).normalized().dot(n1)))
+        pts += [q + m, q + t1 * w + n1 * th, q + t2 * w + n2 * th, q + t1 * w - n1 * 0.05, q + t2 * w - n2 * 0.05]
+    p.hull(pts, role)
+
+
 # ------------------------------------------------------------------ hull parts used by both cars
 
 def hull_common(p, engine):
@@ -239,6 +327,13 @@ def hull_common(p, engine):
             nc = V(sx, s * c, 0).normalized()
             trim(p, slope(sx * ew, 0, s), slope(sx * ex, 1, s), n, nc, w=0.24)
             trim(p, slope(sx * ex, 1, s), (sx * H, s * GANG_HW, DECK_Z), UP, nc, w=0.22)
+        if not engine:
+            for x0, x1 in ((-6.9, -DORMER_HW - 0.35), (DORMER_HW + 0.35, 6.9)):
+                p.rivets(slope(x0, 0.075, s), slope(x1, 0.075, s), n, 0.55, 0.07, "Iron")
+                lo_, hi_ = (x0 + 0.12, x1) if x0 < 0 else (x0, x1 - 0.12)
+                p.rivets(slope(lo_ * 0.97, 0.93, s), slope(hi_ * 0.97, 0.93, s), n, 0.55, 0.07, "Iron")
+                x = x1 if x0 < 0 else x0
+                p.rivets(slope(x, 0.1, s), slope(x, 0.5, s), n, 0.4, 0.06, "Iron")
         for x in (-LADDER_X, LADDER_X):
             ladder(p, slope(x, 0.02, s), slope(x, 1.0, s), (1, 0, 0), n)
             k = 1 if x > 0 else -1
@@ -258,9 +353,15 @@ def hull_common(p, engine):
             nc = V(sx, s * CHAMFER, 0).normalized()
             q = lambda y, z, o=0.0: V(sx * end_x(y), s * y, z) + nc * o
             flange(p, q(4.35, 2.05), nc, 0.42, "Copper", 0.05)
-            if sx > 0:
-                p.box(q(3.0, 3.35, 0.03), (0.08, 0.62, 0.8), "IronDark", rot=Matrix.Rotation(math.atan2(nc.y, nc.x), 3, "Z"), bev=0.02)
-                pipe(p, [q(3.0, 3.4, 0.0), q(3.0, 3.4, 0.24), q(3.0, 2.2, 0.24), q(3.0, 2.2, 0.0)], 0.15)
+            for i in range(8):
+                a = math.pi * i / 4; p.rivet(q(4.35, 2.05, 0.09) + V(-nc.y, nc.x, 0) * math.cos(a) * 0.36 + UP * math.sin(a) * 0.36, nc, 0.045, "Copper")
+            for z in (1.32, 4.05):
+                p.rivets(q(1.75, z), q(4.7 if z > 2 else 5.6, z), nc, 0.5, 0.065, "Iron")
+            if sx > 0 and not engine:
+                flange(p, q(3.0, 3.45), nc, 0.42, "Copper")
+                pipe(p, [q(3.0, 3.45, 0.0), q(3.0, 3.45, 0.14), q(3.0, 2.35, 0.14), q(3.0, 2.35, 0.0)], 0.2, n=10)
+                flange(p, q(3.0, 2.35), nc, 0.38, "Copper")
+                frame(p, [q(3.65, 2.75), q(4.35, 2.75), q(4.35, 3.75), q(3.65, 3.75)], nc, 0.07, 0.05, role="IronDark", bev=0.012, rivet=0.04, step=0.5)
             else:
                 pipe(p, [q(2.7, 3.7, 0.0), q(2.7, 3.7, 0.18), q(3.4, 3.7, 0.18), q(3.4, 2.7, 0.18), q(3.4, 2.7, 0.0)], 0.09)
     # Frame and buffers under the hull.
@@ -349,7 +450,7 @@ def carriage():
                 q = [A(u0 + 0.006, v0 + 0.012), A(u1 - 0.006, v0 + 0.012), A(u1 - 0.006, v1 - 0.012), A(u0 + 0.006, v1 - 0.012)]
                 p.slab(q if (q[1] - q[0]).cross(q[3] - q[0]).dot(na) > 0 else [q[1], q[0], q[3], q[2]], na, 0.05, "Iron", bev=0.012, tint=0.05 + 0.3 * rng.random())
         for x in (-3.3, -0.85, 1.35, 3.3):
-            p.rivets(V(x, s * (DORMER_Y + 0.3), DORMER_Z1 + 0.12), V(x, s * 5.4, DORMER_Z1 + 0.6), na, 0.7, 0.05, "Iron", inset=0.1)
+            p.rivets(V(x, s * (DORMER_Y + 0.3), DORMER_Z1 + 0.12), V(x, s * 5.4, DORMER_Z1 + 0.6), na, 0.5, 0.055, "Iron", inset=0.1)
         for x in (-2.7, -0.9, 0.9, 2.7):
             p.beam((x, y + s * 0.34, DORMER_Z1 - 0.1), (x, y, DORMER_Z1 - 0.48), 0.1, 0.1, "WoodDark", up=(1, 0, 0))
         for sx in (-1, 1):
@@ -401,21 +502,14 @@ def engine():
     outward = lambda q, ref: q if (q[1] - q[0]).cross(q[3] - q[0]).dot(ref) > 0 else [q[1], q[0], q[3], q[2]]
     for s in (1, -1):
         m = (lambda v: v) if s > 0 else mir
-        # Beak: long plates that run to the point.
-        for A, B, C, ref in ((HEAD_Bo, HEAD_Bc, BEAK_TIP, V(0.4, s * 0.3, 1)), (HEAD_Bo, BEAK_Co, BEAK_TIP, V(0.2, s, 0.4))):
-            P = lambda u, v: m(A.lerp(B, u).lerp(C, v))
-            for v0, v1, cuts in ((0.05, 0.3, (0.06, 0.52, 0.95)), (0.3, 0.58, (0.06, 0.36, 0.95)), (0.58, 0.86, (0.08, 0.93))):
-                for u0, u1 in zip(cuts, cuts[1:]):
-                    panels(hi, outward([P(u0, v0), P(u1, v0), P(u1, v1), P(u0, v1)], ref), rng, size=9)
         # Plates round the visor and on the front corners.
         for u0, u1, v0, v1 in ((0.02, 0.98, 0.02, 0.17), (0.02, 0.98, 0.87, 0.98)):
             panels(hi, outward([visor(u0, v0, s), visor(u1, v0, s), visor(u1, v1, s), visor(u0, v1, s)], V(1, s * 0.6, 0.3)), rng, size=2.4)
-        F = lambda y, t: V(8.0 - 1.4 * t, s * y, WAIST_Z + 2.8 * t)
-        panels(hi, outward([F(3.8, 0.1), F(6.3, 0.1), F(4.9, 0.93), F(3.8, 0.93)], V(1, 0, 0.5)), rng, size=1.9)
     hi.obj("HIGH")
     lo = Part("Engine_SHELL"); add_mesh(lo, sh, "Iron", 0.5); lo.obj("LOW")
 
     p = Part("Engine_PARTS")
+    tree = BVHTree.FromPolygons([v.co.copy() for v in sh.vertices], [list(f.vertices) for f in sh.polygons])
     hull_common(p, True)
     nf = V(2.8, 0, 1.4).normalized()
     nv = (HEAD_Tc - HEAD_Bc).cross(HEAD_Bo - HEAD_Bc).normalized()
@@ -428,49 +522,38 @@ def engine():
         trim(p, (8.0, s * 6.6, WAIST_Z), (8.0, s * 4.6, WAIST_Z), nf, V(0.6, 0, -0.4).normalized(), w=0.24)
         F = lambda y, z, o=0.0: V(8.0 - 0.5 * (z - WAIST_Z), s * y, z) + nf * o
         rf = Matrix.Rotation(math.atan2(-nf.z, nf.x), 3, "Y")
-        p.box(F(5.0, 3.05, 0.03), (0.07, 0.95, 1.7), "IronDark", rot=rf, bev=0.02)
-        p.box(F(5.05, 3.45, 0.08), (0.05, 0.6, 0.5), "Iron", rot=rf, bev=0.02)
-        pipe(p, [F(4.68, 3.5, 0.0), F(4.68, 3.5, 0.3), F(4.68, 2.5, 0.3), F(4.68, 2.5, 0.0)], 0.07)
+        q = [F(4.62, 2.25), F(5.52, 2.25), F(5.3, 3.85), F(4.62, 3.85)]
+        frame(p, q, nf, 0.07, 0.05, role="IronDark", bev=0.012, rivet=0.04, step=0.55)
+        pipe(p, [F(5.05, 3.55, 0.0), F(5.05, 3.55, 0.34), F(5.05, 2.45, 0.34), F(5.05, 2.45, 0.0)], 0.085)
+        for z in (3.55, 2.45):
+            p.box(F(5.05, z, 0.05), (0.09, 0.36, 0.36), "Copper", rot=rf, bev=0.02)
+        for y0, z0, y1, z1 in ((4.35, 1.9, 4.35, 4.1), (6.1, 1.95, 5.15, 4.05)):
+            p.rivets(F(y0, z0), F(y1, z1), nf, 0.45, 0.06, "Iron")
         # Short rail that closes the shoulder.
         rail(p, (6.42, s * (DECK_HW - 0.16), DECK_Z), (6.42, s * 3.95, DECK_Z))
-        # Bronze lip round the prow deck, and bronze irons down every edge of the visor.
         a, b = m(HEAD_Tc), m(HEAD_To)
         ns = V(0, s * 0.906, 0.423)
-        trim(p, a, b, UP, nvs, w=0.42, th=0.09, role="Bronze")
-        trim(p, b, (6.7, s * 3.6, DECK_Z), UP, ns, w=0.42, th=0.09, role="Bronze")
-        ua, ub = (a - b).normalized(), V(-1, 0, 0)
-        g4 = [b, b + ub * 0.62, b + ub * 0.5 + (ua + V(0, -s, 0)).normalized() * 0.5, b + ua * 0.62]
-        p.prism([q + UP * 0.02 for q in g4], [q + UP * 0.13 for q in g4], "Bronze"); p.rivet(sum(g4, Vector()) / 4 + UP * 0.13, UP, 0.09, "Bronze")
-        if s > 0:
-            g4 = [a, a + (b - a).normalized() * 0.65, a - V(0.95, 0, 0), a + (mir(b) - a).normalized() * 0.65]
-            p.prism([q + UP * 0.02 for q in g4], [q + UP * 0.13 for q in g4], "Bronze"); p.rivet(a - V(0.42, 0, -0.13), UP, 0.09, "Bronze")
         # Pale skirt plate under the beak.
         k4 = [V(8.75, s * 5.42, 0.98), V(15.7, s * 0.42, 0.5), V(14.6, s * 0.7, 0.1), V(9.9, s * 4.1, 0.26)]
         nk = (k4[1] - k4[0]).cross(k4[3] - k4[0]).normalized(); nk = nk if nk.y * s > 0 else -nk
         p.slab(k4 if (k4[1] - k4[0]).cross(k4[3] - k4[0]).dot(nk) > 0 else [k4[1], k4[0], k4[3], k4[2]], nk, 0.06, "Plate", bev=0.0)
-        p.rivets(k4[0].lerp(k4[3], 0.45) + nk * 0.06, k4[1].lerp(k4[2], 0.5) + nk * 0.06, nk, 0.8, 0.06, "Plate", inset=0.4)
-        p.beam(a.lerp(m(HEAD_Bc), 0.17) + nvs * 0.02, b.lerp(m(HEAD_Bo), 0.17) + nvs * 0.02, 0.16, 0.2, "Bronze", up=nvs)
-        trim(p, b, m(HEAD_Bo), nvs, ns, w=0.3, th=0.07, role="Bronze")
+        p.rivets(k4[0].lerp(k4[3], 0.45) + nk * 0.06, k4[1].lerp(k4[2], 0.5) + nk * 0.06, nk, 0.8, 0.085, "Plate", inset=0.4)
+        trim(p, b, m(HEAD_Bo), nvs, ns, w=0.23, th=0.07, role="Bronze")
         # Visor frame and furnace glow.
         W = [visor(u, v, s) for u, v in WINDOW]
-        for i in range(4):
-            q0, q1 = W[i], W[(i + 1) % 4]
-            d = (q1 - q0).normalized()
-            p.beam(q0 - d * 0.12 + nvs * 0.05, q1 + d * 0.12 + nvs * 0.05, 0.32, 0.22, "Bronze", up=nvs, bev=0.05)
-            p.rivets(q0 + nvs * 0.16, q1 + nvs * 0.16, nvs, 1.1, 0.085, "Bronze", inset=0.1)
+        frame(p, W, nvs, 0.21, 0.15, step=1.0, rivet=0.075)
         G = [q - nvs * 0.22 for q in W]
-        k = 6
-        for i in range(k):
-            f = lambda u, v: G[0].lerp(G[1], u).lerp(G[3].lerp(G[2], u), v)
-            q = [f(i / k, 0), f((i + 1) / k, 0), f((i + 1) / k, 1), f(i / k, 1)]
-            p.poly(q if (q[1] - q[0]).cross(q[3] - q[0]).dot(nvs) > 0 else q[::-1], "Glow", tint=0.5)
+        f = lambda u, v: G[0].lerp(G[1], u).lerp(G[3].lerp(G[2], u), v)
+        for u0, u1, role in ((0, 0.33, "Glass"), (0.33, 0.67, "Glass"), (0.67, 1, "Glass")):
+            q = [f(u0, 0), f(u1, 0), f(u1, 1), f(u0, 1)]
+            p.poly(q if (q[1] - q[0]).cross(q[3] - q[0]).dot(nvs) > 0 else q[::-1], role, tint=0.5)
         cg = sum(G, Vector()) / 4 + nvs * 0.03
         up_in = ((G[3] - G[0]) + (G[2] - G[1])).normalized()
         sd = nvs.cross(up_in)
         # One bright flame per window, off-round so it never looks like an eye.
-        fl = [(-0.0, 0.42), (-0.1, 0.16), (-0.17, -0.08), (-0.1, -0.3), (0.1, -0.3), (0.17, -0.08), (0.08, 0.2)]
-        pts = [cg + sd * a * 1.2 + up_in * b for a, b in fl]
-        for idx in ((2, 3, 4, 5), (1, 2, 5, 6), (0, 1, 6)):
+        fl = [(0.02, 0.5), (-0.07, 0.24), (-0.05, 0.12), (-0.15, 0.2), (-0.21, -0.06), (-0.17, -0.26), (-0.06, -0.36), (0.07, -0.36), (0.18, -0.25), (0.21, -0.04), (0.13, 0.16), (0.08, 0.1)]
+        pts = [cg + sd * x * 1.25 + up_in * y * 0.9 for x, y in fl]
+        for idx in ((0, 1, 11), (1, 2, 10, 11), (2, 3, 4), (2, 4, 9, 10), (4, 5, 8, 9), (5, 6, 7, 8)):
             q = [pts[i] for i in idx]
             p.poly(q if (q[1] - q[0]).cross(q[2] - q[0]).dot(nvs) > 0 else q[::-1], "Flame")
         for t in (0.33, 0.67):
@@ -479,12 +562,24 @@ def engine():
         nA = (HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).normalized(); nA = nA if nA.z > 0 else -nA
         nB = (BEAK_Co - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).normalized(); nB = nB if nB.y > 0 else -nB
         nC = (BEAK_Co - BEAK_TIP).cross(BEAK_Co2 - BEAK_TIP).normalized(); nC = nC if nC.y > 0 else -nC
-        trim(p, m(HEAD_Bo), m(tip(HEAD_Bo)), m(nA), m(nB), w=0.34, th=0.07, role="Bronze")
-        trim(p, m(BEAK_Co), m(tip(BEAK_Co)), m(nB), m(nC), w=0.3, th=0.05, role="Bronze")
-        # The visor meets the beak in an inside corner, so one flat bar covers the joint.
-        q0, q1 = m(HEAD_Bc), m(HEAD_Bo); k = (nvs + m(nA)).normalized()
-        p.beam(q0 + k * 0.03, q1 + k * 0.03 + (q1 - q0).normalized() * 0.1, 0.36, 0.16, "Bronze", up=nvs)
-        p.rivets(q0 + k * 0.03 + nvs * 0.08, q1 + k * 0.03 + nvs * 0.08, nvs, 1.0, 0.085, "Bronze", inset=0.2)
+        trim(p, m(HEAD_Bo), m(tip(HEAD_Bo)), m(nA), m(nB), w=0.25, th=0.07, role="Bronze")
+        trim(p, m(BEAK_Co), m(tip(BEAK_Co)), m(nB), m(nC), w=0.24, th=0.05, role="Bronze")
+        # Cast joints where the edge irons of the visor and the beak come together.
+        B0 = m(HEAD_Bo)
+        knuckle(p, B0, [(b - B0, nvs, ns, 0.34, 0.26), (m(HEAD_Bc) - B0, nvs, m(nA), 0.3, 0.2), (m(BEAK_TIP) - B0, m(nA), m(nB), 0.42, 0.29)])
+        for e, n in ((b - B0, nvs), (b - B0, ns), (m(BEAK_TIP) - B0, m(nA)), (m(BEAK_TIP) - B0, m(nB))):
+            e = e.normalized(); side = n.cross(e); side = side if side.dot((nvs if n == ns else ns) + V(0, 0, -0.01)) < 0 else -side
+            p.rivet(B0 + e * 0.24 + side * 0.13 + n * 0.1, n, 0.075, "Bronze")
+        # Bronze strap down the joint between the corner plates and the beak's lower iron.
+        C0 = m(BEAK_Co)
+        knuckle(p, C0, [(m(BEAK_TIP) - C0, m(nB), m(nC), 0.42, 0.27)], th=0.08)
+        p.rivet(C0 + (m(BEAK_TIP) - C0).normalized() * 0.24 + (B0 - C0).normalized() * 0.16 + m(nB) * 0.08, m(nB), 0.1, "Bronze")
+        # Plate seams on the prow, laid out as in the art.
+        T = lambda A, B, u, v: m(Vector(A).lerp(B, u).lerp(BEAK_TIP, v))
+        for q0, q1 in ((T(HEAD_Bo, HEAD_Bc, 0.5, 0.06), T(HEAD_Bo, HEAD_Bc, 0.57, 0.45)), (T(HEAD_Bo, HEAD_Bc, 0.12, 0.42), T(HEAD_Bo, HEAD_Bc, 0.9, 0.37)), (T(HEAD_Bo, HEAD_Bc, 0.6, 0.48), T(HEAD_Bo, HEAD_Bc, 0.72, 0.72)),
+                       (T(HEAD_Bo, BEAK_Co, 0.2, 0.36), T(HEAD_Bo, BEAK_Co, 0.87, 0.4)), (T(HEAD_Bo, BEAK_Co, 0.3, 0.62), T(HEAD_Bo, BEAK_Co, 0.8, 0.64)),
+                       (m(V(8.45, 3.95, 3.7)), m(V(7.2, 4.6, 3.35)))):
+            seam(p, tree, q0, q1)
         # Slotted intakes beside the prow.
         g = lambda x, y, z: V(x, s * y, z)
         p.hull([g(7.2, 3.9, 0.3), g(7.2, 6.0, 0.42), g(8.6, 3.9, 0.3), g(8.45, 5.9, 0.42), g(7.4, 3.9, 1.5), g(7.4, 6.35, 1.5), g(8.05, 3.9, 1.5), g(8.0, 6.35, 1.5)], "Dark")
@@ -498,13 +593,16 @@ def engine():
         so = [g(7.2, 6.03, 0.42), fa[1], fa[2], g(7.4, 6.4, 1.5)]
         for i in range(4):
             p.beam(so[i], so[(i + 1) % 4], 0.14, 0.12, "Bronze", up=(0, 1, 0))
+        n = slope_n(s)
+        p.rivets(slope(-6.5, 0.94, s, 0.0), slope(6.3, 0.94, s, 0.0), n, 0.62, 0.075, "Iron")
+        p.rivets(slope(-6.9, 0.06, s, 0.0), slope(7.4, 0.06, s, 0.0), n, 0.62, 0.075, "Iron")
         # Side boiler, kept off the deck.
         by, bz, br = 5.42, 2.72, 1.02
         prof = [(0, -3.75), (0.45, -3.7), (0.85, -3.5), (br, -3.2), (br, 3.2), (0.85, 3.5), (0.45, 3.7), (0, 3.75)]
         p.lathe((0, s * by, bz), (1, 0, 0), prof, "Iron", n=20)
         for x in (-3.1, -1.05, 1.05, 3.1):
             p.lathe((x, s * by, bz), (1, 0, 0), [(br - 0.02, -0.17), (br + 0.09, -0.17), (br + 0.09, 0.17), (br - 0.02, 0.17)], "Bronze", n=20)
-            for a in (-50, 0, 50):
+            for a in (-55, -20, 15, 50):
                 a = math.radians(a + 10)
                 n = V(0, s * math.cos(a), math.sin(a))
                 p.rivet(V(x, s * by, bz) + n * (br + 0.08), n, 0.1, "Bronze")
@@ -517,7 +615,7 @@ def engine():
         pipe(p, [(-3.4, s * 6.1, 2.15), (-3.9, s * 6.5, 1.98), (-6.6, s * 6.5, 1.98)], 0.17)
         pipe(p, [(3.4, s * 6.1, 2.15), (3.9, s * 6.5, 1.98), (7.1, s * 6.5, 1.98)], 0.17)
         for x in (4.5, 6.0, -5.9):
-            band(p, (x, s * 6.5, 1.98), (1, 0, 0), 0.17, 0.2, "Bronze", n=10, th=0.1)
+            band(p, (x, s * 6.5, 1.98), (1, 0, 0), 0.17, 0.2, "Bronze", n=12, th=0.1)
         # Round porthole in the middle of the tank.
         gn = V(0, s * 0.9, 0.43).normalized()
         gp = V(-0.05, s * by, bz) + gn * br
@@ -528,51 +626,89 @@ def engine():
         for k in (-0.3, 0.3):
             p.beam(slope(-LADDER_X + k, 0.28, s, 0.63), slope(-LADDER_X + k, 0.96, s, 0.63), 0.06, 0.05, "Copper", up=slope_n(s))
     trim(p, HEAD_Bc, tip(HEAD_Bc), (lambda n: n)((HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).normalized() * (1 if (HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).z > 0 else -1)),
-         mir((HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).normalized() * (1 if (HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).z > 0 else -1)), w=0.34, th=0.07, role="Bronze")
+         mir((HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).normalized() * (1 if (HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).z > 0 else -1)), w=0.25, th=0.07, role="Bronze")
+    # The lip round the prow deck and the bar at the foot of the visor each run unbroken round the point.
+    top = [V(6.62, -3.6, DECK_Z), mir(HEAD_To), Vector(HEAD_Tc), Vector(HEAD_To), V(6.62, 3.6, DECK_Z)]
+    face = [V(0, -0.906, 0.423), mir(nv), nv, V(0, 0.906, 0.423)]
+    flat = []
+    for q, r in zip(top, top[1:]):
+        n = (r - q).normalized().cross(UP); flat.append(n if n.dot(q + r - V(16, 0, 0)) > 0 or abs(n.y) > 0.99 and n.y * (q + r).y > 0 else -n)
+    on = lambda ns_, pts, o: (lambda i: (ns_[i], ns_[i].dot(pts[i]) + o))
+    TH = 0.1
+    rows = mitred(p, top, [(DECK_Z + TH, on(flat, top, -0.36)), (DECK_Z + TH, on(face, top, TH - 0.03)), (DECK_Z + TH - 0.05, on(face, top, TH)), (DECK_Z - 0.2, on(face, top, TH)),
+                           (DECK_Z - 0.2, on(face, top, -0.03)), (DECK_Z - 0.03, on(face, top, -0.03)), (DECK_Z - 0.03, on(flat, top, -0.36))])
+    for i in range(4):
+        q, r = [(V(*(a.co + b.co)) / 2) for a, b in ((rows[i][0], rows[i][1]), (rows[i + 1][0], rows[i + 1][1]))]
+        p.rivets(q, r, UP, 0.95, 0.09, "Bronze", inset=0.12 if i in (1, 2) else 0.3)
+        q, r = [(V(*(a.co + b.co)) / 2) for a, b in ((rows[i][2], rows[i][3]), (rows[i + 1][2], rows[i + 1][3]))]
+        p.rivets(q, r, face[i], 1.1, 0.07, "Bronze", inset=0.4)
+    foot = [mir(HEAD_Bo.lerp(HEAD_Bc, 0.035)), Vector(HEAD_Bc), HEAD_Bo.lerp(HEAD_Bc, 0.035)]
+    nA0 = (HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).normalized(); nA0 = nA0 if nA0.z > 0 else -nA0
+    vis, bk, z = [mir(nv), nv], [mir(nA0), nA0], HEAD_Bo.z
+    kz = (_at(nv, nv.dot(HEAD_Bo) + TH, V(0, 1, 0), 0.0, 0), _at(nA0, nA0.dot(HEAD_Bo) + TH, V(0, 1, 0), 0.0, 0))
+    # Height where the two raised faces meet: solve along the centre line.
+    x0 = lambda n, zz: (n.dot(HEAD_Bo) + TH - n.z * zz) / n.x
+    lo_, hi_ = z - 0.5, z + 0.8
+    for _ in range(40):
+        c_ = (lo_ + hi_) / 2
+        if (x0(nv, c_) - x0(nA0, c_)) * (x0(nv, hi_) - x0(nA0, hi_)) > 0: hi_ = c_
+        else: lo_ = c_
+    rows = mitred(p, foot, [(z + 0.2, on(vis, foot, 0.0) if False else on(vis, [foot[0], foot[1]], -0.02)), (z + 0.2, on(vis, [foot[0], foot[1]], TH)), (lo_, on(vis, [foot[0], foot[1]], TH)),
+                            (z - 0.07, on(bk, [foot[0], foot[1]], TH)), (z - 0.07, on(bk, [foot[0], foot[1]], -0.02))])
+    for i in range(2):
+        q, r = [(V(*(a.co + b.co)) / 2) for a, b in ((rows[i][1], rows[i][2]), (rows[i + 1][1], rows[i + 1][2]))]
+        p.rivets(q, r, vis[i], 1.0, 0.075, "Bronze", inset=0.45)
     # Bronze ram cap over the point, where all the edge irons meet.
     dA, dB = (HEAD_Bc - BEAK_TIP).normalized(), (BEAK_Co - BEAK_TIP).normalized()
     cap = [BEAK_TIP + V(0.42, 0, 0.0), BEAK_TIP + dA * 1.25 + UP * 0.16, BEAK_TIP + dB * 1.25 + V(0.1, 0.16, 0.1), mir(BEAK_TIP + dB * 1.25 + V(0.1, 0.16, 0.1)),
            BEAK_TIP + dB * 1.2 + V(0.05, 0.1, -0.45), mir(BEAK_TIP + dB * 1.2 + V(0.05, 0.1, -0.45)), BEAK_TIP + V(0.2, 0, -0.45)]
     q = (BEAK_TIP + (HEAD_Bo - BEAK_TIP).normalized() * 1.25) + V(0, 0.08, 0.16)
     p.hull(cap + [q, mir(q)], "Bronze")
-    trim(p, HEAD_Tc + V(0.02, 0, -0.1), HEAD_Bc, nv, mir(nv), w=0.3, th=0.07, role="Bronze")
+    trim(p, HEAD_Tc.lerp(HEAD_Bc, 0.12), HEAD_Bc, nv, mir(nv), w=0.23, th=0.07, role="Bronze")
+    knuckle(p, Vector(HEAD_Bc), [(HEAD_Tc - HEAD_Bc, nv, mir(nv), 0.34, 0.26), (BEAK_TIP - HEAD_Bc, nA0, mir(nA0), 0.42, 0.29)])
+    for n in (nv, mir(nv)):
+        p.rivet(HEAD_Bc + (HEAD_Tc - HEAD_Bc).normalized() * 0.3 + V(0, 0.17 if n.y > 0 else -0.17, 0) + n * 0.12, n, 0.09, "Bronze")
     fuel_hole(p)
     main_stack(p)
     p.obj("LOW")
 
 
 def fuel_hole(p):
-    """Long open pit in the deck with a raised yellow rim, guard rails, a ladder, pipes on its walls and a coal fire at the bottom."""
+    """Long open pit in the deck with a low yellow rim, a fence on all four sides, pipes on its walls and a coal fire at the bottom.
+    The fence is waist high, so fuel is thrown over it."""
     lx, ly, rm, X = HATCH_LX, HATCH_HW, HATCH_RIM, HATCH_X
-    top = 0.26
-    for sx, sy in ((0, -1), (1, 0), (0, 1), (-1, 0)):
-        if sy:
-            o = [(-lx - rm, sy * (ly + rm)), (lx + rm, sy * (ly + rm)), (lx, sy * ly), (-lx, sy * ly)]
-        else:
-            o = [(sx * (lx + rm), -ly - rm), (sx * (lx + rm), ly + rm), (sx * lx, ly), (sx * lx, -ly)]
-        c = V(X, 0, DECK_Z)
-        p.prism([c + V(x, y, -0.05) for x, y in o], [c + V(x * 0.995, y * 0.99, top) for x, y in o], "Hazard")
-        mid = [(Vector(o[0]) + Vector(o[3])) / 2, (Vector(o[1]) + Vector(o[2])) / 2]
-        p.rivets(c + V(*mid[0], top), c + V(*mid[1], top), UP, 1.3, 0.07, "Hazard", inset=0.7)
+    top = RIM_H
+    c = V(X, 0, DECK_Z)
+    ring = lambda d, z: [c + V(sx * (lx + d), sy * (ly + d), z) for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+    R_ = [p._verts(ring(d, z)) for d, z in ((rm, -0.04), (rm, top - 0.03), (rm - 0.03, top), (0.03, top), (0.0, top - 0.03), (0.0, -0.3))]
+    fs = [p.bm.faces.new((a[i], a[(i + 1) % 4], b[(i + 1) % 4], b[i])) for a, b in zip(R_, R_[1:]) for i in range(4)]
+    for f in fs: f.normal_update()
+    if fs[8].normal.z < 0: bmesh.ops.reverse_faces(p.bm, faces=fs)
+    p._finish(fs, "Hazard")
+    k = rm * 0.5
+    for q, r in zip(ring(k, top), ring(k, top)[1:] + ring(k, top)[:1]):
+        p.rivets(q, r, UP, 0.95, 0.07, "Copper", inset=0.75)
+    # Riveted bronze plates over the corners.
     for sx in (-1, 1):
         for sy in (-1, 1):
-            p.box((X + sx * (lx + rm * 0.55), sy * (ly + rm * 0.55), DECK_Z + 0.14), (0.62, 0.62, 0.34), "Bronze", bev=0.05)
-            for k in (-0.17, 0.17):
-                p.rivet((X + sx * (lx + rm * 0.55) + k, sy * (ly + rm * 0.55) + k * sx * sy * -1, DECK_Z + 0.31), UP, 0.06, "Bronze")
-    # Guard rails on the long sides. The two short ends stay open, so that is where coal goes in.
-    for sy, x0, x1 in ((-1, -2.2, 0.75), (1, -0.75, 2.2)):
-        y = sy * (ly + rm * 0.45)
-        z = DECK_Z + top - 0.02
-        pipe(p, [(X + x0, y, z), (X + x0, y, z + 0.85), (X + x1, y, z + 0.85), (X + x1, y, z)], 0.06, "RailTop", collar=False)
-        p.cyl((X + (x0 + x1) / 2, y, z), (X + (x0 + x1) / 2, y, z + 0.85), 0.05, "RailTop", n=8)
-        p.cyl((X + x0, y, z + 0.45), (X + x1, y, z + 0.45), 0.04, "RailTop", n=6)
-    # Ladder that hooks over the front end of the rim.
-    xw = X + lx - 0.12
-    for y in (-0.55, 0.05):
-        p.tube([(xw, y, PIT_Z + 0.2), (xw, y, DECK_Z + 0.75), (xw + 0.06, y, DECK_Z + 1.0), (xw + 0.25, y, DECK_Z + 1.12), (xw + 0.46, y, DECK_Z + 1.0), (xw + 0.5, y, DECK_Z + 0.75), (xw + 0.5, y, DECK_Z + 0.2)], 0.06, "Copper", n=8)
-    for i in range(7):
-        z = PIT_Z + 0.45 + 0.38 * i
-        p.cyl((xw, -0.55, z), (xw, 0.05, z), 0.045, "Copper", n=6)
+            o = c + V(sx * (lx + k), sy * (ly + k), 0)
+            p.box(o + UP * (top + 0.02), (rm + 0.14, rm + 0.14, 0.07), "Bronze", bev=0.02)
+            for u, v in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                p.rivet(o + V(u * 0.19, v * 0.19, top + 0.055), UP, 0.045, "Bronze")
+    # Fence: four posts at the corners, more between them, and two rails that run all the way round.
+    h, z = 0.86, DECK_Z + top
+    P = ring(k, top)
+    for i in range(4):
+        a, b = P[i], P[(i + 1) % 4]
+        d = (b - a).normalized(); m = 4 if abs(d.x) > 0.5 else 2
+        p.cyl(a + UP * h, b + UP * h, 0.068, "RailTop", n=8)
+        p.cyl(a + UP * h * 0.52, b + UP * h * 0.52, 0.042, "RailTop", n=6)
+        for j in range(m):
+            q = a.lerp(b, j / m)
+            p.cyl(q, q + UP * h, 0.055, "RailTop", n=8)
+            p.cyl(q, q + UP * 0.07, 0.1, "RailTop", n=8)
+            if j: p.lathe(q + UP * h - d * 0.08, d, [(0.06, 0), (0.09, 0), (0.09, 0.16), (0.06, 0.16)], "RailTop", n=8)
+        p.lathe(a + UP * (h - 0.09), UP, [(0.0, 0), (0.1, 0.03), (0.1, 0.15), (0, 0.19)], "RailTop", n=8)
     # Pipes and planks on the walls you can see from above.
     yw = ly - 0.14
     pipe(p, [(X - 2.3, yw, 3.75), (X - 0.2, yw, 3.75), (X - 0.2, yw, 3.2), (X + 1.9, yw, 3.2), (X + 1.9, yw + 0.12, 3.2)], 0.12)
@@ -605,6 +741,14 @@ def main_stack(p):
         p.prism([c + d * 1.08 + k * w + UP * z for k in (1, -1) for z in (0,)] + [c + d * 1.42 + k * w for k in (-1, 1)],
                 [c + d * 1.08 + k * w + UP * 0.78 for k in (1, -1)] + [c + d * 1.18 + k * w + UP * 0.78 for k in (-1, 1)], "Bronze")
         p.beam(c + d * 0.9 + UP * 3.55, c + d * 1.12 + UP * 4.1, 0.12, 0.12, "Copper", up=d)
+    for i in range(6):                                        # vertical seams on the shaft, rows round the base and the collar
+        a = math.pi * (i + 0.25) / 3; d = V(math.cos(a), math.sin(a), 0)
+        for o in (-0.07, 0.07):
+            w = V(-d.y, d.x, 0) * o
+            p.rivets(c + d * 0.85 + w + UP * 1.45, c + d * 0.835 + w + UP * 3.1, d, 0.3, 0.036, "IronDark", inset=0.03)
+    for r, z, k in ((1.12, 0.9, 16), (1.165, 4.23, 18)):
+        for i in range(k):
+            d = V(math.cos(2 * math.pi * i / k), math.sin(2 * math.pi * i / k), 0); p.rivet(c + d * r + UP * z, d, 0.055, "IronDark")
     # Spark cage: two hoops, uprights and crossed wire.
     r, z0, z1 = 0.9, 4.42, 5.5
     band(p, c + UP * (z0 + 0.05), UP, r - 0.02, 0.12, "Copper", n=20, th=0.08); band(p, c + UP * z1, UP, r - 0.02, 0.14, "Copper", n=20, th=0.08)
@@ -620,9 +764,11 @@ def main_stack(p):
     for s in (1, -1):
         pipe(p, [c + V(-0.35, s * 0.7, 2.35), c + V(-0.7, s * 1.62, 2.35), c + V(-0.7, s * 1.62, 0.02)], 0.2)
         flange(p, c + V(-0.7, s * 1.62, 0.0), UP, 0.36, "Copper")
+        # Relief valve on top of the elbow, where steam escapes.
+        p.lathe(c + V(-0.7, s * 1.62, 2.5), UP, [(0.13, 0), (0.13, 0.12), (0.19, 0.14), (0.19, 0.22), (0.09, 0.26), (0.09, 0.4), (0.13, 0.44), (0, 0.5)], "Copper", n=10)
         pipe(p, [c + V(-0.7, s * 0.8, 0.62), c + V(-1.5, s * 1.25, 0.62), c + V(-1.5, s * 1.25, 0.02)], 0.18)
         flange(p, c + V(-1.5, s * 1.25, 0.0), UP, 0.33, "Copper")
-        p.rivets(c + V(0, s * 0.845, 1.5), c + V(0, s * 0.845, 3.1), (0, s, 0), 0.4, 0.045, "IronDark", inset=0.05)
+
     # Head lamp.
     h = c + V(1.75, 0, 0)
     p.box(h + UP * 0.07, (0.7, 0.8, 0.14), "Bronze", bev=0.03)
@@ -647,6 +793,16 @@ def deck_extras():
             for a in (15, 45, 75):
                 n = V(0, s * math.cos(math.radians(a)), math.sin(math.radians(a)))
                 p.rivet(V(x, 0, z) + n * (r + 0.05), n, 0.055, "Copper")
+    for s in (1, -1):                                         # plate seams along the barrel
+        for a in (4, 36, 64):
+            n = V(0, s * math.cos(math.radians(a)), math.sin(math.radians(a)))
+            for x0, x1 in ((-3.3, -2.75), (-2.35, 1.2), (1.5, 3.3)):
+                p.rivets(V(x0, 0, z) + n * r, V(x1, 0, z) + n * r, n, 0.34, 0.042, "IronDark", inset=0.05)
+        p.rivets((-3.75, s * (r + 0.09), 0.13), (3.75, s * (r + 0.09), 0.13), UP, 0.6, 0.05, "IronDark")
+    for i in range(18):                                       # ring of rivets round the front plate
+        a = 2 * math.pi * i / 18; p.rivet((L, math.cos(a) * 1.25, z + math.sin(a) * 1.25), (1, 0, 0), 0.05, "IronDark") if math.sin(a) > -0.6 else None
+    for i in range(12):
+        a = 2 * math.pi * i / 12; p.rivet((L + 0.12, math.cos(a) * 0.89, z + math.sin(a) * 0.89), (1, 0, 0), 0.055, "Bronze") if math.sin(a) > -0.8 else None
     # Grille on the front end.
     f = V(L, 0, z)
     p.lathe(f, (1, 0, 0), [(1.02, 0), (1.02, 0.12), (0.74, 0.14), (0.7, 0.03)], "Bronze", n=20)
@@ -1113,6 +1269,7 @@ def cull_hidden(ob, others=()):
         h = 0.12 + 0.86 * (i + 0.5) / 14; a = i * 2.39996
         r = math.sqrt(1 - h * h); dirs.append((r * math.cos(a), r * math.sin(a), h))
     bm = bmesh.new(); bm.from_mesh(ob.data); kill = []
+    bm.faces.index_update()
     for f in bm.faces:
         n = f.normal; x = n.orthogonal().normalized(); y = n.cross(x)
         c = f.calc_center_median(); co = [v.co for v in f.verts]
@@ -1121,7 +1278,8 @@ def cull_hidden(ob, others=()):
         for q in pts:
             for d in dirs:
                 hit = tree.ray_cast(q + n * 0.002, x * d[0] + y * d[1] + n * d[2], 0.3)
-                if hit[0] is None:
+                # A slightly bent four-sided face can hit itself. That says nothing about being covered.
+                if hit[0] is None or hit[2] == f.index:
                     seen = True; break
             if seen:
                 break

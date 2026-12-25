@@ -19,9 +19,9 @@ def blur(a, s):
 v = np.linspace(0, 1, H, dtype=np.float32)[:, None]
 wave = 0.03 * (noise(9, 2) - 0.5) + 0.02 * (noise(23, 2) - 0.5)
 d = v - EDGE + wave
-body = np.where(d < 0, 0.42 + 0.35 * noise(14, 5), 0.0) * np.clip(v / 0.08 + 0.5, 0, 1)
-rim = np.exp(-(d / 0.045) ** 2) * (0.75 + 0.5 * noise(30, 3))
-spill = np.where(d > 0, np.exp(-d / 0.10), 1.0) * 0.45 * (0.6 + 0.8 * noise(12, 6))
+body = np.where(d < 0, 0.30 * np.exp(d / 0.028), 0.0)       # dark under the train, so the wheels stay hidden
+rim = np.exp(-(d / np.where(d < 0, 0.018, 0.032)) ** 2) * (0.75 + 0.5 * noise(30, 3))
+spill = np.where(d > 0, np.exp(-d / 0.09), np.exp(d / 0.02)) * 0.40 * (0.6 + 0.8 * noise(12, 6))
 lines = np.zeros((H, W), np.float32)
 for k in range(64):                                       # wisps leave the rim, sweep back along the train and fade
     x, y = rng.random() * W, (EDGE - 0.02 + 0.30 * rng.random() ** 1.6) * H
@@ -43,7 +43,8 @@ for k in range(70):                                       # loose sparks
     for o in (-W, 0, W): cv2.ellipse(lines, (int(x + o), int(y)), (int(r * 1.8), int(r)), 0, 0, 360, float(rng.uniform(0.5, 1)), -1, cv2.LINE_AA)
 fade = np.clip((1 - v) / 0.22, 0, 1) ** 1.2
 lines *= fade
-a = np.clip(np.maximum(body, 0) + rim * 0.42 + spill * fade + lines * 0.95 + blur(lines, 9) * 0.9, 0, 1.6) / 1.45
+lines *= np.where(d < 0, np.exp(d / 0.02), 1.0)
+a = np.clip(np.maximum(body, 0) + rim * 0.55 + spill * fade + lines * 0.95 + blur(lines, 9) * 0.6, 0, 1.6) / 1.5
 a = np.clip(a, 0, 1)
 # A blue that stays clear of the cyan kept for things players can use. Only the thin cores go pale.
 stop = np.float32([[0.01, 0.13, 0.42], [0.04, 0.42, 0.90], [0.16, 0.68, 1.0], [0.72, 0.94, 1.0]])

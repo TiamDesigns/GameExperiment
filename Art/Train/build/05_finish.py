@@ -34,6 +34,11 @@ def game_material(s):
     p = "%s/T_Train_%s_E.png" % (TEX, s)
     if os.path.exists(p):
         e = t.nodes.new("ShaderNodeTexImage"); e.image = bpy.data.images.load(p); t.links.new(e.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 1.0
+    p = "%s/T_Train_%s_ORM.png" % (TEX, s)
+    if os.path.exists(p):                                     # green is roughness, blue is metal, as glTF wants it
+        o = t.nodes.new("ShaderNodeTexImage"); o.image = bpy.data.images.load(p); o.image.colorspace_settings.name = "Non-Color"
+        q = t.nodes.new("ShaderNodeSeparateColor"); t.links.new(o.outputs[0], q.inputs[0])
+        t.links.new(q.outputs[1], b.inputs["Roughness"]); t.links.new(q.outputs[2], b.inputs["Metallic"])
     return m
 
 
@@ -148,10 +153,11 @@ ucx(E, [p for p in mid + d if p.x > 0] + [V(hx1, s * DECK_HW, DECK_Z) for s in (
 for s in (1, -1):
     ucx(E, [V(x, s * y, z) for x in (hx0, hx1) for y, z in ((hw, cut), (5.8, cut), (DECK_HW, DECK_Z), (hw, DECK_Z))])
     rx, ry = HATCH_LX + HATCH_RIM, hw + HATCH_RIM
-    ubox(E, HATCH_X - rx, HATCH_X + rx, *sorted((s * hw, s * ry)), DECK_Z, DECK_Z + 0.26)
-    ubox(E, *sorted((HATCH_X + s * HATCH_LX, HATCH_X + s * rx)), -hw, hw, DECK_Z, DECK_Z + 0.26)
-    a, q = (-2.2, 0.75) if s < 0 else (-0.75, 2.2)            # guard rails beside the hole
-    ubox(E, HATCH_X + a, HATCH_X + q, *sorted((s * (hw + 0.12), s * (hw + 0.26))), DECK_Z, DECK_Z + 1.1)
+    ubox(E, HATCH_X - rx, HATCH_X + rx, *sorted((s * hw, s * ry)), DECK_Z, DECK_Z + RIM_H)
+    ubox(E, *sorted((HATCH_X + s * HATCH_LX, HATCH_X + s * rx)), -hw, hw, DECK_Z, DECK_Z + RIM_H)
+    k = HATCH_RIM / 2                                         # the fence stands on the middle of the rim, on all four sides
+    ubox(E, HATCH_X - HATCH_LX - k - 0.08, HATCH_X + HATCH_LX + k + 0.08, *sorted((s * (hw + k - 0.08), s * (hw + k + 0.08))), DECK_Z, DECK_Z + 1.02)
+    ubox(E, *sorted((HATCH_X + s * (HATCH_LX + k - 0.08), HATCH_X + s * (HATCH_LX + k + 0.08))), -hw, hw, DECK_Z, DECK_Z + 1.02)
 both = lambda pts: [q for p in pts for q in (p, mir(p))]
 ucx(E, both([HEAD_To, HEAD_Tc, HEAD_Bo, HEAD_Bc, V(6.4, 3.6, DECK_Z), V(6.4, 4.3, 2.9)]))
 ucx(E, both([HEAD_Bo, HEAD_Bc, BEAK_TIP, BEAK_TIP2, BEAK_Co, BEAK_Co2, V(6.4, 4.3, 2.9), V(6.4, 5.35, 0.8)]))
@@ -210,7 +216,7 @@ def socket(owner, name, loc, yaw=0.0):
     soc_c.objects.link(o); o.parent = bpy.data.objects[owner]; o["owner"] = owner
 
 
-sockets = {E: [("FuelDrop", (HATCH_X, 0, DECK_Z + 0.3), 0), ("MainSmoke", (STACK_X, 0, 9.9), 0),
+sockets = {E: [("FuelDrop", (HATCH_X, 0, DECK_Z + 0.3), 0), ("MainSmoke", (STACK_X, 0, 9.9), 0), ("Steam", (STACK_X - 0.7, 1.62, DECK_Z + 3.05), 0),
                ("Engine_Gangway", (-(CAR_LEN + GAP) / 2, 0, DECK_Z + 0.02), 0)],
            C: [("DeckBoiler", (0.2, 0.3, DECK_Z + 0.015), 0), ("SignalLamp", (6.2, 4.45, DECK_Z), 0), ("Crates", (3.2, 4.1, DECK_Z + 0.015), 0), ("Station", (-4.6, 0, DECK_Z + 0.015), 0), ("Carriage_Gangway", (-(CAR_LEN + GAP) / 2, 0, DECK_Z + 0.02), 0), ("EndRail", (-end_x(OPEN_HW) + 0.12, 0, DECK_Z), 0),
                ("RearBallista_L", (-6.1, 3.3, DECK_Z + 0.015), 180), ("RearBallista_R", (-6.1, -3.3, DECK_Z + 0.015), 180),

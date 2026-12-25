@@ -26,6 +26,9 @@ for m in list(bpy.data.materials):
     if m.name.startswith("M_Train_"):
         m.pass_index = 1
         b = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"); b.inputs["Roughness"].default_value = 1; b.inputs["Specular IOR Level"].default_value = 0
+        for l in list(m.node_tree.links):                      # the ink look reads plain painted colour, so metal is left to the game's shader
+            if l.to_node == b and l.to_socket.name in ("Metallic", "Roughness"): m.node_tree.links.remove(l)
+        b.inputs["Roughness"].default_value = 1; b.inputs["Metallic"].default_value = 0
         if MODE in ("clay", "wire"):
             for l in list(m.node_tree.links):
                 if l.to_node == b: m.node_tree.links.remove(l)
