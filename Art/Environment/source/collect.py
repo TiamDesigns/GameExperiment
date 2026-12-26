@@ -6,7 +6,7 @@ for d in ('Godot', 'Textures', 'Blender'): os.makedirs(f'{dst}/{d}', exist_ok=Tr
 for d in sorted(glob.glob(src+'/*/')):
     n = os.path.basename(d[:-1])
     if not os.path.exists(f'{d}SM_{n}.blend'): print('missing', n); continue
-    shutil.copy(f'{d}SM_{n}.glb', f'{dst}/Godot/')
+    for g in glob.glob(f'{d}SM_*.glb'): shutil.copy(g, f'{dst}/Godot/')
     for t in glob.glob(d+'T_*.png'): shutil.copy(t, f'{dst}/Textures/')
     bpy.ops.wm.open_mainfile(filepath=f'{d}SM_{n}.blend')
     for i in bpy.data.images:

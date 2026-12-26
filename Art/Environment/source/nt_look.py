@@ -60,10 +60,19 @@ PAINTS = {
  'blossom':   ('7c3263','cf6b8d','f9c0bd','none',1,None),     'maple':     ('66202c','bd4630','f29a48','none',1,None),
  'cactus':    ('1d4543','3f7a5c','98bf78','none',1,None),     'agave':     ('264c5a','4f8b8a','add3b0','none',1,None),
  'bamboo':    ('3e5a30','7b9a45','cbd277','none',1,None),     'grass':     ('6c5a35','b0944f','e7d288','none',1,None),
+ 'mushcream': ('8f7a72','d9c2a4','fbeccb','none',1,None),    'mushghost': ('2f5c68','78aaa8','d4ebe2','none',1,None),
  'mushcap':   ('43206a','8444a0','d98cc4','none',1,None),     'mushstem':  ('6a5f82','a99db0','e4d9cf','none',1,None),
  'petal':     ('8c2a4a','e0584f','fbb25e','none',1,None),     'water':     ('123f5e','23809a','80d3cc','none',1,None),
  'roofmetal':('232f3c','465866','8b9ea6','none',1,None),    'ticket':    ('8a5a34','d6a860','f8e2a4','none',1,None),
  'willow':    ('3f4a2c','838a3e','d8c862','none',1,None),    'ember':     ('5a2430','a8562f','eda650','none',1,None),
+ # Wild places. Rocks here are calmer than the town's: broad planes, few marks.
+ 'wildrock':  ('43414f','807d85','c4bfba','none',1,None),     'frostrock': ('3a4256','6d7688','aeb6c2','none',1,'e8f0fa'),  'greenrock': ('3a3d44','72736f','b0ab9c','none',1,'7f9440'),
+ 'warmrock':  ('5a3d36','9a7258','d6b08a','none',1,None),     'basalt':    ('1d1d28','3e3f4e','7a7c8c','none',1,None),      'flatrock':  ('444858','7f8490','c0c0c0','none',1,None),
+ 'termite':   ('6a3626','a8603c','d99a66','none',1,None),
+ 'barkspruce':('2e211f','624636','9c785c','grain',.22,None),  'barkpine':  ('4a2a20','9a5836','d8935c','grain',.30,None),   'barkbeech': ('4a4a50','85837f','bdb8ac','none',1,None),
+ 'barkbirch': ('8f8a90','ddd7ce','fbf6ec','birch',1,None),    'barkjungle':('3c342e','7d6a55','b7a283','grain',.30,None),   'barkmoss':  ('33241e','6a4d39','a88460','grain',.26,'76893c'),
+ 'woodend':   ('6b452c','b98a58','ecc890','rings',.07,None),  'snow':      ('7893c4','b4c7e2','e6eef7','frost',1,None),     'ice':       ('2f7da8','86cbe2','e6fafd','frost',1,None),
+ 'mushorange':('8a3414','dd7a2a','ffc060','none',1,None),     'crystalblue':('24407e','4f9ad8','c0f0fc','none',1,None),     'crystalviolet':('3c2a80','8a62cc','e2b8f6','none',1,None),
  'soil':      ('5b3a3a','94614a','c99868','none',1,None),     'ground':    ('a5674a','cc9058','e6b57a','none',1,None),
 }
 FOLIAGE = {'willow','ember','leafteal','fernteal','leaf','leafdry','sage','pine','cypress','palm','blossom','maple','grass','petal','bamboo'}
@@ -94,7 +103,8 @@ class _N:
         n = s.new('ShaderNodeMix', data_type='RGBA', blend_type=mode)
         s.set(n.inputs[0], f); s.set(n.inputs[6], a); s.set(n.inputs[7], b); return n.outputs[2]
 
-CALMER = {'sandstone': .80, 'maple': .74, 'clay': .84, 'adobe': .88, 'tilered': .90, 'tileteal': .88}
+CLEAN = {'mushcream', 'mushghost', 'wildrock', 'frostrock', 'greenrock', 'warmrock', 'basalt', 'flatrock', 'termite', 'mushorange', 'crystalblue', 'crystalviolet', 'barkbeech'}
+CALMER = {'snow': 1.3, 'ice': 1.3, 'mushorange': 1.3, 'crystalblue': 1.3, 'crystalviolet': 1.3, 'sandstone': .80, 'maple': .74, 'clay': .84, 'adobe': .88, 'tilered': .90, 'tileteal': .88}
 def calm(h, k=1.0):
     """Palette colour with the environment's saturation limit applied."""
     import colorsys
@@ -154,8 +164,22 @@ def paint_material(name, size=2.0):
         col = N.mix(mul(N.step(mul(nz, -1.), .05, .9), .55), col, C(q[0]))
         col = N.mix(mul(edge, .80), col, N.mix(N.step(nz, -.2, .3), C('5a3a1e'), C('f8dca0')))
         dirt = add(mul(tn, .22), mul(vg, .30)); rough = N.m('SUBTRACT', add(r0, dirt), mul(edge, .16), clamp=True); metal = N.m('SUBTRACT', m0, mul(vg, .45), clamp=True)
+    elif pat == 'frost':
+        # Snow and ice stay clean: soft blue in the shade, white on top. Ice adds planes of depth and thin white cracks.
+        icy = name == 'ice'; sun = N.step(nz, -.15, .85)
+        t = add(mul(sun, .46), add(mul(N.m('SUBTRACT', p1, .5), .46 if icy else .12), add(mul(N.m('SUBTRACT', p2, .5), .20 if icy else .07), .30 if icy else .42)))
+        r = N.new('ShaderNodeValToRGB'); e = r.color_ramp.elements; e[0].position, e[0].color = .10, d; e[1].position, e[1].color = .92, l; e.new(.50).color = md; N.set(r.inputs[0], t); col = r.outputs[0]; white = (1., 1., 1., 1)
+        if icy:
+            for sc, w, o, k_ in ((.55, .012, (0, 0, 0), .90), (1.5, .010, (4, 2, 7), .55)):
+                v = N.new('ShaderNodeTexVoronoi', feature='DISTANCE_TO_EDGE'); N.set(v.inputs['Vector'], off(warp, o)); v.inputs['Scale'].default_value = sc/k; gate = 1. if sc < 1 else N.step(noise(off(pos, (3, 8, 1)), .8/k, 1), .46, .56)
+                col = N.mix(mul(mul(N.step(v.outputs['Distance'], w*2.4, w), gate), k_), col, white)
+            st = noise(along(3.4/k, .7/k), 1.0, 2); col = N.mix(mul(N.step(st, .60, .66), .35), col, l)
+        else: col = N.mix(mul(N.step(noise(pos, 26., 1), .70, .74), .5), col, white)
+        col = N.mix(mul(edge, .90 if icy else .55), col, white if icy else C('f4f8fd')); metal, rough = 0., r0
     else:
-        t = add(mul(p1, .34), add(mul(p2, .30), mul(p3, .14)))
+        q_ = .62 if name in CLEAN else 1.
+        t = add(mul(p1, .34), add(mul(p2, .30*q_), mul(p3, .14*q_*q_)))
+        if name in CLEAN: t = add(t, .39*(1-q_)*.6+.08); t = add(t, mul(N.m('SUBTRACT', nz, .2), .20))
         t = add(t, mul(N.m('SUBTRACT', rnd, .5), .30)); t = add(t, mul(N.m('SUBTRACT', grad, .45), .52))
         crack = None; lit = None; tile = None
         uv = N.new('ShaderNodeUVMap', uv_map='puv').outputs[0]; uvw = N.vm('ADD', uv, scaled(N.vm('SUBTRACT', nzc, (.5, .5, .5)), .09))
@@ -175,6 +199,10 @@ def paint_material(name, size=2.0):
                 t = add(t, mul(N.m('SUBTRACT', N.step(g, .38, .62), .5), .34)); fine = noise(N.vm('MULTIPLY', uvw, (1.3, 4.2/ps, 1)), 1, 3, .6)
                 t = add(t, mul(N.m('SUBTRACT', fine, .5), .75)); crack = add(mul(N.step(g, .36, .31), .55), mul(N.step(fine, .36, .30), .60)); lit = mul(N.step(fine, .62, .70), .8)
             else: t = add(t, mul(N.m('SUBTRACT', g, .5), .4))
+        elif pat == 'birch':                         # Dark dashes that run around the trunk.
+            g = noise(N.vm('MULTIPLY', uvw, (7., 1.1, 1)), 1, 2); crack = mul(N.step(g, .56, .60), 1.); q = noise(off(pos, (1, 5, 2)), 1.6, 2); crack = add(crack, mul(mul(N.step(q, .62, .66), N.step(grad, .5, .1)), .8))
+        elif pat == 'rings':
+            g = N.new('ShaderNodeVectorMath', operation='LENGTH'); N.set(g.inputs[0], uvw); w_ = N.m('SINE', N.m('DIVIDE', g.outputs['Value'], ps/6.28)); t = add(t, mul(w_, .16)); crack = mul(N.step(w_, -.80, -.97), .5)
         elif pat == 'strata':
             g = N.new('ShaderNodeTexNoise', noise_dimensions='1D'); N.set(g.inputs['W'], N.m('DIVIDE', sep(warp)[2], ps*k)); g.inputs['Scale'].default_value = 1.3; g.inputs['Detail'].default_value = 1
             t = add(t, mul(N.m('SUBTRACT', N.step(g.outputs[0], .40, .60), .5), .36))
@@ -205,7 +233,7 @@ def paint_material(name, size=2.0):
         col = N.mix(mul(edge, N.step(p2, .25, .55, .30, .85)), col, pale)
     ao = N.new('ShaderNodeAmbientOcclusion', samples=3); ao.inputs['Distance'].default_value = min(.9, .16*size+.05)
     shade = N.step(add(ao.outputs['AO'], mul(N.m('SUBTRACT', p3, .5), .25)), .15, .82, .66, 0)
-    col = N.mix(shade, col, C('3a2350'), 'MULTIPLY'); col = N.mix(mul(N.m('SUBTRACT', 1., N.step(tight, .40, .78)), .62), col, C('1a1220'))
+    cold = pat == 'frost'; col = N.mix(shade, col, C('7f9cd0' if cold else '3a2350'), 'MULTIPLY'); col = N.mix(mul(N.m('SUBTRACT', 1., N.step(tight, .40, .78)), .62), col, C('4a6fa4' if cold else '1a1220'))
     em = N.new('ShaderNodeEmission', name='PAINT'); N.set(em.inputs[0], col)
     cc = N.new('ShaderNodeCombineColor'); cc.inputs[0].default_value = 1; N.set(cc.inputs[1], rough); N.set(cc.inputs[2], metal); eo = N.new('ShaderNodeEmission', name='ORM'); N.set(eo.inputs[0], cc.outputs[0])
     nt.links.new(em.outputs[0], N.new('ShaderNodeOutputMaterial', name='OUT').inputs[0])
