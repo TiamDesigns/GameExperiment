@@ -67,7 +67,22 @@ def visor(u, v, s=1):
     return p if s > 0 else mir(p)
 
 
-WINDOW = [(0.13, 0.20), (0.85, 0.30), (0.85, 0.84), (0.13, 0.68)]   # slanted for the determined brow
+def inset(pts, d):
+    """Moves each side of a flat polygon inwards. d[i] is for the side from point i to the next, in metres."""
+    n = (pts[1] - pts[0]).cross(pts[2] - pts[0]).normalized(); k = len(pts)
+    e = [(pts[(i + 1) % k] - pts[i]).normalized() for i in range(k)]
+    ins = [n.cross(q) for q in e]
+    out = []
+    for i in range(k):                                # corner i lies between side i-1 and side i
+        a, b = i - 1, i; s = e[a].cross(e[b]).dot(n)
+        out.append(pts[i] + (e[b] * d[a] - e[a] * d[b]) * (1 / s))
+    return out
+
+
+def window(s=1):
+    """Opening in the visor. Its sides run parallel to the bronze bars round it, so the iron margin is the same width everywhere."""
+    q = inset([HEAD_Bc, HEAD_Bo, HEAD_To, HEAD_Tc], (0.53, 0.5, 0.53, 0.5))
+    return q if s > 0 else [mir(v) for v in q]
 
 SLOPE_N = V((0, DECK_Z - WAIST_Z, WAIST_HW - DECK_HW)).normalized()
 

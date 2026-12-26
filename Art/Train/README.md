@@ -1,6 +1,6 @@
-# VH_NightTrain: the train, version 4
+# VH_NightTrain: the train, version 5
 
-Follows TiamDesigns's second concept art of 2026-12-25, a day view and a night view with a blue spirit aura under the train. The concept pictures are AI-made, so they are not in the repo (`AGENTS.md` section 6). Version 4 follows TiamDesigns's review of version 3: every rivet now follows the plate it holds, and the roof over the boarding doors has new plates. TiamDesigns has not reviewed version 4 yet.
+Follows TiamDesigns's second concept art of 2026-12-25, a day view and a night view with a blue spirit aura under the train. The concept pictures are AI-made, so they are not in the repo (`AGENTS.md` section 6). Version 5 follows TiamDesigns's note of the same day: refine the bronze frames and make the train make structural sense. TiamDesigns has not reviewed version 5 yet.
 
 ![Day](pictures/art.jpg)
 ![Night, with the aura](pictures/night.jpg)
@@ -32,6 +32,12 @@ Each `T_Train_<Set>_ORM.png` holds roughness in green (0.3 polished edges and ri
 - `Part.set_rivets` in `nt_kit.py` places them after everything else is built. It leaves out any that would hang over an edge, sit on a seam or hide under a fitting.
 - `check_rivets.py` measures the result.
 
+### What holds it up
+
+- Each car rests on a frame: long sills, a bolster over every pair of bogies, cross-bearers under the boarding bays, ribs beside them, and truss rods. A keel and two braces carry the prow.
+- The side tank hangs in four straps with riveted feet. The steam main runs out of the tank, behind the ladder and back into the hull.
+- `check_structure.py` finds pieces that nothing holds and pipes that end in the open. `03_build.py` runs it on every build and prints `LOOSE` for each one.
+
 ### The aura
 
 `SM_Aura_Engine` and `SM_Aura_Carriage` lie on the ground and are separate from the hull, so the game can hide, brighten or animate them. `train_aura.gdshader` adds light and streams the glow backwards. `strength` 0 turns it off.
@@ -62,7 +68,7 @@ The concept art shows empty decks behind the boiler. The stations come from Tiam
 | Walking route through every car | 3.3 m wide on straight track, 3.2 m with 20 degree bends |
 | Beside the fuel hole | 3.1 m on each side |
 | Tightest curve | about 42 m radius; cars touch at 23 degrees |
-| Triangles | engine 40,277, carriage 22,874, deck boiler 9,170, stations 2,600 to 4,300 each |
+| Triangles | engine 45,627, carriage 24,889, deck boiler 10,038, stations 2,600 to 4,300 each |
 | Textures | 4096 px for engine and carriage, 2048 px for the rest; the metal maps are half that |
 
 ## Not in the model
