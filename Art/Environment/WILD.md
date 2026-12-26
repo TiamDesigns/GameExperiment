@@ -1,10 +1,26 @@
 # Wild models
 
-64 models that fill the land between the towns: trees, ground plants, rocks, snow and ice for eight biomes. `catalog-wild.csv` lists them with biome, size and triangles. They sit in the same folders as the [town models](README.md) and are used the same way.
+68 models that fill the land between the towns: trees, ground plants, rocks, snow and ice for eight biomes. `catalog-wild.csv` lists them with biome, size and triangles. They sit in the same folders as the [town models](README.md) and are used the same way.
 
 ![The same town on bare ground, in boreal forest, in jungle and in snow](pictures/wild/town-in-biomes.jpg)
 
 ![All wild models](pictures/wild/all-models.jpg)
+
+## Leave room to play
+
+A forest at real density hides the heroes. These rules keep it playable for the game camera, 25 m away and 50 degrees down:
+
+- **Clearings** are 18 m across or more, and **paths** 5 m wide. Only plants under 0.5 m grow there, and few of them.
+- **Trees** stand in groves of 3 to 8 with open ground between: about 200 per hectare in boreal forest and 60 in jungle, plus a few tree ferns and bananas.
+- **On the camera side**, a tree hides 0.84 m of ground for each meter of its height. Keep that much space between it and a path or clearing.
+- **Ground plants** grow in patches of one main plant. An even sprinkle looks like clutter.
+- **At a zone border**, a wall of plants about 14 m deep, open only for the rails (20 m) and a gate (6 m). `Tree_ThicketConifer`, `Tree_ThicketSnow`, `Tree_ThicketLeafy` and `Tree_ThicketJungle` are ready-made pieces, about 6 m long, that block heroes along their whole length. Mix them with single trees and turn them a little, or they look like hedges.
+
+With these rules, plants hid no hero on the paths and clearings of three test forests. Inside groves the game still has to fade a tree that covers a hero.
+
+![The three test forests from above](pictures/wild/layouts-from-above.jpg)
+
+![A zone border with the rails and a gate](pictures/wild/zone-border.jpg)
 
 ## Use them
 
@@ -25,7 +41,7 @@
 
 ## Collision
 
-Trees block at the trunk, and stones, drifts and logs block with their outline. Heroes walk through all `Plant_` models. The broken blocks have no collision, because their pieces are meant to become bodies. `source/wild_collision.py` makes the shapes.
+Trees block at the trunk, and stones, drifts and logs block with their outline. Thickets block along their whole length. Heroes walk through all `Plant_` models. The broken blocks have no collision, because their pieces are meant to become bodies. `source/wild_collision.py` makes the shapes.
 
 ## Build or change a model
 

@@ -46,7 +46,7 @@ Every model brings its own collision. Godot turns the `CollisionNN-convcolonly` 
 
 ## Wild models
 
-64 more models for the land between the towns, with light trees for forests and an ice block to smash, are described in [WILD.md](WILD.md).
+68 more models for the land between the towns, with light trees for forests and an ice block to smash, are described in [WILD.md](WILD.md).
 
 ## Materials
 
