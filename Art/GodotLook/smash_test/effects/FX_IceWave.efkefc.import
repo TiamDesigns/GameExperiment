@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://bfgoyg5pvfjfx"
+path="res://.godot/imported/FX_IceWave.efkefc-afa95206b93c5ca71ddb11c80593d0fb.res"
+
+[deps]
+
+source_file="res://smash_test/effects/FX_IceWave.efkefc"
+dest_files=["res://.godot/imported/FX_IceWave.efkefc-afa95206b93c5ca71ddb11c80593d0fb.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true
