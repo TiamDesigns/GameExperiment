@@ -8,9 +8,13 @@ var top: Node3D
 
 func _init() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(R + "scenes"))
+	build()
+	quit()
+
+## build_town.gd replaces this to write its own scene with the same helpers.
+func build() -> void:
 	day()
 	night()
-	quit()
 
 func own(n: Node, p: Node = null) -> Node:
 	(p if p else top).add_child(n)
@@ -109,7 +113,7 @@ func ground_mesh(half: float, edge: bool) -> Mesh:
 		for j in n + 1:
 			var x := -half + i * s; var z := -half + j * s; var y := 0.0
 			if edge:
-				var d := EDGE_N.dot(Vector2(x, z)) - EDGE_D
+				var d := EDGE_N.dot(Vector2(x, z)) - edge_d
 				if d > 0.0: y = -d * 0.35 - d * d * 0.02
 			st.set_uv(Vector2(x, z)); st.add_vertex(Vector3(x, y + GY, z))
 	for i in n:
@@ -123,7 +127,41 @@ func ground_mesh(half: float, edge: bool) -> Mesh:
 ## Height of the ground. The track sits on it, with the rail tops at 0.
 const GY := -0.26
 const EDGE_N := Vector2(-0.80, 0.60)
-const EDGE_D := 46.0
+var edge_d := 46.0
+
+## One solid shape under Walking.
+func solid(name: String, s: Shape3D, t := Transform3D()) -> StaticBody3D:
+	var b := StaticBody3D.new(); b.name = name; b.transform = t
+	own(b, top.get_node("Walking"))
+	if b.name != name: b.name = "%s%d" % [name, b.get_index()]
+	var c := CollisionShape3D.new(); c.name = "Shape"; c.shape = s; own(c, b)
+	return b
+
+func block(size: Vector3) -> BoxShape3D:
+	var s := BoxShape3D.new(); s.size = size; return s
+
+## A long low mound between two points, with edges a hero can walk up. half and high are its half width and height in metres.
+func mound(name: String, a: Vector2, b: Vector2, half: float, high: float) -> void:
+	var side := (b - a).normalized().orthogonal(); var pts := PackedVector3Array()
+	for e in [a, b]:
+		for s in [-1.0, 1.0]:
+			for q in [[half, high], [half + high * 1.25, 0.0]]:
+				var v: Vector2 = e + side * s * q[0]; pts.append(Vector3(v.x, GY + q[1], v.y))
+	var c := ConvexPolygonShape3D.new(); c.points = pts
+	solid(name, c)
+
+## Everything a walking hero needs that isn't part of a model: the floor, the main track's bed, invisible borders and the place where G starts.
+## borders holds [x, z, distance]: heroes stay where the direction (x, z) times their place is less than the distance.
+func walking(start_at: Vector3, borders: Array) -> void:
+	group("Walking")
+	var floor := WorldBoundaryShape3D.new(); floor.plane = Plane(Vector3.UP, GY)
+	solid("Floor", floor)
+	for b in borders:
+		var s := WorldBoundaryShape3D.new(); s.plane = Plane(-Vector3(b[0], 0, b[1]).normalized(), -float(b[2]))
+		solid("Border", s)
+	# A little under the rail heads, so feet don't float between the sleepers.
+	mound("TrackBed", Vector2(0, -170), Vector2(0, 270), 5.4, 0.18)
+	var m := Marker3D.new(); m.name = "HeroStart"; m.position = start_at; own(m)
 
 func ground(params: Dictionary, half: float, edge := false) -> void:
 	var g := MeshInstance3D.new(); g.name = "Ground"; g.mesh = ground_mesh(half, edge)
@@ -143,6 +181,7 @@ func day() -> void:
 	train({"emission_energy": 1.4, "glass_glow": 2.0, "contrast": 1.12, "weather": 0.9, "glint": 0.5, "shine": 1.35, "shine_color": Color(1.0, 0.88, 0.66)}, 0.0)
 	smoke("Day")
 	dust()
+	walking(Vector3(3.5, 4.45, 5.0), [[1, 0, 60], [-1, 0, 60], [0, 1, 110], [0, -1, 60]])
 	camera({})
 	finish("day_sand.tscn")
 
@@ -165,17 +204,55 @@ func night() -> void:
 	sun(Color("e4e2e6"), 0.80, Vector3(-0.60, -0.86, -0.44))
 	ground({"base": Color("6d5f50"), "light_stroke": Color("7f6f5c"), "dark_stroke": Color("54493f"), "speck": Color("2c2622"), "grass": 1.0}, 110.0, true)
 	train({"emission_energy": 1.9, "glass_glow": 3.0, "contrast": 1.12, "weather": 0.9, "glint": 0.4, "shine": 1.15, "shine_color": Color(1.0, 0.80, 0.52)}, 1.0)
+	# The skyline is close here, so the border follows it.
+	walking(Vector3(-10.0, GY + 0.05, 2.0), [[EDGE_N.x, EDGE_N.y, edge_d - 2.0], [1, 0, 34], [0, -1, 40], [0, 1, 80], [-1, 0, 60]])
 	var t := group("Town")
 	town(t)
+	shrine_bed()
 	aura()
 	smoke("Night")
 	camera({"ink_color": Color(0.035, 0.03, 0.045), "fade_start": 90.0, "fade_end": 260.0})
 	finish("night_town.tscn")
 
+var _wisp_mat: ShaderMaterial
+## One material for all five cars, so a script can change it in one place.
+func wisp_material() -> ShaderMaterial:
+	if _wisp_mat == null: _wisp_mat = shader_mat("nt_wisp.gdshader")
+	return _wisp_mat
+
+## Ghostly ribbons and motes along the bottom edge of one car. The shader bends and fades them.
+## VERTEX is where a ribbon starts, NORMAL points away from the hull, UV is along and across it,
+## COLOR.r is a random number, COLOR.g its size and COLOR.b is 1 for a mote.
+func wisps(car: int) -> Mesh:
+	var r := RandomNumberGenerator.new(); r.seed = 70 + car
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var roots := []
+	for side in [-1.0, 1.0]:
+		for i in 20: roots.append([Vector3(side * r.randf_range(6.7, 7.5), 0.0, -8.2 + 16.4 * (i + r.randf()) / 20.0), Vector3(side, 0, 0), 0.0])
+		for i in 16: roots.append([Vector3(side * r.randf_range(7.0, 8.8), 0.0, r.randf_range(-8.2, 8.2)), Vector3(side, 0, 0), 1.0])
+		if car == 0:
+			# The pointed front of the engine.
+			for i in 9:
+				var t := (i + r.randf()) / 9.0
+				roots.append([Vector3(side * lerpf(0.5, 6.0, t), 0.0, lerpf(-16.4, -8.4, t)), Vector3(side * 0.82, 0, -0.57), 0.0])
+	var n := 0
+	for q in roots:
+		var steps := 1 if q[2] > 0.5 else 18
+		st.set_normal(q[1]); st.set_color(Color(r.randf(), r.randf(), q[2]))
+		for i in steps + 1:
+			for v in 2: st.set_uv(Vector2(float(i) / steps, v)); st.add_vertex(q[0])
+		for i in steps:
+			var a := n + i * 2
+			for k in [a, a + 1, a + 2, a + 2, a + 1, a + 3]: st.add_index(k)
+		n += (steps + 1) * 2
+	return st.commit()
+
 func aura() -> void:
 	var g := group("SpiritAura")
-	effect("FX_SpiritEngine.efkefc", g, Vector3(0, 0, 0))
-	for i in range(1, 4): effect("FX_SpiritCarriage.efkefc", g, Vector3(0, 0, 16.8 * i))
+	for i in 5:
+		var w := MeshInstance3D.new(); w.mesh = wisps(i); w.position.z = 16.8 * i; w.name = "Wisps%d" % i
+		w.material_override = wisp_material(); w.extra_cull_margin = 6.0; w.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		own(w, g)
 	for i in 5:
 		for s in [-1, 1]:
 			var z := -8.0 + i * 11.0
@@ -267,7 +344,11 @@ func wall(p: Node, pts: Array) -> void:
 					var c := a + d * (x + w * 0.5)
 					box(st, Vector3(c.x, GY + 0.14 + row * 0.30 + r.randf_range(-0.02, 0.02), c.y), Basis(Vector3.UP, ang + r.randf_range(-0.06, 0.06)), Vector3(w * 0.97, 0.30, r.randf_range(0.48, 0.62)), r.randf(), 0)
 				x += w
+		solid("WallBlock", block(Vector3(len, 1.9, 0.55)), Transform3D(Basis(Vector3.UP, ang), Vector3((a.x + b.x) * 0.5, GY, (a.y + b.y) * 0.5)))
 	plain(st, "Wall", p, STONE, Vector2(1.6, 3.5))
+
+## Lets heroes walk over the old line that leads to the wheel arch.
+func shrine_bed() -> void: mound("ShrineBed", Vector2(-7.9, -2.8), Vector2(-46.9, -0.1), 1.25, 0.18)
 
 func single_track() -> Mesh:
 	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var r := RandomNumberGenerator.new(); r.seed = 9
@@ -290,7 +371,7 @@ func hills(p: Node) -> void:
 	var dir := Vector2(-EDGE_N.y, EDGE_N.x)
 	for layer in 3:
 		var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		var dist: float = EDGE_D + 4.0 + layer * 16.0
+		var dist: float = edge_d + 4.0 + layer * 16.0
 		var base := EDGE_N * dist
 		var drop := -4.0 - layer * 4.0
 		for i in 80:

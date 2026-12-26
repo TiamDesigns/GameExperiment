@@ -1,0 +1,56 @@
+{
+	"about": "First guesses for trying the battle scene. Heroes and actions follow docs/design/hero-classes. Times are in seconds.",
+	"timing": {
+		"dodge_seconds": 0.42,
+		"parry_seconds": 0.22,
+		"late_seconds": 0.05,
+		"retry_seconds": 0.45
+	},
+	"party": ["Warrior", "Mage"],
+	"heroes": {
+		"Warrior": {"health": 100, "resource": "Grit", "start": 0, "each_round": 0, "when_attacked": 10, "clean": 0, "counter": "ShovelSwing",
+			"actions": ["ShovelSwing", "HammerDown", "WideSwing", "BankTheFire"],
+			"figure": "", "color": "c8452f", "height": 1.85, "width": 0.98, "weapon": 1.1},
+		"Rogue": {"health": 100, "resource": "Energy", "start": 100, "each_round": 25, "when_attacked": 0, "clean": 10, "counter": "QuickCut",
+			"actions": ["QuickCut", "Backstab", "TossFuse", "SmokeSlip"],
+			"figure": "", "color": "d9a13a", "height": 1.7, "width": 0.7, "weapon": 0.6},
+		"Mage": {"health": 100, "resource": "Mana", "start": 100, "each_round": 0, "when_attacked": 0, "clean": 10, "counter": "Spark",
+			"actions": ["Spark", "Firebox", "CinderWave", "TakeOnWater"],
+			"figure": "", "color": "4a6fd0", "height": 1.8, "width": 0.74, "weapon": 1.25},
+		"Priest": {"health": 100, "resource": "Mana", "start": 100, "each_round": 10, "when_attacked": 0, "clean": 10, "counter": "Smite",
+			"actions": ["Smite", "Searchlight", "Mend", "Vigil"],
+			"figure": "", "color": "e9e0cc", "height": 1.75, "width": 0.8, "weapon": 1.0}
+	},
+	"actions": {
+		"Backstab": {"cost": 60, "damage": 30, "kind": "melee"},
+		"BankTheFire": {"cost": 20, "heal": 14, "guard": "half", "kind": "self"},
+		"CinderWave": {"cost": 45, "damage": 12, "all": true, "kind": "cast"},
+		"Firebox": {"cost": 40, "damage": 28, "kind": "cast"},
+		"HammerDown": {"cost": 40, "damage": 36, "kind": "melee"},
+		"Mend": {"cost": 30, "heal": 24, "kind": "ally"},
+		"QuickCut": {"cost": 20, "damage": 10, "kind": "melee"},
+		"Searchlight": {"cost": 45, "damage": 27, "kind": "cast"},
+		"ShovelSwing": {"gain": 20, "damage": 10, "kind": "melee"},
+		"Smite": {"cost": 15, "damage": 9, "heal": 3, "kind": "cast"},
+		"SmokeSlip": {"cost": 35, "heal": 10, "guard": "avoid", "kind": "self"},
+		"Spark": {"gain": 10, "damage": 6, "kind": "cast"},
+		"TakeOnWater": {"gain": 45, "heal": 8, "guard": "half", "kind": "self"},
+		"TossFuse": {"cost": 45, "damage": 11, "all": true, "kind": "cast"},
+		"Vigil": {"cost": 40, "damage": 10, "all": true, "heal": 6, "kind": "cast"},
+		"Wait": {"kind": "self"},
+		"WideSwing": {"cost": 30, "damage": 15, "all": true, "kind": "melee"}
+	},
+	"enemies": {
+		"Bruiser": {"health": 90, "pattern": ["Double", "Slam", "Sweep"],
+			"figure": "", "color": "5b3f8c", "height": 2.7, "width": 1.7, "weapon": 1.5},
+		"Pack": {"health": 32, "pattern": ["Bite"],
+			"figure": "", "color": "3f7d6a", "height": 1.35, "width": 0.95, "weapon": 0.6}
+	},
+	"attacks": {
+		"Bite": {"damage": [5], "windups": [0.85]},
+		"Double": {"damage": [6, 6], "windups": [0.95, 0.6]},
+		"Slam": {"damage": [12], "windups": [1.5]},
+		"Sweep": {"damage": [12], "windups": [1.2], "all": true}
+	},
+	"encounters": [["Bruiser"], ["Pack", "Pack", "Pack"], ["Pack", "Bruiser", "Pack"]]
+}

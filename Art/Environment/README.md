@@ -1,6 +1,6 @@
 # Environment assets for The Night Train
 
-110 models for Godot 4.8: buildings, shrines, ruins, trees, plants, rocks and props. This is the second version, repainted and with new plants to match TiamDesigns' picture of the night town. `catalog.csv` lists them all with size, triangles and group.
+112 models for Godot 4.8: buildings, shrines, ruins, trees, plants, rocks and props. This is the second version, repainted and with new plants to match TiamDesigns' picture of the night town. `catalog.csv` lists them all with size, triangles and group.
 
 ![The night town](pictures/town-night.jpg)
 
@@ -15,16 +15,38 @@
 
 ![A town square by day and by night, from the ground and from the game camera](pictures/town-square-day-night.jpg)
 
+## Walking and collision
+
+Every model brings its own collision. Godot turns the `CollisionNN-convcolonly` parts into static bodies on import, the same way as for the train, so a hero that is a `CharacterBody3D` can walk between, onto and under the models without any setup.
+
+| Models | What a hero can do |
+|---|---|
+| Buildings, walls, rocks, props, tree trunks, cactus, bamboo and thorns | Blocked |
+| Bushes, ferns, flowers, grass, reeds, tumbleweed, agave and leaves | Walk through |
+| Arches, eaves, lantern strings and anything above 1.9 m | Walk under |
+| Doorsteps, slabs and low bases | Walk over. They have sloped edges, so no jump is needed |
+| Porches of `House_TeaPagoda` and `House_CourtyardHall`, `House_CliffShrine`, `Ruin_Stairs`, `Town_FootBridge`, `Rail_StationHall` | Walk up and stand on them |
+| `Ruin_WheelArch` and `Ruin_Portal` | Walk through the light |
+
+- Slopes stay under 40 degrees. Godot's default limit is 45.
+- `Rail_PlatformStairs` fits against either end of `Rail_StationHall`. `Rail_BoardingBridge` turns around its hinge at the origin and reaches from the platform to the train's deck.
+- Nobody can enter the buildings. They have no inside.
+- `source/collision.py` makes the shapes. Its sizes for heroes are at the top of the file.
+
 ## What is in the folders
 
 | Folder | What is in it |
 |---|---|
 | `Godot/` | `SM_<Name>.glb`, the models for Godot |
 | `Textures/` | `T_<Name>_D.png` color, `T_<Name>_ORM.png` metal map (green = roughness, blue = metal), and two shared pictures: `T_Env_Leaves.png` and `T_Env_Glow.png` |
-| `Blender/` | `SM_<Name>.blend`, to edit a model by hand |
+| `Blender/` | `SM_<Name>.blend`, to edit a model by hand. Collision is only in the `.glb` files |
 | `previews/` | Two pictures of every model, made in Godot |
 | `pictures/` | Overview sheets, the town and before and after |
 | `source/` | The Python that builds everything |
+
+## Wild models
+
+68 more models for the land between the towns, with light trees for forests and an ice block to smash, are described in [WILD.md](WILD.md).
 
 ## Materials
 
@@ -49,10 +71,12 @@ python atlas.py ../Textures                      # the shared leaf and glow pict
 NT_OUT=out NT_SHARED=../Textures python run.py --fast Town_Well
 ```
 
+Then run `python collision.py Town_Well`, because `run.py` writes the model without collision. It needs `pip install shapely` and works on the files in `../Godot`.
+
 Leave out `--fast` for full quality. Each model is one function in `assets_town.py`, `assets_nature.py` or `assets_faith.py`. `foliage.py` makes leaf clumps, `nt_look.py` holds the colors and paint, and `assets_faith.py` holds the railway signs (wheel, spike, ticket, track, stack, lantern, flame).
 
 ## Not done
 
 The version 1 models for Unreal (`.fbx`) are gone from this folder, but Git still has them in its history.
 
-There is no collision, and there are no lighter versions for distance (LODs, though Godot makes its own on import) and no normal maps. Frame rate on the RX 6700 XT hasn't been measured.
+There are no lighter versions for distance (LODs, though Godot makes its own on import) and no normal maps. Frame rate on the RX 6700 XT hasn't been measured.

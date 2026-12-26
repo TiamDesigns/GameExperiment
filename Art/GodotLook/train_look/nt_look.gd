@@ -29,8 +29,14 @@ const PAINT := preload("res://train_look/shaders/nt_paint.gdshader")
 const LEAVES := preload("res://train_look/shaders/nt_leaves.gdshader")
 const VEIL := preload("res://train_look/shaders/nt_veil.gdshader")
 var _made := {}
+static var _count := 0
+## This object's number for the ink pass, 0 to 1. Lines are drawn between objects with different numbers.
+var _object_id := 1.0
 
 func _ready() -> void:
+	# Golden ratio steps keep objects placed one after another far apart in number.
+	_count += 1
+	_object_id = fposmod(_count * 0.618034, 1.0)
 	for mi: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
 		if mi.mesh == null:
 			continue
@@ -56,6 +62,7 @@ func _painted(old: BaseMaterial3D) -> ShaderMaterial:
 	if old.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
 		# Cut-out leaves: shared texture, tinted by the model's vertex colors.
 		m.shader = LEAVES
+		m.set_shader_parameter("object_id", _object_id)
 		m.set_shader_parameter("albedo_tex", old.albedo_texture)
 		m.set_shader_parameter("tint", old.albedo_color * tint)
 		m.set_shader_parameter("contrast", contrast)
@@ -63,6 +70,7 @@ func _painted(old: BaseMaterial3D) -> ShaderMaterial:
 		_made[old] = m
 		return m
 	m.shader = PAINT
+	m.set_shader_parameter("object_id", _object_id)
 	m.set_shader_parameter("albedo_tex", old.albedo_texture)
 	m.set_shader_parameter("tint", old.albedo_color * tint)
 	if old.emission_enabled:

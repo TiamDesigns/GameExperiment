@@ -14,6 +14,8 @@ uniform vec4 grass_light : source_color = vec4(0.33, 0.33, 0.17, 1.0);
 /** Half width in metres of the bare strip along the railway. */
 uniform float strip = 9.0;
 uniform float rail_x = 0.0;
+uniform vec4 sett_dark : source_color = vec4(0.27, 0.26, 0.28, 1.0);
+uniform vec4 sett_light : source_color = vec4(0.45, 0.42, 0.41, 1.0);
 varying vec3 wp;
 void vertex() { wp = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
 
@@ -49,6 +51,19 @@ void fragment() {
 		vec3 gc = mix(grass_dark.rgb, grass_light.rgb, smoothstep(0.38, 0.62, clump * 0.6 + blade * 0.4));
 		c = mix(c, gc, g);
 		c *= 1.0 - 0.35 * smoothstep(0.5, 0.0, abs(d - 0.7)) * grass;
+	}
+	if (nt_path_count > 0) {
+		// Worn stone setts. Each has its own shade, and they break up into dirt at the edges.
+		float edge = nt_paving_distance(p) + (fbm(p * 0.8) - 0.5) * 1.6;
+		vec2 b = (p + (vec2(fbm(p * 0.5), fbm(p * 0.5 + 17.0)) - 0.5) * 0.5) / vec2(0.78, 0.52);
+		b.x += 0.5 * mod(floor(b.y), 2.0) + 0.2 * nh(vec2(floor(b.y), 3.0));
+		vec2 cell = floor(b); vec2 in_cell = abs(fract(b) - 0.5);
+		float shade = nh(cell);
+		float joint = max(smoothstep(0.40, 0.47, in_cell.x), smoothstep(0.36, 0.45, in_cell.y));
+		vec3 stone = mix(sett_dark.rgb, sett_light.rgb, shade * 0.7 + 0.3 * smoothstep(0.35, 0.65, fine));
+		stone = mix(stone, sett_dark.rgb * 0.45, joint * 0.75 * (1.0 - smoothstep(45.0, 110.0, cam)));
+		float laid = smoothstep(0.35, -0.35, edge + (shade - 0.5) * 1.2);
+		c = mix(c, stone * mix(0.86, 1.1, smoothstep(0.38, 0.62, broad)), laid);
 	}
 	ALBEDO = c;
 	ROUGHNESS = 0.5;

@@ -10,6 +10,7 @@ WORK = sys.argv[sys.argv.index("--") + 1]
 bpy.ops.wm.read_factory_settings(use_empty=True)
 UP = V(0, 0, 1)
 EXPORT_LOC = {}
+PIPE_ENDS = {}          # both ends of every pipe, so check_structure.py can tell whether they lead into something
 
 
 def load_quads(name):
@@ -59,21 +60,23 @@ def panels(p, quad, rng, size=2.8, th=0.012, gap=0.065, role="Iron", lift=0.0):
     split(0, 0, 1, 1)
 
 
-def ladder(p, lo, hi, side, out, top=0.9, w=0.8):
-    """Climbable ladder. `side` is the direction across the rungs and `out` points away from the hull."""
+def ladder(p, lo, hi, side, out, top=0.9, w=0.8, off=0.2):
+    """Climbable ladder, held `off` metres from the hull on six feet. `side` is the direction across the rungs and `out` points away from the hull."""
     lo, hi, side, out = map(Vector, (lo, hi, side, out))
     for s in (-1, 1):
         a, b = lo + side * s * w / 2, hi + side * s * w / 2
         c = b + UP * top - Vector((out.x, out.y, 0)).normalized() * 0.32
-        p.beam(a + out * 0.2, b + out * 0.2, 0.13, 0.13, "IronDark", up=out)
-        p.beam(b + out * 0.2, c, 0.13, 0.12, "IronDark", up=out)
+        p.beam(a + out * off, b + out * off, 0.13, 0.13, "IronDark", up=out)
+        p.beam(b + out * off, c, 0.13, 0.12, "IronDark", up=out)
         p.beam(c, Vector((c.x, c.y, hi.z)) - Vector((out.x, out.y, 0)).normalized() * 0.3, 0.13, 0.12, "IronDark", up=out)
         for t in (0.06, 0.5, 0.94):
             q = a.lerp(b, t)
-            p.beam(q + out * 0.2, q - out * 0.03, 0.07, 0.07, "IronDark", up=side)
+            p.beam(q + out * off, q - out * 0.03, 0.07, 0.07, "IronDark", up=side)
+            foot = Matrix((side, out.cross(side), out)).transposed()
+            p.box(q + out * 0.015, (0.17, 0.2, 0.05), "IronDark", rot=foot)
     n = round((hi - lo).length / 0.42)
     for i in range(n + 1):
-        q = lo.lerp(hi, (i + 0.4) / (n + 0.6)) + out * 0.2
+        q = lo.lerp(hi, (i + 0.4) / (n + 0.6)) + out * off
         p.cyl(q - side * w / 2, q + side * w / 2, 0.05, "Copper", n=6)
 
 
@@ -100,6 +103,7 @@ def pipe(p, pts, r, role="Copper", n=8, collar=True, ends=(True, True)):
     """Plumbing: straight runs, round elbows, and a collar at both sides of every elbow."""
     P = [Vector(q) for q in pts]
     path, rings = [P[0]], []
+    PIPE_ENDS.setdefault(p.name, []).extend((p.xf @ q, (p.xf.to_3x3() @ (q - o)).normalized(), r) for q, o in ((P[0], P[1]), (P[-1], P[-2])))
     if ends[0]:
         rings.append((P[0], (P[1] - P[0]).normalized()))
     for a, b, c in zip(P, P[1:], P[2:]):
@@ -177,17 +181,47 @@ def trim(p, a, b, n1, n2, w=0.26, th=0.05, role="IronDark", rivets=True, step=1.
     m = (n1 + n2).normalized() * (th / max(0.35, (n1 + n2).normalized().dot(n1)))
     t1 = e.cross(n1); t1 = t1 if t1.dot(n2) < 0 else -t1
     t2 = e.cross(n2); t2 = t2 if t2.dot(n1) < 0 else -t2
-    sec = [m, t1 * w + n1 * th, t1 * w - n1 * 0.02, -m * 0.4, t2 * w - n2 * 0.02, t2 * w + n2 * th]
+    c = 0.028 if role == "Bronze" else 0.02                 # worn edges: a narrow flat along every corner, which catches the light
+    head = min(head, (w * 0.48 - c) / 1.18)
+    sec = [m + t1 * c, t1 * (w - c) + n1 * th, t1 * w + n1 * (th - c), t1 * w - n1 * 0.02, -m * 0.4,
+           t2 * w - n2 * 0.02, t2 * w + n2 * (th - c), t2 * (w - c) + n2 * th, m + t2 * c]
     ra, rb = p._verts([a + s for s in sec]), p._verts([b + s for s in sec])
-    f = p.bm.faces.new
-    fs = [f((ra[i], ra[(i + 1) % 6], rb[(i + 1) % 6], rb[i])) for i in range(6)]
+    f = p.bm.faces.new; k = len(sec)
+    fs = [f((ra[i], ra[(i + 1) % k], rb[(i + 1) % k], rb[i])) for i in range(k)]
     for r in (ra, rb):
-        fs += [f((r[0], r[1], r[2], r[3])), f((r[0], r[3], r[4], r[5]))]
+        fs += [f((r[4], r[1], r[2], r[3])), f((r[4], r[8], r[0], r[1])), f((r[4], r[5], r[6], r[7])), f((r[4], r[7], r[8]))]
     p._closed(fs)
     p._finish(fs, role)
     if rivets:
         p.rivets(a + t1 * w * 0.52 + n1 * th, b + t1 * w * 0.52 + n1 * th, n1, step, head, role, inset=0.3)
         p.rivets(a + t2 * w * 0.52 + n2 * th, b + t2 * w * 0.52 + n2 * th, n2, step, head, role, inset=0.3)
+
+
+def corner_angle(p, a, b, n1, n2, w=0.2, th=0.045, role="IronDark", step=0.6):
+    """Riveted angle iron in an inside corner, where one plate runs into another. n1 and n2 point out of the two plates."""
+    a, b, n1, n2 = map(Vector, (a, b, n1, n2))
+    e = (b - a).normalized()
+    t1 = e.cross(n1); t1 = t1 if t1.dot(n2) > 0 else -t1
+    t2 = e.cross(n2); t2 = t2 if t2.dot(n1) > 0 else -t2
+    m = (n1 + n2) * (th / (1 + n1.dot(n2)))
+    c = 0.018
+    sec = [m, t1 * (w - c) + n1 * th, t1 * w + n1 * (th - c), t1 * w - n1 * 0.03, -m, t2 * w - n2 * 0.03, t2 * w + n2 * (th - c), t2 * (w - c) + n2 * th]
+    ra, rb = p._verts([a + s for s in sec]), p._verts([b + s for s in sec])
+    f = p.bm.faces.new; k = len(sec)
+    fs = [f((ra[i], ra[(i + 1) % k], rb[(i + 1) % k], rb[i])) for i in range(k)]
+    for r in (ra, rb):
+        fs += [f((r[0], r[1], r[2], r[3])), f((r[0], r[3], r[4])), f((r[0], r[4], r[5])), f((r[0], r[5], r[6], r[7]))]
+    p._closed(fs); p._finish(fs, role)
+    for t, n in ((t1, n1), (t2, n2)):
+        p.rivets(a + t * w * 0.56 + n * th, b + t * w * 0.56 + n * th, n, step, 0.055, role, inset=0.2)
+
+
+def gusset(p, corner, along, down, th, role="IronDark"):
+    """Three-cornered bracket plate. `along` runs out under the load and `down` runs back along the wall."""
+    c, u, v = Vector(corner), Vector(along), Vector(down)
+    n = u.cross(v).normalized() * th / 2
+    tri = [c, c + u, c + u + v * 0.12, c + v + u * 0.12, c + v]
+    p.prism([q - n for q in tri], [q + n for q in tri], role)
 
 
 class Big:
@@ -205,11 +239,18 @@ class Big:
 
 
 def wall_lantern(p, at, n, k=1.5):
-    """Lantern hung on a bracket from a sloped wall. n points away from the wall."""
+    """Lantern that hangs from an arm on a sloped wall. `at` is the wall behind the lantern and n points away from it."""
     at, n = Vector(at), Vector(n)
-    out = V(n.x, n.y, 0).normalized()
-    p.beam(at, at + out * 0.34 + UP * 0.62, 0.07, 0.07, "Bronze", up=UP)
-    c = at + out * 0.34 + UP * 0.0
+    out = V(n.x, n.y, 0).normalized(); side = UP.cross(out)
+    wall = lambda h: at - out * (h * n.z / n.dot(out)) + UP * h        # the wall leans back as it goes up
+    c = at + out * 0.36 - UP * 0.1
+    top = 0.4 * k - 0.1 + 0.06                                         # just above the lantern's roof
+    rot = Matrix((side, n.cross(side), n)).transposed()
+    p.box(wall(top - 0.06) + n * 0.02, (0.24, 0.42, 0.06), "Bronze", rot=rot, bev=0.012)
+    end = at + out * 0.44 + UP * (top + 0.08)
+    p.beam(wall(top + 0.08) - out * 0.02, end, 0.09, 0.1, "Bronze", up=UP)
+    p.beam(wall(top - 0.2) - n * 0.01, wall(top + 0.06) + out * 0.42, 0.07, 0.07, "Bronze", up=UP)
+    p.box(V(c.x, c.y, at.z + top + 0.01), (0.07, 0.07, 0.14), "Bronze")
     with Big(p, c, k):
         lantern(p, c, 0.4)
 
@@ -257,8 +298,9 @@ def mitred(p, line, prof, role="Bronze", ends=None):
     return rows
 
 
-def frame(p, pts, n, w, th, role="Bronze", lift=0.0, bev=0.03, rivet=0.085, step=0.9):
-    """Flat picture frame with mitred corners round a planar polygon. w reaches outwards from the points."""
+def frame(p, pts, n, w, th, role="Bronze", lift=0.0, bev=0.03, rivet=0.085, step=0.9, inner=0.0, back=0.12):
+    """Flat picture frame with mitred corners round a planar polygon. w reaches outwards from the points.
+    inner > 0 adds a lower step of that width round the opening, the way a window bead holds the glass. back is how deep the frame reaches."""
     n = Vector(n).normalized(); P = [Vector(q) for q in pts]; c = sum(P, Vector()) / len(P); k = len(P)
     def off(d):
         out = []
@@ -268,14 +310,15 @@ def frame(p, pts, n, w, th, role="Bronze", lift=0.0, bev=0.03, rivet=0.085, step
             if na.dot(P[i] - c) < 0: na, nb = -na, -nb
             s = (na + nb).normalized(); out.append(P[i] + s * (d / max(0.3, s.dot(na))))
         return out
-    prof = [(0.0, lift - 0.12), (0.0, lift + th - bev), (bev, lift + th), (w - bev, lift + th), (w, lift + th - bev), (w, lift - 0.12)]
+    bead = [(0.0, lift - back), (0.0, lift + th * 0.35), (0.018, lift + th * 0.35 + 0.018), (inner, lift + th * 0.35 + 0.018)] if inner else [(0.0, lift - back)]
+    prof = bead + [(inner, lift + th - bev), (inner + bev, lift + th), (w - bev, lift + th), (w, lift + th - bev), (w, lift - 0.12)]
     R_ = [p._verts([q + n * h for q in off(d)]) for d, h in prof]
     fs = [p.bm.faces.new((a[i], a[(i + 1) % k], b[(i + 1) % k], b[i])) for a, b in zip(R_, R_[1:]) for i in range(k)]
-    v = (fs[2 * k].calc_center_median() - c)
+    face = (len(bead) + 1) * k
     for f in fs: f.normal_update()
-    if fs[2 * k].normal.dot(n) < 0: bmesh.ops.reverse_faces(p.bm, faces=fs)
+    if fs[face].normal.dot(n) < 0: bmesh.ops.reverse_faces(p.bm, faces=fs)
     p._finish(fs, role)
-    mid = off(w / 2)
+    mid = off((w + inner) / 2)
     for i in range(k):
         a, b = mid[i] + n * (lift + th), mid[(i + 1) % k] + n * (lift + th)
         m = max(1, round((b - a).length / step))
@@ -323,11 +366,15 @@ def knuckle(p, node, arms, th=0.1, role="Bronze"):
         t1 = e.cross(n1); t1 = t1 if t1.dot(n2) < 0 else -t1
         t2 = e.cross(n2); t2 = t2 if t2.dot(n1) < 0 else -t2
         m = (n1 + n2).normalized() * (th / max(0.35, (n1 + n2).normalized().dot(n1)))
-        pts += [q + m, q + t1 * w + n1 * th, q + t2 * w + n2 * th, q + t1 * w - n1 * 0.05, q + t2 * w - n2 * 0.05]
+        for c in (q, node - e * 0.02):                     # the near section too, so no iron pokes out of the joint
+            pts += [c + m, c + t1 * w + n1 * th, c + t2 * w + n2 * th, c + t1 * w - n1 * 0.05, c + t2 * w - n2 * 0.05]
     p.hull(pts, role)
 
 
 # ------------------------------------------------------------------ hull parts used by both cars
+
+LADDER_OFF = 0.46                                  # the engine's ladders stand clear of the steam main that runs behind them
+
 
 def hull_common(p, engine):
     down = V(0, 0, -1)
@@ -346,16 +393,23 @@ def hull_common(p, engine):
             trim(p, slope(sx * ew, 0, s), slope(sx * ex, 1, s), n, nc, w=0.24, th=0.042)     # each iron at a corner has its own thickness, so no two faces share a plane
             trim(p, slope(sx * ex, 1, s), (sx * H, s * GANG_HW, DECK_Z), UP, nc, w=0.22, th=0.034)
         if not engine:
-            for k in (1, -1):                              # the plate edge that turns in to the boarding bay
-                p.rivets(slope(k * (DORMER_HW + 0.2), 0.1, s), slope(k * (DORMER_HW + 0.2), 0.86, s), n, PITCH, RV_PLATE, "Iron", inset=0.1)
+            for k in (1, -1):
+                # Rib beside the boarding bay. It carries the edge of the deck down to the cross-bearer under the floor.
+                x = k * RIB_X
+                p.beam(slope(x, 0.045, s, 0.07), slope(x, 0.93, s, 0.07), 0.2, 0.2, "IronDark", up=n, bev=0.022)
+                for t, l in ((0.075, 0.3), (0.895, 0.26)):
+                    q = [slope(x + a * 0.25, t + b * l / 6.4, s, 0.02) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+                    q = q if (q[1] - q[0]).cross(q[3] - q[0]).dot(n) > 0 else [q[1], q[0], q[3], q[2]]
+                    p.slab(q, n, 0.04, "IronDark", bev=0.012)
+                    for a in (-1, 1): p.rivet(slope(x + a * 0.175, t, s, 0.06), n, RV_SMALL, "IronDark")
         for k in ((-1,) if engine else (1, -1)):
             joint(p, slope(k * (LADDER_X + 0.42), SEAM_T, s), slope(k * 6.4, SEAM_T, s), n, ends=0.1)
         for x in (-LADDER_X, LADDER_X):
-            ladder(p, slope(x, 0.02, s), slope(x, 1.0, s), (1, 0, 0), n)
+            ladder(p, slope(x, 0.02, s), slope(x, 1.0, s), (1, 0, 0), n, off=LADDER_OFF if engine else 0.2)
             k = 1 if x > 0 else -1
             wall_lantern(p, slope(x + k * 1.05, 0.55, s), n)
             if not engine:
-                pipe(p, [slope(x - k * 0.72, 0.18, s, 0.0), slope(x - k * 0.72, 0.18, s, 0.2), slope(x - k * 0.72, 0.62, s, 0.2), slope(x - k * 0.72, 0.62, s, 0.0)], 0.06)
+                pipe(p, [slope(x - k * 0.72, 0.18, s, -0.03), slope(x - k * 0.72, 0.18, s, 0.2), slope(x - k * 0.72, 0.62, s, 0.2), slope(x - k * 0.72, 0.62, s, -0.03)], 0.06)
         # Safety rails, open at the ladders.
         y = s * (DECK_HW - 0.16)
         g = 0.5
@@ -379,15 +433,39 @@ def hull_common(p, engine):
                 flange(p, q(3.0, 2.35), nc, 0.38, "Copper")
                 frame(p, [q(3.65, 2.75), q(4.35, 2.75), q(4.35, 3.75), q(3.65, 3.75)], nc, 0.11, 0.05, role="IronDark", bev=0.012, rivet=0.034, step=0.5)
             else:
-                pipe(p, [q(2.7, 3.7, 0.0), q(2.7, 3.7, 0.18), q(3.4, 3.7, 0.18), q(3.4, 2.7, 0.18), q(3.4, 2.7, 0.0)], 0.09)
+                flange(p, q(2.7, 3.7), nc, 0.24, "Copper"); flange(p, q(3.4, 2.7), nc, 0.24, "Copper")
+                pipe(p, [q(2.7, 3.7, 0.0), q(2.7, 3.7, 0.16), q(3.4, 3.7, 0.16), q(3.4, 2.7, 0.16), q(3.4, 2.7, 0.0)], 0.09, ends=(False, False))
     # Frame and buffers under the hull.
     for s in (1, -1):
         p.box((0, s * 2.4, 0.86), (15.2 if not engine else 14.0, 0.45, 0.3), "IronDark")
         for sx in ((-1,) if engine else (-1, 1)):
             p.lathe((sx * (H - 0.02), s * 1.0, 1.35), (sx, 0, 0), [(0.34, 0), (0.34, 0.07), (0.2, 0.1), (0, 0.1)], "Bronze", n=12)
     for x in (-4.9, 4.9):
+        p.box((x, 0, 0.92), (0.5, 11.2, 0.2), "IronDark")            # bolster: hands the weight of the car to the two bogies
         for s in (1, -1):
             p.box((x, s * TRACK_Y, 0.93), (1.0, 1.0, 0.2), "IronDark")
+    for s in (1, -1):
+        # Side sill with a truss rod below it, the way old carriages were kept from sagging between their wheels.
+        y = s * 5.72
+        p.box((0, y, 0.93), (11.2, 0.22, 0.24), "IronDark", bev=0.02)
+        for x in (-1.5, 1.5):
+            p.beam((x, y, 0.85), (x, y, 0.46), 0.16, 0.16, "IronDark", up=(1, 0, 0))
+            p.box((x, y, 0.45), (0.26, 0.2, 0.08), "Bronze")
+        for u, v in (((-3.3, 0.83), (-1.5, 0.42)), ((-1.5, 0.42), (1.5, 0.42)), ((1.5, 0.42), (3.3, 0.83))):
+            p.beam((u[0], y, u[1]), (v[0], y, v[1]), 0.08, 0.08, "Copper")
+        for x in (-3.3, 3.3): p.box((x, y, 0.82), (0.26, 0.24, 0.12), "Bronze")
+        if not engine:                                              # cross-bearers carry the ribs and the floor of the boarding bay
+            for x in (-RIB_X, -1.75, 1.75, RIB_X):
+                e = 6.3 if abs(x) > 3.5 else DORMER_Y - 0.04
+                p.box((x, s * (2.4 + e) / 2, 0.95), (0.2, e - 2.4, 0.18), "IronDark")
+                if e > 6.5: gusset(p, (x, s * 5.8, 0.88), (0, s * (e - 5.8), 0), (0, 0, -0.26), 0.12)
+    for sx in ((-1,) if engine else (-1, 1)):                       # draft box: the coupler pulls on the frame, not on the plates
+        p.box((sx * (H - 0.01), 0, 1.35), (0.09, 0.8, 0.62), "Bronze", bev=0.02)
+        for a in (-1, 1):
+            for b in (-1, 1): p.rivet((sx * (H + 0.035), a * 0.325, 1.35 + b * 0.235), (sx, 0, 0), RV_SMALL, "Bronze")
+
+
+RIB_X = 3.74                                       # ribs either side of the boarding bay
 
 
 def deck_plates(p, x0, x1, rng, holes=(), front=None):
@@ -501,25 +579,33 @@ def carriage():
             q = [c + ex_ * a * 0.03 + ey_ * b * 0.02 for c, a, b in zip(q, (1, -1, -1, 1), (1, 1, -1, -1))]
             p.slab(q if (q[1] - q[0]).cross(q[3] - q[0]).dot(na) > 0 else [q[1], q[0], q[3], q[2]], na, 0.05, "Iron", bev=0.012, tint=0.05 + 0.3 * rng.random())
             plate_rivets(p, [c + na * 0.05 for c in q], na)
-        for x in (-2.7, -0.9, 0.9, 2.7):
-            p.beam((x, y + s * 0.34, DORMER_Z1 - 0.1), (x, y, DORMER_Z1 - 0.48), 0.1, 0.1, "WoodDark", up=(1, 0, 0))
+        # The roof rests on a beam along its front edge, and the beam rests on a braced bracket at each end, clear of the sliding doors.
+        p.box((0, y + s * 0.34, DORMER_Z1 - 0.12), (2 * DORMER_HW + 0.3, 0.13, 0.16), "WoodDark", bev=0.015)
+        for sx in (-1, 1):
+            x = sx * (DORMER_HW + 0.06)
+            p.beam((x, y - s * 0.05, DORMER_Z1 - 0.12), (x, y + s * 0.42, DORMER_Z1 - 0.12), 0.13, 0.15, "WoodDark")
+            p.beam((x, y + s * 0.02, 2.86), (x, y + s * 0.36, DORMER_Z1 - 0.16), 0.11, 0.13, "WoodDark", up=(1, 0, 0))
         for sx in (-1, 1):
             p.box((sx * (DOOR_HW + 0.1), y + s * 0.03, (DOOR_Z0 + DOOR_Z1) / 2), (0.2, 0.12, DOOR_Z1 - DOOR_Z0 + 0.1), "WoodDark")
             p.box((sx * (DORMER_HW), y - s * 0.02, 2.3), (0.16, 0.2, 2.5), "IronDark")
-            lantern(p, (sx * (DORMER_HW - 0.3), y + s * 0.3, 2.9), 0.36)
-            p.box((sx * (DORMER_HW - 0.3), y + s * 0.15, 2.9), (0.08, 0.34, 0.06), "Bronze")
+            lantern(p, (sx * (DORMER_HW - 0.12), y + s * 0.34, 2.94), 0.36)      # hangs from the roof beam on a short hook
+            p.box((sx * (DORMER_HW - 0.12), y + s * 0.34, 3.37), (0.06, 0.06, 0.16), "Bronze")
         p.box((0, y + s * 0.03, DOOR_Z1 + 0.09), (2 * DOOR_HW + 0.4, 0.14, 0.18), "WoodDark")
         p.box((0, y + s * 0.13, DOOR_Z1 + 0.02), (2 * DORMER_HW - 0.1, 0.07, 0.1), "Bronze")
         p.box((0, y + s * 0.06, DOOR_Z0 - 0.08), (2 * DORMER_HW + 0.1, 0.22, 0.16), "IronDark")
         p.rivets((-DORMER_HW, y + s * 0.17, DOOR_Z0 - 0.08), (DORMER_HW, y + s * 0.17, DOOR_Z0 - 0.08), (0, s, 0), 0.75, RV_SMALL, "IronDark", inset=0.1)
+        for x in (-1.3, 0, 1.3):                                             # hinge lugs that the ramp's pin turns in
+            p.box((x, y + s * 0.2, DOOR_Z0 - 0.03), (0.12, 0.2, 0.17), "IronDark", bev=0.02)
         for sx in (-1, 1):
             p.rivets((sx * DORMER_HW, y + s * 0.08, 1.35), (sx * DORMER_HW, y + s * 0.08, 3.5), (0, s, 0), 0.75, RV_SMALL, "IronDark", inset=0.1)
         # Something warm to see through the open door: a lantern and bunks for the citizens.
-        lantern(p, (0, s * 5.55, 2.5), 0.4)
+        lantern(p, (0, s * 5.55, 2.5), 0.4); p.cyl((0, s * 5.55, 2.9), (0, s * 5.55, DOOR_Z1 + 0.03), 0.025, "IronDark", n=6)
+        for sx in (-1, 1):                                                  # posts that carry the bunks at the open end
+            for dy in (-0.2, 0.2): p.box((sx * 0.72, s * (5.55 + dy), (DOOR_Z0 + DOOR_Z1) / 2), (0.08, 0.08, DOOR_Z1 - DOOR_Z0 + 0.04), "WoodDark")
         for z in (1.75, 2.45):
             for sx in (-1, 1):
-                p.box((sx * 1.1, s * 5.55, z), (0.85, 0.5, 0.07), "Wood")
-                p.box((sx * 1.1, s * 5.55, z + 0.08), (0.78, 0.46, 0.1), "ClothRed" if sx > 0 else "ClothTeal", bev=0.03)
+                p.box((sx * 1.15, s * 5.55, z), (0.94, 0.5, 0.07), "Wood")
+                p.box((sx * 1.17, s * 5.55, z + 0.08), (0.78, 0.46, 0.1), "ClothRed" if sx > 0 else "ClothTeal", bev=0.03)
     p.obj("LOW")
 
 
@@ -575,11 +661,26 @@ def engine():
         trim(p, (8.0, s * 6.6, WAIST_Z), (8.0, s * 4.6, WAIST_Z), nf, V(0.6, 0, -0.4).normalized(), w=0.24, th=0.058)
         F = lambda y, z, o=0.0: V(8.0 - 0.5 * (z - WAIST_Z), s * y, z) + nf * o
         rf = Matrix.Rotation(math.atan2(-nf.z, nf.x), 3, "Y")
-        q = [F(4.62, 2.25), F(5.52, 2.25), F(5.3, 3.85), F(4.62, 3.85)]
+        def cheek(z):
+            """How far out the side of the prow is where it meets the front wall at height z."""
+            lo, hi = 3.0, 6.55
+            for _ in range(30):
+                y = (lo + hi) / 2
+                on_prow = tree.ray_cast(V(20, s * y, z), V(-1, 0, 0))[0].x > F(0, z).x + 0.01
+                lo, hi = (y, hi) if on_prow else (lo, y)
+            return lo
+        q = [F(cheek(2.6) + 0.34, 2.6), F(5.5, 2.6), F(4.9, 3.9), F(cheek(3.9) + 0.34, 3.9)]
         frame(p, q, nf, 0.11, 0.05, role="IronDark", bev=0.012, rivet=0.034, step=0.55)
-        pipe(p, [F(5.05, 3.55, 0.0), F(5.05, 3.55, 0.34), F(5.05, 2.45, 0.34), F(5.05, 2.45, 0.0)], 0.085)
-        for z in (3.55, 2.45):
-            p.box(F(5.05, z, 0.05), (0.09, 0.36, 0.36), "Copper", rot=rf, bev=0.02)
+        hy = lambda z: (cheek(z) + 0.34 + 5.5 - (z - 2.6) * 0.46) / 2          # middle of the hatch
+        pipe(p, [F(hy(3.64), 3.64, 0.0), F(hy(3.64), 3.64, 0.3), F(hy(2.86), 2.86, 0.3), F(hy(2.86), 2.86, 0.0)], 0.085)
+        for z in (3.64, 2.86):
+            p.box(F(hy(z), z, 0.05), (0.09, 0.3, 0.3), "Copper", rot=rf, bev=0.02)
+        # Angle iron down the inside corner where the prow is bolted to the front of the hull.
+        zs = (4.12, 2.95, 1.8)
+        for z0, z1 in zip(zs, zs[1:]):
+            A_, B_ = F(cheek(z0), z0), F(cheek(z1), z1)
+            nc_ = tree.ray_cast(A_.lerp(B_, 0.5) + V(0.12, s * 0.6, 0), V(0, -s, 0))[1]
+            corner_angle(p, A_, B_, nf, nc_)
         # Short rail that closes the shoulder.
         rail(p, (6.42, s * (DECK_HW - 0.16), DECK_Z), (6.42, s * 3.95, DECK_Z))
         a, b = m(HEAD_Tc), m(HEAD_To)
@@ -592,14 +693,14 @@ def engine():
         p.rivets(k4[0].lerp(k4[3], 0.45) + nk * 0.06, k4[1].lerp(k4[2], 0.5) + nk * 0.06, nk, 0.8, 0.06, "Plate", inset=0.4)
         trim(p, b, m(HEAD_Bo), nvs, ns, w=0.23, th=0.07, role="Bronze")
         # Visor frame and furnace glow.
-        W = [visor(u, v, s) for u, v in WINDOW]
-        frame(p, W, nvs, 0.21, 0.15, step=1.0, rivet=0.06)
+        W = window(s)
+        frame(p, W, nvs, 0.235, 0.13, step=0.9, rivet=0.05, inner=0.06, back=0.24, bev=0.022)
         G = [q - nvs * 0.22 for q in W]
         f = lambda u, v: G[0].lerp(G[1], u).lerp(G[3].lerp(G[2], u), v)
         for u0, u1, role in ((0, 0.33, "Glass"), (0.33, 0.67, "Glass"), (0.67, 1, "Glass")):
             q = [f(u0, 0), f(u1, 0), f(u1, 1), f(u0, 1)]
             p.poly(q if (q[1] - q[0]).cross(q[3] - q[0]).dot(nvs) > 0 else q[::-1], role, tint=0.5)
-        cg = sum(G, Vector()) / 4 + nvs * 0.03
+        cg = sum(G, Vector()) / 4 + nvs * 0.015
         up_in = ((G[3] - G[0]) + (G[2] - G[1])).normalized()
         sd = nvs.cross(up_in)
         # One bright flame per window, off-round so it never looks like an eye.
@@ -609,7 +710,7 @@ def engine():
             q = [pts[i] for i in idx]
             p.poly(q if (q[1] - q[0]).cross(q[2] - q[0]).dot(nvs) > 0 else q[::-1], "Flame")
         for t in (0.33, 0.67):
-            p.beam(W[0].lerp(W[1], t) - nvs * 0.02, W[3].lerp(W[2], t) - nvs * 0.02, 0.13, 0.12, "IronDark", up=nvs)
+            p.beam(W[0].lerp(W[1], t) - nvs * 0.02, W[3].lerp(W[2], t) - nvs * 0.02, 0.1, 0.16, "Bronze", up=nvs, bev=0.02)
         # Beak edges.
         nA = (HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).normalized(); nA = nA if nA.z > 0 else -nA
         nB = (BEAK_Co - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).normalized(); nB = nB if nB.y > 0 else -nB
@@ -632,7 +733,7 @@ def engine():
         for q0, q1 in ((T(HEAD_Bo, HEAD_Bc, 0.01, lv(0.01)), T(HEAD_Bo, HEAD_Bc, 0.99, lv(0.99))), (T(HEAD_Bo, HEAD_Bc, 0.5, 0.05), T(HEAD_Bo, HEAD_Bc, 0.57, lv(0.57))),
                        (T(HEAD_Bo, HEAD_Bc, 0.5, lv(0.5) + 0.002), T(HEAD_Bo, HEAD_Bc, 0.99, 0.66)),
                        (T(HEAD_Bo, BEAK_Co, 0.02, 0.36), T(HEAD_Bo, BEAK_Co, 0.98, 0.4)), (T(HEAD_Bo, BEAK_Co, 0.02, 0.62), T(HEAD_Bo, BEAK_Co, 0.98, 0.64)),
-                       (m(V(8.45, 3.95, 3.7)), m(V(7.2, 4.6, 3.35)))):
+                       (m(V(8.45, 3.95, 3.7)), F(cheek(3.5), 3.5).lerp(m(V(8.45, 3.95, 3.7)), 0.24))):
             seam(p, tree, q0, q1)
         # Slotted intakes beside the prow.
         g = lambda x, y, z: V(x, s * y, z)
@@ -653,6 +754,15 @@ def engine():
         prof = [(0, -3.75), (0.45, -3.7), (0.85, -3.5), (br, -3.2), (br, 3.2), (0.85, 3.5), (0.45, 3.7), (0, 3.75)]
         p.lathe((0, s * by, bz), (1, 0, 0), prof, "Iron", n=20)
         for x in (-3.1, -1.05, 1.05, 3.1):
+            # Each strap ends in a riveted foot above the tank and in a cradle below it.
+            nh = slope_n(s); up_ = (slope(0, 1, s) - slope(0, 0, s)).normalized()
+            for t, l, k in ((0.785, 0.3, 1), (0.155, 0.34, -1)):
+                q = [slope(x + a * 0.27, t, s, 0.02) + up_ * b * l / 2 for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
+                q = q if (q[1] - q[0]).cross(q[3] - q[0]).dot(nh) > 0 else [q[1], q[0], q[3], q[2]]
+                p.slab(q, nh, 0.05, "Bronze", bev=0.014)
+                for a in (-1, 1): p.rivet(slope(x + a * 0.19, t, s, 0.07) + up_ * k * l * 0.22, nh, RV_SMALL, "Bronze")
+                web = [up_ * k * 0.1, up_ * k * -0.28, up_ * k * -0.28 + nh * 0.3]       # upright fin between the foot and the strap
+                p.prism(*[[slope(x + a, t, s, 0.03) + c for c in web] for a in (0.075, -0.075)], "Bronze")
             p.lathe((x, s * by, bz), (1, 0, 0), [(br - 0.02, -0.17), (br + 0.09, -0.17), (br + 0.09, 0.17), (br - 0.02, 0.17)], "Bronze", n=20)
             for a in (-55, -20, 15, 50):
                 a = math.radians(a + 10)
@@ -664,19 +774,22 @@ def engine():
         pipe(p, [(-3.95, s * 4.55, DECK_Z + 0.02), (-3.95, s * 4.55, DECK_Z + 0.3), (-3.95, s * 5.2, DECK_Z + 0.3), slope(-3.95, 0.72, s, 0.28), slope(-2.35, 0.72, s, 0.42), B(-2.35, 38, 0.08)], 0.1)
         valve(p, B(1.45, 30, 0.0), B(1.45, 30, 1.0) - B(1.45, 30, 0.0), 0.27)
         pipe(p, [B(1.75, 34, 0.0), B(1.75, 40, 0.3), slope(2.3, 0.88, s, 0.3), slope(4.1, 0.88, s, 0.3), slope(4.1, 0.3, s, 0.2), slope(4.1, 0.3, s, 0.0)], 0.1)
-        pipe(p, [(-3.4, s * 6.1, 2.15), (-3.9, s * 6.5, 1.98), (-6.6, s * 6.5, 1.98)], 0.17)
-        pipe(p, [(3.4, s * 6.1, 2.15), (3.9, s * 6.5, 1.98), (7.1, s * 6.5, 1.98)], 0.17)
-        for x in (4.5, 6.0, -5.9):
-            band(p, (x, s * 6.5, 1.98), (1, 0, 0), 0.17, 0.2, "Bronze", n=12, th=0.1)
+        for k in (-1, 1):                                       # steam main: out of the tank, behind the ladder, and back into the hull
+            M_ = lambda x, o=0.2: slope(k * x, 0.14, s, o)
+            pipe(p, [(k * 3.45, s * 5.95, 2.2), M_(3.95), M_(6.65), M_(6.65, -0.02)], 0.16, ends=(True, False))
+            flange(p, M_(6.65, 0.0), slope_n(s), 0.29, "Bronze")
+            for x in (4.35, 5.95):
+                band(p, M_(x), (1, 0, 0), 0.16, 0.18, "Bronze", n=12, th=0.06)
+                p.box(M_(x, 0.05), (0.18, 0.5, 0.1), "Bronze", rot=Matrix((V(1, 0, 0), slope_n(s).cross(V(1, 0, 0)), slope_n(s))).transposed(), bev=0.015)
         # Round porthole in the middle of the tank.
         gn = V(0, s * 0.9, 0.43).normalized()
         gp = V(-0.05, s * by, bz) + gn * br
         p.lathe(gp, gn, [(0.52, -0.12), (0.52, 0.12), (0.4, 0.16), (0.36, 0.08), (0.24, 0.08), (0.2, 0.15), (0.1, 0.15), (0.06, 0.08), (0, 0.08)], "Bronze", n=16)
         # Safety hoops on the rear ladder.
         for tt in (0.3, 0.62, 0.94):
-            pipe(p, [slope(-LADDER_X - 0.4, tt, s, 0.2), slope(-LADDER_X - 0.42, tt, s, 0.62), slope(-LADDER_X + 0.42, tt, s, 0.62), slope(-LADDER_X + 0.4, tt, s, 0.2)], 0.045, n=6, collar=False)
+            pipe(p, [slope(-LADDER_X - 0.4, tt, s, LADDER_OFF), slope(-LADDER_X - 0.42, tt, s, LADDER_OFF + 0.42), slope(-LADDER_X + 0.42, tt, s, LADDER_OFF + 0.42), slope(-LADDER_X + 0.4, tt, s, LADDER_OFF)], 0.045, n=6, collar=False)
         for k in (-0.3, 0.3):
-            p.beam(slope(-LADDER_X + k, 0.28, s, 0.63), slope(-LADDER_X + k, 0.96, s, 0.63), 0.06, 0.05, "Copper", up=slope_n(s))
+            p.beam(slope(-LADDER_X + k, 0.28, s, LADDER_OFF + 0.43), slope(-LADDER_X + k, 0.96, s, LADDER_OFF + 0.43), 0.06, 0.05, "Copper", up=slope_n(s))
     trim(p, HEAD_Bc, tip(HEAD_Bc), (lambda n: n)((HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).normalized() * (1 if (HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).z > 0 else -1)),
          mir((HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).normalized() * (1 if (HEAD_Bc - HEAD_Bo).cross(BEAK_TIP - HEAD_Bo).z > 0 else -1)), w=0.25, th=0.07, role="Bronze")
     # The lip round the prow deck and the bar at the foot of the visor each run unbroken round the point.
@@ -687,7 +800,7 @@ def engine():
         n = (r - q).normalized().cross(UP); flat.append(n if n.dot(q + r - V(16, 0, 0)) > 0 or abs(n.y) > 0.99 and n.y * (q + r).y > 0 else -n)
     on = lambda ns_, pts, o: (lambda i: (ns_[i], ns_[i].dot(pts[i]) + o))
     TH = 0.1
-    rows = mitred(p, top, [(DECK_Z + TH, on(flat, top, -0.36)), (DECK_Z + TH, on(face, top, TH - 0.03)), (DECK_Z + TH - 0.05, on(face, top, TH)), (DECK_Z - 0.2, on(face, top, TH)),
+    rows = mitred(p, top, [(DECK_Z + TH, on(flat, top, -0.36)), (DECK_Z + TH, on(face, top, TH - 0.03)), (DECK_Z + TH - 0.05, on(face, top, TH)), (DECK_Z - 0.17, on(face, top, TH)), (DECK_Z - 0.2, on(face, top, TH - 0.03)),
                            (DECK_Z - 0.2, on(face, top, -0.03)), (DECK_Z - 0.03, on(face, top, -0.03)), (DECK_Z - 0.03, on(flat, top, -0.36))])
     for i in range(4):
         q, r = [(V(*(a.co + b.co)) / 2) for a, b in ((rows[i][0], rows[i][1]), (rows[i + 1][0], rows[i + 1][1]))]
@@ -706,10 +819,10 @@ def engine():
         c_ = (lo_ + hi_) / 2
         if (x0(nv, c_) - x0(nA0, c_)) * (x0(nv, hi_) - x0(nA0, hi_)) > 0: hi_ = c_
         else: lo_ = c_
-    rows = mitred(p, foot, [(z + 0.2, on(vis, foot, 0.0) if False else on(vis, [foot[0], foot[1]], -0.02)), (z + 0.2, on(vis, [foot[0], foot[1]], TH)), (lo_, on(vis, [foot[0], foot[1]], TH)),
-                            (z - 0.07, on(bk, [foot[0], foot[1]], TH)), (z - 0.07, on(bk, [foot[0], foot[1]], -0.02))])
+    rows = mitred(p, foot, [(z + 0.2, on(vis, [foot[0], foot[1]], -0.02)), (z + 0.2, on(vis, [foot[0], foot[1]], TH - 0.03)), (z + 0.17, on(vis, [foot[0], foot[1]], TH)), (lo_, on(vis, [foot[0], foot[1]], TH)),
+                            (z - 0.045, on(bk, [foot[0], foot[1]], TH)), (z - 0.07, on(bk, [foot[0], foot[1]], TH - 0.03)), (z - 0.07, on(bk, [foot[0], foot[1]], -0.02))])
     for i in range(2):
-        q, r = [(V(*(a.co + b.co)) / 2) for a, b in ((rows[i][1], rows[i][2]), (rows[i + 1][1], rows[i + 1][2]))]
+        q, r = [(V(*(a.co + b.co)) / 2) for a, b in ((rows[i][2], rows[i][3]), (rows[i + 1][2], rows[i + 1][3]))]
         p.rivets(q, r, vis[i], 1.0, 0.045, "Bronze", inset=0.5)
     # Bronze ram cap over the point, where all the edge irons meet.
     dA, dB = (HEAD_Bc - BEAK_TIP).normalized(), (BEAK_Co - BEAK_TIP).normalized()
@@ -721,6 +834,9 @@ def engine():
     knuckle(p, Vector(HEAD_Bc), [(HEAD_Tc - HEAD_Bc, nv, mir(nv), 0.34, 0.26), (BEAK_TIP - HEAD_Bc, nA0, mir(nA0), 0.42, 0.29)], th=0.12)
     for n in (nv, mir(nv)):
         p.rivet(HEAD_Bc + (HEAD_Tc - HEAD_Bc).normalized() * 0.3 + V(0, 0.17 if n.y > 0 else -0.17, 0) + n * 0.14, n, 0.08, "Bronze")
+    # Keel and braces under the prow: they hang the nose from the front bolster.
+    p.beam((4.8, 0, 0.88), (8.4, 0, 0.76), 0.5, 0.3, "IronDark"); p.beam((8.3, 0, 0.76), (15.0, 0, 0.34), 0.44, 0.26, "IronDark")
+    for s in (1, -1): p.beam((6.9, s * 2.4, 0.84), (13.6, s * 0.3, 0.44), 0.26, 0.2, "IronDark")
     fuel_hole(p)
     main_stack(p)
     p.obj("LOW")
@@ -766,8 +882,8 @@ def fuel_hole(p):
         p.lathe(a + UP * (h - 0.09), UP, [(0.0, 0), (0.1, 0.03), (0.1, 0.15), (0, 0.19)], "RailTop", n=8)
     # Pipes and planks on the walls you can see from above.
     yw = ly - 0.14
-    pipe(p, [(X - 2.3, yw, 3.75), (X - 0.2, yw, 3.75), (X - 0.2, yw, 3.2), (X + 1.9, yw, 3.2), (X + 1.9, yw + 0.12, 3.2)], 0.12)
-    pipe(p, [(X - lx + 0.14, -0.9, 3.5), (X - lx + 0.14, 0.5, 3.5), (X - lx + 0.14, 0.5, 2.7)], 0.13)
+    pipe(p, [(X - 2.3, yw + 0.17, 3.75), (X - 2.3, yw, 3.75), (X - 0.2, yw, 3.75), (X - 0.2, yw, 3.2), (X + 1.9, yw, 3.2), (X + 1.9, yw + 0.17, 3.2)], 0.12)
+    pipe(p, [(X - lx - 0.05, -0.9, 3.5), (X - lx + 0.14, -0.9, 3.5), (X - lx + 0.14, 0.5, 3.5), (X - lx + 0.14, 0.5, 2.7)], 0.13)
     for i in range(9):
         x = X - lx + 0.35 + i * (2 * lx - 0.7) / 8
         p.beam((x, ly - 0.03, PIT_Z + 0.2), (x, ly + 0.0, DECK_Z - 0.12), 0.07, 0.05, "Wood", up=(0, 1, 0))
@@ -821,7 +937,7 @@ def main_stack(p):
         pipe(p, [c + V(-0.35, s * 0.7, 2.35), c + V(-0.7, s * 1.62, 2.35), c + V(-0.7, s * 1.62, 0.02)], 0.2)
         flange(p, c + V(-0.7, s * 1.62, 0.0), UP, 0.36, "Copper")
         # Relief valve on top of the elbow, where steam escapes.
-        p.lathe(c + V(-0.7, s * 1.62, 2.5), UP, [(0.13, 0), (0.13, 0.12), (0.19, 0.14), (0.19, 0.22), (0.09, 0.26), (0.09, 0.4), (0.13, 0.44), (0, 0.5)], "Copper", n=10)
+        p.lathe(c + V(-0.7, s * 1.62, 2.5), UP, [(0.13, -0.36), (0.13, 0.12), (0.19, 0.14), (0.19, 0.22), (0.09, 0.26), (0.09, 0.4), (0.13, 0.44), (0, 0.5)], "Copper", n=10)
         pipe(p, [c + V(-0.7, s * 0.8, 0.62), c + V(-1.5, s * 1.25, 0.62), c + V(-1.5, s * 1.25, 0.02)], 0.18)
         flange(p, c + V(-1.5, s * 1.25, 0.0), UP, 0.33, "Copper")
 
@@ -867,6 +983,11 @@ def deck_extras():
         y = i * 0.155
         hh = math.sqrt(max(0.01, 0.72 ** 2 - y * y))
         p.box(f + V(0.08, y, 0), (0.08, 0.085, 2 * hh), "IronDark")
+    # Cradle under each hoop, bolted to the base plate.
+    for x in (-2.55, 1.35):
+        for s in (1, -1):
+            p.prism([(x + a * 0.16, s * y, zz) for a in (-1,) for y, zz in ((1.1, 0.1), (1.62, 0.1), (1.62, 0.22), (1.36, 0.62), (1.2, 0.62))],
+                    [(x + a * 0.16, s * y, zz) for a in (1,) for y, zz in ((1.1, 0.1), (1.62, 0.1), (1.62, 0.22), (1.36, 0.62), (1.2, 0.62))], "IronDark")
     # Saddle and chimney.
     c = V(0.35, 0, z + r - 0.12)
     p.lathe(c, UP, [(1.0, -0.3), (0.95, 0.08), (0.72, 0.3), (0.68, 0.36), (0.68, 2.3), (0.72, 2.42), (1.04, 2.8), (1.04, 2.92), (0.8, 3.3), (0.68, 3.28), (0.6, 2.8), (0, 2.7)], "IronDark", n=16)
@@ -880,8 +1001,8 @@ def deck_extras():
     pipe(p, [(-1.35, 0.0, z + r - 0.05), (-1.35, 0.0, z + r + 0.8), (-0.3, 0.0, z + r + 0.8)], 0.17)
     for s in (1, -1):
         S = lambda x, a, o=0.0: V(x, 0, z) + V(0, s * math.cos(math.radians(a)), math.sin(math.radians(a))) * (r + o)
-        pipe(p, [S(-1.35, 66, 0.12), S(-1.35, 30, 0.16), S(-0.6, 12, 0.16), S(0.45, 12, 0.16), S(0.45, 42, 0.02)], 0.085)
-        pipe(p, [S(-2.0, 20, 0.0), S(-2.0, 8, 0.2), S(-2.0, -14, 0.24), S(0.6, -14, 0.24), S(0.6, 2, 0.02)], 0.11)
+        pipe(p, [S(-1.35, 66, -0.04), S(-1.35, 66, 0.16), S(-1.35, 30, 0.16), S(-0.6, 12, 0.16), S(0.45, 12, 0.16), S(0.45, 42, 0.16), S(0.45, 42, -0.04)], 0.085)
+        pipe(p, [S(-2.0, 20, 0.0), S(-2.0, 8, 0.2), S(-2.0, -14, 0.24), S(0.6, -14, 0.24), S(0.6, 2, 0.24), S(0.6, 2, -0.04)], 0.11)
         valve(p, S(-2.75, 24, 0.0), S(-2.75, 24, 1) - S(-2.75, 24, 0), 0.25, "Copper")
         for x in (2.1, 2.75):
             pipe(p, [S(x, 38, -0.05), S(x, 26, 0.3), V(x, s * (r + 0.24), 0.02)], 0.15)
@@ -997,6 +1118,7 @@ def moving_parts():
     # Rail that closes the open end of the last car.
     p = Part("SM_Train_EndRail")
     rail(p, (0, -OPEN_HW, 0), (0, OPEN_HW, 0))
+    p.box((-0.06, 0, 0.6), (0.2, 0.5, 0.16), "IronDark"); p.box((0, 0, 0.47), (0.13, 0.13, 0.94), "IronDark")   # post and bracket behind the tail lamp
     p.lathe((-0.12, 0, 0.62), (-1, 0, 0), [(0.0, 0), (0.34, 0), (0.34, 0.1), (0.2, 0.2), (0, 0.2)], "Bronze", n=12)
     p.lathe((-0.33, 0, 0.62), (-1, 0, 0), [(0.2, 0), (0, 0.02)], "AccentRed", n=12)
     p.obj("LOW")
@@ -1010,10 +1132,13 @@ def moving_parts():
     p.lathe((0, 0, 0.3), UP, [(0.38, 0), (0.46, 0), (0.46, 0.1), (0.38, 0.1)], "Bronze", n=16)
     p.obj("LOW")
     p = Part("SM_Train_Ballista_Head"); p.xf = Matrix.Scale(1.3, 4)
+    p.cyl((0, -0.4, 0), (0, 0.4, 0), 0.09, "Steel", n=10)             # axle through the stock and both cheeks
+    p.box((0, 0, -0.4), (0.5, 0.7, 0.1), "Iron", bev=0.02)             # turntable that the cheeks stand on
     for s in (-1, 1):
         p.hull([(x, s * yy, z) for yy in (0.24, 0.36) for x, z in ((-0.3, -0.42), (0.3, -0.42), (0.16, 0.12), (-0.16, 0.12))], "Iron")
         p.lathe((0, s * 0.36, 0), (0, s, 0), [(0.14, 0), (0.14, 0.06), (0, 0.08)], "Bronze", n=10)
         # Shield plates protect whoever aims it.
+        p.beam((0.12, s * 0.3, 0.1), (0.46, s * 0.3, 0.12), 0.08, 0.08, "Iron")
         p.hull([(0.42 + dx - 0.12 * k, s * y, z) for dx in (0, 0.07) for k, y, z in ((0, 0.2, 0.62), (0, 0.2, -0.3), (2, 0.85, -0.22), (2, 0.8, 0.5))], "Iron")
         # Recurve steel arms.
         arm = [(1.02, 0.12, 0.13), (1.0, 0.5, 0.16), (0.78, 0.95, 0.12), (0.55, 1.25, 0.08), (0.62, 1.42, 0.05)]
@@ -1121,8 +1246,8 @@ def station_camp():
             for sy in (-1, 1):
                 p.beam((sx * 1.42, 0, 1.9), (sx * 1.95, sy * 1.0, 0.02), 0.025, 0.025, "Canvas")
                 p.beam((sx * 1.92, sy * 0.96, -0.02), (sx * 2.0, sy * 1.06, 0.2), 0.05, 0.05, "WoodDark")
-        p.box((-0.2, 0, 0.08), (2.0, 0.8, 0.12), "ClothTeal", bev=0.04)
-        p.cyl((0.95, -0.35, 0.18), (0.95, 0.35, 0.18), 0.13, "Leather", n=8)
+        p.box((-0.2, 0, 0.06), (2.0, 0.8, 0.14), "ClothTeal", bev=0.04)
+        p.cyl((0.88, -0.35, 0.17), (0.88, 0.35, 0.17), 0.13, "Leather", n=8)
         p.xf = old
     # Campfire with seats.
     c = V(1.45, 2.6, 0.04)
@@ -1152,7 +1277,7 @@ def station_camp():
         p.beam((2.25, -4.6, z), (2.25, -2.9, z), 0.08, 0.1, "WoodDark")
     for i, y in enumerate((-4.35, -3.75, -3.15)):
         p.beam((2.05, y, 0.06), (2.2, y, 1.5 + 0.25 * (i % 2)), 0.1, 0.1, "Leather" if i % 2 else "Wood")
-        p.lathe((2.2, y, 1.5 + 0.25 * (i % 2)), UP, [(0.1, 0), (0.24, 0.2), (0, 0.75)], "Steel", n=4)
+        p.lathe((2.2, y, 1.46 + 0.25 * (i % 2)), UP, [(0, 0), (0.1, 0.01), (0.24, 0.22), (0, 0.77)], "Steel", n=4)
     for y, r in ((1.8, "AccentRed"), (-1.8, "AccentRed")):
         banner(p, (-2.15, y, 0.0), r)
     crate(p, (2.0, 4.15, 0.04), 0.7, 0.2); crate(p, (1.25, 4.3, 0.04), 0.5, -0.3)
@@ -1181,6 +1306,8 @@ def station_forge():
     # Bellows.
     b = V(-0.7 + 1.65, 3.6, 0.0)
     p.box(b + V(0.1, 0, 0.3), (0.75, 0.9, 0.6), "WoodDark")
+    for y in (-0.3, 0.3): p.box(b + V(0.42, y, 0.66), (0.1, 0.1, 0.16), "WoodDark")
+    p.box(b + V(-0.05, 0, 0.7), (0.3, 0.24, 0.26), "WoodDark")
     p.hull([b + V(x, y, z) for x, y, z in ((-0.45, -0.1, 0.8), (-0.45, 0.1, 0.8), (-0.45, -0.1, 0.9), (-0.45, 0.1, 0.9), (0.5, -0.4, 0.62), (0.5, 0.4, 0.62), (0.55, -0.4, 1.25), (0.55, 0.4, 1.25))], "Leather")
     p.hull([b + V(x, y, z) for x, y, z in ((-0.5, -0.12, 0.92), (-0.5, 0.12, 0.92), (0.62, -0.44, 1.27), (0.62, 0.44, 1.27), (-0.5, -0.12, 0.98), (-0.5, 0.12, 0.98), (0.62, -0.44, 1.35), (0.62, 0.44, 1.35))], "Wood")
     p.beam(b + V(0.5, 0, 1.32), b + V(1.1, 0, 1.6), 0.07, 0.07, "WoodDark")
@@ -1212,7 +1339,7 @@ def station_forge():
     ex, ey = V(1, 0, 0), V(0, 0.55, 0.84).normalized()
     ez = ex.cross(ey)
     for i, cl in ((-1, "Plate"), (0, "Leather"), (1, "Plate")):
-        c = d + V(i * 0.68, -0.1, 0.56)
+        c = d + V(i * 0.68, 0.005, 0.53)
         out = [(-0.3, 0.42), (-0.3, 0.1), (-0.24, -0.34), (-0.07, -0.44), (0.07, -0.44), (0.24, -0.34), (0.3, 0.1), (0.3, 0.42)]
         lo = [c + ex * x + ey * y for x, y in out]
         p.prism(lo, [c + ex * x * 0.8 + ey * y * 0.84 + ez * 0.17 for x, y in out], cl)
@@ -1285,7 +1412,7 @@ def station_workshop():
     p.box(w + UP * 0.28, (2.3, 0.75, 0.07), "WoodDark")
     p.box(w + V(0.1, 0.05, 0.93), (1.25, 0.8, 0.03), "Canvas", rot=Matrix.Rotation(0.12, 3, "Z"))
     p.cyl(w + V(-0.42, -0.32, 0.97), w + V(-0.42, 0.4, 0.97), 0.045, "Canvas", n=8)
-    p.box(w + V(1.05, 0.25, 1.02), (0.3, 0.26, 0.2), "IronDark"); p.box(w + V(1.05, 0.52, 1.06), (0.34, 0.09, 0.26), "Steel"); p.box(w + V(1.05, 0.38, 1.2), (0.34, 0.07, 0.1), "Steel")
+    p.box(w + V(1.05, 0.25, 1.02), (0.3, 0.26, 0.2), "IronDark"); p.box(w + V(1.05, 0.5, 0.97), (0.14, 0.4, 0.08), "IronDark"); p.box(w + V(1.05, 0.52, 1.06), (0.34, 0.09, 0.26), "Steel"); p.box(w + V(1.05, 0.36, 1.16), (0.34, 0.07, 0.12), "Steel")
     p.cyl(w + V(1.05, 0.5, 1.02), w + V(1.05, 0.8, 1.02), 0.035, "Steel", n=6); p.beam(w + V(0.88, 0.78, 1.02), w + V(1.22, 0.78, 1.02), 0.035, 0.035, "Steel")
     gear(p, w + V(-0.95, 0.05, 0.99), (0, 0, 1), 0.36, 0.14, 8)
     p.beam(w + V(-0.25, -0.35, 0.96), w + V(0.35, -0.42, 0.96), 0.07, 0.04, "Steel")
@@ -1349,6 +1476,13 @@ def cull_hidden(ob, others=()):
 
 carriage(); engine(); moving_parts(); deck_extras(); station_camp(); station_forge(); station_workshop()
 O = bpy.data.objects
+import check_structure
+for ob in list(bpy.data.collections["LOW"].objects):
+    if not ob.name.endswith("_SHELL"):
+        base = O[ob.name.replace("_PARTS", "_SHELL")].data if ob.name.endswith("_PARTS") else None
+        if ob.name == "SM_Train_Gangway":                 # held by the two car ends it lies between
+            q = Part("ends"); q.box((-1.4, 0, -2.2), (2.0, 10, 4.39), "Iron"); q.box((1.4, 0, -2.2), (2.0, 10, 4.39), "Iron"); e = q.obj("LOW"); base = e.data.copy(); bpy.data.objects.remove(e)
+        check_structure.report(ob.name, ob.data, base, 0.0 if ob.name.startswith(("SM_Station", "SM_Train_Crates")) else None, PIPE_ENDS.get(ob.name, ()))
 for ob in list(bpy.data.collections["LOW"].objects):
     if not ob.name.endswith("_SHELL"):
         mate = [O[ob.name.replace("_PARTS", "_SHELL")]] if ob.name.endswith("_PARTS") else []

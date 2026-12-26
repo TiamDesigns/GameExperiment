@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://baci1lbq70b48"
+path="res://.godot/imported/FX_IceChunks.efkefc-8dd3abce0438694c2a9426c606843690.res"
+
+[deps]
+
+source_file="res://smash_test/effects/FX_IceChunks.efkefc"
+dest_files=["res://.godot/imported/FX_IceChunks.efkefc-8dd3abce0438694c2a9426c606843690.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

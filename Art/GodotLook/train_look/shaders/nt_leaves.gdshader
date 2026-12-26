@@ -1,7 +1,7 @@
 shader_type spatial;
 // Painted leaves for The Night Train: cut-out cards that share one neutral texture and take their color from vertex colors.
 // Normals come from the whole clump, so a tree is lit as a few soft masses instead of thousands of small leaves.
-// ROUGHNESS 0.5 tells the ink pass to draw outlines around a clump, but no lines inside it.
+// ROUGHNESS carries the number that tells the ink pass which object this is, so a line runs round a tree but not inside it.
 render_mode cull_disabled, diffuse_burley;
 #include "nt_light.gdshaderinc"
 
@@ -16,6 +16,8 @@ uniform float far_cover : hint_range(0.0, 1.0) = 0.35;
 uniform float sway : hint_range(0.0, 0.3) = 0.035;
 /** Higher lets more light through leaves that face away from it. */
 uniform float through : hint_range(0.0, 1.0) = 0.35;
+/** Number that tells the ink pass which object this is. nt_look.gd sets it. */
+uniform float object_id : hint_range(0.0, 1.0) = 1.0;
 varying float v_jit;
 
 void vertex() {
@@ -44,7 +46,7 @@ void fragment() {
 	if (!FRONT_FACING) NORMAL = -NORMAL;
 	// Grass blades sit in their own cell of the shared texture. They are thinner than the ink, so they get none.
 	bool grass = UV.y > 0.75 && UV.x > 0.375 && UV.x < 0.625;
-	ROUGHNESS = grass ? 0.2 : 0.5;
+	ROUGHNESS = grass ? 0.2 : mix(0.55, 1.0, object_id);
 	SPECULAR = 0.0;
 }
 

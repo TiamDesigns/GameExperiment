@@ -19,7 +19,7 @@ PAL = dict(Iron="5f615f", IronDark="424547", Bronze="a87832", Wood="8a5a34", Woo
            Stone="78747a", ClothRed="8f3530", Leather="7a4a30", Steel="a9b2bd", Deck="67615d", Dark="2c2028", Flame="ffe9a8", Hazard="c4922a",
            ClothTeal="2f6a70", AccentRed="e2483a", AccentOrange="ff9a2e", AccentTeal="45d3c4",
            Copper="8f6438", RailTop="94683a", Plate="8c8c88",
-           RivetGold="7a5228", RivetIron="50545a", Glass="6b3f1c")   # these two stay duller than heroes on purpose
+           RivetGold="7a5228", RivetIron="50545a", Glass="c8702a")   # these two stay duller than heroes on purpose
 METAL = ("Bronze", "Copper", "RailTop", "RivetGold")
 UP_BOOST = dict(Deck=0.0, Glow=0.0, Flame=0.0, Dark=0.0, Glass=0.0, **{k: 0.0 for k in METAL})
 # (metal, roughness) of every material that isn't plain cloth, wood or paint
@@ -129,13 +129,13 @@ def paint(role):
         ao = g.new("ShaderNodeAmbientOcclusion", {"Distance": 0.5}, out=1, samples=4); AO_LOCAL.append(ao.node)
         f = g.m("ADD", g.m("MULTIPLY", no, 1.0), g.m("MULTIPLY", ao, 0.25))
         r = t.nodes.new("ShaderNodeValToRGB"); t.links.new(f, r.inputs[0]); r.color_ramp.interpolation = "EASE"
-        cs = ("7a1a18", "f0520c", "ff9a22", "ffcf62") if role == "Glow" else ("3a1f12", "6b3d1a", "9a5f28", "d09444") if role == "Glass" else ("ff9a3a", "ffc65a", "ffe79a", "fff8dc")
+        cs = ("7a1a18", "f0520c", "ff9a22", "ffcf62") if role == "Glow" else ("7a2a10", "c8581c", "ee8c30", "ffc766") if role == "Glass" else ("ff9a3a", "ffc65a", "ffe79a", "fff8dc")
         e = r.color_ramp.elements
         e[0].position, e[0].color = 0.35, (*lin(cs[0]), 1); e[1].position, e[1].color = 1.0, (*lin(cs[3]), 1)
         for p, c in ((0.55, cs[1]), (0.78, cs[2])):
             q = e.new(p); q.color = (*lin(c), 1)
         col = r.outputs[0]
-        glow = None if role == "Glass" else col
+        glow = col
     else:
         # Broad strokes, at least 13 cm wide, that follow the form. Quantised noise gives them edges like paint.
         warp = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 0.9, "Detail": 1.0}, out=1)
@@ -281,7 +281,7 @@ for tag, which in (("D", "PAINT"), ("E", "GLOW"), ("ORM", "ORM")):
     wire(which)
     if tag == "E":
         scn.cycles.samples = 2
-        if not used & {"Glow", "Flame"}:
+        if not used & {"Glow", "Flame", "Glass"}:
             continue
     if tag == "ORM":
         scn.cycles.samples = 2; img.colorspace_settings.name = "Non-Color"

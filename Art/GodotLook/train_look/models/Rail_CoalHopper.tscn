@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_8tiba"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Rail_CoalHopper.glb" id="2_in0pd"]
+
+[node name="Rail_CoalHopper" type="Node3D" unique_id=1288562887]
+script = ExtResource("1_8tiba")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Rail_CoalHopper2" type="Node3D" parent="." unique_id=26478852 instance=ExtResource("2_in0pd")]

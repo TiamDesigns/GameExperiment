@@ -42,7 +42,7 @@ nv = (HEAD_Tc - HEAD_Bc).cross(HEAD_Bo - HEAD_Bc).normalized()
 nv = nv if nv.x > 0 else -nv
 for s in (1, -1):
     n = nv if s > 0 else mir(nv)
-    ring = [visor(u, v, s) for u, v in WINDOW]
+    ring = window(s)
     eng = boolean(eng, solid("w", lambda p: p.prism([q - n * 0.38 for q in ring], [q + n * 0.5 for q in ring], "Iron")), "DIFFERENCE")
 hw = HATCH_HW
 eng = boolean(eng, solid("f", lambda p: p.prism([(HATCH_X + a * (HATCH_LX - 0.12), b * (hw - 0.12), PIT_Z) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))],

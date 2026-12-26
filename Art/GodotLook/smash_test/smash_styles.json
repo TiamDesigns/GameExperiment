@@ -1,0 +1,32 @@
+{
+	"chunks": {
+		"name": "Heavy chunks", "about": "A few big blocks that tumble and roll. Reads as weight.",
+		"pieces": 30, "cluster": 0.25, "grain": [1, 1, 1], "side": 8.0, "up": 5.6, "spread": 2.2, "spin": 3.5,
+		"stay": 3.6, "bounce": 0.12, "touch": true, "effect": "FX_IceChunks", "drag": 1.4, "shake": 0.55, "hit_stop": 0.0, "crack_ahead": 0.0, "glow": 0.0
+	},
+	"glass": {
+		"name": "Glass shatter", "about": "Many thin splinters and glints. Reads as brittle and sharp.",
+		"pieces": 150, "cluster": 0.55, "grain": [1, 0.42, 1], "side": 11.0, "up": 7.0, "spread": 4.0, "spin": 10.0,
+		"stay": 2.4, "bounce": 0.3, "touch": false, "effect": "FX_IceGlass", "drag": 0.8, "shake": 0.3, "hit_stop": 0.0, "crack_ahead": 0.0, "glow": 0.0
+	},
+	"snow": {
+		"name": "Snow burst", "about": "The block turns to powder and rolls away to both sides. Soft and quiet.",
+		"pieces": 24, "cluster": 0.2, "grain": [1, 1, 1], "side": 8.0, "up": 3.6, "spread": 1.8, "spin": 3.0,
+		"stay": 0.1, "bounce": 0.05, "touch": true, "effect": "FX_IceSnow", "drag": 0.8, "shake": 0.3, "hit_stop": 0.0, "crack_ahead": 0.0, "glow": 0.0
+	},
+	"spirit": {
+		"name": "Spirit crack", "about": "The train's blue light splits the ice just before it hits. Reads as magic.",
+		"pieces": 64, "cluster": 0.4, "grain": [1, 0.7, 1], "side": 8.5, "up": 7.0, "spread": 2.8, "spin": 5.0,
+		"stay": 0.8, "bounce": 0.15, "touch": false, "effect": "FX_IceSpirit", "drag": 0.7, "shake": 0.4, "hit_stop": 0.0, "crack_ahead": 0.55, "glow": 3.6
+	},
+	"wave": {
+		"name": "Bow wave", "about": "The nose ploughs the ice into two curling walls. Reads as speed.",
+		"pieces": 130, "cluster": 0.45, "grain": [1, 1, 0.7], "side": 14.0, "up": 6.0, "spread": 1.6, "spin": 6.0,
+		"stay": 2.4, "bounce": 0.1, "touch": false, "effect": "FX_IceWave", "drag": 0.35, "shake": 0.35, "hit_stop": 0.0, "crack_ahead": 0.0, "glow": 0.0
+	},
+	"graphic": {
+		"name": "Graphic burst", "about": "A flat star, a ring and hard-edged puffs with a tiny freeze. Reads like a comic.",
+		"pieces": 42, "cluster": 0.4, "grain": [1, 1, 1], "side": 11.0, "up": 7.4, "spread": 3.2, "spin": 6.0,
+		"stay": 2.0, "bounce": 0.2, "touch": false, "effect": "FX_IceGraphic", "drag": 0.6, "shake": 0.6, "hit_stop": 0.07, "crack_ahead": 0.0, "glow": 0.0
+	}
+}

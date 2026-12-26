@@ -1,0 +1,69 @@
+name,biome,description,width_m,depth_m,height_m,triangles,light_triangles,texture_px
+Ice_Block,Snow and ice,"Ice block to put on the tracks, about 8 m wide",7.92,5.18,4.35,148,,1024
+Ice_BlockBroken,Snow and ice,"The same block in 25 loose pieces, for the smash",7.92,5.18,4.35,696,,1024
+Ice_Patch,Snow and ice,Flat patch of ice with cracks,5.51,3.35,0.21,280,,512
+Ice_PatchCracked,Snow and ice,Broken ice around a dark hole,4.92,4.48,0.36,282,,512
+Ice_Spikes,Snow and ice,Upright ice crystals in snow,2.84,3.1,2.88,414,,1024
+Plant_ArcticWillow,Tundra,Low mat of gray-green willow,2.0,1.36,0.56,648,,256
+Plant_Cattails,Marsh,Cattails,1.36,1.12,2.12,264,,256
+Plant_Clover,Grassy plains,Clover patches,1.55,1.19,0.06,24,,256
+Plant_CottonGrass,Tundra,Cotton grass,0.6,0.52,0.69,18,,256
+Plant_CurlFern,Temperate forest,Fern with rolled-up tips,1.96,1.92,1.58,612,,256
+Plant_DwarfBirch,Tundra,Knee-high dwarf birch in autumn red,1.18,1.12,0.75,158,,256
+Plant_ElephantEar,Tropical jungle,Plant with huge heart-shaped leaves,2.46,2.38,1.43,252,,256
+Plant_GhostCaps,Any biome,Pale mushrooms with an eerie blue glow,1.35,1.16,1.45,1122,,512
+Plant_Heather,Tundra,Violet heather,1.09,1.08,0.44,20,,256
+Plant_Heliconia,Tropical jungle,Paddle leaves with red flowers,2.53,2.04,1.84,186,,256
+Plant_JungleUndergrowth,Tropical jungle,Dense low bushes,3.12,2.28,1.21,992,,256
+Plant_LeafLitter,Temperate forest,Fallen leaves on the ground,2.22,1.89,0.05,24,,256
+Plant_Liana,Tropical jungle,"Hanging vine, 6 m long",0.76,0.74,6.03,254,,256
+Plant_LichenCushion,Tundra,Pale lichen,1.45,1.29,0.24,28,,256
+Plant_LilyPads,Marsh,Lily pads with two flowers,2.09,1.88,0.15,72,,256
+Plant_Lupins,Grassy plains,Violet and pink lupins,0.92,0.56,1.01,24,,256
+Plant_MeadowSeed,Grassy plains,Grass with seed heads,1.11,1.01,1.12,16,,256
+Plant_MeadowShort,Grassy plains,"Short grass, four tufts",0.93,0.85,0.28,16,,256
+Plant_MeadowTall,Grassy plains,Tall grass,0.96,0.81,0.77,16,,256
+Plant_MossPatch,Temperate forest,Low moss cushions,2.15,1.56,0.12,24,,256
+Plant_SavannaGrass,Savanna,Waist-high dry grass,1.11,1.06,1.53,14,,256
+Plant_Toadstools,Temperate forest,Orange mushrooms with glowing spots,1.51,1.27,1.3,1126,,512
+Plant_Tussock,Tundra,Grass tussock on its own mound,0.76,0.76,0.57,18,,256
+Plant_Wildflowers,Grassy plains,"White, yellow and red flowers",0.86,0.89,0.6,48,,256
+Rock_ArcaneCrystals,Any biome,Blue and violet crystals with glowing shards,3.15,3.14,2.67,1144,,1024
+Rock_BasaltColumns,Any biome,Six-sided basalt columns,5.39,3.78,3.08,1080,,1024
+Rock_Block,Any biome,"Rock fall to put on the tracks, same shape as the ice block",7.92,5.18,4.35,148,,1024
+Rock_BlockBroken,Any biome,The same rock fall in 25 loose pieces,7.92,5.18,4.35,696,,1024
+Rock_BoulderGroup,Any biome,Big angular boulder with smaller ones around it,3.81,2.65,2.17,5432,,1024
+Rock_BoulderMossy,Temperate forest,Mossy boulders with grass at the foot,4.54,2.95,1.83,2676,,1024
+Rock_Field,Any biome,Four small stones,1.54,1.14,0.52,872,,512
+Rock_Pebbles,Any biome,Scatter of pebbles,0.98,0.95,0.16,60,,256
+Rock_ShatteredSlabs,Tundra,Flat slabs split by frost,3.19,2.34,1.01,198,,1024
+Rock_SnowBoulder,Snow and ice,Boulders with snow caps and bare twigs,4.82,3.02,2.11,4576,,1024
+Rock_SnowRocks,Snow and ice,Small rocks with snow caps,2.34,1.45,0.92,1442,,512
+Rock_Tall,Any biome,Tall leaning stone,2.57,1.94,2.32,3208,,1024
+Rock_TermiteMound,Savanna,Tall termite mound,3.08,1.87,3.14,1022,,1024
+Snow_Drift,Snow and ice,Snow drift with two crests,5.11,3.65,1.87,1080,,1024
+Snow_DriftLong,Snow and ice,Long low drift shaped by wind,7.36,2.65,1.55,840,,1024
+Snow_Mound,Snow and ice,Two small heaps of snow,2.46,2.0,0.61,246,,512
+Tree_Banana,Tropical jungle,Banana plant with fruit,4.67,4.52,4.61,484,304,256
+Tree_Beech,Temperate forest,Beech with a straight gray trunk,7.39,6.85,11.51,4582,1128,1024
+Tree_Birch,Boreal forest,Birch with a pale marked trunk,4.02,3.95,9.61,2718,858,1024
+Tree_Fern,Tropical jungle,Tree fern,4.41,4.07,4.86,564,356,256
+Tree_Gnarled,Any biome,Dead twisted tree on bare roots,5.1,4.51,5.09,7236,503,1024
+Tree_JungleGiant,Tropical jungle,Giant with plank roots and a flat high crown,10.14,9.51,14.26,6252,1132,1024
+Tree_JungleSlim,Tropical jungle,Slim tree of the lower layer,4.39,3.5,8.01,1312,462,512
+Tree_LogMossy,Temperate forest,Mossy fallen log,4.86,2.32,1.3,1056,540,512
+Tree_Mangrove,Marsh,Mangrove on stilt roots,5.54,5.09,5.84,4494,950,1024
+Tree_PineTall,Boreal forest,Pine with a bare red trunk,6.19,5.57,10.81,2686,944,512
+Tree_Sapling,Temperate forest,Young broadleaf tree,1.91,1.62,3.14,956,428,256
+Tree_Spruce,Boreal forest,Tall narrow spruce,5.49,5.33,11.69,670,200,256
+Tree_SpruceDead,Boreal forest,Bare dead spruce,2.29,2.16,7.7,440,440,512
+Tree_SpruceSlim,Boreal forest,Very slim spruce for dense forest,3.39,3.21,9.67,682,196,256
+Tree_SpruceSnow,Boreal forest,Spruce with snow on its branches,5.85,5.61,10.66,1094,312,256
+Tree_SpruceYoung,Boreal forest,Young spruce,2.73,2.58,3.5,382,160,256
+Tree_StranglerFig,Tropical jungle,Fig with many roots and props,8.58,7.98,9.2,5890,964,1024
+Tree_StumpMossy,Temperate forest,Mossy stump with small mushrooms,2.86,2.7,1.62,2300,538,512
+Tree_SwampCypress,Marsh,Swamp cypress with a flared foot and hanging moss,6.16,5.82,9.38,7316,1190,1024
+Tree_ThicketConifer,Boreal forest,Clump of spruces for the dense wall between two biomes,8.07,4.9,6.54,3870,988,256
+Tree_ThicketJungle,Tropical jungle,Clump of jungle trees and broad leaves for the dense wall between two biomes,7.35,4.83,6.67,5536,1372,256
+Tree_ThicketLeafy,Temperate forest,Clump of leafy trees and bushes for the dense wall between two biomes,7.56,4.12,6.79,5812,1346,256
+Tree_ThicketSnow,Snow and ice,Clump of snowy spruces for the dense wall between two biomes,8.12,4.95,6.55,6642,1478,256

@@ -109,3 +109,5 @@ Plant_SpikeThorn,Nature warped by the railway,Spike thorn,2.32,2.37,1.64,1402,51
 Rock_FossilWheel,Nature warped by the railway,Fossil wheel,4.68,3.23,3.49,3930,1024,new sacred or warped piece
 Rock_RailRibs,Nature warped by the railway,Rail ribs,7.77,4.33,3.29,5048,2048,new sacred or warped piece
 Rock_Boiler,Nature warped by the railway,Boiler boulder,4.65,3.1,2.71,4340,1024,new sacred or warped piece
+Rail_PlatformStairs,Town and railway structures,Stairs to the station platform,3.53,7.48,5.09,1664,1024,
+Rail_BoardingBridge,Town and railway structures,Folding bridge from platform to deck,1.7,3.38,1.19,1028,1024,

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_x2ep5"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Town_Brazier.glb" id="2_pqf5n"]
+
+[node name="Town_Brazier" type="Node3D" unique_id=48752893]
+script = ExtResource("1_x2ep5")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Town_Brazier2" type="Node3D" parent="." unique_id=1131732524 instance=ExtResource("2_pqf5n")]
