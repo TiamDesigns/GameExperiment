@@ -3,6 +3,7 @@ extends Node3D
 ## Open smash_test.tscn and press F6. The panel shows the keys.
 ##
 ## For recording and testing, options go after "--" on the command line:
+## fps=PATH.csv turns vsync off and writes the time of every frame.
 ## markers puts six flat pink heroes on the engine, so a picture shows how much of them the effect hides.
 ## style=glass cam=side|game|low slow=0.25 scale=0.5 panel=off speed=16 size=1 blocks=3 run_up=46 log=PATH.csv tour (plays every style once, then quits)
 
@@ -46,6 +47,7 @@ var _since_hit := 99.0
 var _last_loss := Vector2.ZERO
 var _riding: Array[Node3D] = []
 var _log: FileAccess
+var _speed_log: FileAccess
 var _tour: Array = []
 var _touring := false
 var _look_at := Vector3.ZERO
@@ -84,6 +86,10 @@ func _read_options() -> void:
 			"log":
 				_log = FileAccess.open(value, FileAccess.WRITE)
 				_log.store_line("style,time_s,distance_m,speed_mps,loose_pieces,pieces_on_deck")
+			"fps":
+				DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+				_speed_log = FileAccess.open(value, FileAccess.WRITE)
+				_speed_log.store_line("style,since_hit_s,frame_ms")
 			"markers": _add_markers()
 			"tour":
 				_touring = true
@@ -192,6 +198,7 @@ func _process(delta: float) -> void:
 	_freeze = maxf(_freeze - real, 0.0)
 	Engine.time_scale = 0.02 if _freeze > 0.0 else slow
 	_since_hit += delta
+	if _speed_log: _speed_log.store_line("%s,%.3f,%.3f" % [style_id, minf(_since_hit, 99.0), real * 1000.0])
 	_shake *= exp(-delta * 5.0)
 	_place_camera()
 	var lost := _last_loss.x - _last_loss.y
