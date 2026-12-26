@@ -5,7 +5,7 @@
 | Date | 2026-12-26 |
 | Task | 1.4, with parts of the coal, track laying, testing area and effects work |
 | Agent and person | Claude for yoyoxu07 |
-| Branch and tested commit | `1.4-godot-game`, at the commit before this report |
+| Branch and tested commit | `1.4-godot-game`, at `51eaa5e` |
 | Result | Works |
 
 ## What was done
@@ -45,7 +45,7 @@
 
 ![One frame of each effect](effects.jpg)
 
-**Automatic tests.** `python Tools/test_game.py` on Linux ran all 61 tests with every part together. 60 passed. The other one expected at least two painted heroes. It now checks that the key goes to the next hero in the list, and all 14 testing area tests pass, both without and with the painted heroes. The other tests were not run again after that change.
+**Automatic tests.** `python Tools/test_game.py` on Linux ran all 61 tests with every part together. 60 passed. The other one expected at least two painted heroes. It now checks that the key goes to the next hero in the list, and all 14 testing area tests pass, both without and with the painted heroes. GitHub's own checks then ran the whole set on commit `51eaa5e`, and it passed.
 
 `python Tools/ci/check_repo.py` found 0 problems.
 
