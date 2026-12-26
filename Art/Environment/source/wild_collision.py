@@ -14,6 +14,7 @@ town_shapes = cc.shapes
 
 def shapes(name, T):
     if name.startswith('Plant_'): return []
+    if 'Thicket' in name: return [cc.cube(-2.9, 2.9, -1.3, 1.3, cc.DEPTH, 4.)]      # A closed wall, so nobody slips between the trunks.
     if name in LYING: return cc.solid(T, 0, .4)
     return town_shapes(name.replace('_Light', ''), T)
 cc.shapes = shapes

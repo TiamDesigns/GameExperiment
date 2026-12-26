@@ -516,3 +516,35 @@ def f():
     for i in range(3): k.L.cross((r.uniform(-.25, .25), r.uniform(-.2, .2), 0), 1.35, 1.0, 'meadow', 'meadow', 2, .1)
     for i in range(6): x, y, h = r.uniform(-.38, .38), r.uniform(-.28, .28), r.uniform(1.4, 2.0); k.tube([(x, y, -.02), (x*1.1, y*1.1, h)], [.012, .010], 3, 'bamboo', False); k.lathe([(.015, 0), (.05, .04), (.05, .26), (.012, .30)], 6, 'bark', (x*1.1, y*1.1, h-.08), caps=False)
     return k
+# --- thickets: one piece of the dense wall between two biomes, about 6 m wide, 3 m deep and 6 m tall -------------
+def thorns(k, paint, z=.34, n=5, r=.62):
+    """Bushes along both long sides, so no gap shows between the trunks."""
+    if foliage.LIGHT: n, r, z = 3, .95, .62
+    for i in range(n):
+        for side in (-1, 1): x = -2.5+5*i/(n-1)+side*.28; k.L.clump((x, side*1.12+k.u(-.1, .1), z), (r*k.u(.9, 1.15), r*.8, r*k.u(.75, 1.)), paint, None, None, .14, .3, dens=.6)
+SPOTS = ((-2.25, -.35, 5.1), (-1.15, .55, 6.2), (-.1, -.5, 5.5), (.95, .45, 6.4), (2.15, -.25, 5.3))
+def conifer_thicket(k, snow):
+    """Five wide trees, with young ones in front and behind that hide the trunks."""
+    for x, y, h in SPOTS:
+        with k.at(T(x, y)): conifer(k, h, 1.42, 9, foot=.05, m0=5 if foliage.LIGHT else 7, snow=snow)
+    if foliage.LIGHT: return k
+    for i, x in enumerate((-2.75, -1.6, -.55, .5, 1.55, 2.7)):
+        with k.at(T(x, 1.05*(-1)**i)): conifer(k, 1.9+.25*(i % 3), .85, 4, foot=.02, m0=6, snow=snow, thick=.004)
+    return k
+@asset('Tree_ThicketConifer', 256)
+def f(): return conifer_thicket(Kit(370), False)
+@asset('Tree_ThicketSnow', 256)
+def f(): return conifer_thicket(Kit(371), True)
+def leafy_thicket(k, paint, bark, bush):
+    for i, (x, y, h) in enumerate(SPOTS):
+        k.tube([(x, y, -.05), (x+.06, y, h*.4), (x, y, h*.8)], [.13, .10, .05], 6, bark)
+        k.L.clump((x, y, h-.75), (1.02, .98, .72), paint, None, None, .14, .3, dens=.75); foliage.LIGHT and i % 2 or k.L.clump((x+.45*(-1)**i, -y*.9, h*.5), (.88, .80, .62), paint, None, None, .14, .3, dens=.7)
+    thorns(k, bush); return k
+@asset('Tree_ThicketLeafy', 256)
+def f(): return leafy_thicket(Kit(372), 'beech', 'barkbeech', 'birch')
+@asset('Tree_ThicketJungle', 256)
+def f():
+    k = leafy_thicket(Kit(373), 'jungle', 'barkjungle', 'junglepale')
+    for x, y in ((-1.7, -1.2), (.4, -1.35), (2.3, -1.1)):
+        with k.at(T(x, y, 0)): paddles(k, 6, .1, 2.0, .62, 'fernteal' if x > 2 else 'junglepale', 'banana', .7, 1.35, .9, x, 3)
+    return k
