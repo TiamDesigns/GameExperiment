@@ -1,0 +1,13 @@
+{
+	"sun_energy": 0.45,
+	"sun_color": "#8f8ab8",
+	"ambient": 0.3,
+	"fog": 0.022,
+	"fog_height": 0.35,
+	"fog_top": 1,
+	"fog_color": "#120d1a",
+	"sky_color": "#120d1a",
+	"lamps": 3,
+	"glow": 0.8,
+	"vignette": 0.6
+}

@@ -1,0 +1,11 @@
+{
+	"sun_height": 60,
+	"sun_color": "#7f98e0",
+	"sun_energy": 0.35,
+	"ambient": 0.3,
+	"ambient_color": "#5a62a8",
+	"sky_color": "#12142a",
+	"lamps": 2.5,
+	"glow": 0.9,
+	"self_light": 0.2
+}

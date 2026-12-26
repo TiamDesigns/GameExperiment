@@ -1,0 +1,561 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Rail_StationHall.fbx" id="m1"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Rail_SignalShrine.fbx" id="m2"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Rail_TownGate.fbx" id="m3"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_House_StationTower.fbx" id="m4"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_House_WindCatcher.fbx" id="m5"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_House_DomedBazaar.fbx" id="m6"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_House_TallGable.fbx" id="m7"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_House_TeaPagoda.fbx" id="m8"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_House_CliffShrine.fbx" id="m9"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_House_CornerInn.fbx" id="m10"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_House_Workshop.fbx" id="m11"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_Paifang.fbx" id="m12"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_RailTorii.fbx" id="m13"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_MoonGate.fbx" id="m14"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_Fountain.fbx" id="m15"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_StallFruit.fbx" id="m16"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_StallWares.fbx" id="m17"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_LanternString.fbx" id="m18"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_SignPost.fbx" id="m19"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_Cart.fbx" id="m20"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Shrine_SacredFlame.fbx" id="m21"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Prop_CrateStack.fbx" id="m22"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_StreetLamp.fbx" id="m23"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_Banner.fbx" id="m24"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_Brazier.fbx" id="m25"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Prop_RuneCrate.fbx" id="m26"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_ClayJars.fbx" id="m27"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Town_WallSegment.fbx" id="m28"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Tree_Oak.fbx" id="m29"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Tree_Maple.fbx" id="m30"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Tree_CloudPine.fbx" id="m31"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Tree_Blossom.fbx" id="m32"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Tree_Cypress.fbx" id="m33"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Ruin_Portal.fbx" id="m34"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Ruin_Viaduct.fbx" id="m35"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Ruin_Column.fbx" id="m36"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Rock_Arch.fbx" id="m37"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Rock_CliffWall.fbx" id="m38"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Rock_Boulder_A.fbx" id="m39"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Rock_Cluster.fbx" id="m40"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Rock_Crystals.fbx" id="m41"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Tree_Dead.fbx" id="m42"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Plant_Bush.fbx" id="m43"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Plant_Fern.fbx" id="m44"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Plant_GrassTuft.fbx" id="m45"]
+[ext_resource type="PackedScene" path="res://testing_area/models/SM_Plant_Sagebrush.fbx" id="m46"]
+
+[node name="TestTown" type="Node3D"]
+
+[node name="Town" type="Node3D" parent="."]
+
+[node name="Lamps" type="Node3D" parent="."]
+
+[node name="Rail_StationHall_1" parent="Town" instance=ExtResource("m1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 0, 2.6)
+
+[node name="Rail_SignalShrine_1" parent="Town" instance=ExtResource("m2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.9, 0, 5.4)
+
+[node name="Rail_SignalShrine_2" parent="Town" instance=ExtResource("m2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.8, 0, 5.6)
+
+[node name="Rail_TownGate_1" parent="Town" instance=ExtResource("m3")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 40, 0, 14)
+
+[node name="House_StationTower_1" parent="Town" instance=ExtResource("m4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35, 0, -1.2)
+
+[node name="House_WindCatcher_1" parent="Town" instance=ExtResource("m5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.5, 0, -0.4)
+
+[node name="House_DomedBazaar_1" parent="Town" instance=ExtResource("m6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -3.2)
+
+[node name="House_TallGable_1" parent="Town" instance=ExtResource("m7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.8, 0, -13.8)
+
+[node name="House_TeaPagoda_1" parent="Town" instance=ExtResource("m8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.5, 0, -14.4)
+
+[node name="House_CliffShrine_1" parent="Town" instance=ExtResource("m9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, 0, -14)
+
+[node name="House_CornerInn_1" parent="Town" instance=ExtResource("m10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.5, 0, -28.5)
+
+[node name="House_Workshop_1" parent="Town" instance=ExtResource("m11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.5, 0, -28)
+
+[node name="Town_Paifang_1" parent="Town" instance=ExtResource("m12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -21.8)
+
+[node name="Town_RailTorii_1" parent="Town" instance=ExtResource("m13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.6)
+
+[node name="Town_MoonGate_1" parent="Town" instance=ExtResource("m14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.2, 0, -7.3)
+
+[node name="Town_Fountain_1" parent="Town" instance=ExtResource("m15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12.5)
+
+[node name="Town_StallFruit_1" parent="Town" instance=ExtResource("m16")]
+transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, -6.4, 0, -9)
+
+[node name="Town_StallWares_1" parent="Town" instance=ExtResource("m17")]
+transform = Transform3D(0.906308, 0, -0.422618, 0, 1, 0, 0.422618, 0, 0.906308, 6.5, 0, -9)
+
+[node name="Town_LanternString_1" parent="Town" instance=ExtResource("m18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -6.9)
+
+[node name="Town_SignPost_1" parent="Town" instance=ExtResource("m19")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4, 0, -2.7)
+
+[node name="Town_Cart_1" parent="Town" instance=ExtResource("m20")]
+transform = Transform3D(0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, 0.978148, 10.6, 0, -6.2)
+
+[node name="Shrine_SacredFlame_1" parent="Town" instance=ExtResource("m21")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 0, -14.7)
+
+[node name="Prop_CrateStack_1" parent="Town" instance=ExtResource("m22")]
+transform = Transform3D(0.984808, 0, 0.173648, 0, 1, 0, -0.173648, 0, 0.984808, -11, 0, -2.6)
+
+[node name="Town_StreetLamp_1" parent="Town" instance=ExtResource("m23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.4, 0, -3.2)
+
+[node name="Town_StreetLamp_2" parent="Town" instance=ExtResource("m23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.4, 0, -2.8)
+
+[node name="Town_StreetLamp_3" parent="Town" instance=ExtResource("m23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.5, 0, -3)
+
+[node name="Town_StreetLamp_4" parent="Town" instance=ExtResource("m23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 2.7)
+
+[node name="Town_StreetLamp_5" parent="Town" instance=ExtResource("m23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.5, 0, -17.4)
+
+[node name="Town_StreetLamp_6" parent="Town" instance=ExtResource("m23")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -17.4)
+
+[node name="Town_Banner_1" parent="Town" instance=ExtResource("m24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 4.6)
+
+[node name="Town_Banner_2" parent="Town" instance=ExtResource("m24")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0, 4.6)
+
+[node name="Town_Brazier_1" parent="Town" instance=ExtResource("m25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 0, -10.6)
+
+[node name="Town_Brazier_2" parent="Town" instance=ExtResource("m25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 0, -25)
+
+[node name="Town_Brazier_3" parent="Town" instance=ExtResource("m25")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, -25)
+
+[node name="Prop_RuneCrate_1" parent="Town" instance=ExtResource("m26")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 8, 0, 2.6)
+
+[node name="Town_ClayJars_1" parent="Town" instance=ExtResource("m27")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.3, 0, 4.4)
+
+[node name="Town_ClayJars_2" parent="Town" instance=ExtResource("m27")]
+transform = Transform3D(0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, 0.5, -7.2, 0, -6.4)
+
+[node name="Town_WallSegment_1" parent="Town" instance=ExtResource("m28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 0, 5.4)
+
+[node name="Town_WallSegment_2" parent="Town" instance=ExtResource("m28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.2, 0, 5.4)
+
+[node name="Town_WallSegment_3" parent="Town" instance=ExtResource("m28")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 37.4, 0, 5.4)
+
+[node name="Tree_Oak_1" parent="Town" instance=ExtResource("m29")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27, 0, -19)
+
+[node name="Tree_Oak_2" parent="Town" instance=ExtResource("m29")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 33.5, 0, -24.5)
+
+[node name="Tree_Maple_1" parent="Town" instance=ExtResource("m30")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 31, 0, -18)
+
+[node name="Tree_CloudPine_1" parent="Town" instance=ExtResource("m31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.5, 0, -25.5)
+
+[node name="Tree_Blossom_1" parent="Town" instance=ExtResource("m32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.5, 0, -28)
+
+[node name="Tree_Oak_3" parent="Town" instance=ExtResource("m29")]
+transform = Transform3D(-0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, -0.939693, 38, 0, -19)
+
+[node name="Tree_Maple_2" parent="Town" instance=ExtResource("m30")]
+transform = Transform3D(-0.5, 0, 0.866025, 0, 1, 0, -0.866025, 0, -0.5, 37, 0, -28.5)
+
+[node name="Tree_CloudPine_2" parent="Town" instance=ExtResource("m31")]
+transform = Transform3D(0.766044, 0, 0.642788, 0, 1, 0, -0.642788, 0, 0.766044, 34.6, 0, -16.4)
+
+[node name="Tree_Cypress_1" parent="Town" instance=ExtResource("m33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 0, -21.8)
+
+[node name="Tree_Cypress_2" parent="Town" instance=ExtResource("m33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41, 0, -24)
+
+[node name="Tree_Blossom_2" parent="Town" instance=ExtResource("m32")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.8, 0, -18.6)
+
+[node name="Tree_CloudPine_3" parent="Town" instance=ExtResource("m31")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0, -21.8)
+
+[node name="Tree_Maple_3" parent="Town" instance=ExtResource("m30")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, -21, 0, -25)
+
+[node name="Tree_Oak_4" parent="Town" instance=ExtResource("m29")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33, 0, -14)
+
+[node name="Tree_Cypress_3" parent="Town" instance=ExtResource("m33")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -21)
+
+[node name="Ruin_Portal_1" parent="Town" instance=ExtResource("m34")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 30)
+
+[node name="Ruin_Viaduct_1" parent="Town" instance=ExtResource("m35")]
+transform = Transform3D(0.990268, 0, 0.139173, 0, 1, 0, -0.139173, 0, 0.990268, -34, 0, 27)
+
+[node name="Ruin_Column_1" parent="Town" instance=ExtResource("m36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 0, 27)
+
+[node name="Ruin_Column_2" parent="Town" instance=ExtResource("m36")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26, 0, 33)
+
+[node name="Rock_Arch_1" parent="Town" instance=ExtResource("m37")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 30, 0, 29)
+
+[node name="Rock_CliffWall_1" parent="Town" instance=ExtResource("m38")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21, 0, 36)
+
+[node name="Rock_Boulder_A_1" parent="Town" instance=ExtResource("m39")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11, 0, 31)
+
+[node name="Rock_Cluster_1" parent="Town" instance=ExtResource("m40")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 24, 0, 24.5)
+
+[node name="Rock_Crystals_1" parent="Town" instance=ExtResource("m41")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36, 0, 24)
+
+[node name="Tree_Dead_1" parent="Town" instance=ExtResource("m42")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 38, 0, 30)
+
+[node name="Rock_CliffWall_2" parent="Town" instance=ExtResource("m38")]
+transform = Transform3D(1.39659, 0, 0.097659, 0, 1.4, 0, -0.097659, 0, 1.39659, -28, 0, -38)
+
+[node name="Rock_CliffWall_3" parent="Town" instance=ExtResource("m38")]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, -12, 0, -39)
+
+[node name="Rock_CliffWall_4" parent="Town" instance=ExtResource("m38")]
+transform = Transform3D(1.39233, 0, 0.14634, 0, 1.4, 0, -0.14634, 0, 1.39233, 5, 0, -39)
+
+[node name="Rock_CliffWall_5" parent="Town" instance=ExtResource("m38")]
+transform = Transform3D(1.39659, 0, -0.097659, 0, 1.4, 0, 0.097659, 0, 1.39659, 21, 0, -39)
+
+[node name="Plant_Bush_1" parent="Town" instance=ExtResource("m43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -19.6)
+
+[node name="Plant_Bush_2" parent="Town" instance=ExtResource("m43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -18.4)
+
+[node name="Plant_Bush_3" parent="Town" instance=ExtResource("m43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29, 0, -22.6)
+
+[node name="Plant_Bush_4" parent="Town" instance=ExtResource("m43")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35, 0, -20)
+
+[node name="Plant_Fern_1" parent="Town" instance=ExtResource("m44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.5, 0, -21.6)
+
+[node name="Plant_Fern_2" parent="Town" instance=ExtResource("m44")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.5, 0, -23.6)
+
+[node name="Plant_GrassTuft_1" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.5, 0, -6)
+
+[node name="Plant_GrassTuft_2" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.376222, 0, 1.03366, 0, 1.1, 0, -1.03366, 0, -0.376222, -30.7573, 0, -7.03585)
+
+[node name="Plant_Sagebrush_1" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(-0.919253, 0, -0.771345, 0, 1.2, 0, 0.771345, 0, -0.919253, -30.7354, 0, -4.95411)
+
+[node name="Plant_GrassTuft_3" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.681998, 0, 0.731354, 0, 1, 0, -0.731354, 0, 0.681998, -15.6242, 0, -2.00976)
+
+[node name="Plant_Sagebrush_2" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(-1.01256, 0, 0.429804, 0, 1.1, 0, -0.429804, 0, -1.01256, -15.8622, 0, -1.0499)
+
+[node name="Plant_GrassTuft_4" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.062803, 0, -1.19836, 0, 1.2, 0, 1.19836, 0, -0.062803, -13.5052, 0, 0.060146)
+
+[node name="Plant_Sagebrush_3" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(-0.069756, 0, 0.997564, 0, 1, 0, -0.997564, 0, -0.069756, 2.01953, 0, -0.091157)
+
+[node name="Plant_GrassTuft_5" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-1.0049, 0, -0.44741, 0, 1.1, 0, 0.44741, 0, -1.0049, 4.4749, 0, 1.98193)
+
+[node name="Plant_GrassTuft_6" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.83359, 0, -0.863208, 0, 1.2, 0, 0.863208, 0, 0.83359, 2.49127, 0, 1.09971)
+
+[node name="Plant_GrassTuft_7" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.777146, 0, 0.62932, 0, 1, 0, -0.62932, 0, -0.777146, 19.4403, 0, -7.16934)
+
+[node name="Plant_GrassTuft_8" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.358125, 0, -1.04007, 0, 1.1, 0, 1.04007, 0, -0.358125, 17.6347, 0, -5.88902)
+
+[node name="Plant_Sagebrush_4" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(1.19982, 0, 0.020943, 0, 1.2, 0, -0.020943, 0, 1.19982, 16.9286, 0, -7.9524)
+
+[node name="Plant_GrassTuft_9" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.990268, 0, -0.139173, 0, 1, 0, 0.139173, 0, -0.990268, 21.7817, 0, -11.0918)
+
+[node name="Plant_Sagebrush_5" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(0.516419, 0, -0.971242, 0, 1.1, 0, 0.971242, 0, 0.516419, 20.8291, 0, -11.7814)
+
+[node name="Plant_GrassTuft_10" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.802957, 0, 0.891774, 0, 1.2, 0, -0.891774, 0, 0.802957, 23.4004, 0, -13.1289)
+
+[node name="Plant_Sagebrush_6" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(-0.573576, 0, -0.819152, 0, 1, 0, 0.819152, 0, -0.573576, -4.25861, 0, -26.8493)
+
+[node name="Plant_GrassTuft_11" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(1.06252, 0, -0.284701, 0, 1.1, 0, 0.284701, 0, 1.06252, -1.66019, 0, -28.8748)
+
+[node name="Plant_GrassTuft_12" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.104587, 0, 1.19543, 0, 1.2, 0, -1.19543, 0, -0.104587, -3.09419, 0, -28.2675)
+
+[node name="Plant_GrassTuft_13" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.207912, 0, -0.978148, 0, 1, 0, 0.978148, 0, 0.207912, 7.26578, 0, -31.6647)
+
+[node name="Plant_GrassTuft_14" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.932853, 0, 0.582911, 0, 1.1, 0, -0.582911, 0, 0.932853, 6.05574, 0, -33.1639)
+
+[node name="Plant_Sagebrush_7" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(-0.945613, 0, 0.738794, 0, 1.2, 0, -0.738794, 0, -0.945613, 4.67794, 0, -31.1602)
+
+[node name="Plant_GrassTuft_15" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.857167, 0, -0.515038, 0, 1, 0, 0.515038, 0, 0.857167, 33.2051, 0, -10.7884)
+
+[node name="Plant_Sagebrush_8" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(0.20989, 0, 1.07979, 0, 1.1, 0, -1.07979, 0, 0.20989, 31.6138, 0, -10.3829)
+
+[node name="Plant_GrassTuft_16" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-1.18523, 0, -0.187721, 0, 1.2, 0, 0.187721, 0, -1.18523, 34.1945, 0, -8.82499)
+
+[node name="Plant_Sagebrush_9" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(0.961262, 0, 0.275637, 0, 1, 0, -0.275637, 0, 0.961262, -7.43649, 0, 18.8128)
+
+[node name="Plant_GrassTuft_17" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.646564, 0, 0.889919, 0, 1.1, 0, -0.889919, 0, -0.646564, -4.90201, 0, 20.7501)
+
+[node name="Plant_GrassTuft_18" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.671031, 0, -0.994845, 0, 1.2, 0, 0.994845, 0, -0.671031, -5.67214, 0, 20.4299)
+
+[node name="Plant_GrassTuft_19" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.45399, 0, 0.891007, 0, 1, 0, -0.891007, 0, 0.45399, 4.99047, 0, 21.5055)
+
+[node name="Plant_GrassTuft_20" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-1.0918, 0, 0.134056, 0, 1.1, 0, -0.134056, 0, -1.0918, 4.47235, 0, 23.1935)
+
+[node name="Plant_Sagebrush_10" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(0.269941, 0, -1.16924, 0, 1.2, 0, 1.16924, 0, 0.269941, 2.5326, 0, 21.2895)
+
+[node name="Plant_GrassTuft_21" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.34202, 0, 0.939693, 0, 1, 0, -0.939693, 0, -0.34202, 15.6121, 0, 21.6528)
+
+[node name="Plant_Sagebrush_11" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(-0.842649, 0, -0.707066, 0, 1.1, 0, 0.707066, 0, -0.842649, 13.5089, 0, 21.5396)
+
+[node name="Plant_GrassTuft_22" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(1.03923, 0, -0.6, 0, 1.2, 0, 0.6, 0, 1.03923, 15.8935, 0, 19.8024)
+
+[node name="Plant_Sagebrush_12" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(-0.920505, 0, 0.390731, 0, 1, 0, -0.390731, 0, -0.920505, -28.4999, 0, 22.2)
+
+[node name="Plant_GrassTuft_23" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.05757, 0, -1.09849, 0, 1.1, 0, 1.09849, 0, -0.05757, -26.2313, 0, 20.3896)
+
+[node name="Plant_GrassTuft_24" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(1.14757, 0, 0.350846, 0, 1.2, 0, -0.350846, 0, 1.14757, -26.2762, 0, 20.4163)
+
+[node name="Plant_GrassTuft_25" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.913545, 0, -0.406737, 0, 1, 0, 0.406737, 0, -0.913545, -36.3637, 0, 19.6439)
+
+[node name="Plant_GrassTuft_26" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.764124, 0, -0.791274, 0, 1.1, 0, 0.791274, 0, 0.764124, -36.1487, 0, 17.8008)
+
+[node name="Plant_Sagebrush_13" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(0.526045, 0, 1.07855, 0, 1.2, 0, -1.07855, 0, 0.526045, -38.4959, 0, 19.5669)
+
+[node name="Plant_GrassTuft_27" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.325568, 0, -0.945519, 0, 1, 0, 0.945519, 0, -0.325568, 12.9704, 0, 31.4958)
+
+[node name="Plant_Sagebrush_14" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(1.09983, 0, 0.019198, 0, 1.1, 0, -0.019198, 0, 1.09983, 10.5227, 0, 31.3146)
+
+[node name="Plant_GrassTuft_28" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.430042, 0, 1.1203, 0, 1.2, 0, -1.1203, 0, -0.430042, 12.5212, 0, 33.1963)
+
+[node name="Plant_Sagebrush_15" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(0.469472, 0, -0.882948, 0, 1, 0, 0.882948, 0, 0.469472, 24.5561, 0, -17.1887)
+
+[node name="Plant_GrassTuft_29" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.736044, 0, 0.817459, 0, 1.1, 0, -0.817459, 0, 0.736044, 26.3782, 0, -15.5415)
+
+[node name="Plant_GrassTuft_30" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-1.11262, 0, 0.449528, 0, 1.2, 0, -0.449528, 0, -1.11262, 27.0621, 0, -15.2742)
+
+[node name="Plant_GrassTuft_31" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 36.2314, 0, -23.7803)
+
+[node name="Plant_GrassTuft_32" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.095871, 0, 1.09581, 0, 1.1, 0, -1.09581, 0, -0.095871, 37.1625, 0, -21.8191)
+
+[node name="Plant_Sagebrush_16" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(-1.08757, 0, -0.507142, 0, 1.2, 0, 0.507142, 0, -1.08757, 34.5948, 0, -23.412)
+
+[node name="Plant_GrassTuft_33" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.848048, 0, 0.529919, 0, 1, 0, -0.529919, 0, 0.848048, 31.2513, 0, -25.1545)
+
+[node name="Plant_Sagebrush_17" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(-0.866812, 0, 0.677228, 0, 1.1, 0, -0.677228, 0, -0.866812, 28.6543, 0, -24.6824)
+
+[node name="Plant_GrassTuft_34" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.37082, 0, -1.14127, 0, 1.2, 0, 1.14127, 0, -0.37082, 30.1074, 0, -26.671)
+
+[node name="Plant_Sagebrush_18" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(0.190809, 0, 0.981627, 0, 1, 0, -0.981627, 0, 0.190809, -39.2729, 0, -18.8463)
+
+[node name="Plant_GrassTuft_35" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-1.08646, 0, -0.172078, 0, 1.1, 0, 0.172078, 0, -1.08646, -38.0425, 0, -20.2974)
+
+[node name="Plant_GrassTuft_36" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(0.581772, 0, -1.04954, 0, 1.2, 0, 1.04954, 0, 0.581772, -36.6843, 0, -20.8534)
+
+[node name="Plant_GrassTuft_37" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.587785, 0, 0.809017, 0, 1, 0, -0.809017, 0, -0.587785, -26.1919, 0, -29.0988)
+
+[node name="Plant_GrassTuft_38" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.615112, 0, -0.911941, 0, 1.1, 0, 0.911941, 0, -0.615112, -24.6189, 0, -31.1389)
+
+[node name="Plant_Sagebrush_19" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(1.16436, 0, -0.290306, 0, 1.2, 0, 0.290306, 0, 1.16436, -27.2025, 0, -29.7512)
+
+[node name="Plant_GrassTuft_39" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(-0.992546, 0, 0.121869, 0, 1, 0, -0.121869, 0, -0.992546, 19.4326, 0, -33.1799)
+
+[node name="Plant_Sagebrush_20" parent="Town" instance=ExtResource("m46")]
+transform = Transform3D(0.247446, 0, -1.07181, 0, 1.1, 0, 1.07181, 0, 0.247446, 16.893, 0, -33.9334)
+
+[node name="Plant_GrassTuft_40" parent="Town" instance=ExtResource("m45")]
+transform = Transform3D(1.0064, 0, 0.653567, 0, 1.2, 0, -0.653567, 0, 1.0064, 17.6851, 0, -31.8777)
+
+[node name="Lamp1" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 3, -2.8)
+light_color = Color(1.000, 0.702, 0.278, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp2" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 3, -2.4)
+light_color = Color(1.000, 0.702, 0.278, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp3" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.6, 3, -2.6)
+light_color = Color(1.000, 0.702, 0.278, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp4" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.9, 3, 3.1)
+light_color = Color(1.000, 0.702, 0.278, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp5" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.6, 3, -17)
+light_color = Color(1.000, 0.702, 0.278, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp6" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.4, 3, -17)
+light_color = Color(1.000, 0.702, 0.278, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp7" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 2.6, -10.6)
+light_color = Color(1.000, 0.478, 0.196, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp8" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 2.6, -25)
+light_color = Color(1.000, 0.478, 0.196, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp9" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 2.6, -25)
+light_color = Color(1.000, 0.478, 0.196, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp10" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.3, 2.4, -13.4)
+light_color = Color(1.000, 0.604, 0.251, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp11" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, -6.6)
+light_color = Color(1.000, 0.702, 0.278, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp12" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 6.8, 6.6)
+light_color = Color(1.000, 0.604, 0.251, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp13" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19, 6.8, 6.6)
+light_color = Color(1.000, 0.604, 0.251, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp14" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 6.8, 6.6)
+light_color = Color(1.000, 0.604, 0.251, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp15" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9, 5.6, 11.4)
+light_color = Color(1.000, 0.604, 0.251, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp16" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22.7, 5.6, 11.4)
+light_color = Color(1.000, 0.604, 0.251, 1)
+light_energy = 0.0
+omni_range = 9.0
+
+[node name="Lamp17" type="OmniLight3D" parent="Lamps" groups=["test_lamps"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2.4, 31)
+light_color = Color(0.373, 0.902, 0.941, 1)
+light_energy = 0.0
+omni_range = 9.0

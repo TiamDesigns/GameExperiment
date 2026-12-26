@@ -38,6 +38,7 @@ func _ready() -> void:
 		var center := Vector3(0.34 + (index / 2 % 2) * 0.17, 1.04 + index / 4 * 0.17, (index % 2 - 0.5) * 0.18)
 		var piece := _add_box(self, center, Vector3.ONE * 0.16, COAL)
 		piece.rotation_degrees.y = index * 31.0
+		piece.visible = false
 		_coal.append(piece)
 
 

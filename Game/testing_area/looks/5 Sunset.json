@@ -1,0 +1,10 @@
+{
+	"sun_height": 14,
+	"sun_turn": -70,
+	"sun_color": "#ffb070",
+	"sun_energy": 1.7,
+	"ambient_color": "#8a6fae",
+	"sky_color": "#d89a78",
+	"lamps": 1.2,
+	"glow": 0.6
+}

@@ -1,0 +1,461 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://testing_area/nt_testing_area.gd" id="main"]
+[ext_resource type="PackedScene" path="res://testing_area/world/test_town.tscn" id="town"]
+[ext_resource type="PackedScene" path="res://track/track.tscn" id="track"]
+[ext_resource type="PackedScene" path="res://train/train.tscn" id="moving_train"]
+[ext_resource type="Shader" path="res://testing_area/shaders/ground.gdshader" id="ground"]
+[ext_resource type="Shader" path="res://testing_area/shaders/lens.gdshader" id="lens"]
+
+[sub_resource type="ShaderMaterial" id="ground_material"]
+shader = ExtResource("ground")
+
+[sub_resource type="PlaneMesh" id="ground_mesh"]
+size = Vector2(1000, 1000)
+
+[sub_resource type="WorldBoundaryShape3D" id="ground_shape"]
+
+[sub_resource type="StyleBoxFlat" id="label_back"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 6.0
+bg_color = Color(0.085, 0.065, 0.11, 0.62)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="ShaderMaterial" id="lens_material"]
+shader = ExtResource("lens")
+
+[sub_resource type="StandardMaterial3D" id="wood"]
+resource_name = "TestWood"
+albedo_color = Color(0.5, 0.36, 0.3, 1)
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+ambient_light_source = 2
+fog_sky_affect = 0.0
+glow_blend_mode = 0
+glow_bloom = 0.0
+ssao_radius = 1.5
+adjustment_enabled = true
+
+[sub_resource type="BoxMesh" id="mesh_Block1"]
+size = Vector3(2.4, 0.5, 2.4)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Block1"]
+size = Vector3(2.4, 0.5, 2.4)
+
+[sub_resource type="BoxMesh" id="mesh_Block2"]
+size = Vector3(2.4, 1.0, 2.4)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Block2"]
+size = Vector3(2.4, 1.0, 2.4)
+
+[sub_resource type="BoxMesh" id="mesh_Block3"]
+size = Vector3(2.4, 1.5, 2.4)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Block3"]
+size = Vector3(2.4, 1.5, 2.4)
+
+[sub_resource type="BoxMesh" id="mesh_Block4"]
+size = Vector3(2.4, 2.0, 2.4)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Block4"]
+size = Vector3(2.4, 2.0, 2.4)
+
+[sub_resource type="BoxMesh" id="mesh_Block5"]
+size = Vector3(2.4, 3.0, 2.4)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Block5"]
+size = Vector3(2.4, 3.0, 2.4)
+
+[sub_resource type="BoxMesh" id="mesh_Gap1"]
+size = Vector3(2, 1, 2)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Gap1"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="mesh_Gap2"]
+size = Vector3(2, 1, 2)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Gap2"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="mesh_Gap3"]
+size = Vector3(2, 1, 2)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Gap3"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="mesh_Gap4"]
+size = Vector3(2, 1, 2)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Gap4"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="mesh_GapStart"]
+size = Vector3(2, 1, 2)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_GapStart"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxMesh" id="mesh_Slope1"]
+size = Vector3(3, 0.4, 6)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Slope1"]
+size = Vector3(3, 0.4, 6)
+
+[sub_resource type="BoxMesh" id="mesh_Slope2"]
+size = Vector3(3, 0.4, 6)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Slope2"]
+size = Vector3(3, 0.4, 6)
+
+[sub_resource type="BoxMesh" id="mesh_Slope3"]
+size = Vector3(3, 0.4, 6)
+material = SubResource("wood")
+
+[sub_resource type="BoxShape3D" id="shape_Slope3"]
+size = Vector3(3, 0.4, 6)
+
+[node name="TestingArea" type="Node3D"]
+script = ExtResource("main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+shadow_enabled = true
+directional_shadow_max_distance = 130.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+material_override = SubResource("ground_material")
+mesh = SubResource("ground_mesh")
+
+[node name="TestTown" parent="." instance=ExtResource("town")]
+
+[node name="MovingTrack" parent="." instance=ExtResource("track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 190)
+
+[node name="MovingTrain" parent="." node_paths=PackedStringArray("track") instance=ExtResource("moving_train")]
+track = NodePath("../MovingTrack")
+
+[node name="ParkedTrack" parent="." instance=ExtResource("track")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 14)
+points = PackedVector3Array(-74, 0, 0, 60, 0, 0)
+closed = false
+
+[node name="ParkedTrain" parent="." node_paths=PackedStringArray("track") instance=ExtResource("moving_train")]
+track = NodePath("../ParkedTrack")
+
+[node name="Course" type="Node3D" parent="."]
+
+[node name="Block1" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -3, 0.25, 26)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Block1"]
+shape = SubResource("shape_Block1")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Block1"]
+mesh = SubResource("mesh_Block1")
+
+[node name="Block1Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0.85, 26)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "0.5 m"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Block2" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 0.4, 0.5, 26)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Block2"]
+shape = SubResource("shape_Block2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Block2"]
+mesh = SubResource("mesh_Block2")
+
+[node name="Block2Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 1.35, 26)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "1 m"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Block3" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 3.8, 0.75, 26)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Block3"]
+shape = SubResource("shape_Block3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Block3"]
+mesh = SubResource("mesh_Block3")
+
+[node name="Block3Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.8, 1.85, 26)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "1.5 m"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Block4" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 7.2, 1, 26)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Block4"]
+shape = SubResource("shape_Block4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Block4"]
+mesh = SubResource("mesh_Block4")
+
+[node name="Block4Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2, 2.35, 26)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "2 m"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Block5" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 10.6, 1.5, 26)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Block5"]
+shape = SubResource("shape_Block5")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Block5"]
+mesh = SubResource("mesh_Block5")
+
+[node name="Block5Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.6, 3.35, 26)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "3 m"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Gap1" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -1, 0.5, 30.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Gap1"]
+shape = SubResource("shape_Gap1")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Gap1"]
+mesh = SubResource("mesh_Gap1")
+
+[node name="Gap1Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1.35, 30.5)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "2 m gap"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Gap2" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 4, 0.5, 30.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Gap2"]
+shape = SubResource("shape_Gap2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Gap2"]
+mesh = SubResource("mesh_Gap2")
+
+[node name="Gap2Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.35, 30.5)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "3 m gap"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Gap3" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 10, 0.5, 30.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Gap3"]
+shape = SubResource("shape_Gap3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Gap3"]
+mesh = SubResource("mesh_Gap3")
+
+[node name="Gap3Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1.35, 30.5)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "4 m gap"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Gap4" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, 17, 0.5, 30.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Gap4"]
+shape = SubResource("shape_Gap4")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Gap4"]
+mesh = SubResource("mesh_Gap4")
+
+[node name="Gap4Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17, 1.35, 30.5)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "5 m gap"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="GapStart" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, -0, 0, 0, 1, -5, 0.5, 30.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/GapStart"]
+shape = SubResource("shape_GapStart")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/GapStart"]
+mesh = SubResource("mesh_GapStart")
+
+[node name="GapStartLabel" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 1.35, 30.5)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "Start"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Slope1" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, -14, 0.6265, 24.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Slope1"]
+shape = SubResource("shape_Slope1")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Slope1"]
+mesh = SubResource("mesh_Slope1")
+
+[node name="Slope1Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 1.953, 21.5)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "15° slope"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Slope2" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, -17.6, 1.35, 24.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Slope2"]
+shape = SubResource("shape_Slope2")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Slope2"]
+mesh = SubResource("mesh_Slope2")
+
+[node name="Slope2Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.6, 3.4, 21.5)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "30° slope"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Slope3" type="StaticBody3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, -0.707107, 0, 0.707107, 0.707107, -21.2, 1.971, 24.5)
+
+[node name="Shape" type="CollisionShape3D" parent="Course/Slope3"]
+shape = SubResource("shape_Slope3")
+
+[node name="Mesh" type="MeshInstance3D" parent="Course/Slope3"]
+mesh = SubResource("mesh_Slope3")
+
+[node name="Slope3Label" type="Label3D" parent="Course"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.2, 4.643, 21.5)
+billboard = 1
+modulate = Color(1, 0.95, 0.85, 1)
+outline_modulate = Color(0.1, 0.07, 0.125, 1)
+text = "45° slope"
+font_size = 72
+outline_size = 20
+pixel_size = 0.008
+
+[node name="Lens" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Picture" type="ColorRect" parent="Lens"]
+material = SubResource("lens_material")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Interface" type="CanvasLayer" parent="."]
+layer = 10
+
+[node name="Stats" type="Label" parent="Interface"]
+theme_override_colors/font_color = Color(1, 0.96, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.125, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("label_back")
+offset_left = 16.0
+offset_top = 12.0
+
+[node name="Help" type="Label" parent="Interface"]
+theme_override_colors/font_color = Color(1, 0.96, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.125, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("label_back")
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -70.0
+offset_bottom = -12.0
+
+[node name="Message" type="Label" parent="Interface"]
+theme_override_colors/font_color = Color(1, 0.96, 0.9, 1)
+theme_override_colors/font_outline_color = Color(0.1, 0.07, 0.125, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 15
+theme_override_styles/normal = SubResource("label_back")
+offset_left = 16.0
+offset_top = 180.0
