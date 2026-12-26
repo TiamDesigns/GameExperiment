@@ -25,11 +25,22 @@ jobs:
 
   game-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      # The game's models are in large-file storage, which has a monthly download limit. The cache fetches them only when they change.
+      - name: List the game's large files
+        run: git lfs ls-files --long --include="Game/**" | cut -d ' ' -f 1 | sort > .lfs-files
+      - name: Keep the large files between runs
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .git/lfs
+          key: game-models-${{ hashFiles('.lfs-files') }}
+          restore-keys: game-models-
+      - name: Get the game's large files
+        run: git lfs pull --include="Game/**"
       - name: Get Godot 4.8
         run: |
           curl -fsSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
