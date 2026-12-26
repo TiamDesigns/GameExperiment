@@ -26,6 +26,10 @@
 | `pictures/` | Overview sheets, the town and before and after |
 | `source/` | The Python that builds everything |
 
+## Wild models
+
+64 more models for the land between the towns, with light trees for forests and an ice block to smash, are described in [WILD.md](WILD.md).
+
 ## Materials
 
 | Name | On | Notes |

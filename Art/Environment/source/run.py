@@ -4,7 +4,7 @@ sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
 import bpy
 from mathutils import Vector
 import nt_look as L, nt_kit as K
-import assets
+import assets, foliage
 OUT = os.environ.get('NT_OUT', 'nt_out')
 def clear():
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -39,7 +39,7 @@ def pack(gltf, glb, tex):
         return {'index': im.index(n)}
     for m in j['materials']:
         n = m['name']; m.clear(); m['name'] = n
-        if n == 'M_Env_Leaves': m.update(pbrMetallicRoughness={'baseColorTexture': t('T_Env_Leaves.png'), 'metallicFactor': 0, 'roughnessFactor': 1}, alphaMode='MASK', alphaCutoff=.4, doubleSided=True)
+        if n in ('M_Env_Leaves', 'M_Env_Leaves2'): m['name'] = 'M_Env_Leaves'; m.update(pbrMetallicRoughness={'baseColorTexture': t(n.replace('M_', 'T_')+'.png'), 'metallicFactor': 0, 'roughnessFactor': 1}, alphaMode='MASK', alphaCutoff=.4, doubleSided=True)
         elif n in ('M_Env_Glow', 'M_Env_Veil'): m.update(pbrMetallicRoughness={'baseColorTexture': t('T_Env_Glow.png'), 'baseColorFactor': [.3, .3, .3, 1], 'metallicFactor': 0, 'roughnessFactor': 1}, emissiveTexture=t('T_Env_Glow.png'), emissiveFactor=[1, 1, 1], doubleSided=n == 'M_Env_Veil')
         else:
             p = m['pbrMetallicRoughness'] = {'baseColorTexture': t(tex[0]), 'metallicFactor': 0, 'roughnessFactor': 1}
@@ -50,6 +50,26 @@ def pack(gltf, glb, tex):
     j['images'] = [{'uri': '../Textures/'+n} for n in im]; j['textures'] = [{'sampler': 0, 'source': i} for i in range(len(im))]
     a = json.dumps(j, separators=(',', ':')).encode(); a += b' '*(-len(a) % 4); raw += b'\0'*(-len(raw) % 4)
     with open(glb, 'wb') as f: f.write(struct.pack('<III', 0x46546C67, 2, 28+len(a)+len(raw))+struct.pack('<II', len(a), 0x4E4F534A)+a+struct.pack('<II', len(raw), 0x004E4942)+raw)
+def leafy(lv):
+    """Both leaf textures get their own slot. An unused one is dropped on export."""
+    for n in ('T_Env_Leaves', 'T_Env_Leaves2'): m = (bpy.data.materials.get(n.replace('T_', 'M_')) or L.leaves_material(bpy.data.images.load(f'{SHARED}/{n}.png'))) if any((p.material_index == 1) == (n[-1] == '2') for p in lv.data.polygons) else None; lv.data.materials.append(m); m and setattr(m, 'name', n.replace('T_', 'M_'))
+def export(P, d, name, tex):
+    import shutil
+    bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in P]; bpy.context.view_layer.objects.active = P[0]; os.makedirs(d+'/tmp')
+    bpy.ops.export_scene.gltf(filepath=f'{d}/tmp/a.gltf', export_format='GLTF_SEPARATE', use_selection=True, export_apply=False, export_yup=True, export_animations=False, export_image_format='NONE', export_vertex_color='ACTIVE', export_extras=False)
+    pack(f'{d}/tmp/a.gltf', f'{d}/SM_{name}.glb', tex); shutil.rmtree(d+'/tmp')
+LIGHT = lambda n: n.startswith('Tree_')             # These also get SM_<Name>_Light.glb with the same textures, to fill forests with.
+def light(name, ob, d, tex, budget=1500):
+    """Fewer, larger leaf cards on a thinned trunk."""
+    foliage.LIGHT = K.LITE = True; kit = assets.ALL[name][0](); kit, wonk = kit if isinstance(kit, tuple) else (kit, 0); kit.finish(wonk); lv = kit.L.build('leaves', kit.lights()); foliage.LIGHT = K.LITE = False; P = []
+    lt = sum(len(p.vertices)-2 for p in lv.data.polygons) if lv else 0
+    if lv: leafy(lv)
+    if ob:
+        q = ob.copy(); q.data = ob.data.copy(); bpy.context.collection.objects.link(q); n = sum(len(p.vertices)-2 for p in q.data.polygons); m = q.modifiers.new('d', 'DECIMATE'); m.ratio = min(1, max(160, min(budget-lt, 520))/n); bpy.ops.object.select_all(action='DESELECT'); q.select_set(True); bpy.context.view_layer.objects.active = q; bpy.ops.object.modifier_apply(modifier='d'); P.append(q)
+    if lv: P.append(lv)
+    if len(P) > 1: bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in P]; bpy.context.view_layer.objects.active = P[0]; bpy.ops.object.join()
+    P[0].name = P[0].data.name = f'SM_{name}_Light'; export(P[:1], d, name+'_Light', tex); n = sum(len(p.vertices)-2 for p in P[0].data.polygons); bpy.data.objects.remove(P[0]); return n
+SPLIT = {'Ice_BlockBroken', 'Rock_BlockBroken'}     # Every loose piece becomes its own node, with its origin in its middle.
 ROOFS = {'Rail_StationHall': 7.35}
 def one(name, fast):
     import bmesh, shutil
@@ -66,16 +86,18 @@ def one(name, fast):
                 for q in f.loops: q[uv].uv *= .35
         bmesh.update_edit_mesh(ob.data)
         if low: bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(rotate=True, scale=True, margin_method='FRACTION', margin=.0022, shape_method='AABB')
-        bpy.ops.object.mode_set(mode='OBJECT'); img = L.bake_paint(ob, f'{d}/T_{name}_D.png', tex, 1 if fast else 2); ob.data.materials.clear(); m = L.final_material('M_Painted_'+name, img[0], 1); ob.data.materials.append(m)
+        bpy.ops.object.mode_set(mode='OBJECT'); surf = [{'snow': 'M_Env_Snow', 'ice': 'M_Env_Ice'}.get(m.name[2:].rsplit('_', 1)[0], 'M_Painted_'+name) for m in ob.data.materials]; slot = sorted(set(surf)); where = [slot.index(surf[p.material_index]) for p in ob.data.polygons]; img = L.bake_paint(ob, f'{d}/T_{name}_D.png', tex, 1 if fast else 2); ob.data.materials.clear(); [ob.data.materials.append(L.final_material(q, img[0], 1)) for q in slot]; m = ob.data.materials[-1]
         if img[1]: T = m.node_tree; t = T.nodes.new('ShaderNodeTexImage'); t.image = img[1]; q = T.nodes.new('ShaderNodeSeparateColor'); T.links.new(t.outputs[0], q.inputs[0]); T.links.new(q.outputs[1], T.nodes['Principled BSDF'].inputs['Roughness']); T.links.new(q.outputs[2], T.nodes['Principled BSDF'].inputs['Metallic'])
-        ob.data.polygons.foreach_set('material_index', [0]*len(ob.data.polygons)); ob.data.uv_layers.remove(ob.data.uv_layers['puv'])
+        ob.data.polygons.foreach_set('material_index', where); ob.data.uv_layers.remove(ob.data.uv_layers['puv'])
         for a in ('rnd', 'grad'): ob.data.attributes.remove(ob.data.attributes[a])
         del ob['paints']; r = check(ob); a = ob.data.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', [1.]*4*len(ob.data.vertices))
     share = lambda n: bpy.data.images.load(f'{SHARED}/{n}')
-    if lv: lv.data.materials.append(L.leaves_material(share('T_Env_Leaves.png'))); r['leaf_tris'] = sum(len(p.vertices)-2 for p in lv.data.polygons)
+    if lv: leafy(lv); r['leaf_tris'] = sum(len(p.vertices)-2 for p in lv.data.polygons)
     if gl:
         gi = share('T_Env_Glow.png'); mats = [n for n, on in (('M_Env_Glow', not all(kit.veil)), ('M_Env_Veil', any(kit.veil))) if on]; [gl.data.materials.append(L.glow_texture_material(n, gi)) for n in mats]; gl.data.polygons.foreach_set('material_index', [mats.index('M_Env_Veil' if v else 'M_Env_Glow') for v in kit.veil[:len(gl.data.polygons)]])
         a = gl.data.color_attributes.new('Col', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', [1.]*4*len(gl.data.vertices)); r['glow_tris'] = sum(len(p.vertices)-2 for p in gl.data.polygons)
+    texs = (f'T_{name}_D.png', f'T_{name}_ORM.png' if img[1] else None); os.makedirs(d, exist_ok=True)
+    if LIGHT(name): r['light_tris'] = light(name, ob, d, texs)
     P = [o for o in (ob, lv, gl) if o]; bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in P]; bpy.context.view_layer.objects.active = P[0]
     if len(P) > 1: bpy.ops.object.join()
     ob = P[0]; ob.name = ob.data.name = 'SM_'+name; r['tris'] = sum(len(p.vertices)-2 for p in ob.data.polygons); V = [v.co for v in ob.data.vertices]; r['size'] = [round(max(v[i] for v in V)-min(v[i] for v in V), 2) for i in range(3)]; r['ground'] = round(min(v.z for v in V), 3); r['materials'] = len(ob.data.materials); r['texture'] = tex; r['metal'] = bool(img[1]); r['retopo_failed'] = list(K.FAILED)
@@ -84,8 +106,10 @@ def one(name, fast):
         for e in ob.data.edges: e.select = False
         for p in ob.data.polygons: p.select = p.center.z > ROOFS[name]
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE'); bpy.ops.mesh.separate(type='SELECTED'); bpy.ops.object.mode_set(mode='OBJECT'); q = [o for o in bpy.context.selected_objects if o != ob][0]; q.name = q.data.name = f'SM_{name}_Roof'; r['roof_part'] = True
-    os.makedirs(d+'/tmp'); bpy.ops.export_scene.gltf(filepath=f'{d}/tmp/a.gltf', export_format='GLTF_SEPARATE', use_selection=True, export_apply=False, export_yup=True, export_animations=False, export_image_format='NONE', export_vertex_color='ACTIVE', export_extras=False)
-    pack(f'{d}/tmp/a.gltf', f'{d}/SM_{name}.glb', (f'T_{name}_D.png', f'T_{name}_ORM.png' if img[1] else None)); shutil.rmtree(d+'/tmp')
+    if name in SPLIT:
+        bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.separate(type='LOOSE'); bpy.ops.object.mode_set(mode='OBJECT'); Q = sorted(bpy.context.selected_objects, key=lambda o: (min((o.matrix_world@v.co).z for v in o.data.vertices), o.name)); bpy.ops.object.origin_set(type='ORIGIN_CENTER_OF_VOLUME'); r['pieces'] = len(Q)
+        for i, o in enumerate(Q): o.name = o.data.name = f'Piece_{i+1:02d}'
+    export(list(bpy.context.selected_objects), d, name, texs)
     if not fast:
         for i in bpy.data.images:
             if i.filepath: b = os.path.basename(i.filepath); i.filepath = '//'+b if b.startswith('T_'+name) else '//../../Textures/'+b

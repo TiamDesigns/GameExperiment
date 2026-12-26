@@ -239,6 +239,7 @@ class Kit:
     # --- organic, retopologised ---------------------------------------------
     def organic(s, sub, faces, paint, voxel=.08, deform=None, sharp=True):
         """Fuses the parts in kit `sub`, then rebuilds them as an even quad mesh with QuadriFlow and fits it to the original form."""
+        if LITE: return
         if isinstance(sub, tuple): V, F = sub
         else:                                   # Remeshing eats thin twigs, so those stay as the clean tubes they already are.
             thin = [t for t in sub.tubes if max(t[3]) < 3.6*voxel]; skip = {i for t in thin for i in range(t[0], t[1])}
@@ -252,7 +253,7 @@ class Kit:
         h = s._t.ray_cast(Vector((x, -20, z)), Vector((0, 1, 0))); return h[0].y if h[0] else 0
     def finish(s, wonk):
         """Splits glow faces from painted ones and bends everything a little, so nothing looks machine-made."""
-        zs = [p.z for p in s.v]+[p.z for p in s.L.v]; H = s.H = max(zs)-min(0, min(zs))
+        zs = [p.z for p in s.v]+[p.z for p in s.L.v] or [1.]; H = s.H = max(zs)-min(0, min(zs))
         def w(p): q = p/max(1.5, H*.35); return p+Vector((noise.noise(q+Vector((3, 0, 0))), noise.noise(q+Vector((0, 7, 0))), .6*noise.noise(q+Vector((0, 0, 11)))))*wonk*min(1, max(p.z, 0)/.6)
         if wonk: s.v = [w(p) for p in s.v]; s.L.v = [w(p) for p in s.L.v]
         g = [p in look.GLOWS for p in s.paint]; s.glow = [(s.f[i], s.paint[i], s.part[i]) for i in range(len(g)) if g[i]]; s.gv = s.v
@@ -338,6 +339,12 @@ def merge(parts):
     for P, G in parts: V.append(np.asarray(P)); F += [tuple(i+o for i in f) for f in G]; o += len(P)
     return [tuple(p) for p in np.concatenate(V)], F
 
+def lost(a, b, voxel):
+    """Share of the original surface that the rebuilt mesh misses by more than 2.5 voxels. Finds pinched trunks, which the size check can't see."""
+    from mathutils.bvhtree import BVHTree
+    t = BVHTree.FromPolygons([v.co.copy() for v in b.vertices], [tuple(p.vertices) for p in b.polygons]); q = list(a.vertices)[::max(1, len(a.vertices)//3000)]
+    return sum(t.find_nearest(v.co)[3] > voxel*2.5 for v in q)/len(q)
+
 def retopo(V, F, faces, voxel, deform=None, sharp=True):
     import bpy
     from mathutils.bvhtree import BVHTree
@@ -353,14 +360,14 @@ def retopo(V, F, faces, voxel, deform=None, sharp=True):
         import bmesh
         def span(m): c = np.empty(len(m.vertices)*3); m.vertices.foreach_get('co', c); c = c.reshape(-1, 3); return np.concatenate([c.min(0), c.max(0)])
         src = ob.data.copy(); want = span(src); size = np.ptp(want.reshape(2, 3), 0).max()
-        for a in range(5):                      # QuadriFlow can refuse a mesh or drop a limb, so each try is measured against the original.
+        for a in range(14 if STRICT else 5):    # QuadriFlow can refuse a mesh or drop a limb, so each try is measured against the original.
             ob.data = src.copy()
-            if a: m = ob.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = voxel*(1+.09*a); bpy.ops.object.modifier_apply(modifier='r')
+            if a: m = ob.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = voxel*(1+(.05 if STRICT else .09)*a); bpy.ops.object.modifier_apply(modifier='r')
             bm = bmesh.new(); bm.from_mesh(ob.data); bad = {v for x in bm.edges if len(x.link_faces) != 2 for v in x.verts}
             bmesh.ops.delete(bm, geom=list(bad), context='VERTS'); bmesh.ops.holes_fill(bm, edges=[x for x in bm.edges if x.is_boundary]); bmesh.ops.triangulate(bm, faces=bm.faces)
             bmesh.ops.delete(bm, geom=[v for v in bm.verts if not v.link_faces], context='VERTS'); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(ob.data); bm.free()
-            n1 = len(ob.data.polygons); bpy.ops.object.quadriflow_remesh(mode='FACES', target_faces=int(faces*(1+.15*a)), use_preserve_sharp=sharp and a < 2, use_mesh_symmetry=False, seed=1+a)
-            if len(ob.data.polygons) != n1 and np.abs(span(ob.data)-want).max() < max(.07*size, voxel*2.2): break
+            n1 = len(ob.data.polygons); bpy.ops.object.quadriflow_remesh(mode='FACES', target_faces=int(faces*(1+(.10 if STRICT else .15)*a)), use_preserve_sharp=sharp and a < 2, use_mesh_symmetry=False, seed=1+a)
+            if len(ob.data.polygons) != n1 and np.abs(span(ob.data)-want).max() < max(.07*size, voxel*2.2) and (not STRICT or lost(src, ob.data, voxel) < .012): break
         else:                                   # Last resort: an even, coarser voxel mesh, which is still all quads.
             FAILED.append((n0, faces)); ob.data = src.copy(); m = ob.modifiers.new('r', 'REMESH'); m.mode = 'VOXEL'; m.voxel_size = voxel*min(2.2, math.sqrt(n0/faces)); bpy.ops.object.modifier_apply(modifier='r')
     P = []
@@ -370,3 +377,5 @@ def retopo(V, F, faces, voxel, deform=None, sharp=True):
     if sum(_norm(P, f).z*sum(P[i][2] for i in f) for f in G) < 0: G = [f[::-1] for f in G]
     RETOPO.append((n0, len(G))); bpy.data.objects.remove(ob); return P, G
 RETOPO, FAILED = [], []
+STRICT = False    # Also compare the whole surface, not just the size. The wild models use it.
+LITE = False      # Only the leaves are wanted: skip the slow rebuilding of trunks.
