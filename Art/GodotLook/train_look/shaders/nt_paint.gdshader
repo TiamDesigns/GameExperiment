@@ -72,10 +72,12 @@ void fragment() {
 	}
 	v_jit = clamp(l / (soft + 0.01) - 1.0, -1.0, 1.0) * 0.10;
 	EMISSION = texture(emission_tex, UV).rgb * emission_energy;
-	// The engine's amber glass is painted, not marked as a light. It is the only rough, non-metal, strong amber on the train.
+	// Amber glass that the glow map leaves dark still gets some light, so older models look lit too. It is the only rough, non-metal, strong amber on the train.
 	if (glass_glow > 0.0 && has_metal_map) {
 		vec3 g = texture(albedo_tex, UV).rgb;
 		float amber = step(g.b, g.r * 0.085) * step(g.r * 0.24, g.g) * step(g.g, g.r * 0.46) * step(0.09, g.r) * step(texture(metal_tex, UV).b, 0.1);
+		// Glass that the glow map already lights must not be lit twice.
+		amber *= 1.0 - smoothstep(0.02, 0.10, dot(EMISSION, vec3(0.3, 0.59, 0.11)));
 		float flicker = 0.88 + 0.12 * sin(TIME * 7.0 + v_at.x * 2.0) * sin(TIME * 4.3);
 		EMISSION += amber * glass_glow * flicker * g * vec3(1.35, 0.95, 0.75);
 	}
