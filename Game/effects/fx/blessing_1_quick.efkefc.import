@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://ddyb02lpdsyl5"
+path="res://.godot/imported/blessing_1_quick.efkefc-99d8acc059782e822aface01c8af0877.res"
+
+[deps]
+
+source_file="res://effects/fx/blessing_1_quick.efkefc"
+dest_files=["res://.godot/imported/blessing_1_quick.efkefc-99d8acc059782e822aface01c8af0877.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://dy7xbn3l3geit"
+path="res://.godot/imported/cone_up.efkmodel-c882a7a84703625a8379468cfba60ccf.res"
+
+[deps]
+
+source_file="res://effects/models/cone_up.efkmodel"
+dest_files=["res://.godot/imported/cone_up.efkmodel-c882a7a84703625a8379468cfba60ccf.res"]
+
+[params]
+
+compress=true

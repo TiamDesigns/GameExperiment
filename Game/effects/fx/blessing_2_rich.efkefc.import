@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://cwa2ui8rgno62"
+path="res://.godot/imported/blessing_2_rich.efkefc-829d58bc2ab9532e8fc18d7d869fa17c.res"
+
+[deps]
+
+source_file="res://effects/fx/blessing_2_rich.efkefc"
+dest_files=["res://.godot/imported/blessing_2_rich.efkefc-829d58bc2ab9532e8fc18d7d869fa17c.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

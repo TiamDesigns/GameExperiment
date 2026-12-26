@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://fplnwrpe6ev0"
+path="res://.godot/imported/fire_sacred.efkefc-113b77f7725c5486dc490867bbbd9eca.res"
+
+[deps]
+
+source_file="res://effects/fx/fire_sacred.efkefc"
+dest_files=["res://.godot/imported/fire_sacred.efkefc-113b77f7725c5486dc490867bbbd9eca.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

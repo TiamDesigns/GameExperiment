@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://dfhxju6e22sw4"
+path="res://.godot/imported/storm_1_quick.efkefc-2d73666a5f1c2a430f6bc4bb02a1075a.res"
+
+[deps]
+
+source_file="res://effects/fx/storm_1_quick.efkefc"
+dest_files=["res://.godot/imported/storm_1_quick.efkefc-2d73666a5f1c2a430f6bc4bb02a1075a.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

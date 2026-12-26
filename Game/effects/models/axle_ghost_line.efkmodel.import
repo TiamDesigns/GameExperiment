@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://cegrk38fv6vto"
+path="res://.godot/imported/axle_ghost_line.efkmodel-7023fac6061ea55e3260cc64f4cfd1b5.res"
+
+[deps]
+
+source_file="res://effects/models/axle_ghost_line.efkmodel"
+dest_files=["res://.godot/imported/axle_ghost_line.efkmodel-7023fac6061ea55e3260cc64f4cfd1b5.res"]
+
+[params]
+
+compress=true

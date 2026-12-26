@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://bjvncc4ebp0nw"
+path="res://.godot/imported/sheet_wavy.efkmodel-08942ac29564536a1e5bcf0a87542493.res"
+
+[deps]
+
+source_file="res://effects/models/sheet_wavy.efkmodel"
+dest_files=["res://.godot/imported/sheet_wavy.efkmodel-08942ac29564536a1e5bcf0a87542493.res"]
+
+[params]
+
+compress=true

@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://cwqvr1bejav16"
+path="res://.godot/imported/fog_rolling_bank.efkefc-760a8125ea93a87c9daf80649180f00a.res"
+
+[deps]
+
+source_file="res://effects/fx/fog_rolling_bank.efkefc"
+dest_files=["res://.godot/imported/fog_rolling_bank.efkefc-760a8125ea93a87c9daf80649180f00a.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

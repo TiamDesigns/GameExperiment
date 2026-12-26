@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://f2mu804pqjo7"
+path="res://.godot/imported/tender_ghost_line.efkmodel-d72154b6c3d6d16093dbb13610a33f04.res"
+
+[deps]
+
+source_file="res://effects/models/tender_ghost_line.efkmodel"
+dest_files=["res://.godot/imported/tender_ghost_line.efkmodel-d72154b6c3d6d16093dbb13610a33f04.res"]
+
+[params]
+
+compress=true

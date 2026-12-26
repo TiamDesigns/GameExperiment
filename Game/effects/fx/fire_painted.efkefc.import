@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://p5t0bhjhub63"
+path="res://.godot/imported/fire_painted.efkefc-bd456fbb47073389d05a032887b6d15c.res"
+
+[deps]
+
+source_file="res://effects/fx/fire_painted.efkefc"
+dest_files=["res://.godot/imported/fire_painted.efkefc-bd456fbb47073389d05a032887b6d15c.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

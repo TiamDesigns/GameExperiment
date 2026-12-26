@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://cvvt2tuto7sot"
+path="res://.godot/imported/dome.efkmodel-c72085476c06abd031a54212add78710.res"
+
+[deps]
+
+source_file="res://effects/models/dome.efkmodel"
+dest_files=["res://.godot/imported/dome.efkmodel-c72085476c06abd031a54212add78710.res"]
+
+[params]
+
+compress=true

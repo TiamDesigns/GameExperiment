@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://b2ht1l7jc4576"
+path="res://.godot/imported/frost_3_showpiece.efkefc-ccc54a59442018f6bf4d859b73ff4247.res"
+
+[deps]
+
+source_file="res://effects/fx/frost_3_showpiece.efkefc"
+dest_files=["res://.godot/imported/frost_3_showpiece.efkefc-ccc54a59442018f6bf4d859b73ff4247.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

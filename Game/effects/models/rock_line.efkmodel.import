@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://cd7wuteieyu0f"
+path="res://.godot/imported/rock_line.efkmodel-faac3d584186c5c07c67cec302c73efb.res"
+
+[deps]
+
+source_file="res://effects/models/rock_line.efkmodel"
+dest_files=["res://.godot/imported/rock_line.efkmodel-faac3d584186c5c07c67cec302c73efb.res"]
+
+[params]
+
+compress=true

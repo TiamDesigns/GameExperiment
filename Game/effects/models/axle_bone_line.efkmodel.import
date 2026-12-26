@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://dy37ngpiy7wqe"
+path="res://.godot/imported/axle_bone_line.efkmodel-7842ca1e7acc646a6d69a4e399384e8c.res"
+
+[deps]
+
+source_file="res://effects/models/axle_bone_line.efkmodel"
+dest_files=["res://.godot/imported/axle_bone_line.efkmodel-7842ca1e7acc646a6d69a4e399384e8c.res"]
+
+[params]
+
+compress=true

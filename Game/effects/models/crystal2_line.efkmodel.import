@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://b1ihwbufeuefa"
+path="res://.godot/imported/crystal2_line.efkmodel-6e7139eb7a8eb97a8a9b635d6e38cbae.res"
+
+[deps]
+
+source_file="res://effects/models/crystal2_line.efkmodel"
+dest_files=["res://.godot/imported/crystal2_line.efkmodel-6e7139eb7a8eb97a8a9b635d6e38cbae.res"]
+
+[params]
+
+compress=true

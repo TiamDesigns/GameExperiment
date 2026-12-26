@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://dbgyp5ncj8iba"
+path="res://.godot/imported/engine_bone_lamp.efkmodel-2019dd609e6dcf612a92f611224bcf99.res"
+
+[deps]
+
+source_file="res://effects/models/engine_bone_lamp.efkmodel"
+dest_files=["res://.godot/imported/engine_bone_lamp.efkmodel-2019dd609e6dcf612a92f611224bcf99.res"]
+
+[params]
+
+compress=true

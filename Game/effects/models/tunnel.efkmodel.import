@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://18mcce8itq3v"
+path="res://.godot/imported/tunnel.efkmodel-5cd393a31ee57d57d4c525a544375e41.res"
+
+[deps]
+
+source_file="res://effects/models/tunnel.efkmodel"
+dest_files=["res://.godot/imported/tunnel.efkmodel-5cd393a31ee57d57d4c525a544375e41.res"]
+
+[params]
+
+compress=true

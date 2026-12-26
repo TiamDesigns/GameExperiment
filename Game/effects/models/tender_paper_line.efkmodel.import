@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://bgmt8svt7je17"
+path="res://.godot/imported/tender_paper_line.efkmodel-a85bed2bc9d3deb5d029853d6fec0399.res"
+
+[deps]
+
+source_file="res://effects/models/tender_paper_line.efkmodel"
+dest_files=["res://.godot/imported/tender_paper_line.efkmodel-a85bed2bc9d3deb5d029853d6fec0399.res"]
+
+[params]
+
+compress=true

@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://dteiuwrc7nwb2"
+path="res://.godot/imported/tender_ghost.efkmodel-055a74bacdaf26884cc6ca910eb7a620.res"
+
+[deps]
+
+source_file="res://effects/models/tender_ghost.efkmodel"
+dest_files=["res://.godot/imported/tender_ghost.efkmodel-055a74bacdaf26884cc6ca910eb7a620.res"]
+
+[params]
+
+compress=true

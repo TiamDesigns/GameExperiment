@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://rhj3xkbwcyjp"
+path="res://.godot/imported/frost_1_quick.efkefc-8378832c14699b2d6dd114e7cc003223.res"
+
+[deps]
+
+source_file="res://effects/fx/frost_1_quick.efkefc"
+dest_files=["res://.godot/imported/frost_1_quick.efkefc-8378832c14699b2d6dd114e7cc003223.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

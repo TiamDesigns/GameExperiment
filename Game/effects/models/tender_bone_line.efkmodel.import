@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://dnlnj4ylb1xaq"
+path="res://.godot/imported/tender_bone_line.efkmodel-5e1ea7b4e9c738fd1606665f27714757.res"
+
+[deps]
+
+source_file="res://effects/models/tender_bone_line.efkmodel"
+dest_files=["res://.godot/imported/tender_bone_line.efkmodel-5e1ea7b4e9c738fd1606665f27714757.res"]
+
+[params]
+
+compress=true

@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://jasl8hkc76kt"
+path="res://.godot/imported/coach_tickets.efkmodel-1fa05a249160d01e9693fe6ff6e384eb.res"
+
+[deps]
+
+source_file="res://effects/models/coach_tickets.efkmodel"
+dest_files=["res://.godot/imported/coach_tickets.efkmodel-1fa05a249160d01e9693fe6ff6e384eb.res"]
+
+[params]
+
+compress=true

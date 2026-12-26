@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://bjorhmdb7r58r"
+path="res://.godot/imported/engine_paper_lamp.efkmodel-088d2d8dfd17623b9b2b6b6b99cc2460.res"
+
+[deps]
+
+source_file="res://effects/models/engine_paper_lamp.efkmodel"
+dest_files=["res://.godot/imported/engine_paper_lamp.efkmodel-088d2d8dfd17623b9b2b6b6b99cc2460.res"]
+
+[params]
+
+compress=true

@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://d2oik5t1okste"
+path="res://.godot/imported/engine_bone.efkmodel-00840214481aa05be168e8296119c9af.res"
+
+[deps]
+
+source_file="res://effects/models/engine_bone.efkmodel"
+dest_files=["res://.godot/imported/engine_bone.efkmodel-00840214481aa05be168e8296119c9af.res"]
+
+[params]
+
+compress=true

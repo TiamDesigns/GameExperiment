@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://ch3qgxgc2bahp"
+path="res://.godot/imported/arch_ghost.efkmodel-dbc61506c91af5bb6f222624e844b0aa.res"
+
+[deps]
+
+source_file="res://effects/models/arch_ghost.efkmodel"
+dest_files=["res://.godot/imported/arch_ghost.efkmodel-dbc61506c91af5bb6f222624e844b0aa.res"]
+
+[params]
+
+compress=true
