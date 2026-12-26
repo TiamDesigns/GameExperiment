@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://c4g2jrtfpfeym"
+path="res://.godot/imported/coach_paper_lamp.efkmodel-22624a738a8fad8800c9e1a191e2d7b2.res"
+
+[deps]
+
+source_file="res://effects/models/coach_paper_lamp.efkmodel"
+dest_files=["res://.godot/imported/coach_paper_lamp.efkmodel-22624a738a8fad8800c9e1a191e2d7b2.res"]
+
+[params]
+
+compress=true

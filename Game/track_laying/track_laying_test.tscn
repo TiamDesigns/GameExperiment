@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://track_laying/track_laying_test.gd" id="1"]
+[ext_resource type="Resource" path="res://track_laying/track_laying_settings.tres" id="2"]
+[ext_resource type="PackedScene" path="res://levels/bare.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://track/track.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://train/train.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://heroes/hero.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://camera/hero_camera.tscn" id="7"]
+[ext_resource type="Script" path="res://track_laying/scenery/nt_region_scenery.gd" id="8"]
+[ext_resource type="Script" path="res://track_laying/map/nt_map_screen.gd" id="9"]
+[ext_resource type="Script" path="res://track_laying/nt_trip_hud.gd" id="10"]
+
+[sub_resource type="BoxShape3D" id="ground"]
+size = Vector3(2400, 1, 1800)
+
+[node name="TrackLayingTest" type="Node3D"]
+script = ExtResource("1")
+settings = ExtResource("2")
+
+[node name="Bare" parent="." instance=ExtResource("3")]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+position = Vector3(800, -0.74, 500)
+
+[node name="Shape" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("ground")
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("8")
+
+[node name="Track" parent="." instance=ExtResource("4")]
+
+[node name="Train" parent="." node_paths=PackedStringArray("track") instance=ExtResource("5")]
+track = NodePath("../Track")
+
+[node name="Hero" parent="." instance=ExtResource("6")]
+
+[node name="HeroCamera" parent="." instance=ExtResource("7")]
+current = true
+
+[node name="Screens" type="CanvasLayer" parent="."]
+
+[node name="Map" type="Control" parent="Screens"]
+script = ExtResource("9")
+
+[node name="Hud" type="Control" parent="Screens"]
+script = ExtResource("10")
+
+[node name="Prompt" type="Label" parent="Screens"]
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24

@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://nr4ghyvt2nmm"
+path="res://.godot/imported/tender_bone.efkmodel-4510c391ccfac12a3111eb80fd922e6a.res"
+
+[deps]
+
+source_file="res://effects/models/tender_bone.efkmodel"
+dest_files=["res://.godot/imported/tender_bone.efkmodel-4510c391ccfac12a3111eb80fd922e6a.res"]
+
+[params]
+
+compress=true

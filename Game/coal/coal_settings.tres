@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="NTCoalSettings" format=3]
+
+[ext_resource type="Script" path="res://coal/nt_coal_settings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+max_coal = 10
+seconds_per_coal = 10.0
+stopped_burn_times = 8.0
+speed_up_seconds = 15.0
+coast_seconds = 25.0
+brake_seconds = 6.0
+peak_min_coal = 5.0
+peak_max_coal = 8.0
+peak_build_seconds = 5.0
+peak_seconds_per_coal = 25.0
+extra_momentum_times = 4.0
+extra_momentum_per_second = 1.0
+max_extra_momentum_seconds = 40.0
+oil_boost_seconds = 20.0
+max_carried_oil = 2
+hill_pull = 5.0
+climb_per_coal = 0.012
+peak_climb_times = 2.0
+slide_brake_share = 0.5
+max_roll_share = 1.5
+seconds_per_piece = 0.35

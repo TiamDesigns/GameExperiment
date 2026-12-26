@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://ycugox74ixkq"
+path="res://.godot/imported/twister.efkmodel-5b7ed411397537328a650e97c836a0fd.res"
+
+[deps]
+
+source_file="res://effects/models/twister.efkmodel"
+dest_files=["res://.godot/imported/twister.efkmodel-5b7ed411397537328a650e97c836a0fd.res"]
+
+[params]
+
+compress=true

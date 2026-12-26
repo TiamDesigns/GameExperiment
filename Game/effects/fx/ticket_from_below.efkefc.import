@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://deqq5xnb2iewc"
+path="res://.godot/imported/ticket_from_below.efkefc-8732f11d490b06b33048f0240ffec4f0.res"
+
+[deps]
+
+source_file="res://effects/fx/ticket_from_below.efkefc"
+dest_files=["res://.godot/imported/ticket_from_below.efkefc-8732f11d490b06b33048f0240ffec4f0.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

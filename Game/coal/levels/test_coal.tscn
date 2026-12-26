@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/bare.tscn" id="1"]
+[ext_resource type="Script" path="res://coal/levels/test_coal.gd" id="2"]
+[ext_resource type="PackedScene" path="res://track/track.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://train/train.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://heroes/hero.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://camera/hero_camera.tscn" id="6"]
+[ext_resource type="Script" path="res://coal/nt_coal_engine.gd" id="7"]
+[ext_resource type="Resource" path="res://coal/coal_settings.tres" id="8"]
+[ext_resource type="Script" path="res://coal/nt_coal_panel.gd" id="9"]
+
+[node name="TestCoal" instance=ExtResource("1")]
+script = ExtResource("2")
+
+[node name="Track" parent="." instance=ExtResource("3")]
+
+[node name="Train" parent="." node_paths=PackedStringArray("track") instance=ExtResource("4")]
+track = NodePath("../Track")
+
+[node name="CoalEngine" type="Node" parent="." node_paths=PackedStringArray("train")]
+script = ExtResource("7")
+train = NodePath("../Train")
+settings = ExtResource("8")
+
+[node name="Hero" parent="." instance=ExtResource("5")]
+
+[node name="HeroCamera" parent="." instance=ExtResource("6")]
+current = true
+
+[node name="CoalPanel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 24.0
+offset_top = 24.0
+script = ExtResource("9")
+
+[node name="Panel" type="PanelContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -24.0
+offset_top = 24.0
+offset_right = -24.0
+grow_horizontal = 0
+
+[node name="Margin" type="MarginContainer" parent="Panel"]
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 14
+
+[node name="Goals" type="Label" parent="Panel/Margin"]
+theme_override_font_sizes/font_size = 18
+
+[node name="Prompt" type="Label" parent="."]
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24

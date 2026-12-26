@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="NTFuelSourceSettings" format=3]
+
+[ext_resource type="Script" path="res://coal/nt_fuel_source_settings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+fuel = 0
+shape = 1
+pieces = 12
+refill_seconds = 180.0

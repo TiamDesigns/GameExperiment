@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://cuw1rhytd1vwp"
+path="res://.godot/imported/pillar.efkmodel-2edf617745cf5f1990ca1819cb688e8a.res"
+
+[deps]
+
+source_file="res://effects/models/pillar.efkmodel"
+dest_files=["res://.godot/imported/pillar.efkmodel-2edf617745cf5f1990ca1819cb688e8a.res"]
+
+[params]
+
+compress=true

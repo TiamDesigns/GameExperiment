@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://clgmovvhxaq0y"
+path="res://.godot/imported/engine_ghost.efkmodel-d20e78db1f7987ced7bb91d5d3406bcc.res"
+
+[deps]
+
+source_file="res://effects/models/engine_ghost.efkmodel"
+dest_files=["res://.godot/imported/engine_ghost.efkmodel-d20e78db1f7987ced7bb91d5d3406bcc.res"]
+
+[params]
+
+compress=true

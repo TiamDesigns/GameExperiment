@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://6g4p8wa3dds6"
+path="res://.godot/imported/coach_ghost_line.efkmodel-aea1086820e1a4a952faf5d7994108ab.res"
+
+[deps]
+
+source_file="res://effects/models/coach_ghost_line.efkmodel"
+dest_files=["res://.godot/imported/coach_ghost_line.efkmodel-aea1086820e1a4a952faf5d7994108ab.res"]
+
+[params]
+
+compress=true

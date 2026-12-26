@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://bip4cwu1tskm8"
+path="res://.godot/imported/sheet.efkmodel-35b0f4b5823a325b1f5cf018da1d9795.res"
+
+[deps]
+
+source_file="res://effects/models/sheet.efkmodel"
+dest_files=["res://.godot/imported/sheet.efkmodel-35b0f4b5823a325b1f5cf018da1d9795.res"]
+
+[params]
+
+compress=true

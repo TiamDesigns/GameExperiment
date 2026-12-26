@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://brvm0wr5uex1b"
+path="res://.godot/imported/engine_ghost_lamp.efkmodel-c1688050b48262b0cee9f57121e8fd57.res"
+
+[deps]
+
+source_file="res://effects/models/engine_ghost_lamp.efkmodel"
+dest_files=["res://.godot/imported/engine_ghost_lamp.efkmodel-c1688050b48262b0cee9f57121e8fd57.res"]
+
+[params]
+
+compress=true

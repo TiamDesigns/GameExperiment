@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://70lbmmj5iq4o"
+path="res://.godot/imported/axle_paper.efkmodel-a69e99a2c999ad6c8e8bc235225e0736.res"
+
+[deps]
+
+source_file="res://effects/models/axle_paper.efkmodel"
+dest_files=["res://.godot/imported/axle_paper.efkmodel-a69e99a2c999ad6c8e8bc235225e0736.res"]
+
+[params]
+
+compress=true

@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_oults"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Town_Fence.glb" id="2_i2s2i"]
+
+[node name="Town_Fence" type="Node3D" unique_id=1591162666]
+script = ExtResource("1_oults")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Town_Fence2" type="Node3D" parent="." unique_id=1233377805 instance=ExtResource("2_i2s2i")]

@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://dkpfbg00wxwkk"
+path="res://.godot/imported/axle_ghost.efkmodel-cadd78b15db156bc1d7998e3aa047c32.res"
+
+[deps]
+
+source_file="res://effects/models/axle_ghost.efkmodel"
+dest_files=["res://.godot/imported/axle_ghost.efkmodel-cadd78b15db156bc1d7998e3aa047c32.res"]
+
+[params]
+
+compress=true

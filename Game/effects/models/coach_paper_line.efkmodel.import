@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://8o4no6i23ou"
+path="res://.godot/imported/coach_paper_line.efkmodel-6e698bb350b2d1308a9172ceeacb7cc4.res"
+
+[deps]
+
+source_file="res://effects/models/coach_paper_line.efkmodel"
+dest_files=["res://.godot/imported/coach_paper_line.efkmodel-6e698bb350b2d1308a9172ceeacb7cc4.res"]
+
+[params]
+
+compress=true

@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://cpp6gsugoascn"
+path="res://.godot/imported/meteor_line.efkmodel-28989a2f28362169743f23f85a72aff6.res"
+
+[deps]
+
+source_file="res://effects/models/meteor_line.efkmodel"
+dest_files=["res://.godot/imported/meteor_line.efkmodel-28989a2f28362169743f23f85a72aff6.res"]
+
+[params]
+
+compress=true

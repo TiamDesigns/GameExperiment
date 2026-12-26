@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://cto46dtkl2ycy"
+path="res://.godot/imported/FX_SteamNight.efkefc-1304cf8211a8f54de3e3d33c02648d4b.res"
+
+[deps]
+
+source_file="res://train_look/effects/FX_SteamNight.efkefc"
+dest_files=["res://.godot/imported/FX_SteamNight.efkefc-1304cf8211a8f54de3e3d33c02648d4b.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

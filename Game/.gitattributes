@@ -1,0 +1,8 @@
+# Godot text files use LF on every PC, so diffs stay small.
+*.gd text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.gdshader text eol=lf
+*.godot text eol=lf
+*.import text eol=lf
+*.uid text eol=lf

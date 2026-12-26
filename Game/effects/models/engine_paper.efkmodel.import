@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://b47elh30mvfms"
+path="res://.godot/imported/engine_paper.efkmodel-d55d21b1b34af0a996f156b334109562.res"
+
+[deps]
+
+source_file="res://effects/models/engine_paper.efkmodel"
+dest_files=["res://.godot/imported/engine_paper.efkmodel-d55d21b1b34af0a996f156b334109562.res"]
+
+[params]
+
+compress=true

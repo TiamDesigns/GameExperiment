@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://6lv3cgns8xaj"
+
+[deps]
+
+files=["res://track_laying/text/track_text.en.translation", "res://track_laying/text/track_text.zh.translation"]
+
+source_file="res://track_laying/text/track_text.csv"
+dest_files=["res://track_laying/text/track_text.en.translation", "res://track_laying/text/track_text.zh.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

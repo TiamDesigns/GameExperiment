@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_cl5c6"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_Pipeworks.glb" id="2_pb0es"]
+
+[node name="House_Pipeworks" type="Node3D" unique_id=196130255]
+script = ExtResource("1_cl5c6")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_House_Pipeworks2" type="Node3D" parent="." unique_id=1077308689 instance=ExtResource("2_pb0es")]

@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://clx8hk4w0a73q"
+path="res://.godot/imported/fire_furnace.efkefc-786e6b46ab3d9cbed63b7acd19b253ad.res"
+
+[deps]
+
+source_file="res://effects/fx/fire_furnace.efkefc"
+dest_files=["res://.godot/imported/fire_furnace.efkefc-786e6b46ab3d9cbed63b7acd19b253ad.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

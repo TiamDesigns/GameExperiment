@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://bwjs3gsulc0cc"
+path="res://.godot/imported/storm_3_showpiece.efkefc-69aab15c72174a3eff7bb60fc6ed3176.res"
+
+[deps]
+
+source_file="res://effects/fx/storm_3_showpiece.efkefc"
+dest_files=["res://.godot/imported/storm_3_showpiece.efkefc-69aab15c72174a3eff7bb60fc6ed3176.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

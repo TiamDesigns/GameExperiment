@@ -57,6 +57,21 @@ class FileChecks(unittest.TestCase):
         self.assert_caught("NT prefix", "Source/NightTrain/A.h",
                            b"#pragma once\nUCLASS()\nclass NIGHTTRAIN_API ATrain : public AActor {};\n")
 
+    def test_accepts_correct_scripts(self):
+        for path, data in (
+            ("Game/train/nt_train_drive.gd", b"class_name NTTrainDrive\nextends RefCounted\n"),
+            ("Game/levels/test_heroes.gd", b"extends Node3D\n"),
+            ("Game/addons/effekseer/Other.gd", b"class_name Other\n"),
+        ):
+            with self.subTest(path):
+                self.assertEqual(problems_for(path, data), [])
+
+    def test_catches_bad_scripts(self):
+        self.assert_caught("NT prefix", "Game/train/train.gd", b"class_name Train\n")
+        self.assert_caught("same name", "Game/train/nt_engine.gd", b"class_name NTTrain\n")
+        self.assert_caught("snake_case", "Game/train/MyTrain.gd", b"extends Node\n")
+        self.assert_caught("generated", "Game/.godot/a.txt", b"x")
+
     def test_catches_rules_that_differ(self):
         self.assert_caught("same sections", "AGENTS.md", b"## 1. A\n")
 

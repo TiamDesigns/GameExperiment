@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://bam66objbwnjq"
+path="res://.godot/imported/cinder_3_showpiece.efkefc-3849c7dfa4d9607aaa58f706918d7ff2.res"
+
+[deps]
+
+source_file="res://effects/fx/cinder_3_showpiece.efkefc"
+dest_files=["res://.godot/imported/cinder_3_showpiece.efkefc-3849c7dfa4d9607aaa58f706918d7ff2.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

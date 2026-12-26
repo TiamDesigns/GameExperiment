@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://dbex6y8yhmogf"
+path="res://.godot/imported/coach_bone.efkmodel-e565abcaef38edb784d3425137449f1a.res"
+
+[deps]
+
+source_file="res://effects/models/coach_bone.efkmodel"
+dest_files=["res://.godot/imported/coach_bone.efkmodel-e565abcaef38edb784d3425137449f1a.res"]
+
+[params]
+
+compress=true

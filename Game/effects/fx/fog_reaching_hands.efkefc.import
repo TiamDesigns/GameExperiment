@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://cga8ksyej278n"
+path="res://.godot/imported/fog_reaching_hands.efkefc-199d5f85135a9d445e30db5e0c616880.res"
+
+[deps]
+
+source_file="res://effects/fx/fog_reaching_hands.efkefc"
+dest_files=["res://.godot/imported/fog_reaching_hands.efkefc-199d5f85135a9d445e30db5e0c616880.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

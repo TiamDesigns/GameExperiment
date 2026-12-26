@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://dquny2mau0rq2"
+path="res://.godot/imported/cinder_1_quick.efkefc-1323d241da1a14a6fdbbd85ff9eeefa8.res"
+
+[deps]
+
+source_file="res://effects/fx/cinder_1_quick.efkefc"
+dest_files=["res://.godot/imported/cinder_1_quick.efkefc-1323d241da1a14a6fdbbd85ff9eeefa8.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

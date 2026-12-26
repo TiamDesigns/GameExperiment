@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://2qv64ywbsbb5"
+path="res://.godot/imported/ticket_express.efkefc-3f9bf3932e5e558321f99917f09c7ae3.res"
+
+[deps]
+
+source_file="res://effects/fx/ticket_express.efkefc"
+dest_files=["res://.godot/imported/ticket_express.efkefc-3f9bf3932e5e558321f99917f09c7ae3.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

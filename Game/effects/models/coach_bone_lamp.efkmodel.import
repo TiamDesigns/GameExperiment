@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://bfrd14na8pru0"
+path="res://.godot/imported/coach_bone_lamp.efkmodel-d627a2257b64893c85cf00598092632a.res"
+
+[deps]
+
+source_file="res://effects/models/coach_bone_lamp.efkmodel"
+dest_files=["res://.godot/imported/coach_bone_lamp.efkmodel-d627a2257b64893c85cf00598092632a.res"]
+
+[params]
+
+compress=true

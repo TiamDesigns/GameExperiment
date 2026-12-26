@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="NTMapStyle" format=3]
+
+[ext_resource type="Script" path="res://track_laying/map/nt_map_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+paper = Color(0.129, 0.2, 0.286, 1)
+ink = Color(0.93, 0.95, 0.9, 1)
+faint_ink = Color(0.93, 0.95, 0.9, 0.5)
+flats = Color(0.153, 0.243, 0.333, 1)
+dunes = Color(0.31, 0.32, 0.36, 1)
+rock = Color(0.39, 0.29, 0.36, 1)
+canyon = Color(0.05, 0.07, 0.13, 1)
+water = Color(0.1, 0.42, 0.5, 1)
+oasis = Color(0.17, 0.4, 0.33, 1)
+hills = Color(0.42, 0.37, 0.27, 1)
+veil = Color(0.11, 0.15, 0.22, 1)
+black_fog = Color(0.02, 0.015, 0.035, 1)
+rail = Color(0.98, 0.95, 0.86, 1)
+good = Color(0.45, 0.93, 0.9, 1)
+bad = Color(1, 0.5, 0.42, 1)
+danger = Color(1, 0.55, 0.42, 1)
+find = Color(0.6, 0.93, 0.62, 1)

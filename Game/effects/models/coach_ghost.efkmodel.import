@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://cr1g0wnhlngck"
+path="res://.godot/imported/coach_ghost.efkmodel-08f074bdc12bdd394dce26863a382eb4.res"
+
+[deps]
+
+source_file="res://effects/models/coach_ghost.efkmodel"
+dest_files=["res://.godot/imported/coach_ghost.efkmodel-08f074bdc12bdd394dce26863a382eb4.res"]
+
+[params]
+
+compress=true

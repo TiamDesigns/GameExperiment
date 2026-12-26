@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_4t21f"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Plant_EmberBush.glb" id="2_rumhn"]
+
+[node name="Plant_EmberBush" type="Node3D" unique_id=1424819426]
+script = ExtResource("1_4t21f")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Plant_EmberBush2" type="Node3D" parent="." unique_id=30443909 instance=ExtResource("2_rumhn")]

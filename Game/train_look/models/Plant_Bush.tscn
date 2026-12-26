@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_auxp2"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Plant_Bush.glb" id="2_4d0ac"]
+
+[node name="Plant_Bush" type="Node3D" unique_id=2083560008]
+script = ExtResource("1_auxp2")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Plant_Bush2" type="Node3D" parent="." unique_id=1514950105 instance=ExtResource("2_4d0ac")]

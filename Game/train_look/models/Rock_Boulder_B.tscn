@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_ujulw"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Rock_Boulder_B.glb" id="2_idjhi"]
+
+[node name="Rock_Boulder_B" type="Node3D" unique_id=490354906]
+script = ExtResource("1_ujulw")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Rock_Boulder_B2" type="Node3D" parent="." unique_id=929620772 instance=ExtResource("2_idjhi")]

@@ -1,0 +1,15 @@
+[remap]
+
+importer="effekseer.resource"
+type="Resource"
+uid="uid://dfctspv25smx0"
+path="res://.godot/imported/coal_line.efkmodel-121bf5086678459bac9c470b2bdb0ff6.res"
+
+[deps]
+
+source_file="res://effects/models/coal_line.efkmodel"
+dest_files=["res://.godot/imported/coal_line.efkmodel-121bf5086678459bac9c470b2bdb0ff6.res"]
+
+[params]
+
+compress=true

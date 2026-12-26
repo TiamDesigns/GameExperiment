@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://coal/levels/test_coal.tscn" id="1"]
+
+[node name="TestHill" instance=ExtResource("1")]
+has_hill = true
