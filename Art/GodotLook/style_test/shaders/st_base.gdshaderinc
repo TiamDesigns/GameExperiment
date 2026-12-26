@@ -22,6 +22,9 @@ uniform float sway : hint_range(0.0, 0.3) = 0.035;
 uniform bool blobs = false;
 /** How far the solid middle is pushed out to fill the space of the hidden cards, in meters. */
 uniform float blob_grow = 0.14;
+/** Ice only: the color of its cracks, and how strongly they show. */
+uniform vec4 crack_color : source_color = vec4(0.95, 0.98, 1.0, 1.0);
+uniform float crack_energy : hint_range(0.0, 1.0) = 0.6;
 uniform bool hide_rivets = false;
 uniform vec4 bronze : source_color = vec4(0.72, 0.48, 0.18, 1.0);
 uniform vec4 steel : source_color = vec4(0.30, 0.31, 0.35, 1.0);
@@ -86,14 +89,20 @@ vec3 st_color(vec2 uv, vec4 face_color) {
 	vec3 leaf = face_color.rgb * shade * other_tint.rgb;
 	bool grass = uv.x > 0.375 && uv.x < 0.625 && uv.y > 0.75;
 	if (grass) { leaf = mix(leaf, grass_color.rgb * st_lum(leaf) / 0.16, grass_color.a); }
-	return max(st_washed(mix(vec3(st_lum(leaf)), leaf, saturation)), vec3(0.0));
+	leaf = max(mix(vec3(st_lum(leaf)), leaf, saturation), vec3(0.0));
+	// Snow on branches stays white, whatever the forest's tint is.
+	float snow = smoothstep(0.35, 0.55, min(face_color.r, min(face_color.g, face_color.b)));
+	return mix(st_washed(leaf), leaf * mix(1.0, 1.35, float(blobs)), snow);
 #endif
 	if (role == 2 || role == 3) { return plain.rgb; }
 	if (role == 5) {
-		// Ice: pale cracks and deeper pools, from the world position, so it needs no texture.
+		// Ice: the model's own light and dark in the style's color, with a few long cracks from the world position.
+		vec3 t = mix(textureLod(albedo_tex, uv, 6.0).rgb, texture(albedo_tex, uv, blur).rgb, detail);
+		vec3 own_ice = mix(vec3(st_lum(t)), t, saturation);
+		vec3 ice = mix(plain.rgb * clamp(st_lum(t) / 0.55, 0.45, 1.5), own_ice, 0.35);
 		vec2 q = vec2(v_world.x + v_world.y * 0.6, v_world.z - v_world.y * 0.8);
-		float vein = abs(fbm(q * 0.9) - 0.5);
-		return plain.rgb * mix(0.72, 1.15, smoothstep(0.35, 0.65, fbm(q * 0.45 + 9.0))) + vec3(0.35) * smoothstep(0.03, 0.0, vein) * (0.4 + detail);
+		float vein = abs(fbm(q * 0.55) - 0.5);
+		return mix(ice, crack_color.rgb, smoothstep(0.016, 0.006, vein) * crack_energy);
 	}
 	if (!face_colors) {
 		vec2 kind = st_metal(uv, vec4(0.0));

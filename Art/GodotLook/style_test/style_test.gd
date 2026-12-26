@@ -1,7 +1,7 @@
 extends Node3D
 ## Shows the real train in seven looks, from the same cameras and with the same shapes, so only the style changes.
 ## 0 is the look on main now. Keys 0 to 6 pick a style, G switches between the picture's camera and the game's camera,
-## F hides or shows the poster frame, and the arrow keys walk the stand-in hero in the game view.
+## B switches between woods and snow, F hides or shows the poster frame, and the arrow keys walk the stand-in hero in the game view.
 
 const HERE := "res://style_test/"
 const LOOK := "res://train_look/"
@@ -15,6 +15,7 @@ const CHIMNEYS := [[Vector3(0, 9.9, -7.3), 1.0, 26], [Vector3(-0.3, 9.87, 16.25)
 
 @export_range(0, 6) var style := 1
 @export var game_camera := false
+@export var snowy := false
 
 var _stage: Node3D
 var _camera: Camera3D
@@ -60,6 +61,12 @@ func _now() -> void:
 	lines.owner = null
 	_camera.add_child(lines)
 	town.free()
+	if snowy:
+		var ground := _stage.get_node("Ground") as MeshInstance3D
+		var paint := ground.get_active_material(0).duplicate() as ShaderMaterial
+		for row in [["base", "aebcd0"], ["light_stroke", "c4d0e0"], ["dark_stroke", "93a4c0"], ["speck", "7d8dac"], ["grass_dark", "9aabc6"], ["grass_light", "bccadd"]]:
+			paint.set_shader_parameter(row[0], Color(row[1]))
+		ground.material_override = paint
 	_surroundings()
 
 # --- The six new looks ---
@@ -145,59 +152,123 @@ func _ground(look: Dictionary) -> void:
 	st.generate_normals()
 	var ground := MeshInstance3D.new()
 	ground.mesh = st.commit()
-	ground.material_override = NTStyle.ground(style)
+	ground.material_override = NTStyle.ground(style, look.snow_ground if snowy else {})
 	ground.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_stage.add_child(ground)
 
-## Woods, rocks and plants around the line. Low plants stand near the track and trees further off, so nothing hides the train.
-## Each row: model, how many, smallest and largest size, x from and to, z from and to.
-const PLANTS := [
-	["Tree_Oak", 44, 0.8, 1.3, -58.0, -15.0, -30.0, 78.0],
-	["Tree_SpikeWillow", 9, 0.8, 1.1, -46.0, -15.0, -26.0, 66.0],
-	["Tree_Dead", 6, 0.7, 1.0, -34.0, -13.0, -34.0, 50.0],
-	["Tree_Oak", 7, 0.7, 1.0, 21.0, 34.0, 20.0, 60.0],
-	["Plant_Bush", 34, 0.8, 1.4, -44.0, -11.0, -34.0, 60.0],
-	["Plant_Bush", 12, 0.9, 1.5, 11.5, 24.0, -10.0, 34.0],
-	["Plant_EmberBush", 8, 0.8, 1.2, 11.5, 22.0, -14.0, 30.0],
-	["Plant_Fern", 60, 0.7, 1.3, -40.0, -10.0, -40.0, 50.0],
-	["Plant_Fern", 24, 0.7, 1.3, 10.5, 24.0, -20.0, 34.0],
-	["Rock_Cluster", 14, 0.8, 1.7, -44.0, -11.0, -36.0, 60.0],
-	["Rock_Cluster", 6, 0.7, 1.1, 11.5, 23.0, -16.0, 30.0],
-	["Rock_Boulder_B", 14, 0.8, 1.7, -40.0, -11.0, -38.0, 55.0],
-	["Rock_Boulder_B", 7, 0.7, 1.2, 11.0, 22.0, -20.0, 30.0],
-	["Rock_MossyFern", 12, 0.8, 1.5, -36.0, -11.0, -36.0, 50.0],
-	["Plant_GrassTuft", 2600, 0.45, 1.0, -46.0, -8.5, -44.0, 60.0],
-	["Plant_GrassTuft", 1300, 0.45, 1.0, 8.5, 28.0, -30.0, 40.0],
-]
+## What stands around the line in each season. Low plants stand near the track and trees further off, so nothing hides the train.
+## Each row: model, how many, smallest and largest size, x from and to, z from and to, the space it needs around it in meters
+## (0 is ground cover, which may overlap), and how patchy it grows (0 is everywhere, higher leaves bigger gaps).
+## The first rows of each season stand at the front of the picture, so every style shows the same large things up close.
+## Large flat things come before the trees, because the trees would take all the open places.
+const PLANTS := {
+	false: [
+		["Rock_BoulderGroup", 1, 0.85, 0.85, 12.3, 12.8, -9.5, -8.5, 1.9, 0.0],
+		["Tree_StumpMossy", 1, 1.0, 1.0, 13.0, 13.6, -3.5, -2.5, 1.5, 0.0],
+		["Plant_Toadstools", 1, 1.2, 1.2, 11.6, 12.0, 0.5, 1.5, 0.9, 0.0],
+		["Tree_Beech", 20, 0.85, 1.15, -56.0, -16.0, -24.0, 78.0, 2.6, 0.0],
+		["Tree_Birch", 30, 0.85, 1.2, -52.0, -15.0, -32.0, 74.0, 1.6, 0.0],
+		["Tree_PineTall", 22, 0.85, 1.2, -58.0, -17.0, -28.0, 78.0, 2.0, 0.0],
+		["Tree_Spruce", 26, 0.8, 1.2, -58.0, -17.0, -28.0, 78.0, 1.9, 0.0],
+		["Tree_Oak", 12, 0.8, 1.2, -50.0, -15.0, -30.0, 70.0, 2.6, 0.0],
+		["Tree_Birch", 3, 0.7, 0.9, 22.0, 34.0, 22.0, 60.0, 2.0, 0.0],
+		["Tree_Oak", 3, 0.7, 0.9, 22.0, 34.0, 20.0, 60.0, 3.0, 0.0],
+		["Tree_Gnarled", 3, 0.8, 1.1, -30.0, -13.0, -24.0, 44.0, 2.2, 0.0],
+		["Tree_Sapling", 30, 0.7, 1.2, -44.0, -12.0, -34.0, 60.0, 0.8, 0.0],
+		["Tree_SpruceYoung", 14, 0.6, 1.2, -44.0, -12.0, -34.0, 60.0, 1.1, 0.0],
+		["Tree_SpruceYoung", 4, 0.6, 0.9, 12.5, 24.0, -6.0, 34.0, 1.1, 0.0],
+		["Tree_StumpMossy", 5, 0.8, 1.1, -32.0, -11.5, -30.0, 44.0, 1.6, 0.0],
+		["Tree_StumpMossy", 2, 0.8, 1.0, 12.0, 20.0, -14.0, 20.0, 1.6, 0.0],
+		["Tree_LogMossy", 5, 0.8, 1.1, -32.0, -12.0, -30.0, 44.0, 2.0, 0.0],
+		["Rock_BoulderGroup", 7, 0.7, 1.4, -40.0, -12.5, -34.0, 55.0, 2.2, 0.0],
+		["Rock_BoulderGroup", 2, 0.6, 0.9, 13.0, 22.0, -12.0, 28.0, 2.2, 0.0],
+		["Rock_BoulderMossy", 7, 0.7, 1.3, -40.0, -12.5, -34.0, 55.0, 2.2, 0.0],
+		["Rock_BoulderMossy", 2, 0.6, 0.9, 13.0, 22.0, -18.0, 28.0, 2.2, 0.0],
+		["Rock_Tall", 6, 0.8, 1.4, -38.0, -12.0, -34.0, 55.0, 1.3, 0.0],
+		["Rock_Field", 26, 0.7, 1.4, -36.0, -9.5, -38.0, 50.0, 0.8, 0.0],
+		["Rock_Field", 10, 0.7, 1.2, 9.5, 22.0, -20.0, 30.0, 0.8, 0.0],
+		["Plant_Bush", 16, 0.8, 1.3, -44.0, -11.5, -34.0, 60.0, 1.0, 0.0],
+		["Plant_Bush", 5, 0.8, 1.2, 12.0, 24.0, -10.0, 34.0, 1.0, 0.0],
+		["Plant_Fern", 44, 0.7, 1.2, -40.0, -11.0, -38.0, 50.0, 0.6, 0.42],
+		["Plant_Fern", 14, 0.7, 1.2, 11.5, 24.0, -20.0, 34.0, 0.6, 0.42],
+		["Plant_Toadstools", 7, 0.8, 1.3, -28.0, -10.5, -30.0, 34.0, 0.9, 0.0],
+		["Plant_Toadstools", 4, 0.8, 1.2, 10.5, 18.0, -18.0, 18.0, 0.9, 0.0],
+		["Plant_CurlFern", 14, 0.7, 1.1, -34.0, -11.0, -34.0, 44.0, 0.8, 0.0],
+		["Plant_CurlFern", 6, 0.7, 1.0, 11.0, 20.0, -14.0, 24.0, 0.8, 0.0],
+		["Plant_GhostCaps", 4, 0.8, 1.1, -26.0, -11.5, -26.0, 30.0, 0.9, 0.0],
+		["Rock_Pebbles", 90, 0.7, 1.5, -26.0, 26.0, -40.0, 50.0, 0.0, 0.0],
+		["Plant_MossPatch", 60, 0.7, 1.4, -40.0, -9.0, -40.0, 50.0, 0.0, 0.45],
+		["Plant_Clover", 70, 0.8, 1.5, -36.0, 26.0, -40.0, 50.0, 0.0, 0.45],
+		["Plant_LeafLitter", 60, 0.8, 1.3, -46.0, -14.0, -30.0, 60.0, 0.0, 0.0],
+		["Plant_MeadowShort", 3600, 0.8, 1.5, -46.0, 28.0, -44.0, 60.0, 0.0, 0.36],
+		["Plant_MeadowTall", 2000, 0.7, 1.2, -46.0, 28.0, -44.0, 60.0, 0.0, 0.46],
+		["Plant_MeadowSeed", 420, 0.7, 1.1, -46.0, 28.0, -44.0, 60.0, 0.0, 0.52],
+		["Plant_Wildflowers", 220, 0.8, 1.3, -40.0, 26.0, -40.0, 50.0, 0.0, 0.54],
+		["Plant_Lupins", 70, 0.7, 1.1, -34.0, 24.0, -36.0, 40.0, 0.0, 0.58],
+	],
+	true: [
+		["Rock_SnowBoulder", 1, 0.85, 0.85, 12.5, 13.0, -9.5, -8.5, 1.9, 0.0],
+		["Ice_Patch", 1, 1.0, 1.0, 13.2, 13.8, -3.6, -3.0, 2.8, 0.0],
+		["Rock_ArcaneCrystals", 1, 0.9, 0.9, 11.4, 11.8, 1.5, 2.5, 1.2, 0.0],
+		["Snow_DriftLong", 9, 0.8, 1.3, -42.0, -13.5, -36.0, 60.0, 3.0, 0.0],
+		["Ice_Patch", 7, 0.8, 1.4, -32.0, -12.5, -34.0, 40.0, 2.6, 0.0],
+		["Ice_Patch", 3, 0.8, 1.0, 12.5, 20.0, -18.0, 18.0, 2.6, 0.0],
+		["Ice_PatchCracked", 5, 0.8, 1.3, -32.0, -12.5, -34.0, 40.0, 2.1, 0.0],
+		["Ice_PatchCracked", 2, 0.8, 1.0, 12.0, 20.0, -18.0, 18.0, 2.1, 0.0],
+		["Ice_Spikes", 9, 0.7, 1.4, -36.0, -12.0, -34.0, 44.0, 1.6, 0.0],
+		["Ice_Spikes", 2, 0.6, 0.8, 13.0, 22.0, -10.0, 24.0, 1.6, 0.0],
+		["Tree_SpruceSnow", 85, 0.75, 1.25, -58.0, -15.0, -30.0, 78.0, 1.9, 0.0],
+		["Tree_SpruceSnow", 4, 0.6, 0.8, 21.0, 34.0, 20.0, 60.0, 2.3, 0.0],
+		["Tree_SpruceDead", 14, 0.8, 1.2, -46.0, -14.0, -32.0, 60.0, 1.3, 0.0],
+		["Tree_SpruceSnow", 12, 0.3, 0.5, -40.0, -12.0, -34.0, 50.0, 1.4, 0.0],
+		["Rock_SnowBoulder", 9, 0.8, 1.4, -40.0, -12.5, -34.0, 55.0, 2.1, 0.0],
+		["Rock_SnowBoulder", 5, 0.6, 0.9, 13.0, 22.0, -14.0, 28.0, 2.1, 0.0],
+		["Rock_SnowRocks", 28, 0.8, 1.4, -36.0, -10.5, -38.0, 50.0, 1.0, 0.0],
+		["Rock_SnowRocks", 14, 0.7, 1.2, 10.5, 22.0, -20.0, 30.0, 1.0, 0.0],
+		["Snow_Drift", 12, 0.8, 1.5, -42.0, -12.5, -36.0, 60.0, 2.1, 0.0],
+		["Snow_Drift", 7, 0.7, 1.0, 12.5, 24.0, -16.0, 32.0, 2.1, 0.0],
+		["Tree_SpruceSnow", 5, 0.3, 0.45, 12.5, 24.0, -20.0, 32.0, 1.4, 0.0],
+		["Snow_Mound", 36, 0.7, 1.5, -40.0, -10.5, -38.0, 55.0, 1.2, 0.0],
+		["Snow_Mound", 18, 0.7, 1.2, 10.5, 24.0, -20.0, 32.0, 1.2, 0.0],
+		["Rock_ArcaneCrystals", 4, 0.8, 1.2, -28.0, -12.0, -28.0, 34.0, 1.3, 0.0],
+		["Plant_GhostCaps", 5, 0.8, 1.1, -26.0, -11.5, -26.0, 30.0, 0.9, 0.0],
+		["Plant_GhostCaps", 1, 0.9, 0.9, 11.5, 13.0, 6.0, 9.0, 0.9, 0.0],
+		["Plant_ArcticWillow", 26, 0.7, 1.2, -36.0, 22.0, -36.0, 44.0, 0.9, 0.0],
+		["Plant_Tussock", 420, 0.6, 1.2, -44.0, 26.0, -42.0, 55.0, 0.0, 0.50],
+	],
+}
 
 func _surroundings() -> void:
 	var dice := RandomNumberGenerator.new()
 	dice.seed = 21
+	var patches := FastNoiseLite.new()
+	patches.frequency = 0.07
 	var taken: Array[Vector3] = []
-	for row in PLANTS:
+	for row in PLANTS[snowy]:
 		var spots: Array[Transform3D] = []
-		var small: bool = row[0] == "Plant_GrassTuft"
-		# Wide things keep their distance from each other. x and y are the place, z is the radius.
-		var wide: float = {"Tree_Oak": 3.2, "Tree_SpikeWillow": 3.0, "Tree_Dead": 2.0, "Rock_Cluster": 1.8}.get(row[0], 0.9)
-		for i in row[1] * 6:
+		patches.seed = hash(row[0])
+		for i in row[1] * 8:
 			if spots.size() >= row[1]:
 				break
 			var p := Vector2(dice.randf_range(row[4], row[5]), dice.randf_range(row[6], row[7]))
 			var size := dice.randf_range(row[2], row[3])
-			var free := true
-			if not small:
-				for t in taken:
-					if Vector2(t.x, t.y).distance_to(p) < t.z + wide * size:
-						free = false
-						break
-			if not free:
+			# The strip along the track stays bare.
+			if absf(p.x) < 8.8 + dice.randf() * 1.5:
 				continue
-			if not small:
-				taken.append(Vector3(p.x, p.y, wide * size))
+			if row[9] > 0.0 and patches.get_noise_2d(p.x, p.y) * 0.8 + 0.5 < row[9]:
+				continue
+			# x and y are the place of a thing that already stands there, z is its radius.
+			if row[8] > 0.0:
+				if taken.any(func(t: Vector3) -> bool: return Vector2(t.x, t.y).distance_to(p) < t.z + row[8] * size):
+					continue
+				taken.append(Vector3(p.x, p.y, row[8] * size))
+			elif snowy and taken.any(func(t: Vector3) -> bool: return Vector2(t.x, t.y).distance_to(p) < t.z):
+				# No grass grows on the ice.
+				continue
 			spots.append(Transform3D(Basis(Vector3.UP, dice.randf() * TAU).scaled(Vector3.ONE * size), Vector3(p.x, _ground_height(p) - 0.04, p.y)))
-		_scatter(row[0], spots)
+		_scatter(row[0], spots, row[8] > 0.0)
 
-func _scatter(model: String, spots: Array[Transform3D]) -> void:
+func _scatter(model: String, spots: Array[Transform3D], shadows: bool) -> void:
 	var scene: Node = (load(NTStyle.LOOK + "env/Models/SM_%s.glb" % model) as PackedScene).instantiate()
 	for part: MeshInstance3D in scene.find_children("*", "MeshInstance3D", true, false):
 		var many := MultiMesh.new()
@@ -208,7 +279,7 @@ func _scatter(model: String, spots: Array[Transform3D]) -> void:
 			many.set_instance_transform(i, spots[i] * part.transform)
 		var node := MultiMeshInstance3D.new()
 		node.multimesh = many
-		if model == "Plant_GrassTuft":
+		if not shadows:
 			node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		_stage.add_child(node)
 		if style > 0:
@@ -424,7 +495,7 @@ func _process(delta: float) -> void:
 	_clock += delta
 	_move_smoke()
 	if Engine.get_process_frames() % 30 == 0:
-		get_window().title = "Train styles  |  %d frames a second  |  %d: %s  |  0 to 6 style, G game camera, F frame" % [Engine.get_frames_per_second(), style, NTStyle.looks()[style].name]
+		get_window().title = "Train styles  |  %d frames a second  |  %d: %s  |  0 to 6 style, G game camera, B snow, F frame" % [Engine.get_frames_per_second(), style, NTStyle.looks()[style].name]
 	if game_camera and _hero:
 		var go := Vector2(Input.get_axis("ui_left", "ui_right"), Input.get_axis("ui_down", "ui_up"))
 		if go != Vector2.ZERO:
@@ -437,6 +508,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 	var key: int = (event as InputEventKey).physical_keycode
 	if key >= KEY_0 and key <= KEY_6:
 		show_style(key - KEY_0)
+	elif key == KEY_B:
+		snowy = not snowy
+		show_style(style)
 	elif key == KEY_G:
 		game_camera = not game_camera
 		_view()

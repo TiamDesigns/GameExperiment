@@ -19,7 +19,7 @@ def font(size, bold=False):
     return ImageFont.truetype(f"DejaVuSans{'-Bold' if bold else ''}.ttf", size)
 
 
-def sheet(folder, view, title, out):
+def sheet(folder, view, title, out, notes):
     image = Image.new("RGB", (WIDE * 2 + GAP * 3, 100 + 4 * (HIGH + LABEL + GAP)), BACK)
     draw = ImageDraw.Draw(image)
     draw.text((GAP, 28), title, TEXT, font(36, True))
@@ -29,11 +29,9 @@ def sheet(folder, view, title, out):
         image.paste(picture.resize((WIDE, HIGH), Image.LANCZOS), (x, y))
         draw.text((x, y + HIGH + 10), f"{i}  {name}", TEXT, font(26, True))
     x, y = GAP * 2 + WIDE, 100 + 3 * (HIGH + LABEL + GAP)
-    notes = ["Same train, same camera, same light direction.", "Styles 1, 2, 4 and 5 hide the rivets.", "5 also has fewer sides on round parts.", "", "The number is the key that shows the style",
-             "in the playable scene. G switches the camera."]
     for k, line in enumerate(notes):
         draw.text((x + 30, y + 180 + k * 44), line, SOFT, font(28))
-    image.save(out, quality=80)
+    image.save(out, quality=74)
 
 
 def busy(path):
@@ -43,8 +41,11 @@ def busy(path):
 
 
 folder, out = Path(sys.argv[1]), Path(sys.argv[2])
-sheet(folder, "picture", "The Night Train in six art styles", out / "styles-picture-camera.jpg")
-sheet(folder, "game", "The same styles from the game's camera", out / "styles-game-camera.jpg")
+HOW = ["", "The number is the key that shows the style", "in the playable scene. B switches between woods", "and snow, G switches the camera."]
+SAME = ["Same train, same camera, same light direction,", "and the same plants and rocks in every style."]
+sheet(folder, "picture", "The Night Train in six art styles: woods", out / "styles-woods.jpg", SAME + ["Styles 1, 2, 4 and 5 hide the rivets."] + HOW)
+sheet(folder, "snow", "The Night Train in six art styles: snow", out / "styles-snow.jpg", SAME + HOW)
+sheet(folder, "game", "The same styles from the game's camera", out / "styles-game-camera.jpg", SAME + ["The red capsule stands in for a hero, 1.8 m tall."] + HOW)
 now = busy(folder / "0_game.png")
 for i, name in enumerate(NAMES):
     value = busy(folder / f"{i}_game.png")

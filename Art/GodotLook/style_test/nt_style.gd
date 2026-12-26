@@ -21,8 +21,9 @@ static func looks() -> Array:
 			"smoke": Color("f6efe0"), "track": [Color("7d5a45"), Color("8b94a3")],
 			"world": {"detail": 0.55, "blur": 1.5, "saturation": 1.2, "plain": Color("ffffff")},
 			"leaf": {"grass_color": Color(0.42, 0.62, 0.30, 0.8), "detail": 0.75, "saturation": 1.15, "other_tint": Color("e2fff0")},
-			"ice": {"plain": Color("a8dcea")},
+			"ice": {"plain": Color("a8dcea"), "detail": 0.8, "blur": 1.5},
 			"ground": {"ground_path": Color("8a7a63"), "ground_far": Color("4f8258"), "ground_mark": Color("3a6a50"), "path_half_m": 9.5, "mist": 0.75, "mist_color": Color("7fa8b0")},
+			"snow_ground": {"ground_path": Color("b4c4dc"), "ground_far": Color("c8d6ea"), "ground_mark": Color("a4b8d8"), "mist": 0.6, "mist_color": Color("9cc0d8")},
 			"sun": [Color("fff1dc"), 1.05], "ambient": [Color("7f96c4"), 0.34], "fog": [Color("3f7690"), 55.0, 100.0],
 			"sky": {"top": Color("173f78"), "low": Color("3f7690"), "stars": 0.7, "cloud": 0.7, "cloud_color": Color("6d9ab0")},
 			"wisp": {"core": Color("eafcff"), "edge": Color("7cc4e8"), "hard": 0.25, "alpha": 0.8},
@@ -35,8 +36,9 @@ static func looks() -> Array:
 			"smoke": Color("d2d0d8"), "track": [Color("7a5040"), Color("9098b0")],
 			"world": {"detail": 0.45, "blur": 2.0, "saturation": 1.15},
 			"leaf": {"grass_color": Color(0.36, 0.54, 0.36, 1.0), "detail": 0.6, "saturation": 1.1, "sway": 0.0, "wash": Color(0.24, 0.42, 0.28, 0.5)},
-			"ice": {"plain": Color("7cd4ff")},
+			"ice": {"plain": Color("7cd4ff"), "detail": 0.6, "blur": 2.0},
 			"ground": {"ground_path": Color("5c4e54"), "ground_far": Color("30524c"), "ground_mark": Color("24403f"), "path_half_m": 9.5, "mist": 0.45, "mist_color": Color("4a6880")},
+			"snow_ground": {"ground_path": Color("848a9c"), "ground_far": Color("a8aab8"), "ground_mark": Color("848a9c"), "mist": 0.35, "mist_color": Color("7888b0")},
 			"sun": [Color("fff0e0"), 1.0], "ambient": [Color("5c6496"), 0.32], "fog": [Color("22304e"), 55.0, 100.0],
 			"sky": {"top": Color("12143a"), "low": Color("22304e"), "stars": 1.0},
 			"wisp": {"core": Color("d0f8ff"), "edge": Color("2c9cf0"), "hard": 1.0, "alpha": 1.0},
@@ -52,8 +54,9 @@ static func looks() -> Array:
 			"smoke": Color("cfc8ba"), "track": [Color("4a4642"), Color("8a8a8a")],
 			"world": {"detail": 0.75, "saturation": 0.12, "other_tint": Color("fff6ea"), "hatch": 0.85, "hatch_px": 6.0},
 			"leaf": {"detail": 0.9, "saturation": 0.0, "other_tint": Color("e8e4dc"), "hatch": 0.35, "hatch_px": 7.0},
-			"ice": {"plain": Color("b4c4cc"), "hatch": 0.5},
+			"ice": {"plain": Color("b4c4cc"), "hatch": 0.5, "detail": 1.0, "saturation": 0.25, "crack_color": Color("18181c"), "crack_energy": 1.0},
 			"ground": {"ground_path": Color("6e6a64"), "ground_far": Color("4a4844"), "ground_mark": Color("34322f"), "path_half_m": 11.0, "hatch": 0.7, "hatch_px": 7.0, "mist": 0.5, "mist_color": Color("8a8c90")},
+			"snow_ground": {"ground_path": Color("b2b4ba"), "ground_far": Color("d2d6de"), "ground_mark": Color("9c9ea6"), "mist": 0.4, "mist_color": Color("b4b4b4")},
 			"sun": [Color("fffaf2"), 1.5], "ambient": [Color("8a8a90"), 0.07], "fog": [Color("1c1e23"), 42.0, 92.0],
 			"sky": {"top": Color("08080a"), "low": Color("1c1e23"), "hatch": 1.0},
 			"wisp": {"core": Color("d4ecf6"), "edge": Color("86b4cc"), "hard": 0.85, "alpha": 0.95, "pen": 0.8},
@@ -66,8 +69,9 @@ static func looks() -> Array:
 			"smoke": Color("ece0c2"), "track": [Color("8a5a3a"), Color("a8a89c")],
 			"world": {"detail": 0.0, "saturation": 0.8, "wash": Color(0.62, 0.50, 0.30, 0.30)},
 			"leaf": {"grass_color": Color(0.36, 0.55, 0.44, 0.8), "detail": 0.35, "saturation": 0.75, "blobs": true, "wash": Color(0.30, 0.52, 0.44, 0.55)},
-			"ice": {"plain": Color("a4d4cc")},
+			"ice": {"plain": Color("a4d4cc"), "detail": 0.0, "crack_color": Color("c8a050"), "crack_energy": 1.0},
 			"ground": {"ground_path": Color("2f4a54"), "ground_far": Color("25404c"), "ground_mark": Color("1b303c"), "path_half_m": 8.0, "ground_rough": 0.0},
+			"snow_ground": {"ground_path": Color("8ca8ac"), "ground_far": Color("b4c8c4"), "ground_mark": Color("94b0b0"), "mist": 0.0, "mist_color": Color("b4c8c4")},
 			"sun": [Color("fff2d8"), 1.05], "ambient": [Color("5a7a88"), 0.16], "fog": [Color("1c3a48"), 55.0, 100.0],
 			"sky": {"top": Color("0c1c2a"), "low": Color("1c3a48"), "rays": 0.8},
 			"wisp": {"core": Color("c4e8dc"), "edge": Color("6cacae"), "hard": 1.0, "alpha": 1.0},
@@ -80,8 +84,9 @@ static func looks() -> Array:
 			"smoke": Color("fbf5ea"), "track": [Color("94684a"), Color("8c94ac")],
 			"world": {"detail": 0.0, "saturation": 1.15},
 			"leaf": {"grass_color": Color(0.45, 0.64, 0.32, 0.9), "detail": 0.25, "saturation": 1.1, "blobs": true, "sway": 0.0},
-			"ice": {"plain": Color("9cdcf4")},
+			"ice": {"plain": Color("9cdcf4"), "detail": 0.0, "crack_energy": 0.0},
 			"ground": {"ground_path": Color("a08a6a"), "ground_far": Color("6a8c58"), "ground_mark": Color("6a8c58"), "path_half_m": 11.0, "ground_rough": 0.0},
+			"snow_ground": {"ground_path": Color("b8c4d8"), "ground_far": Color("d0dcec"), "ground_mark": Color("d0dcec"), "mist": 0.0, "mist_color": Color("d0dcec")},
 			"sun": [Color("ffe8c8"), 0.85], "ambient": [Color("8090b8"), 0.0], "fog": [Color("4e7488"), 58.0, 108.0],
 			"sky": {"top": Color("2a4470"), "low": Color("4e7488")},
 			"wisp": {"core": Color("d8f4ff"), "edge": Color("62b4ec"), "facets": 1.0, "alpha": 0.92},
@@ -92,8 +97,9 @@ static func looks() -> Array:
 			"smoke": Color("4a4456"), "track": [Color("6a4844"), Color("8488a8")],
 			"world": {"detail": 0.6, "blur": 1.0, "saturation": 1.1, "wash": Color(0.42, 0.40, 0.62, 0.22)},
 			"leaf": {"grass_color": Color(0.32, 0.46, 0.46, 0.75), "detail": 0.85, "saturation": 1.0, "wash": Color(0.22, 0.42, 0.52, 0.40)},
-			"ice": {"plain": Color("50b4ff")},
+			"ice": {"plain": Color("50b4ff"), "detail": 0.8, "crack_color": Color("d8f4ff")},
 			"ground": {"ground_path": Color("54465e"), "ground_far": Color("3a3c58"), "ground_mark": Color("2c2c48"), "path_half_m": 9.5, "mist": 0.8, "mist_color": Color("6c5a9c")},
+			"snow_ground": {"ground_path": Color("7c7ca4"), "ground_far": Color("9ca0c8"), "ground_mark": Color("7478a8"), "mist": 0.7, "mist_color": Color("8874c0")},
 			"sun": [Color("ffe6d0"), 1.05], "ambient": [Color("5a4c94"), 0.34], "fog": [Color("463276"), 55.0, 100.0],
 			"sky": {"top": Color("1a1036"), "low": Color("463276"), "cloud": 0.9, "cloud_color": Color("6a4a9c")},
 			"wisp": {"core": Color("9cd0ff"), "edge": Color("2464f0"), "hard": 0.45, "alpha": 0.9, "energy": 1.1},
@@ -118,7 +124,7 @@ static func ground(style: int, colors := {}) -> ShaderMaterial:
 	return surface(style, 1, colors.merged(looks()[style].ground))
 
 ## Restyles every ordinary model below root. The train's parts are left alone, because they have their own versions in meshes/.
-## Models are told apart by the names of their materials: M_Env_Leaves, M_Env_Glow, M_Env_Veil, M_Env_Ice, and all others.
+## Models are told apart by the names of their materials: leaves, M_Env_Veil, M_Env_Ice, M_Env_Snow, and all others.
 static func apply(root: Node, style: int) -> void:
 	var look: Dictionary = looks()[style]
 	var made := {}
@@ -154,10 +160,16 @@ static func _restyled(old: BaseMaterial3D, mesh: Mesh, s: int, style: int, look:
 	if leaves:
 		m = surface(style, 4, settings.merged(look.leaf))
 		m.set_shader_parameter("blobs", blobs)
+		# Only the first leaf texture has the dry gold grass. The second one is colored by its models.
+		if old.albedo_texture and not old.albedo_texture.resource_path.ends_with("T_Env_Leaves.png"):
+			m.set_shader_parameter("grass_color", Color(0, 0, 0, 0))
 	elif old.resource_name == "M_Env_Veil":
 		m = material(LOOK + "shaders/nt_veil.gdshader")
 	elif old.resource_name.begins_with("M_Env_Ice"):
-		m = surface(style, 5, look.ice.merged({"face_colors": false}))
+		m = surface(style, 5, look.ice.merged({"albedo_tex": old.albedo_texture, "face_colors": false}))
+	elif old.resource_name.begins_with("M_Env_Snow"):
+		# Snow keeps its own white, so the forest's wash is left out.
+		m = surface(style, 0, settings.merged(look.world).merged({"wash": Color(0, 0, 0, 0)}, true))
 	else:
 		if old.metallic_texture:
 			settings.metal_tex = old.metallic_texture
