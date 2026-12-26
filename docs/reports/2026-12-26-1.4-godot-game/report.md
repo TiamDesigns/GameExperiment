@@ -5,7 +5,7 @@
 | Date | 2026-12-26 |
 | Task | 1.4, with parts of the coal, track laying, testing area and effects work |
 | Agent and person | Claude for yoyoxu07 |
-| Branch and tested commit | `1.4-godot-game`, at `51eaa5e` |
+| Branch and tested commit | `1.4-godot-game` at `51eaa5e`. Only text files changed after that |
 | Result | Works |
 
 ## What was done
@@ -60,7 +60,7 @@
 - The painted hero models are left out, because they have been kept out of the public repo so far.
 - `Game/train_look` still holds the train and town look from December 25. The newer version 5 of the train, thinner outlines and walkable town are in `Art/GodotLook`, and are not in the game yet.
 - The checks on GitHub now download the game's models. A cache keeps this from using up the monthly limit.
-- `AGENTS.md` and its Chinese copy are rewritten for Godot. TiamDesigns should read them before this merges.
+- Nothing on `main` is deleted, and no model, picture or sound is replaced. `AGENTS.md` still describes the Unreal version. A Godot version of it is drafted, and will come in its own pull request.
 - Two scripts lost their class name, because the names didn't match the file names. Nothing used them.
 
 ## Next
