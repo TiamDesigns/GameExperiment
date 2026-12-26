@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://b4lcksdq4j1k3"
+
+[deps]
+
+files=["res://coal/text/coal_text.en.translation", "res://coal/text/coal_text.zh.translation"]
+
+source_file="res://coal/text/coal_text.csv"
+dest_files=["res://coal/text/coal_text.en.translation", "res://coal/text/coal_text.zh.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

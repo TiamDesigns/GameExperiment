@@ -1,0 +1,41 @@
+keys,en,zh
+Coal.Panel.Brake,Brake on,刹车已拉
+Coal.Panel.Carrying,Carrying: %d / %d coal and %d / %d oil,携带：煤 %d / %d，油 %d / %d
+Coal.Panel.Coal,Coal %.1f / %d,煤 %.1f / %d
+Coal.Panel.ExtraMomentum,Extra momentum %.0f s,额外惯性 %.0f 秒
+Coal.Panel.Oil,Oil fire %.0f s,油火 %.0f 秒
+Coal.Panel.Slope,Slope %d%%. This fire climbs %d%%,坡度 %d%%，这个火能爬 %d%%
+Coal.Panel.Speed,Speed %.1f m/s,速度 %.1f 米/秒
+Coal.State.Banked,Stopped: burns %.0f times slower,已停车：燃烧速度慢 %.0f 倍
+Coal.State.Burning,Burning,正在燃烧
+Coal.State.Coasting,No coal: coasting,没有煤：靠惯性滑行
+Coal.State.NoCoal,No coal: stopped,没有煤：已停车
+Coal.State.Peak,Peak burn,最佳燃烧
+Coal.State.RollingBack,Rolling back!,正在后退！
+Coal.State.Smothered,Too much coal,煤太多了
+Coal.State.TurningBlue,Turning blue...,正在变蓝……
+Coal.Use.AddOil,Add oil,加油
+Coal.Use.Feed,Add coal,加煤
+Coal.Use.Full,The fire is full,炉火已满
+Coal.Use.OilBurning,Oil is still burning,油还在燃烧
+Coal.Use.OilNeedsCoal,Oil needs a fire,有火才能加油
+Coal.Use.PullBrake,Stop the train,停车
+Coal.Use.ReleaseBrake,Release the brake,松开刹车
+Coal.Use.TakeCoal,Take coal,拿煤
+Coal.Use.TakeOil,Pick an oil pod,摘油荚
+Test.Coal.Controls,Hold E or X to keep taking or adding coal,按住 E 或 X 可以连续拿煤或加煤
+Test.Coal.Done,Test done,测试完成
+Test.Coal.DriveOn,Release the brake and drive on,松开刹车，继续前进
+Test.Coal.FeedFire,Climb the engine and feed the fire,爬上火车头，给炉火加煤
+Test.Coal.FeedStopped,Add coal while the train is stopped,停车时加煤
+Test.Coal.PickOil,Pick an oil pod from a plant,从植物上摘一个油荚
+Test.Coal.StopTrain,Pull the red lever to stop the train,拉红色拉杆停下火车
+Test.Coal.TakeCoal,Take coal from a box or mining cart,从煤箱或矿车里拿煤
+Test.Coal.Title,Fuel and brake test,燃料和刹车测试
+Test.Coal.UseOil,Pour oil in the funnel for a blue fire,把油倒进漏斗，让火变蓝
+Test.Hill.Brake,Pull the brake and stop the slide,拉刹车，停止后滑
+Test.Hill.Crest,Refill the fire and drive over the top,重新加煤，开过坡顶
+Test.Hill.FeedFire,Climb the engine and feed the fire,爬上火车头，给炉火加煤
+Test.Hill.RollBack,"Climb with too little coal, until the train rolls back",煤不够时上坡，直到火车后退
+Test.Hill.StartUp,Drive onto the hill,开上山坡
+Test.Hill.Title,Hill test,山坡测试
