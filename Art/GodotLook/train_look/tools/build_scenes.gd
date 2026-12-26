@@ -129,6 +129,40 @@ const GY := -0.26
 const EDGE_N := Vector2(-0.80, 0.60)
 var edge_d := 46.0
 
+## One solid shape under Walking.
+func solid(name: String, s: Shape3D, t := Transform3D()) -> StaticBody3D:
+	var b := StaticBody3D.new(); b.name = name; b.transform = t
+	own(b, top.get_node("Walking"))
+	if b.name != name: b.name = "%s%d" % [name, b.get_index()]
+	var c := CollisionShape3D.new(); c.name = "Shape"; c.shape = s; own(c, b)
+	return b
+
+func block(size: Vector3) -> BoxShape3D:
+	var s := BoxShape3D.new(); s.size = size; return s
+
+## A long low mound between two points, with edges a hero can walk up. half and high are its half width and height in metres.
+func mound(name: String, a: Vector2, b: Vector2, half: float, high: float) -> void:
+	var side := (b - a).normalized().orthogonal(); var pts := PackedVector3Array()
+	for e in [a, b]:
+		for s in [-1.0, 1.0]:
+			for q in [[half, high], [half + high * 1.25, 0.0]]:
+				var v: Vector2 = e + side * s * q[0]; pts.append(Vector3(v.x, GY + q[1], v.y))
+	var c := ConvexPolygonShape3D.new(); c.points = pts
+	solid(name, c)
+
+## Everything a walking hero needs that isn't part of a model: the floor, the main track's bed, invisible borders and the place where G starts.
+## borders holds [x, z, distance]: heroes stay where the direction (x, z) times their place is less than the distance.
+func walking(start_at: Vector3, borders: Array) -> void:
+	group("Walking")
+	var floor := WorldBoundaryShape3D.new(); floor.plane = Plane(Vector3.UP, GY)
+	solid("Floor", floor)
+	for b in borders:
+		var s := WorldBoundaryShape3D.new(); s.plane = Plane(-Vector3(b[0], 0, b[1]).normalized(), -float(b[2]))
+		solid("Border", s)
+	# A little under the rail heads, so feet don't float between the sleepers.
+	mound("TrackBed", Vector2(0, -170), Vector2(0, 270), 5.4, 0.18)
+	var m := Marker3D.new(); m.name = "HeroStart"; m.position = start_at; own(m)
+
 func ground(params: Dictionary, half: float, edge := false) -> void:
 	var g := MeshInstance3D.new(); g.name = "Ground"; g.mesh = ground_mesh(half, edge)
 	g.material_override = shader_mat("nt_ground.gdshader", params); g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -147,6 +181,7 @@ func day() -> void:
 	train({"emission_energy": 1.4, "glass_glow": 2.0, "contrast": 1.12, "weather": 0.9, "glint": 0.5, "shine": 1.35, "shine_color": Color(1.0, 0.88, 0.66)}, 0.0)
 	smoke("Day")
 	dust()
+	walking(Vector3(3.5, 4.45, 5.0), [[1, 0, 60], [-1, 0, 60], [0, 1, 110], [0, -1, 60]])
 	camera({})
 	finish("day_sand.tscn")
 
@@ -169,8 +204,11 @@ func night() -> void:
 	sun(Color("e4e2e6"), 0.80, Vector3(-0.60, -0.86, -0.44))
 	ground({"base": Color("6d5f50"), "light_stroke": Color("7f6f5c"), "dark_stroke": Color("54493f"), "speck": Color("2c2622"), "grass": 1.0}, 110.0, true)
 	train({"emission_energy": 1.9, "glass_glow": 3.0, "contrast": 1.12, "weather": 0.9, "glint": 0.4, "shine": 1.15, "shine_color": Color(1.0, 0.80, 0.52)}, 1.0)
+	# The skyline is close here, so the border follows it.
+	walking(Vector3(-10.0, GY + 0.05, 2.0), [[EDGE_N.x, EDGE_N.y, edge_d - 2.0], [1, 0, 34], [0, -1, 40], [0, 1, 80], [-1, 0, 60]])
 	var t := group("Town")
 	town(t)
+	shrine_bed()
 	aura()
 	smoke("Night")
 	camera({"ink_color": Color(0.035, 0.03, 0.045), "fade_start": 90.0, "fade_end": 260.0})
@@ -306,7 +344,11 @@ func wall(p: Node, pts: Array) -> void:
 					var c := a + d * (x + w * 0.5)
 					box(st, Vector3(c.x, GY + 0.14 + row * 0.30 + r.randf_range(-0.02, 0.02), c.y), Basis(Vector3.UP, ang + r.randf_range(-0.06, 0.06)), Vector3(w * 0.97, 0.30, r.randf_range(0.48, 0.62)), r.randf(), 0)
 				x += w
+		solid("WallBlock", block(Vector3(len, 1.9, 0.55)), Transform3D(Basis(Vector3.UP, ang), Vector3((a.x + b.x) * 0.5, GY, (a.y + b.y) * 0.5)))
 	plain(st, "Wall", p, STONE, Vector2(1.6, 3.5))
+
+## Lets heroes walk over the old line that leads to the wheel arch.
+func shrine_bed() -> void: mound("ShrineBed", Vector2(-7.9, -2.8), Vector2(-46.9, -0.1), 1.25, 0.18)
 
 func single_track() -> Mesh:
 	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var r := RandomNumberGenerator.new(); r.seed = 9

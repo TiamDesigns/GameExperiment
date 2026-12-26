@@ -10,7 +10,7 @@ Made for Godot 4.8 (standard) with the Forward+ renderer and Effekseer for Godot
 | Space, F (scene 3) | Play the arrival again, film cameras on or off |
 | R | The picture's camera |
 | G | Play from the game's 25 m camera with a stand-in hero |
-| Arrow keys, C, T, V (after G) | Walk, change the camera, turn it round the train, switch the smoke's clear view on or off |
+| Arrow keys, C, T, V (after G) | Walk through the town and on the train, change the camera, turn it round the train, switch the smoke's clear view on or off |
 | Right mouse + W A S D, Q E, Shift | Fly around, down and up, faster |
 
 The window title shows frames a second.
@@ -21,6 +21,15 @@ The window title shows frames a second.
 
 - **Record it:** `godot --path . --write-movie out.avi --fixed-fps 30 res://train_look/scenes/town_arrival.tscn -- film`. Godot closes when the film ends.
 - **Move a building:** edit the lots in `tools/build_town.gd` and run `godot --headless -s train_look/tools/build_town.gd`. It reports overlapping buildings and anything the train would hit. Why each building stands where it does is in `docs/reports/2026-12-25-6.1-train-arrives-in-town/report.md`.
+
+## Walking in the towns
+
+Press G, then use the arrow keys. In scene 3 the hero starts in the station yard. The stairs at both ends of the station lead to the platform, and a bridge folds down from the platform to the train's deck when the train has stopped.
+
+- **Models** bring their own collision, see `Art/Environment/README.md`. Floor, track bed, low walls and the invisible town borders are under each scene's `Walking` node, written by `walking()` in `tools/build_scenes.gd`.
+- **The hero** is `walker.gd`, a stand-in capsule. Swap in the real hero as a `CharacterBody3D` and add it to the `heroes` group. `walker.gd` also hides a roof while its hero stands under it, and shows the hero through walls.
+- **The moving train** never touches heroes: `LineBarrier` keeps them off the line until the ramps are down. Heroes can't ride the train while it moves.
+- **Test after moving buildings:** `godot --headless --fixed-fps 60 --path . -s train_look/tools/test_walking.gd -- town_arrival` walks the main routes and names any that are blocked.
 
 ## Move it into the game project
 
