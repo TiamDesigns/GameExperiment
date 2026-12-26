@@ -36,7 +36,7 @@ Press G, then use the arrow keys. In scene 3 the hero starts in the station yard
 Copy the `train_look` folder and `addons/effekseer`. Then copy the two entries under `[shader_globals]` from `project.godot`, because the shaders need them. Paths start with `res://train_look/`, so keep the folder's name and place.
 
 - **Paint any model:** put it under a node with `nt_look.gd`. It keeps the model's textures and adds the light steps. `aura_strength` 0 turns the blue light off.
-- **Ink lines:** copy the `InkLines` node from a scene's camera to your own camera.
+- **Ink lines:** copy the `InkLines` node from a scene's camera to your own camera. They are thin and only run round the outside of an object, never on corners or details inside it. Everything under one `nt_look.gd` node counts as one object, so give each building, prop or character its own. A model without `nt_look.gd` gets a line too if its roughness is 0.55 or more.
 - **Effects:** `effects/*.efkefc` go on an EffekseerEmitter3D node. The editable versions are `effects/source/*.efkproj`, for the Effekseer 1.80.8 editor.
 - **Spirit wisps:** the `SpiritAura` node holds one wisp mesh per car and moves with the train. `drag` on `nt_wisp.gdshader` is 0 when the train stands and 1 at full speed. The older `FX_Spirit*` effects are no longer used.
 - **Smoke that never hides players:** put `clear_view.gd` on the node that holds the smoke and steam emitters, and add every hero to the `heroes` group. `tools/measure_view.tscn` measures how much is hidden.

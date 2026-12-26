@@ -1,6 +1,6 @@
 shader_type spatial;
 // Painted surface: one hand-painted colour texture, stepped light and a thin cool rim.
-// ROUGHNESS tells the ink pass what this is: 1.0 gets silhouettes and creases, 0.5 (leaves) gets silhouettes only.
+// ROUGHNESS carries the number that tells the ink pass which object this is.
 render_mode cull_disabled, diffuse_burley;
 #include "nt_light.gdshaderinc"
 #include "nt_noise.gdshaderinc"
@@ -26,6 +26,8 @@ uniform float shine : hint_range(0.0, 3.0) = 0.0;
 /** Colour of the sky or lamplight that metal reflects. */
 uniform vec4 shine_color : source_color = vec4(1.0, 0.86, 0.62, 1.0);
 uniform bool leaves = false;
+/** Number that tells the ink pass which object this is. nt_look.gd sets it. */
+uniform float object_id : hint_range(0.0, 1.0) = 1.0;
 /** Higher adds more dark streaks and rust to grey metal. */
 uniform float weather : hint_range(0.0, 2.0) = 0.0;
 varying float v_jit;
@@ -93,7 +95,7 @@ void fragment() {
 		EMISSION += c * mix(vec3(0.8, 0.9, 1.0), shine_color.rgb, v_metal) * shine * v_metal * (sky + edge) * mix(1.25, 0.85, v_rough);
 	}
 	ALBEDO = c;
-	ROUGHNESS = leaves ? 0.5 : 1.0;
+	ROUGHNESS = mix(0.55, 1.0, object_id);
 	SPECULAR = 0.0;
 	if (!FRONT_FACING && !leaves) {
 		ALBEDO *= 0.6;
