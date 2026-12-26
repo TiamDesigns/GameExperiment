@@ -1,0 +1,91 @@
+keys,en,zh
+Track.Use.MapTable,Open the map table,打开地图桌
+Track.Way.Routes.Name,Pick a route,选择路线
+Track.Way.Routes.Hint,Scouts suggest up to three routes. Point at one and click.,侦察员最多给出三条路线。指向一条并点击。
+Track.Way.Pieces.Name,Track pieces,轨道部件
+Track.Way.Pieces.Hint,Pick a card (wheel). F turns it over. Click the map to lay it.,用滚轮选卡。按 F 翻面。点击地图铺设。
+Track.Way.Pencil.Name,Draw a line,手绘线路
+Track.Way.Pencil.Hint,Hold the button and draw from the end of the track. Let go to lay it.,按住按键，从轨道末端开始画线。松手即铺设。
+Track.Way.Flag.Name,Plant a flag,插旗
+Track.Way.Flag.Hint,Click where the track should go. The crew finds the way. F changes their orders.,点击想去的地方，铺轨队会自己找路。按 F 更换指令。
+Track.Route.Quick,Quickest,最快
+Track.Route.Safe,Safest,最稳
+Track.Route.Unknown,Into the unknown,探索未知
+Track.Order.Careful,Go around trouble,绕开难走的地方
+Track.Order.Straight,Go straight there,直奔目标
+Track.Piece.Straight,Straight,直轨
+Track.Piece.LongStraight,Long straight,长直轨
+Track.Piece.Gentle,Gentle bend,缓弯
+Track.Piece.Quarter,Quarter turn,直角弯
+Track.Piece.Side,Side step,平移弯
+Track.Piece.Hook,Hook,回头弯
+Track.Piece.Snake,Snake,蛇形弯
+Track.Piece.ToTown,To the town,通往小镇
+Track.Problem.TooShort,Too short,太短了
+Track.Problem.OffTheMap,Leaves the map,超出地图
+Track.Problem.NoWayOn,No room to go on from there,那里没有继续前进的空间
+Track.Problem.CrossesTrack,Crosses your own track,与已有轨道相交
+Track.Problem.NotEnoughRail,Not enough rail,钢轨不够
+Track.Info.Length,{m} m,{m} 米
+Track.Info.Ride,{s} s ride,行驶 {s} 秒
+Track.Info.Rail,{m} m rail,用轨 {m} 米
+Track.Info.Bridge,bridge {m} m,架桥 {m} 米
+Track.Info.Rock,rock {m} m,穿岩 {m} 米
+Track.Info.Dunes,dunes {m} m,沙丘 {m} 米
+Track.Info.Hills,hills {m} m,山坡 {m} 米
+Track.Info.Unknown,{p}% unseen,{p}% 未探明
+Track.Info.Hints,places: {n},地点 {n}
+Track.Button.TakeBack,Take back (R),收回 (R)
+Track.Button.Flare,Flare (G): {n},信号弹 (G)：{n}
+Track.Button.FlareAim,Click to fire,点击发射
+Track.Button.Close,Leave map (E),离开地图 (E)
+Track.Status.TrackAhead,Track ahead,前方轨道
+Track.Status.Rail,Rail on board,车上钢轨
+Track.Status.Fog,Black fog behind,黑雾距车尾
+Track.Status.FogOn,The fog is on the last car!,黑雾已到最后一节车厢！
+Track.Status.Waiting,The train leaves when you lay the first track.,铺下第一段轨道后，火车就会出发。
+Track.Status.Slow,Time runs slowly while the map is open.,打开地图时，时间会变慢。
+Track.Value.Seconds,{s} s,{s} 秒
+Track.Value.Meters,{m} m,{m} 米
+Track.Legend.Flats,Open ground,开阔地
+Track.Legend.Dunes,Dunes: slower ride,沙丘：车速变慢
+Track.Legend.Rock,Rock: rail x3,岩石：耗轨 3 倍
+Track.Legend.Canyon,Canyon: bridge x2.5,峡谷：架桥 2.5 倍
+Track.Legend.Water,Water: bridge x2.5,水面：架桥 2.5 倍
+Track.Legend.Hills,Hills: a climb,山坡：需要爬升
+Track.Legend.Oasis,Green land,绿洲
+Track.Legend.Unknown,? Something is there,？ 那里有东西
+Track.Legend.Faded,Faded: old map may be wrong,褪色：旧地图可能有误
+Track.Hud.Controls,"WASD: run    E: map table    T: faster ride (x3)
+Tab: next way to lay    M: map colors    L: 中文
+N: new land    B: same land again","WASD：跑    E：地图桌    T：三倍速
+Tab：换铺轨方式    M：地图配色    L：English
+N：新地形    B：重玩本地形"
+Track.Hud.Fast,Riding at x3 speed (T),三倍速行驶中 (T)
+Track.Hud.Continue,Continue (Space),继续（空格）
+Track.Hud.Again,"N: new land    B: same land again",N：新地形    B：重玩本地形
+Track.Hud.Town,Next town,下一座城镇
+Track.End.Arrived,You reached the town,抵达城镇
+Track.End.Lost,The black fog took the train,黑雾吞没了火车
+Track.End.Summary,"{time} on the way, {n} pieces of track, {b} fights, {f} finds, {p}% of the map uncovered.","用时 {time}，铺设 {n} 段轨道，战斗 {b} 次，发现 {f} 处，揭开地图 {p}%。"
+Track.Site.Nest.Name,A nest beside the track,轨道旁的巢穴
+Track.Site.Nest.Text,Fog creatures climb onto the train. The battle would start here.,雾中怪物爬上火车。战斗将从这里开始。
+Track.Site.Ambush.Name,Ambush,遭遇伏击
+Track.Site.Ambush.Text,Nothing on the map warned you. The battle would start here.,地图上毫无预兆。战斗将从这里开始。
+Track.Site.Survivors.Name,Survivors,幸存者
+Track.Site.Survivors.Text,A few people wave from a camp. They come aboard.,营地里有人在挥手。他们上了车。
+Track.Site.Coal.Name,A coal seam,煤层
+Track.Site.Coal.Text,The crew shovels up coal on the way past.,经过时，大家铲了些煤上车。
+Track.Site.Rails.Name,A stack of rails,一堆钢轨
+Track.Site.Rails.Text,200 more meters of rail for your stock.,钢轨库存增加 200 米。
+Track.Site.Lookout.Name,An old lookout,旧瞭望塔
+Track.Site.Lookout.Text,From the top you see far around. The map fills in.,登高望远，周围的地图都清楚了。
+Track.Site.Ruin.Name,A ruin,废墟
+Track.Site.Ruin.Text,Between the stones lies one more signal flare.,石缝间找到一枚信号弹。
+Track.Battle.Flats,You laid track over open ground: enemies come from every side.,你把轨道铺在开阔地：敌人从四面八方来。
+Track.Battle.Dunes,You laid track over dunes: sand hides the enemy.,你把轨道铺在沙丘上：沙子会藏住敌人。
+Track.Battle.Hills,You laid track over hills: whoever stands higher has the edge.,你把轨道铺上山坡：站得高的一方占优势。
+Track.Battle.Rock,You laid track through rock: they can only come along the cut.,你把轨道铺进岩石：敌人只能从山道来。
+Track.Battle.Canyon,You are on a bridge: there is nowhere to step off.,你在桥上：没有地方可以下车。
+Track.Battle.Water,You are on a bridge over water: there is nowhere to step off.,你在水上的桥上：没有地方可以下车。
+Track.Battle.Oasis,You laid track through green land: trees give both sides cover.,你把轨道铺过绿洲：树木为双方提供掩护。
