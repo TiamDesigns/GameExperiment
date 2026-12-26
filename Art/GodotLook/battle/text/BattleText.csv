@@ -1,0 +1,57 @@
+keys,en,zh
+Battle.Action.Backstab,Backstab,背刺
+Battle.Action.BankTheFire,Bank the Fire,封火
+Battle.Action.CinderWave,Cinder Wave,余烬浪潮
+Battle.Action.Firebox,Firebox,炉膛
+Battle.Action.HammerDown,Hammer Down,落锤
+Battle.Action.Mend,Mend,治愈
+Battle.Action.QuickCut,Quick Cut,快斩
+Battle.Action.Searchlight,Searchlight,探照灯
+Battle.Action.ShovelSwing,Shovel Swing,挥铲
+Battle.Action.Smite,Smite,惩击
+Battle.Action.SmokeSlip,Smoke Slip,烟遁
+Battle.Action.Spark,Spark,火花
+Battle.Action.TakeOnWater,Take On Water,加水
+Battle.Action.TossFuse,Toss Fuse,投掷引信
+Battle.Action.Vigil,Vigil,守夜
+Battle.Action.Wait,Wait,等待
+Battle.Action.WideSwing,Wide Swing,横扫
+Battle.Effect.All,to all,全体
+Battle.Effect.Avoid,avoid next attack,躲开下次攻击
+Battle.Effect.Damage,%d damage,%d 伤害
+Battle.Effect.Half,halve next attack,下次攻击减半
+Battle.Effect.Heal,heal %d,治疗 %d
+Battle.Enemy.Bruiser,Bruiser,蛮兽
+Battle.Enemy.Pack,Pack,群兽
+Battle.Hero.Mage,Mage,法师
+Battle.Hero.Priest,Priest,牧师
+Battle.Hero.Rogue,Rogue,盗贼
+Battle.Hero.Warrior,Warrior,战士
+Battle.Hud.Again,Fight again,再战一次
+Battle.Hud.Back,Back,返回
+Battle.Hud.Choose,Choose,选择
+Battle.Hud.Confirm,Confirm,确认
+Battle.Hud.Counter,Counter,反击
+Battle.Hud.Defeat,Defeat,战败
+Battle.Hud.Dodge,Dodge,闪避
+Battle.Hud.Evaded,Evaded,已闪避
+Battle.Hud.Parried,Parried,已招架
+Battle.Hud.Parry,Parry,招架
+Battle.Hud.Perfect,Perfect,完美闪避
+Battle.Hud.Target,Target,目标
+Battle.Hud.TestPanel,Test options,测试选项
+Battle.Hud.TooEarly,Too early,太早
+Battle.Hud.Turns,Turns,行动顺序
+Battle.Hud.Victory,Victory,胜利
+Battle.Resource.Energy,Energy,精力
+Battle.Resource.Grit,Grit,坚毅
+Battle.Resource.Mana,Mana,法力
+Battle.Test.Arena,Next arena,下一个场地
+Battle.Test.Camera,Moving camera,运动镜头
+Battle.Test.Encounter,Next enemies,更换敌人
+Battle.Test.Language,Language,语言
+Battle.Test.Off,off,关
+Battle.Test.On,on,开
+Battle.Test.Party,Party size,队伍人数
+Battle.Test.Ring,Timing ring,时机提示圈
+Battle.Test.Shake,Camera shake,镜头震动
