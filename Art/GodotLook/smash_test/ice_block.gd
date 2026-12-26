@@ -1,7 +1,7 @@
 class_name NTIceBlock
 extends Node3D
 ## A block of ice standing on the track. smash() replaces it with loose pieces that the physics engine moves.
-## The pieces are cut when the block enters the level, so nothing slow happens at the moment of the hit.
+## The pieces are cut when the block enters the level, and the pieces wait hidden, so nothing slow happens at the moment of the hit.
 
 signal smashed(mass_kg: float)
 
@@ -85,6 +85,37 @@ func _break(shape: Array, count: int, rng: RandomNumberGenerator) -> void:
 		m.position = v[1]
 		m.material_override = _paint
 		_assembled.add_child(m)
+		_add_body(part)
+
+
+## Makes the loose piece ahead of time, hidden and touching nothing. Making them all at the hit costs a visible stutter.
+func _add_body(part: Dictionary) -> void:
+	var body := RigidBody3D.new()
+	body.mass = part.mass
+	body.freeze = true
+	body.visible = false
+	body.collision_layer = 0
+	body.collision_mask = 0
+	body.continuous_cd = true
+	var slip := PhysicsMaterial.new()
+	slip.friction = 0.35
+	slip.bounce = style.bounce
+	body.physics_material_override = slip
+	var c := CollisionShape3D.new()
+	c.shape = part.solid
+	body.add_child(c)
+	var m := MeshInstance3D.new()
+	m.mesh = part.mesh
+	m.material_override = _paint
+	body.add_child(m)
+	body.position = part.at
+	add_child(body)
+	pieces.append(body)
+
+
+## True once the train has hit the block.
+func is_smashed() -> bool:
+	return _age >= 0.0
 
 
 ## Distance from the middle of the block to the side the train hits, in metres.
@@ -130,28 +161,14 @@ func smash(speed_mps: float) -> void:
 	along /= mass_kg
 	for i in _parts.size():
 		var p: Dictionary = _parts[i]
-		var body := RigidBody3D.new()
-		body.mass = p.mass
+		var body := pieces[i]
 		body.collision_layer = LAYER_PIECES
 		body.collision_mask = LAYER_WORLD | (LAYER_PIECES if style.touch else 0)
-		body.continuous_cd = true
-		var slip := PhysicsMaterial.new()
-		slip.friction = 0.35
-		slip.bounce = style.bounce
-		body.physics_material_override = slip
-		var c := CollisionShape3D.new()
-		c.shape = p.solid
-		body.add_child(c)
-		var m := MeshInstance3D.new()
-		m.mesh = p.mesh
-		m.material_override = _paint
-		body.add_child(m)
-		body.position = p.at
+		body.freeze = false
+		body.visible = true
 		body.linear_velocity = speeds[i] + Vector3(0.0, 0.0, -speed_mps - along)
 		body.angular_velocity = Vector3(p.dice.y, p.dice.z, p.dice.x) * style.spin * 0.6
-		add_child(body)
 		body.reset_physics_interpolation()
-		pieces.append(body)
 	smashed.emit(mass_kg)
 
 

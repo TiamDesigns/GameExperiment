@@ -32,6 +32,10 @@ func _run() -> void:
 		for b in block.pieces: ice += b.mass * b.linear_velocity
 		var after := train.mass_kg * train.speed_mps - ice.z
 		check("%s keeps the total momentum" % id, absf(after / before - 1.0) < 0.0001, "%.0f before, %.0f after, train loses %.2f%%, %d pieces cut in %.0f ms" % [before, after, 100.0 * lost / 16.0, block.pieces.size(), ready_ms])
+		for i in 2: await physics_frame
+		var moved := 0.0
+		for i in block.pieces.size(): moved += block.pieces[i].mass * (block.pieces[i].position - block._parts[i].at).z / block.mass_kg
+		check("%s: Jolt moves the pieces forward at that speed" % id, moved < -0.1, "%.2f m in two steps" % moved)
 		block.queue_free()
 	check("every style weighs the same", masses.max() / masses.min() < 1.005, "%.0f to %.0f kg" % [masses.min(), masses.max()])
 	var rng := RandomNumberGenerator.new()

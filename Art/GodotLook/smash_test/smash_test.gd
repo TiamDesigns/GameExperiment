@@ -48,6 +48,8 @@ var _last_loss := Vector2.ZERO
 var _riding: Array[Node3D] = []
 var _log: FileAccess
 var _speed_log: FileAccess
+var _last_tick := 0
+var _effects := {}
 var _tour: Array = []
 var _touring := false
 var _look_at := Vector3.ZERO
@@ -57,6 +59,7 @@ func _ready() -> void:
 	# Smooth motion between physics steps. It matters most in slow motion.
 	get_tree().physics_interpolation = true
 	RenderingServer.global_shader_parameter_set("nt_band_soft", 1.0)
+	for id: String in styles: _effects[styles[id].effect] = load("res://smash_test/effects/%s.efkefc" % styles[id].effect)
 	_build_world()
 	_build_train()
 	add_child(_camera)
@@ -144,13 +147,14 @@ func _physics_process(delta: float) -> void:
 	for b in _blocks:
 		var gap := nose_z() - (b.position.z + b.near_side())
 		var ahead: float = b.style.crack_ahead * momentum.speed_mps
-		if not b.pieces.is_empty(): continue
+		if b.is_smashed(): continue
 		if gap <= 0.0: _smash(b)
 		elif gap < ahead: b.crack(1.0 - gap / ahead)
 	if _log:
 		var loose := 0
 		var on_deck := 0
 		for b in _blocks:
+			if not b.is_smashed(): continue
 			for p in b.pieces:
 				if not is_instance_valid(p): continue
 				loose += 1
@@ -181,7 +185,7 @@ func _smash(b: NTIceBlock) -> void:
 	_shake = b.style.shake * clampf(before / 16.0, 0.4, 1.5) * block_size
 	_freeze = b.style.hit_stop
 	var e: Node3D = ClassDB.instantiate("EffekseerEmitter3D")
-	e.set("effect", load("res://smash_test/effects/%s.efkefc" % b.style.effect))
+	e.set("effect", _effects[b.style.effect])
 	e.set("autoplay", true)
 	e.scale = Vector3.ONE * block_size
 	e.position = Vector3(0.0, 0.0, b.position.z)
@@ -198,7 +202,11 @@ func _process(delta: float) -> void:
 	_freeze = maxf(_freeze - real, 0.0)
 	Engine.time_scale = 0.02 if _freeze > 0.0 else slow
 	_since_hit += delta
-	if _speed_log: _speed_log.store_line("%s,%.3f,%.3f" % [style_id, minf(_since_hit, 99.0), real * 1000.0])
+	if _speed_log:
+		# Godot smooths delta, which hides a single slow frame, so this reads the clock.
+		var tick := Time.get_ticks_usec()
+		_speed_log.store_line("%s,%.3f,%.3f" % [style_id, minf(_since_hit, 99.0), (tick - _last_tick) / 1000.0])
+		_last_tick = tick
 	_shake *= exp(-delta * 5.0)
 	_place_camera()
 	var lost := _last_loss.x - _last_loss.y
