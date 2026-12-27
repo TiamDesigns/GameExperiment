@@ -7,7 +7,7 @@ extends SceneTree
 const G := -0.26
 const P := 4.14
 const D := 4.4
-## Name, start, then the places to reach with the height the feet should have there.
+## Name, start, then the places to reach with the height the feet should have there. In a town with hills, heights count from the ground at that place.
 const ROUTES := {
 	"town_arrival": [
 		["Street, square and tower door", Vector3(-21, 0, 33.6), [Vector3(-45, G, 33.6), Vector3(-61, G, 33.6), Vector3(-69, G, 33.6)]],
@@ -25,6 +25,8 @@ const ROUTES := {
 		["Tea pagoda's porch", Vector3(-41.6, 0, 30.5), [Vector3(-41.6, 0.34, 25.9), Vector3(-39.4, 0.34, 25.9)]],
 		["Courtyard hall's porch", Vector3(-64, 0, 22), [Vector3(-64, 0.44, 17.4)]],
 		["Back way from the square", Vector3(-57, 0, 21.5), [Vector3(-57, G, 5)]],
+		["Out to the fields and over the hill behind the houses", Vector3(-68, 0, 46), [Vector3(-69, G, 50), Vector3(-66, G, 62), Vector3(-60, G, 78), Vector3(-50, G, 84)]],
+		["Over the hills by the first engine", Vector3(-57, 0, 5), [Vector3(-62, G, -6), Vector3(-73, G, -20), Vector3(-90, G, 2)]],
 	],
 	"night_town": [
 		["Round the rocks and through the wheel arch", Vector3(-10, 0, 2), [Vector3(-14, G, -5.6), Vector3(-17, G, -8.6), Vector3(-24, G, -8.6), Vector3(-28.6, G, -5), Vector3(-28.6, -0.08, -1.4), Vector3(-22.6, -0.08, -1.8)]],
@@ -35,6 +37,8 @@ const ROUTES := {
 const NEAR_M := 0.35
 const GIVE_UP_TICKS := 900
 var _failed := 0
+var _hills: HeightMapShape3D
+var _hills_middle: Vector3
 
 func _init() -> void:
 	_run()
@@ -47,6 +51,9 @@ func _run() -> void:
 	var town: Node = load("res://train_look/scenes/%s.tscn" % scene).instantiate()
 	root.add_child(town)
 	current_scene = town
+	var floor: CollisionShape3D = town.get_node("Walking/Floor/Shape")
+	_hills = floor.shape as HeightMapShape3D
+	_hills_middle = floor.global_position
 	var hero := NTWalker.new()
 	hero.read_keys = false
 	hero.position = town.get_node("HeroStart").position
@@ -74,8 +81,13 @@ func _train_keeps_heroes_off(town: Node, hero: NTWalker) -> void:
 	town._t = 100.0
 	for i in 5: await physics_frame
 
+## Metres the ground rises above the level of the line at this place.
+func _rise(at: Vector3) -> float:
+	if _hills == null: return 0.0
+	return NTMeadow.height_at(_hills, at.x - _hills_middle.x + (_hills.map_width - 1) * 0.5, at.z - _hills_middle.z + (_hills.map_depth - 1) * 0.5)
+
 func _route(hero: NTWalker, r: Array) -> void:
-	hero.global_position = r[1]
+	hero.global_position = r[1] + Vector3.UP * _rise(r[1])
 	hero.velocity = Vector3.ZERO
 	for i in 20: await physics_frame
 	var ticks := 0
@@ -87,7 +99,7 @@ func _route(hero: NTWalker, r: Array) -> void:
 			await physics_frame
 			waited += 1
 		ticks += waited
-		if waited >= GIVE_UP_TICKS or absf(hero.global_position.y - to.y) > NEAR_M:
+		if waited >= GIVE_UP_TICKS or absf(hero.global_position.y - to.y - _rise(to)) > NEAR_M:
 			hero.go = Vector2.ZERO
 			_say(false, "%s: at %s instead of %s" % [r[0], hero.global_position.snapped(Vector3.ONE * 0.01), to])
 			return

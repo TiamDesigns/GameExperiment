@@ -22,6 +22,10 @@ The window title shows frames a second.
 - **Record it:** `godot --path . --write-movie out.avi --fixed-fps 30 res://train_look/scenes/town_arrival.tscn -- film`. Godot closes when the film ends.
 - **Move a building:** edit the lots in `tools/build_town.gd` and run `godot --headless -s train_look/tools/build_town.gd`. It reports overlapping buildings and anything the train would hit. Why each building stands where it does is in `docs/reports/2026-12-25-6.1-train-arrives-in-town/report.md`.
 
+- **Hills:** the land's shape is in `land()` and the `RISES` list of `tools/build_town.gd`. The line, the station and the gate stay level, and every building gets a level place of its own. The same heights are used for the picture, the floor heroes walk on and the grass.
+- **Grass and bushes:** `meadow.gd` grows the grass when the scene opens, `short_tufts` and `tall_tufts` on the `Meadow` node set how thick it is. `growth()` and `green()` in `tools/build_town.gd` decide where patches of grass and bushes stand.
+- **Softer paint:** `soft_paint` on an `nt_look.gd` node swaps the color textures for the calmer copies in `train_look/soft/`. Run `python train_look/tools/soften_paint.py` after a model's texture changes, because the copies only fit the layout they were made from. The file's top explains how.
+
 ## Walking in the towns
 
 Press G, then use the arrow keys. In scene 3 the hero starts in the station yard. The stairs at both ends of the station lead to the platform, and a bridge folds down from the platform to the train's deck when the train has stopped.

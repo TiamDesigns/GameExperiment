@@ -21,10 +21,13 @@ extends Node3D
 @export var shine_color := Color(1.0, 0.86, 0.62)
 ## Higher adds more dark streaks and rust to steel. Brass and wood stay clean.
 @export_range(0.0, 2.0) var weather := 0.0
+## Uses the calmer copies of the color textures in soft/, where bricks, planks and stains are mostly painted out. Textures without a copy stay as they are.
+@export var soft_paint := false
 ## The blue light under the train. 0 turns it off.
 @export_range(0.0, 4.0) var aura_strength := 1.0
 
 const AURA := preload("res://train_look/shaders/nt_aura.gdshader")
+const SOFT := "res://train_look/soft/"
 const PAINT := preload("res://train_look/shaders/nt_paint.gdshader")
 const LEAVES := preload("res://train_look/shaders/nt_leaves.gdshader")
 const VEIL := preload("res://train_look/shaders/nt_veil.gdshader")
@@ -71,7 +74,7 @@ func _painted(old: BaseMaterial3D) -> ShaderMaterial:
 		return m
 	m.shader = PAINT
 	m.set_shader_parameter("object_id", _object_id)
-	m.set_shader_parameter("albedo_tex", old.albedo_texture)
+	m.set_shader_parameter("albedo_tex", _softened(old.albedo_texture) if soft_paint else old.albedo_texture)
 	m.set_shader_parameter("tint", old.albedo_color * tint)
 	if old.emission_enabled:
 		m.set_shader_parameter("emission_tex", old.emission_texture)
@@ -91,6 +94,12 @@ func _painted(old: BaseMaterial3D) -> ShaderMaterial:
 	m.set_shader_parameter("saturation", saturation)
 	_made[old] = m
 	return m
+
+func _softened(texture: Texture2D) -> Texture2D:
+	if texture == null:
+		return null
+	var soft := SOFT + texture.resource_path.get_file().get_basename() + ".jpg"
+	return load(soft) if ResourceLoader.exists(soft) else texture
 
 func _aura(old: ShaderMaterial) -> ShaderMaterial:
 	if _made.has(old):
