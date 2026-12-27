@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://track_building/nt_track_builder.gd" id="1"]
+[ext_resource type="Resource" path="res://track_building/track_building_settings.tres" id="2"]
+
+[node name="TrackBuilder" type="Node"]
+script = ExtResource("1")
+settings = ExtResource("2")

@@ -1,0 +1,5 @@
+keys,en,zh
+Test.Build.Camera,V: next camera    L: language,V：切换镜头    L：切换语言
+Test.Build.Numbers,"Finished track ahead: {finished} m    Being built: up to {work} m ahead","前方已铺好：{finished} 米    正在铺设：最远到前方 {work} 米"
+Test.Build.Speed,Speed: {speed} m/s    Keys 1 to 5: 0 / 3 / 6 / 12 / 20 m/s,速度：{speed} 米/秒    按键 1 到 5：0 / 3 / 6 / 12 / 20 米/秒
+Test.Build.Title,The track builds itself ahead of the train,铁轨在火车前方自动铺设
