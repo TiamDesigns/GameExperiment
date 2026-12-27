@@ -1,5 +1,5 @@
 extends Node3D
-## Runs the train through ice on the track, so the six ways of breaking it can be compared.
+## Runs the train through ice on the track, so the seven ways of breaking it can be compared.
 ## Open smash_test.tscn and press F6. The panel shows the keys.
 ##
 ## For recording and testing, options go after "--" on the command line:
@@ -21,7 +21,7 @@ const CAMERAS := ["side", "game", "low"]
 const CAMERA_NAMES := {"side": "Picture", "game": "Game, 25 m", "low": "Trackside"}
 
 var styles: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://smash_test/smash_styles.json"))
-var style_id := "chunks"
+var style_id := "blend"
 var momentum := NTTrainMomentum.new()
 var block_count := 1
 var block_size := 1.0
@@ -242,7 +242,7 @@ func _place_camera() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo): return
 	var key: int = event.physical_keycode
-	if key >= KEY_1 and key <= KEY_6: choose(styles.keys()[key - KEY_1])
+	if key >= KEY_1 and key < KEY_1 + styles.size(): choose(styles.keys()[key - KEY_1])
 	elif key == KEY_SPACE: restart()
 	elif key == KEY_C:
 		camera_id = CAMERAS[(CAMERAS.find(camera_id) + 1) % CAMERAS.size()]
