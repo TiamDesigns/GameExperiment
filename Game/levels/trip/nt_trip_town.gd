@@ -6,7 +6,7 @@ extends Node3D
 
 const TOWN: PackedScene = preload("res://train_look/scenes/town_arrival.tscn")
 const GROUND: Shader = preload("res://levels/trip/trip_town_ground.gdshader")
-const REPLACED: Array[String] = ["Train", "Track", "SpiritAura", "Effects", "Headlamp", "HeroStart", "ArtCamera"]
+const REPLACED: Array[String] = ["Train", "Track", "SpiritAura", "Effects", "Headlamp", "HeroStart", "ArtCamera", "Townsfolk"]
 ## The part of the town's ground that is used, in the game's directions. The region's land takes over outside it.
 const AREA := Rect2(-120.0, -100.0, 165.0, 145.0)
 ## The tip of the engine stops here, in meters after the middle of the engine.
@@ -29,6 +29,7 @@ var _corner := Vector2.ZERO
 var _town: Node3D
 var _bridges: Array[Node] = []
 var _seen: Array[Node3D] = []
+var _in_the_way: Array[MeshInstance3D] = []
 
 
 func _init() -> void:
@@ -55,10 +56,14 @@ func _init() -> void:
 	_bridges = _town.get_node("Town/Bridges").get_children()
 	for part: String in ["Town", "Ground"]:
 		_seen.append(_town.get_node(part) as Node3D)
+	for part: String in ["Rail_TownGate", "Rail_WaterTower", "Rail_CoalHopper"]:
+		for mesh: MeshInstance3D in _town.get_node("Town/" + part).find_children("*", "MeshInstance3D", true, false):
+			_in_the_way.append(mesh)
 	# The scene was made for a train that faces -Z.
 	_town.basis = NTModel.GLB_TO_GAME
 	add_child(_town)
 	set_bridges_open(0.0)
+	_town.ready.connect(add_people.bind(_town, 7))
 
 
 ## Hides the town while nobody can see it.
@@ -66,6 +71,29 @@ func show_from(eye: Vector3) -> void:
 	var is_near := eye.distance_to(global_position) < SEEN_FROM
 	for part in _seen:
 		part.visible = is_near
+	# Doors and people rest while nobody can see them.
+	_town.process_mode = Node.PROCESS_MODE_INHERIT if is_near else Node.PROCESS_MODE_DISABLED
+
+
+## Lets the camera look through the gate and the water tower while they stand between it and the hero. Their shadows stay.
+func clear_view(eye: Vector3, hero: Vector3) -> void:
+	for part in _in_the_way:
+		var box := part.global_transform * part.get_aabb()
+		var hides := box.grow(1.0).has_point(eye) or box.intersects_segment(eye, hero) != null
+		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if hides else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+
+
+## Gives every room of the houses under a node somebody who walks in and out. Another number gives other people.
+static func add_people(place: Node3D, number: int) -> void:
+	var count := 0
+	for house: NTHouse in place.find_children("*", "NTHouse", true, false):
+		for room in house.rooms.size():
+			count += 1
+			var person := NTTownsperson.new()
+			person.house = house
+			person.room = room
+			person.seed_number = number * 1000 + count
+			place.add_child(person)
 
 
 ## Folds the platform's bridges onto the deck. 0 is up and 1 is down.

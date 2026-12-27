@@ -73,3 +73,29 @@ func test_ice_costs_speed_but_never_stops_the_train() -> void:
 	check(is_equal_approx(drive.get_speed(), before * 0.96), "a heavy block costs 4 percent")
 	drive.advance(2.0)
 	check(drive.get_speed() > before * 0.98, "the fire wins it back in about two seconds")
+
+
+func test_people_live_in_the_town_and_doors_open_for_the_hero() -> void:
+	var town := NTTripTown.new()
+	add(town)
+	await steps(90)
+	var houses := town.find_children("*", "NTHouse", true, false)
+	var people := town.find_children("*", "NTTownsperson", true, false)
+	var rooms := 0
+	for house: NTHouse in houses:
+		rooms += house.rooms.size()
+	check(houses.size() >= 10, "%d houses can be entered" % houses.size())
+	check(people.size() == rooms, "%d people live in %d rooms" % [people.size(), rooms])
+	for person: NTTownsperson in people:
+		check(person.is_on_floor(), "%s stands on a floor" % person.house.get_parent().name)
+	var visitor := Node3D.new()
+	visitor.add_to_group("heroes")
+	add(visitor)
+	var home := houses[0] as NTHouse
+	visitor.global_position = home.place(0, "inside")
+	await steps(60)
+	check(home.is_open(0), "the door is open and the room is lit while a hero is inside")
+	visitor.free()
+	town.show_from(Vector3(2000.0, 0.0, 0.0))
+	check(not (people[0] as Node).can_process(), "people rest while the town is far away")
+	town.free()

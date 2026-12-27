@@ -312,6 +312,9 @@ func _process(delta: float) -> void:
 	var center := train.get_car(BATTLE_CAR).global_position if battle != null else camera.global_position - camera.global_basis.z * 30.0
 	scenery.show_around(center, LAND_REACH)
 	town.show_from(eye.global_position)
+	town.clear_view(eye.global_position, hero.global_position)
+	for source in _sources:
+		source.visible = scenery.has_land(Vector2(source.global_position.x, source.global_position.z))
 	_panel.visible = not map.visible
 	_note_seconds -= real
 	_note.visible = _note_seconds > 0.0

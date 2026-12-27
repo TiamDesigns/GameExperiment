@@ -3,10 +3,15 @@ extends NTRegionScenery
 ## The land of the whole-trip level: the same map as NTRegionScenery, with real hills, finished models, solid ground, monsters and the arrival town.
 
 const LAND: Shader = preload("res://levels/trip/trip_land.gdshader")
+const YURT: PackedScene = preload("res://train_look/models/House_Yurt.tscn")
 const FOG_BANK := "res://effects/fx/fog_rolling_bank.efkefc"
 const WATER_BELOW := 1.1
+const POND_DEPTH := 2.2
 ## The land blends into the town's ground over this many meters.
 const TOWN_BLEND := 45.0
+## The ground is level this close to a place, and as wild as elsewhere from the second distance on.
+const SITE_LEVEL_TO := 12.0
+const SITE_BLEND_TO := 28.0
 ## Grass further from the camera than this isn't drawn.
 const GRASS_SEEN_FROM := 85.0
 const GRASS_PER_CHUNK := 1500
@@ -86,14 +91,20 @@ func _get_height(at: Vector2) -> float:
 	var lift := _get_lift(at)
 	if ground == NTRegionMap.Ground.CANYON:
 		return lift - CANYON_DEPTH + 1.5 * sin(at.x * 0.31 + at.y * 0.17)
-	if ground == NTRegionMap.Ground.WATER:
-		return lift - 2.2
+	var wet := _get_wet_share(at)
+	if wet > 0.8:
+		return lift - POND_DEPTH
 	var height := 0.45 * sin(at.x * 0.13) * sin(at.y * 0.11)
 	if ground == NTRegionMap.Ground.ROCK:
 		height = 2.5 + floorf(run.region.get_height(at) * 5.0) / 5.0 * ROCK_HEIGHT
 	elif ground == NTRegionMap.Ground.DUNES:
 		height = 1.1 + 1.1 * sin(at.x * 0.09 + 2.0 * sin(at.y * 0.021))
-	height = GROUND_Y + lift + height * smoothstep(LEVEL_TO, BLEND_TO, _get_track_distance(at))
+	height *= smoothstep(LEVEL_TO, BLEND_TO, _get_track_distance(at))
+	# Places stand on level ground, so no house or ramp sinks into a slope.
+	for site in run.region.sites:
+		height *= smoothstep(SITE_LEVEL_TO, SITE_BLEND_TO, at.distance_to(site.at))
+	height += GROUND_Y + lift
+	height = lerpf(height, lift - POND_DEPTH, smoothstep(0.2, 0.8, wet))
 	var from_town := at - run.region.town
 	var distance := NTTripTown.get_distance(from_town)
 	if distance < TOWN_BLEND:
@@ -102,6 +113,24 @@ func _get_height(at: Vector2) -> float:
 			# The last strip under the town's own ground hides the seam.
 			height -= 0.4
 	return height
+
+
+## Returns how much of the ground around a place is water, from 0 to 1. The map is made of squares, and this gives a pond a round shore.
+func _get_wet_share(at: Vector2) -> float:
+	var bent := at + 3.0 * Vector2(sin(at.y * 0.23), sin(at.x * 0.19))
+	var cell := bent / NTRegionMap.CELL - Vector2.ONE * 0.5
+	var low := cell.floor()
+	var part := cell - low
+	var share := 0.0
+	for corner: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(0, 1), Vector2(1, 1)]:
+		if run.region.get_ground((low + corner + Vector2.ONE * 0.5) * NTRegionMap.CELL) == NTRegionMap.Ground.WATER:
+			share += lerpf(1.0 - part.x, part.x, corner.x) * lerpf(1.0 - part.y, part.y, corner.y)
+	return share
+
+
+## Whether the land at a place is there to be seen.
+func has_land(at: Vector2) -> bool:
+	return _chunks.has(Vector2i((at / CHUNK).floor()))
 
 
 func _build_land(chunk: Node3D, key: Vector2i) -> void:
@@ -226,7 +255,7 @@ func _scatter(chunk: Node3D, key: Vector2i) -> void:
 
 
 func _is_free(at: Vector2, from_track: float) -> bool:
-	return _get_track_distance(at) >= from_track and NTTripTown.get_distance(at - run.region.town) > 2.0
+	return _get_track_distance(at) >= from_track and NTTripTown.get_distance(at - run.region.town) > 2.0 and _get_wet_share(at) < 0.25
 
 
 ## Grows the same grass as TiamDesigns's meadow, thicker in patches.
@@ -240,6 +269,8 @@ func _grow_grass(chunk: Node3D, key: Vector2i, random: RandomNumberGenerator) ->
 		var size := random.randf_range(0.8, 1.3)
 		var turn := random.randf_range(0.0, TAU)
 		var thick := 0.5 + 0.5 * sin(at.x * 0.11 + 1.7 * sin(at.y * 0.06)) * sin(at.y * 0.09 + 1.3 * sin(at.x * 0.05))
+		# The grass gets as thick as the town's own, so its edge doesn't show.
+		thick = maxf(thick, 1.0 - NTTripTown.get_distance(at - run.region.town) / TOWN_BLEND)
 		if random.randf() > thick or run.region.get_ground(at) not in GREEN or not _is_free(at, 9.5):
 			continue
 		var place := Transform3D(Basis(Vector3.UP, turn).scaled(Vector3.ONE * size * 1.3), Vector3(local.x, _get_height(at) - 0.04, local.y))
@@ -307,8 +338,11 @@ func _build_site(chunk: Node3D, site: NTRegionSite) -> void:
 				kit.add_one(place, "Rock_Boulder_B", _on_ground(at, Vector2(index * 5.0 - 5.0, 5.5), index * 1.3, 1.5))
 			add_monsters.call(place, site, at)
 		NTRegionSite.Kind.SURVIVORS:
-			kit.add_one(place, "House_Yurt", _on_ground(at, Vector2(-5.0, 0.0), 0.4))
-			kit.add_one(place, "House_Yurt", _on_ground(at, Vector2(5.5, 2.0), -0.5))
+			for spot: Array in [[Vector2(-5.0, 0.0), 0.4], [Vector2(5.5, 2.0), -0.5]]:
+				var yurt := YURT.instantiate() as Node3D
+				yurt.transform = _on_ground(at, spot[0], spot[1])
+				place.add_child(yurt)
+			NTTripTown.add_people(place, hash(site.at) % 1000)
 			kit.add_one(place, "Town_Brazier", _on_ground(at, Vector2(0.0, -4.0), 0.0))
 			_add_lamp(place, Vector3(0.0, 2.6, -4.0))
 		NTRegionSite.Kind.COAL:

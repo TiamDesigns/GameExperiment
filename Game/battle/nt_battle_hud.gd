@@ -312,7 +312,9 @@ func _draw_keys() -> void:
 		keys = [["W S", tr("Battle.Hud.Choose")], ["A" if pad else "F", tr("Battle.Hud.Confirm")]]
 	elif not marked.is_empty():
 		keys = [["A D", tr("Battle.Hud.Target")], ["A" if pad else "F", tr("Battle.Hud.Confirm")], ["B" if pad else "Esc", tr("Battle.Hud.Back")]]
-	keys.append(["Tab", tr("Battle.Hud.TestPanel")])
+	# With three other hints there is no room for this one beside the heroes' cards.
+	if marked.is_empty():
+		keys.append(["Tab", tr("Battle.Hud.TestPanel")])
 	var x := 48.0
 	for k: Array in keys:
 		x = _key(Vector2(x, size.y - 60), k[0], k[1]) + 26
