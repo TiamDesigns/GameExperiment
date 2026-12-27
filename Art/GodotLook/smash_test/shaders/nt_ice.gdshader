@@ -45,7 +45,9 @@ void fragment() {
 	c = mix(c, pale.rgb, smoothstep(0.15, 0.6, COLOR.r + (grain - 0.5) * 0.5) * worn_edges);
 	// Snow lies on the parts of the unbroken block that faced up.
 	float snow = smoothstep(0.48, 0.60, face.y + (fbm(at.xz * 1.4 + at.y) - 0.5) * 0.7) * (1.0 - COLOR.g);
-	c = mix(c, frost.rgb, snow);
+	// Blue hollows in the snow, so a big snowy face doesn't turn flat white in the sun.
+	float hollow = smoothstep(0.40, 0.62, fbm(at.xz * vec2(1.1, 2.3) + at.y * 0.8 + 20.0));
+	c = mix(c, frost.rgb * mix(vec3(0.90, 0.94, 0.98), vec3(0.62, 0.76, 0.92), hollow), snow);
 	jit = (grain - 0.5) * 0.12;
 	ALBEDO = c;
 	float rim = pow(1.0 - facing, 3.0) * (1.0 - snow);
