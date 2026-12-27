@@ -7,6 +7,8 @@ Start here to use, match or add 3D models. These are source files made in Blende
 | [Style](Style/README.md) | The look: art direction, colors, outlines, and rules for the game camera |
 | [Train](Train/README.md) | The five-car train: 18 parts and a track piece as Godot files, a ready scene, textures, sizes, collision and attachment points |
 | [Environment](Environment/README.md) | 112 buildings, shrines, ruins, trees, plants, rocks and props as Godot files, with collision, textures and pictures |
+| [Creatures](Creatures/README.md) | Six monsters with skeletons and idle animations, as Godot and Blender files |
+| [Palettes](Palettes/README.md) | Night colors and light for 12 zones, as data |
 | [GodotLook](GodotLook/README.md) | A Godot 4.8 project that shows the train and town in the concept art's look, with smoke, steam and glow |
 
 ![Train and town together](Environment/pictures/town-night.jpg)
