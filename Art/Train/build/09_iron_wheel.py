@@ -1,4 +1,4 @@
-"""Puts the iron wheel on the train: the running wheels and the workshop's spare. Run it after 08_godot.py, which writes the old spoked ones.
+"""Puts the iron wheel on the train: the running wheels, and every wheel and gear in the workshop. Run it after 08_godot.py, which writes the old spoked ones.
 Usage: python 09_iron_wheel.py WORK [FOLDER ...]   (needs bpy, see Art/Environment/README.md)
 WORK is any empty folder. Each FOLDER holds a Godot/ and a Textures/ folder of the train; without one, Art/Train is changed.
 
@@ -7,6 +7,8 @@ It has its own small texture, T_Train_IronWheel, because the train's textures ar
 """
 import sys, os, json, struct, math, shutil
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 HERE = os.path.dirname(os.path.abspath(__file__)); TRAIN = os.path.dirname(HERE); SOURCE = os.path.join(TRAIN, "..", "Environment", "source")
 WORK = os.path.abspath(sys.argv[1]); sys.path.insert(0, SOURCE)
 import bpy
@@ -14,9 +16,10 @@ import run, assets
 from assets_faith import wheel
 from nt_kit import Kit
 run.OUT = WORK
-TREAD, GAUGE, NAME = 0.47, 1.5, "T_Train_IronWheel"
-SPARE, SPARE_AXIS, SPARE_R = np.array((4.35, 0.52, -1.1)), np.array((-1, 0.28, -0.1)), 0.53      # in Godot's axes, from 03_build.py
-
+TREAD, GAUGE, FLANGE, NAME = 0.47, 1.5, 0.513, "T_Train_IronWheel"
+# Round things in the workshop: middle, axis, radius and half thickness, in Godot's axes, from station_workshop() in 03_build.py. The spare comes first.
+ROUND = [((4.35, .52, -1.1), (-1, .28, -.1), .5, .14), ((-3.021, 1.26, -.467), (-.55, .8, -.2), .85, .2), ((2.45, 1.02, .95), (0, 1, 0), .36, .12),
+         ((4.15, .6, 2.0), (-.15, 0, -1), .27, .11), ((3.5, .55, 2.0), (.1, 0, -1), .22, .09), ((3.8, 1.28, 2.0), (0, 0, -1), .28, .11)]
 
 def half():
     """One wheel and half the axle, lying on its back. The paint is lighter on faces that look up, so a standing wheel would get a dark side that spins round."""
@@ -64,22 +67,57 @@ def add_surface(j, raw, g, material):
     return {"attributes": {"POSITION": p, "NORMAL": n, "TEXCOORD_0": u}, "indices": i, "material": material}, raw
 
 
+def pieces(P, T):
+    """Numbers the loose pieces of a mesh, one number for each triangle. Corners at the same place belong together."""
+    _, k = np.unique((P * 1e4).round().astype(int), axis=0, return_inverse=True); k = k.ravel()[T]; n = k.max() + 1
+    _, c = connected_components(coo_matrix((np.ones(len(T) * 2), (np.r_[k[:, 0], k[:, 1]], np.r_[k[:, 1], k[:, 2]])), (n, n))); return c[k[:, 0]]
+
+
+def inside(P, T, part, middle, axis, r, half):
+    """Triangles of the loose pieces that fit completely in a short cylinder."""
+    z = np.array(axis, float); z /= np.linalg.norm(z); d = P[T] - middle; a = d @ z; ok = ((np.linalg.norm(d - a[..., None] * z, axis=2) < r) & (np.abs(a) < half)).all(1)
+    return ok & ~np.isin(part, part[~ok])
+
+
+def place(g, middle, axis, scale):
+    """Turns a wheel that faces +z to face along axis, with one opening at the top."""
+    P, N, U, T = g; z = np.array(axis, float); z /= np.linalg.norm(z); up = np.array((0, 1, 0) if abs(z[1]) < .9 else (0, 0, -1), float); x = np.cross(up, z); x /= np.linalg.norm(x); turn = np.stack([x, np.cross(z, x), z], 1)
+    keep, I = np.unique(T, return_inverse=True); return (P[keep] * scale @ turn.T + middle).astype(np.float32), (N[keep] @ turn.T).astype(np.float32), U[keep], I.reshape(-1, 3)
+
+
+def join(G):
+    base = np.cumsum([0] + [len(g[0]) for g in G]); return tuple(np.concatenate([g[i] for g in G]) for i in range(3)) + (np.concatenate([g[3] + b for g, b in zip(G, base)]).ravel().astype(np.uint32),)
+
+
+def floor_sign(uv):
+    """The wheel as a flat picture for the round floor plate, all in the one color found at uv."""
+    n = 80; ring = lambda i, r, y: (r * math.cos(2 * math.pi * i / n), y, r * math.sin(2 * math.pi * i / n)); P, N = [], []
+    def quad(a, b, normal): P.extend((*a, *b)); N.extend([normal] * 4)
+    for i in range(n):
+        gap = abs((i + .5) * 360 / n % 72 - 36) < 20
+        for r0, r1 in ((.68, .82), (.48, .61), (.13, .25)) + (() if gap else ((.25, .48),)):
+            quad((ring(i, r0, .075), ring(i, r1, .075)), (ring(i + 1, r1, .075), ring(i + 1, r0, .075)), (0, 1, 0))
+            c = ring(i + .5, 1, 0); quad((ring(i, r1, .075), ring(i, r1, .03)), (ring(i + 1, r1, .03), ring(i + 1, r1, .075)), c)
+    q = np.arange(len(P)).reshape(-1, 4); T = np.concatenate([q[:, (0, 2, 1)], q[:, (0, 3, 2)]]); return np.array(P, np.float32), np.array(N, np.float32), np.tile(uv, (len(P), 1)).astype(np.float32), T
+
+
 def swap(folder, wheel_only, whole):
     for s in ("D", "ORM"): shutil.copy(f"{WORK}/Train_IronWheel/{NAME}_{s}.png", f"{folder}/Textures/")
     P, N, U, T = whole; path = f"{folder}/Godot/SM_Train_Wheelset.glb"; j, raw = load(path)
     if any(m["name"] == "M_Train_IronWheel" for m in j["materials"]): sys.exit(f"{path} already has the iron wheel. Start from the file 08_godot.py wrote.")
     m = next(n["mesh"] for n in j["nodes"] if n["name"] == "SM_Train_Wheelset")
     # Each side is the same half, turned so its face looks away from the middle.
-    sides = [np.array(((0, 0, s), (0, 1, 0), (-s, 0, 0)), float) for s in (1, -1)]
-    g = (np.concatenate([P @ r.T + r @ (0, 0, GAUGE / 2) for r in sides]).astype(np.float32), np.concatenate([N @ r.T for r in sides]).astype(np.float32), np.concatenate([U, U]), np.concatenate([T, T + len(P)]).ravel().astype(np.uint32))
-    s, raw = add_surface(j, raw, g, iron(j, raw)); j["meshes"][m]["primitives"] = [s]; save(path, j, raw)
-    keep, I = np.unique(wheel_only, return_inverse=True); z = SPARE_AXIS / np.linalg.norm(SPARE_AXIS); x = np.cross((0, 1, 0), z); x /= np.linalg.norm(x); turn = np.stack([x, np.cross(z, x), z], 1)
-    g = ((P[keep] @ turn.T + SPARE).astype(np.float32), (N[keep] @ turn.T).astype(np.float32), U[keep], I.ravel().astype(np.uint32))
+    s, raw = add_surface(j, raw, join([place(whole, (GAUGE / 2 * s, 0, 0), (s, 0, 0), 1) for s in (1, -1)]), iron(j, raw)); j["meshes"][m]["primitives"] = [s]; save(path, j, raw)
     path = f"{folder}/Godot/SM_Station_Workshop.glb"; j, raw = load(path); m = next(n["mesh"] for n in j["nodes"] if n["name"] == "SM_Station_Workshop"); old = j["meshes"][m]["primitives"][0]
-    V = values(j, raw, old["attributes"]["POSITION"]); t = values(j, raw, old["indices"]).reshape(-1, 3); d = V[t] - SPARE; a = d @ z
-    gone = ((np.linalg.norm(d - a[..., None] * z, axis=2) < SPARE_R) & (np.abs(a) < .14)).all(1)
-    old["indices"], raw = append(j, raw, t[~gone].ravel().copy(), "SCALAR", 34963); s, raw = add_surface(j, raw, g, iron(j, raw)); j["meshes"][m]["primitives"] = [old, s]; save(path, j, raw)
-    print(f"{folder}: wheelset {2 * len(T)} triangles; workshop {gone.sum()} old triangles out, {len(wheel_only)} in")
+    V, t = values(j, raw, old["attributes"]["POSITION"]), values(j, raw, old["indices"]).reshape(-1, 3).astype(int); u, normal = values(j, raw, old["attributes"]["TEXCOORD_0"]), values(j, raw, old["attributes"]["NORMAL"]); part = pieces(V, t)
+    gone = np.zeros(len(t), bool)
+    for c, z, r, half in ROUND:
+        found = inside(V, t, part, c, z, r * 1.1, half); gone |= found
+        if not found.any(): sys.exit(f"{path}: nothing round found at {c}. Update ROUND from 03_build.py.")
+    sign = inside(V, t, part, (0, .0525, 0), (0, 1, 0), .9, .03); top = t[sign][(normal[t[sign]][:, :, 1] > .9).all(1)]; p = floor_sign(np.median(u[top].reshape(-1, 3, 2).mean(1), 0) if len(top) == 1 else u[top[0]].mean(0))
+    n = len(V); kept = join([(V, normal, u, t[~(gone | sign)]), p]); s, raw = add_surface(j, raw, kept, old["material"])
+    w, raw = add_surface(j, raw, join([place((P, N, U, wheel_only), c, z, r / FLANGE) for c, z, r, _ in ROUND]), iron(j, raw)); j["meshes"][m]["primitives"] = [s, w]; save(path, j, raw)
+    print(f"{folder}: wheelset {2 * len(T)} triangles; workshop {gone.sum() + sign.sum()} old triangles out, {len(wheel_only) * len(ROUND) + len(p[3])} in")
 
 
 if __name__ == "__main__":
