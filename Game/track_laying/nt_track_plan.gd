@@ -12,6 +12,8 @@ var curve := Curve3D.new()
 ## The laid line, in the region's meters. Points are 5 meters apart.
 var points := PackedVector2Array()
 var rail_left := 0.0
+## Gives the height of the rails at a place, in meters. Without it, the track is level.
+var height_at := Callable()
 
 ## Rail used by the 5 meters up to each point.
 var _rail_used := PackedFloat32Array()
@@ -96,16 +98,27 @@ func get_point_at(distance: float) -> Vector2:
 	return Vector2(at.x, at.z)
 
 
+## Lets the track follow the land. The heights have to change slowly, because the train can't take kinks.
+func set_heights(new_height_at: Callable) -> void:
+	height_at = new_height_at
+	_update_curve(0)
+
+
 func _update_curve(first_changed: int) -> void:
 	while curve.point_count > points.size():
 		curve.remove_point(curve.point_count - 1)
 	for index in range(maxi(0, first_changed - 1), points.size()):
 		var before := points[maxi(index - 1, 0)]
 		var after := points[mini(index + 1, points.size() - 1)]
-		var handle := Vector3(after.x - before.x, 0.0, after.y - before.y) / 6.0
-		var at := Vector3(points[index].x, 0.0, points[index].y)
+		var handle := Vector3(after.x - before.x, _get_height(after) - _get_height(before), after.y - before.y) / 6.0
+		var at := Vector3(points[index].x, _get_height(points[index]), points[index].y)
 		if index < curve.point_count:
+			curve.set_point_position(index, at)
 			curve.set_point_in(index, -handle)
 			curve.set_point_out(index, handle)
 		else:
 			curve.add_point(at, -handle, handle)
+
+
+func _get_height(at: Vector2) -> float:
+	return height_at.call(at) if height_at.is_valid() else 0.0

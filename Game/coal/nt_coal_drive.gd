@@ -114,6 +114,11 @@ func stop_moving() -> void:
 	extra_momentum = 0.0
 
 
+## Takes speed away at once, such as when the train breaks through ice. The share is from 0 to 1.
+func lose_speed(share: float) -> void:
+	_speed_now *= 1.0 - clampf(share, 0.0, 1.0)
+
+
 func _advance_step(step: float) -> float:
 	var start_speed := _speed_now
 	_update_speed(step)

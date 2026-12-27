@@ -1,0 +1,115 @@
+class_name NTTripTown
+extends Node3D
+## TiamDesigns's arrival town as the end of a trip. The game's own train, track and camera take the place of the ones in that scene.
+##
+## Its middle is where the engine stands. The line runs along +X, and the town lies on the left side of the train.
+
+const TOWN: PackedScene = preload("res://train_look/scenes/town_arrival.tscn")
+const GROUND: Shader = preload("res://levels/trip/trip_town_ground.gdshader")
+const REPLACED: Array[String] = ["Train", "Track", "SpiritAura", "Effects", "Headlamp", "HeroStart", "ArtCamera"]
+## The part of the town's ground that is used, in the game's directions. The region's land takes over outside it.
+const AREA := Rect2(-120.0, -100.0, 165.0, 145.0)
+## The tip of the engine stops here, in meters after the middle of the engine.
+const STOP := 16.6
+## The car beside the platform. Its ramp on the town's side stays up.
+const PLATFORM_CAR := 2
+const BRIDGE_UP := deg_to_rad(88.0)
+const BRIDGE_DOWN := deg_to_rad(4.0)
+## The town is only drawn this close to the camera.
+const SEEN_FROM := 420.0
+
+var environment: Environment
+var sun: DirectionalLight3D
+var sky: ShaderMaterial
+var short_grass: Material
+var tall_grass: Material
+
+var _heights: HeightMapShape3D
+var _corner := Vector2.ZERO
+var _town: Node3D
+var _bridges: Array[Node] = []
+var _seen: Array[Node3D] = []
+
+
+func _init() -> void:
+	name = "Town"
+	_town = TOWN.instantiate()
+	# Its script drives the other train in.
+	_town.set_script(null)
+	for part in REPLACED:
+		_town.get_node(part).free()
+	for wall in _town.get_node("Walking").get_children():
+		if wall.name.begins_with("Border") or wall.name == "LineBarrier":
+			wall.free()
+	var look := _town.get_node("Look") as WorldEnvironment
+	look.environment = look.environment.duplicate(true)
+	environment = look.environment
+	sky = environment.sky.sky_material as ShaderMaterial
+	sun = _town.get_node("MainLight") as DirectionalLight3D
+	var meadow := _town.find_children("*", "NTMeadow", true, false)[0] as NTMeadow
+	_heights = meadow.ground
+	_corner = meadow.corner
+	short_grass = meadow.short_look
+	tall_grass = meadow.tall_look
+	_clip_ground(_town.get_node("Ground") as MeshInstance3D)
+	_bridges = _town.get_node("Town/Bridges").get_children()
+	for part: String in ["Town", "Ground"]:
+		_seen.append(_town.get_node(part) as Node3D)
+	# The scene was made for a train that faces -Z.
+	_town.basis = NTModel.GLB_TO_GAME
+	add_child(_town)
+	set_bridges_open(0.0)
+
+
+## Hides the town while nobody can see it.
+func show_from(eye: Vector3) -> void:
+	var is_near := eye.distance_to(global_position) < SEEN_FROM
+	for part in _seen:
+		part.visible = is_near
+
+
+## Folds the platform's bridges onto the deck. 0 is up and 1 is down.
+func set_bridges_open(share: float) -> void:
+	for bridge: Node3D in _bridges:
+		bridge.basis = Basis(Vector3.UP, PI * 0.5) * Basis(Vector3.RIGHT, -lerpf(BRIDGE_UP, BRIDGE_DOWN, share))
+
+
+## Returns how high the town's ground is, in meters above the rails. The place is measured from the middle of the town.
+func get_height(at: Vector2) -> float:
+	var inside := at.clamp(AREA.position, AREA.end)
+	return NTMeadow.height_at(_heights, inside.y - _corner.x, -inside.x - _corner.y) - 0.26
+
+
+## Returns how far a place is outside the town's ground, in meters. Inside, it is below zero.
+static func get_distance(at: Vector2) -> float:
+	var outside := (at - AREA.get_center()).abs() - AREA.size * 0.5
+	if outside.x < 0.0 and outside.y < 0.0:
+		return maxf(outside.x, outside.y)
+	return outside.max(Vector2.ZERO).length()
+
+
+## Cuts the ground off at the edge of the area. The scene's own ground reaches 330 meters out and bends down at the edge.
+func _clip_ground(ground: MeshInstance3D) -> void:
+	var mesh := ArrayMesh.new()
+	for surface in ground.mesh.get_surface_count():
+		var arrays := ground.mesh.surface_get_arrays(surface)
+		var points: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+		var indices := PackedInt32Array()
+		if arrays[Mesh.ARRAY_INDEX] != null:
+			indices = arrays[Mesh.ARRAY_INDEX]
+		else:
+			indices = PackedInt32Array(range(points.size()))
+		var kept := PackedInt32Array()
+		for first in range(0, indices.size(), 3):
+			var middle := (points[indices[first]] + points[indices[first + 1]] + points[indices[first + 2]]) / 3.0
+			if AREA.has_point(Vector2(-middle.z, middle.x)):
+				kept.append_array(indices.slice(first, first + 3))
+		if kept.is_empty():
+			continue
+		arrays[Mesh.ARRAY_INDEX] = kept
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var old := ground.get_active_material(0) as ShaderMaterial
+	var paint := old.duplicate() as ShaderMaterial
+	paint.shader = GROUND
+	ground.mesh = mesh
+	ground.material_override = paint

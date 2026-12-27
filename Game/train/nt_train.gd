@@ -55,6 +55,10 @@ const AURA_PICTURE: Texture2D = preload("res://train_look/train/Textures/T_Train
 ## Paints every model below it. It has no class name here, because the game already has its own NTLook.
 const PAINTED_LOOK: GDScript = preload("res://train_look/nt_look.gd")
 const RAMP_FOLD_DEGREES := 82.0
+## An open ramp hangs this far below level, so its end touches the ground.
+const RAMP_OPEN_DEGREES := 36.0
+## Each half of a door slides from the first to the second distance, in meters from the middle of the doorway.
+const DOOR_SLIDE := Vector2(0.8, 2.08)
 
 # How it paints the train, from TiamDesigns's day and night scenes (train_look/tools/build_scenes.gd).
 const DAY_LOOK: Dictionary[String, Variant] = {
@@ -88,6 +92,9 @@ var _bogies: Array[Node3D] = []
 var _wheels: Array[Node3D] = []
 var _wheel_angle := 0.0
 var _effects: Array[NTTrainEffects] = []
+## Every half door and every ramp, with the place it has while closed.
+var _doors: Array[Array] = []
+var _ramps: Array[Array] = []
 
 
 func _ready() -> void:
@@ -117,6 +124,8 @@ func rebuild() -> void:
 	_motions.clear()
 	_bogies.clear()
 	_wheels.clear()
+	_doors.clear()
+	_ramps.clear()
 
 	for index in settings.carriage_count + 1:
 		var car := _add_part()
@@ -210,6 +219,15 @@ func get_slope() -> float:
 func get_speed() -> float:
 	var speed := drive.get_speed()
 	return 0.0 if (speed > 0.0 and get_track_left() <= 0.0) or (speed < 0.0 and get_track_behind() <= 0.0) else speed
+
+
+## Slides the doors apart and lets the ramps down. 0 is closed for the ride, and 1 is open. The ramp left out stays up, such as beside a platform.
+func set_doors_open(share: float, closed_car := -1, closed_side := "") -> void:
+	for door: Array in _doors:
+		(door[0] as Node3D).transform = (door[1] as Transform3D).translated_local(Vector3(door[2] * lerpf(DOOR_SLIDE.x, DOOR_SLIDE.y, share), 0.0, 0.0))
+	for ramp: Array in _ramps:
+		var open := 0.0 if ramp[3] == closed_car and ramp[2] == closed_side else share
+		(ramp[0] as Node3D).transform = (ramp[1] as Transform3D).rotated_local(Vector3.RIGHT, deg_to_rad(lerpf(-RAMP_FOLD_DEGREES, RAMP_OPEN_DEGREES, open)))
 
 
 ## Returns the length from the tip of the prow to the tail of the last carriage, in meters.
@@ -437,8 +455,9 @@ func _build_carriage(car: StaticBody3D, looks: Node3D, index: int) -> void:
 		# The doors are closed and the ramps folded up, because the train is moving. Neither is solid.
 		var door := NTModel.get_socket(CARRIAGE, "Door_" + side)
 		for half: float in [-0.8, 0.8]:
-			NTModel.add_to(car, DOOR, door.translated_local(Vector3(half, 0.0, 0.0)), false, looks)
-		NTModel.add_to(car, RAMP, NTModel.get_socket(CARRIAGE, "Ramp_" + side).rotated_local(Vector3.RIGHT, deg_to_rad(-RAMP_FOLD_DEGREES)), false, looks)
+			_doors.append([NTModel.add_to(car, DOOR, door.translated_local(Vector3(half, 0.0, 0.0)), false, looks), door, signf(half)])
+		var ramp := NTModel.get_socket(CARRIAGE, "Ramp_" + side)
+		_ramps.append([NTModel.add_to(car, RAMP, ramp.rotated_local(Vector3.RIGHT, deg_to_rad(-RAMP_FOLD_DEGREES)), false, looks), ramp, side, index])
 
 	var is_last := index == settings.carriage_count
 	var station_place := NTModel.get_socket(CARRIAGE, "Station")
