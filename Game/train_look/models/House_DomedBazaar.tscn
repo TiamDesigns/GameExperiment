@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_yufa3"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_DomedBazaar.glb" id="2_1gfi0"]
+
+[node name="House_DomedBazaar" type="Node3D" unique_id=1931468237]
+script = ExtResource("1_yufa3")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_House_DomedBazaar2" type="Node3D" parent="." unique_id=298879353 instance=ExtResource("2_1gfi0")]

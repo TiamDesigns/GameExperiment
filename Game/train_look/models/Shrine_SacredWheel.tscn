@@ -1,0 +1,12 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_i437m"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Shrine_SacredWheel.glb" id="2_36xa7"]
+
+[node name="Shrine_SacredWheel" type="Node3D" unique_id=213441446]
+script = ExtResource("1_i437m")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Shrine_SacredWheel2" type="Node3D" parent="." unique_id=697078147 instance=ExtResource("2_36xa7")]

@@ -69,7 +69,7 @@ func _see_through_train_paint() -> Shader:
 		"void fragment() {": """void fragment() {
 	float solid = IN_SHADOW_PASS ? 1.0 : solidness(see_world, VERTEX.z, SCREEN_UV, VIEWPORT_SIZE, VIEW_MATRIX, PROJECTION_MATRIX);
 	if (solid < 1.0 && solid <= dither_step(FRAGCOORD.xy)) discard;""",
-		"ROUGHNESS = leaves ? 0.5 : 1.0;": "ROUGHNESS = solid < 1.0 ? 0.2 : (leaves ? 0.5 : 1.0);",
+		"ROUGHNESS = mix(0.55, 1.0, object_id);": "ROUGHNESS = solid < 1.0 ? 0.2 : mix(0.55, 1.0, object_id);",
 	}
 	for part: String in changes:
 		if code.count(part) != 1:
