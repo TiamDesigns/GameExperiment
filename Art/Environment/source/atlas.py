@@ -91,7 +91,24 @@ def leaves():
     put('strand_a', strand(11)); put('strand_b', strand(12)); put('bamboo', fan(13, 7, 470, 66, 1.35, .35, 2, .6)); put('grass', fan(14, 15, 490, 26, .62, .25, 3, .9))
     put('carpet', carpet(15)); put('blade', single(.92, 100, .4)); put('petal', single(.95, 118, .62)); put('moss', fan(16, 22, 250, 50, 1.3, .5, 4, .3, W=512, H=256))
     return bleed(A)
-GLOW = {'fire': (0, 0, 256, 512), 'amber': (256, 0, 256, 512), 'teal': (512, 0, 128, 512), 'violet': (640, 0, 128, 512), 'dim': (768, 0, 64, 512), 'dimviolet': (832, 0, 64, 512), 'mist': (896, 0, 128, 512), 'berry': (0, 512, 256, 256)}
+GLOW = {'fire': (0, 0, 256, 512), 'amber': (256, 0, 256, 512), 'teal': (512, 0, 128, 512), 'violet': (640, 0, 128, 512), 'dim': (768, 0, 64, 512), 'dimviolet': (832, 0, 64, 512), 'mist': (896, 0, 128, 512), 'berry': (0, 512, 256, 256),
+        'window0': (256, 512, 192, 256), 'window1': (448, 512, 192, 256), 'window2': (640, 512, 192, 256), 'window3': (832, 512, 192, 256), 'lamp': (0, 768, 256, 256), 'ember': (256, 768, 128, 128)}
+def indoors(kind, w=192, h=256):
+    """A lamplit room behind a window: wall, lamp glow, curtains, and a shelf, a plant, a clock or a chair as a calm silhouette. Even and smooth, so it can't be taken for fire."""
+    q = 4; W, H = w*q, h*q; v, u = np.mgrid[0:H, 0:W].astype(np.float32); u /= W; v /= H; lx, ly = ((.5, .30), (.36, .36), (.62, .30), (.5, .40))[kind]
+    g = np.clip(1-np.hypot((u-lx)*.9, v-ly)*1.15, 0, 1)[..., None]; a, b = np.float32([150, 92, 46]), np.float32([246, 196, 118]); im = Image.fromarray(np.uint8(a*(1-g)+b*g)); d = ImageDraw.Draw(im)
+    dark, mid, cloth = (92, 56, 38), (122, 76, 46), ((142, 62, 46), (70, 92, 84), (150, 104, 52), (112, 66, 72))[kind]; R = lambda x0, y0, x1, y1, c: d.rectangle([x0*W, y0*H, x1*W, y1*H], c)
+    R(0, .86, 1, 1, dark)
+    if kind == 0:                    # Shelf with jars.
+        R(.24, .58, .78, .61, dark); [R(x, y, x+.07, .58, c) for x, y, c in ((.28, .48, mid), (.38, .44, cloth), (.48, .50, dark), (.58, .46, mid), (.68, .50, cloth))]; R(.30, .76, .72, .86, mid)
+    elif kind == 1:                  # Plant on the sill.
+        R(.56, .76, .74, .90, dark); [d.line([(.65*W, .78*H), ((.65+x)*W, y*H)], (74, 88, 52), int(.022*W)) for x, y in ((-.12, .60), (-.05, .54), (.03, .52), (.11, .58), (.15, .66))]; R(.14, .70, .40, .73, mid)
+    elif kind == 2:                  # Picture and a table with a jug.
+        R(.24, .30, .44, .48, dark); R(.27, .325, .41, .455, (176, 124, 74)); R(.2, .74, .84, .78, dark); R(.56, .64, .66, .74, cloth)
+    else: d.ellipse([.40*W, .56*H, .60*W, .72*H], dark); R(.34, .70, .66, .88, dark)    # High back of a chair.
+    for s in (0, 1):                 # Curtains, drawn to the sides.
+        P = [(0, 0), (.24, 0), (.20, .30), (.13, .62), (.15, 1), (0, 1)]; d.polygon([((1-x if s else x)*W, y*H) for x, y in P], cloth); d.line([((1-x if s else x)*W, y*H) for x, y in ((.10, 0), (.09, .4), (.06, 1))], tuple(int(c*.78) for c in cloth), int(.02*W))
+    R(0, 0, 1, .045, dark); return np.asarray(im.filter(ImageFilter.GaussianBlur(q*.8)).resize((w, h), Image.LANCZOS), np.float32)
 def glow():
     """Each strip runs from its hot foot (bottom) to its tip (top). Values stay under white, and the game brightens them."""
     A = np.zeros((1024, 1024, 3), np.float32); rng = np.random.default_rng(3)
@@ -103,6 +120,9 @@ def glow():
         elif n == 'berry': t = np.hypot(u-.40, v-.62)*1.5+nz*.25
         else: t = v*.95+abs(u-.5)*.35*v+nz*.45; t = np.floor(t*8)/8*.5+t*.5
         A[y:y+h, x:x+w] = ramp(t, C)
+    for i in range(4): x, y, w, h = GLOW[f'window{i}']; A[y:y+h, x:x+w] = indoors(i)
+    x, y, w, h = GLOW['lamp']; v, u = np.mgrid[0:h, 0:w].astype(np.float32); A[y:y+h, x:x+w] = ramp(np.hypot(u/w-.5, v/h-.5)*1.35, ('fff0c4', 'ffdc98', 'f2b765', 'd99a52'))
+    x, y, w, h = GLOW['ember']; v, u = np.mgrid[0:h, 0:w].astype(np.float32); A[y:y+h, x:x+w] = ramp(v[::-1]/h*.9, ('ff9a48', 'd8501e', '8c2614', '3a1a18'))
     return Image.fromarray(np.uint8(np.clip(A, 0, 255)))
 if __name__ == '__main__':
     o = sys.argv[1]; leaves().save(o+'/T_Env_Leaves.png'); glow().save(o+'/T_Env_Glow.png')

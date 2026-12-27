@@ -51,6 +51,7 @@ func build() -> void:
 		"meadow": picture, "meadow_area": Vector4(HILLY.position.x, HILLY.position.y, HILLY.size.x, HILLY.size.y)}.merged(paths), 330.0, true, HILLY)
 	meadow(t, picture)
 	soften()
+	townsfolk()
 	hills(t)
 	camera({"ink_color": Color(0.035, 0.03, 0.045), "fade_start": 90.0, "fade_end": 260.0})
 	check()
@@ -233,6 +234,10 @@ func soften() -> void:
 	for n in top.find_children("*", "Node3D", true, false):
 		if n is NTLook: n.soft_paint = true; n.weather = 0.0
 
+## Somebody lives in every room, and comes out of the door now and then.
+func townsfolk() -> void:
+	group("Townsfolk").set_script(load(R + "nt_townsfolk.gd"))
+
 func headlamp() -> void:
 	var g := group("Headlamp")
 	var l := SpotLight3D.new(); l.name = "Beam"; l.position = Vector3(-1.6, 6.2, -11.5); l.rotation_degrees.x = -7.0
@@ -326,7 +331,7 @@ func works(p: Node) -> void:
 	lot(p, "Rail_CoalHopper", 10.4, 0.3, -90); lamp(p, 6.2, 4.6, 0.3, 7, 1.8, "ff7a2a")
 	# Water beside the deck boiler, near the end of the platform.
 	lot(p, "Rail_WaterTower", 11.4, 16.8, -90)
-	lot(p, "House_Workshop", 23.6, 3.4, -90); lamp(p, 17.0, 2.2, 3.4, 10, 2.4, "ff7a2a")
+	lot(p, "House_Workshop", 23.6, 3.4, -90); lamp(p, 17.0, 2.2, 3.4, 10, 1.8)
 	lot(p, "House_Pipeworks", 23.6, 16.4, -90); lamp(p, 17.8, 2.4, 16.4, 8, 1.4)
 	lot(p, "House_BoilerHearth", 24.4, 30.4, -90); lamp(p, 17.0, 2.4, 30.4, 8, 1.6)
 	for a in [[22.4, -7.6, 1.2, 20], [28.2, -8.6, 1.5, 80], [23.0, -12.4, 1.3, 140]]: lot(p, "Rock_CoalSeam", a[0], a[1], a[3], a[2])

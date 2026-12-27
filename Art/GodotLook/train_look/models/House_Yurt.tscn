@@ -1,12 +1,16 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_nn0qj"]
-[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_Yurt.glb" id="2_8fo2m"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_8fo2m"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_Yurt.glb" id="2_fpfl5"]
+[ext_resource type="Script" path="res://train_look/nt_house.gd" id="3_ahhfw"]
 
-[node name="House_Yurt" type="Node3D" unique_id=450874418]
-script = ExtResource("1_nn0qj")
+[node name="House_Yurt" type="Node3D" unique_id=2076192210]
+script = ExtResource("1_8fo2m")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="SM_House_Yurt2" type="Node3D" parent="." unique_id=722688395 instance=ExtResource("2_8fo2m")]
+[node name="SM_House_Yurt2" type="Node3D" parent="." unique_id=186601369 instance=ExtResource("2_fpfl5")]
+
+[node name="House" type="Node3D" parent="." unique_id=2038443125]
+script = ExtResource("3_ahhfw")

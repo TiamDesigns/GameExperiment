@@ -77,7 +77,7 @@ PAINTS = {
  'soil':      ('5b3a3a','94614a','c99868','none',1,None),     'ground':    ('a5674a','cc9058','e6b57a','none',1,None),
 }
 FOLIAGE = {'willow','ember','leafteal','fernteal','leaf','leafdry','sage','pine','cypress','palm','blossom','maple','grass','petal','bamboo'}
-GLOWS = {'glowberry':('ff8a2c',.8),'glowamber':('ffb347',1.0),'glowteal':('5fe6f0',1.0),'glowdim':('3b8f9c',.45),'glowdimviolet':('7d5a9c',.45),'glowviolet':('c58bff',1.0),'glowmist':('2b9fb0',.8),'glowfire':('ff7a32',1.0)}
+GLOWS = {'glowberry':('ff8a2c',.8),'glowamber':('ffb347',1.0),'glowteal':('5fe6f0',1.0),'glowdim':('3b8f9c',.45),'glowdimviolet':('7d5a9c',.45),'glowviolet':('c58bff',1.0),'glowmist':('2b9fb0',.8),'glowfire':('ff7a32',1.0),'glowwindow':('f2b765',.9),'glowlamp':('ffdc98',1.0),'glowember':('e0561e',.8)}
 
 class _N:
     """Small helper so node maths reads like maths."""

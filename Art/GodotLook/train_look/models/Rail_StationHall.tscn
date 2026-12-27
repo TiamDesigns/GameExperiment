@@ -1,12 +1,16 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_a4rko"]
-[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Rail_StationHall.glb" id="2_imms0"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_imms0"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Rail_StationHall.glb" id="2_uhf5p"]
+[ext_resource type="Script" path="res://train_look/nt_house.gd" id="3_d2bvs"]
 
-[node name="Rail_StationHall" type="Node3D" unique_id=156320528]
-script = ExtResource("1_a4rko")
+[node name="Rail_StationHall" type="Node3D" unique_id=1742620644]
+script = ExtResource("1_imms0")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="SM_Rail_StationHall2" type="Node3D" parent="." unique_id=1820192343 instance=ExtResource("2_imms0")]
+[node name="SM_Rail_StationHall2" type="Node3D" parent="." unique_id=1119109268 instance=ExtResource("2_uhf5p")]
+
+[node name="House" type="Node3D" parent="." unique_id=55717426]
+script = ExtResource("3_d2bvs")

@@ -1,19 +1,19 @@
 name,group,description,width_m,depth_m,height_m,triangles,texture_px,railway_signs
-House_TallGable,Buildings,Tall gable house (European),7.91,9.04,12.11,9458,2048,signs added
-House_Pipeworks,Buildings,Pipework house (European),9.42,9.44,11.53,11160,2048,signs added
-House_CornerInn,Buildings,Corner inn (European),9.98,9.34,11.16,12686,2048,signs added
-House_WatchTower,Buildings,Watchtower (European),5.42,7.4,18.57,5792,2048,signs added
-House_Workshop,Buildings,Steam workshop (Western),8.17,9.69,11.39,6496,2048,signs added
-House_TeaPagoda,Buildings,Tea pagoda (East Asian),8.53,11.42,13.97,18432,2048,signs added
-House_CourtyardHall,Buildings,Courtyard hall (Chinese),12.81,11.14,9.35,8876,2048,signs added
-House_WindCatcher,Buildings,Windcatcher house (Persian),6.7,7.47,12.04,6406,2048,signs added
-House_DomedBazaar,Buildings,Domed bazaar (Central Asian),9.38,10.86,11.22,6900,2048,signs added
-House_Yurt,Buildings,Trader yurt (steppe),5.8,8.27,4.75,4052,2048,signs added
-House_CliffShrine,Buildings,Stepped shrine (South Asian),6.41,9.8,10.65,4008,2048,signs added
-Town_Windmill,Buildings,Windmill (European),6.87,7.42,10.24,3942,2048,signs added
-House_BoilerHearth,Buildings of the sacred railway,Boiler-hearth house,9.73,12.1,12.25,14246,2048,new sacred or warped piece
-House_CarriageTenement,Buildings of the sacred railway,Carriage tenement,11.78,8.06,11.39,13116,2048,new sacred or warped piece
-House_StationTower,Buildings of the sacred railway,Sacred station tower,11.0,9.87,17.01,13688,2048,new sacred or warped piece
+House_TallGable,Buildings,Tall gable house (European),7.92,9.03,11.17,9930,2048,rooms added
+House_Pipeworks,Buildings,Pipework house (European),9.42,9.44,10.69,12884,2048,rooms added
+House_CornerInn,Buildings,Corner inn (European),9.98,9.34,11.16,14820,2048,rooms added
+House_WatchTower,Buildings,Watchtower (European),5.43,7.46,17.31,5780,2048,rooms added
+House_Workshop,Buildings,Steam workshop (Western),8.18,9.69,9.87,7544,2048,rooms added
+House_TeaPagoda,Buildings,Tea pagoda (East Asian),8.53,11.41,12.86,19386,2048,rooms added
+House_CourtyardHall,Buildings,Courtyard hall (Chinese),12.84,11.15,7.71,11322,2048,rooms added
+House_WindCatcher,Buildings,Windcatcher house (Persian),6.7,7.61,10.96,5782,2048,rooms added
+House_DomedBazaar,Buildings,Domed bazaar (Central Asian),9.38,10.86,9.55,8728,2048,rooms added
+House_Yurt,Buildings,Trader yurt (steppe),5.8,8.26,5,4046,2048,rooms added
+House_CliffShrine,Buildings,Stepped shrine (South Asian),6.4,9.8,10.5,7150,2048,rooms added
+Town_Windmill,Buildings,Windmill (European),6.87,7.6,10.24,3720,2048,rooms added
+House_BoilerHearth,Buildings of the sacred railway,Boiler-hearth house,9.72,12.09,11.01,20498,2048,rooms added
+House_CarriageTenement,Buildings of the sacred railway,Carriage tenement,11.78,8.06,11.39,14322,2048,rooms added
+House_StationTower,Buildings of the sacred railway,Sacred station tower,11,9.87,17.01,17394,2048,rooms added
 Ruin_WheelArch,Ruins of the first line,Sacred wheel arch,10.78,5.41,6.57,6844,2048,new sacred or warped piece
 Ruin_FlameAltar,Ruins of the first line,Altar of the flame,4.89,4.56,4.45,6242,2048,new sacred or warped piece
 Ruin_Viaduct,Ruins of the first line,Viaduct remnant,13.35,4.18,5.77,15386,2048,new sacred or warped piece
@@ -76,7 +76,7 @@ Ruin_Column,Ruins and ancient stonework,Column,2.67,2.09,4.43,1888,1024,
 Ruin_Stairs,Ruins and ancient stonework,Broken stairs,5.69,8.66,3.11,3510,2048,signs added
 Ruin_RuneBlock,Ruins and ancient stonework,Carved block,2.78,2.46,1.56,2154,1024,
 Ruin_GuardianHead,Ruins and ancient stonework,Guardian head,4.6,3.28,4.59,6534,1024,signs added
-Rail_StationHall,Town and railway structures,"Station, deck-height platform",17.56,7.53,15.93,15640,2048,signs added
+Rail_StationHall,Town and railway structures,"Station, deck-height platform",17.56,7.51,14.81,12500,2048,rooms added
 Rail_TownGate,Town and railway structures,"Town gate, clears the train",26.87,6.29,17.65,13280,2048,signs added
 Rail_CoalHopper,Town and railway structures,Coal hopper,5.44,6.09,10.19,5462,2048,signs added
 Rail_WaterTower,Town and railway structures,Water tower,5.05,6.53,12.06,5328,2048,signs added
