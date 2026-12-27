@@ -1,0 +1,47 @@
+{
+	"about": "First guesses for trying the battle scene. Heroes and actions follow docs/design/hero-classes. Times are in seconds. figures are the models a fighter can wear, first one first, and glow lights a figure from inside. effect is played on the target of an action, and effect_hit is when it lands.",
+	"timing": {"dodge_seconds": 0.42, "parry_seconds": 0.22, "late_seconds": 0.05, "retry_seconds": 0.45},
+	"party": ["Warrior", "Mage", "Priest", "Rogue"],
+	"heroes": {
+		"Warrior": {"health": 100, "resource": "Grit", "start": 0, "each_round": 0, "when_attacked": 10, "clean": 0, "counter": "ShovelSwing", "actions": ["ShovelSwing", "HammerDown", "WideSwing", "BankTheFire"], "color": "c8452f", "height": 1.85, "width": 0.98, "weapon": 1.1, "figures": ["res://testing_area/heroes/Warrior_EngineKnight.glb", "res://testing_area/heroes/Warrior_SteelDriver.glb", "res://testing_area/heroes/Warrior_FurnaceBerserker.glb"]},
+		"Rogue": {"health": 100, "resource": "Energy", "start": 100, "each_round": 25, "when_attacked": 0, "clean": 10, "counter": "QuickCut", "actions": ["QuickCut", "Backstab", "TossFuse", "SmokeSlip"], "color": "d9a13a", "height": 1.7, "width": 0.7, "weapon": 0.6, "figures": ["res://testing_area/heroes/Rogue_Decoy.glb", "res://testing_area/heroes/Rogue_Lasher.glb", "res://testing_area/heroes/Rogue_OldHand.glb"]},
+		"Mage": {"health": 100, "resource": "Mana", "start": 100, "each_round": 0, "when_attacked": 0, "clean": 10, "counter": "Spark", "actions": ["Spark", "Firebox", "CinderWave", "TakeOnWater"], "color": "4a6fd0", "height": 1.8, "width": 0.74, "weapon": 1.25, "figures": ["res://testing_area/heroes/Mage_TicketTalisman.glb", "res://testing_area/heroes/Mage_SignalApprentice.glb", "res://testing_area/heroes/Mage_StarConductor.glb"]},
+		"Priest": {"health": 100, "resource": "Mana", "start": 100, "each_round": 10, "when_attacked": 0, "clean": 10, "counter": "Smite", "actions": ["Smite", "Searchlight", "Mend", "Vigil"], "color": "e9e0cc", "height": 1.75, "width": 0.8, "weapon": 1.0, "figures": ["res://testing_area/heroes/Priest_TollKeeper.glb", "res://testing_area/heroes/Priest_StoveKeeper.glb", "res://testing_area/heroes/Priest_MarigoldKeeper.glb"]}
+	},
+	"actions": {
+		"Backstab": {"cost": 60, "damage": 30, "kind": "melee"},
+		"BankTheFire": {"cost": 20, "heal": 14, "guard": "half", "kind": "self"},
+		"CinderWave": {"cost": 45, "damage": 12, "all": true, "kind": "cast", "effect": "res://effects/fx/cinder_3_showpiece.efkefc", "effect_hit": 1.88},
+		"Firebox": {"cost": 40, "damage": 28, "kind": "cast", "effect": "res://effects/fx/cinder_2_rich.efkefc", "effect_hit": 1.18},
+		"HammerDown": {"cost": 40, "damage": 36, "kind": "melee"},
+		"Mend": {"cost": 30, "heal": 24, "kind": "ally", "effect": "res://effects/fx/blessing_2_rich.efkefc", "effect_hit": 0.8},
+		"QuickCut": {"cost": 20, "damage": 10, "kind": "melee"},
+		"Searchlight": {"cost": 45, "damage": 27, "kind": "cast", "effect": "res://effects/fx/storm_2_rich.efkefc", "effect_hit": 1.22},
+		"ShovelSwing": {"gain": 20, "damage": 10, "kind": "melee"},
+		"Smite": {"cost": 15, "damage": 9, "heal": 3, "kind": "cast", "effect": "res://effects/fx/storm_1_quick.efkefc", "effect_hit": 0.25},
+		"SmokeSlip": {"cost": 35, "heal": 10, "guard": "avoid", "kind": "self"},
+		"Spark": {"gain": 10, "damage": 6, "kind": "cast", "effect": "res://effects/fx/storm_1_quick.efkefc", "effect_hit": 0.25},
+		"TakeOnWater": {"gain": 45, "heal": 8, "guard": "half", "kind": "self"},
+		"TossFuse": {"cost": 45, "damage": 11, "all": true, "kind": "cast", "effect": "res://effects/fx/cinder_1_quick.efkefc", "effect_hit": 0.45},
+		"Vigil": {"cost": 40, "damage": 10, "all": true, "heal": 6, "kind": "cast", "effect": "res://effects/fx/storm_3_showpiece.efkefc", "effect_hit": 2.15},
+		"Wait": {"kind": "self"},
+		"WideSwing": {"cost": 30, "damage": 15, "all": true, "kind": "melee"}
+	},
+	"enemies": {
+		"Bruiser": {"health": 90, "pattern": ["Double", "Slam", "Sweep"], "color": "5b3f8c", "height": 2.7, "width": 1.7, "weapon": 1.5, "figures": []},
+		"Pack": {"health": 32, "pattern": ["Bite"], "color": "3f7d6a", "height": 1.35, "width": 0.95, "weapon": 0.6, "figures": []},
+		"DireWolf": {"health": 36, "pattern": ["Bite"], "figures": ["res://enemies/DireWolf/SK_DireWolf.glb"], "color": "6b5a50", "height": 2.0, "width": 1.6, "weapon": 1.0},
+		"Abomination": {"health": 70, "pattern": ["Double", "Sweep"], "figures": ["res://enemies/Abomination/SK_Abomination_Haze.tscn"], "color": "2f5148", "height": 1.95, "width": 1.7, "weapon": 1.0},
+		"SandWyrm": {"health": 80, "pattern": ["Slam", "Bite", "Sweep"], "figures": ["res://enemies/SandWyrm/SK_SandWyrm.glb"], "color": "b59a7c", "height": 2.4, "width": 1.7, "weapon": 1.0},
+		"ShellBehemoth": {"health": 130, "pattern": ["Slam", "Sweep"], "figures": ["res://enemies/ShellBehemoth/SK_ShellBehemoth.glb"], "color": "a08a70", "height": 2.4, "width": 3.0, "weapon": 1.0},
+		"BrambleStrider": {"health": 60, "pattern": ["Double", "Bite"], "figures": ["res://enemies/BrambleStrider/SK_BrambleStrider.glb"], "color": "5c4a3a", "height": 3.0, "width": 1.4, "weapon": 1.0},
+		"SkyWyvern": {"health": 110, "pattern": ["Double", "Sweep", "Slam"], "figures": ["res://enemies/SkyWyvern/SK_SkyWyvern.glb"], "color": "8d8790", "height": 3.0, "width": 2.6, "weapon": 1.0}
+	},
+	"attacks": {
+		"Bite": {"damage": [5], "windups": [0.85]},
+		"Double": {"damage": [6, 6], "windups": [0.95, 0.6]},
+		"Slam": {"damage": [12], "windups": [1.5]},
+		"Sweep": {"damage": [12], "windups": [1.2], "all": true}
+	},
+	"encounters": [["DireWolf", "DireWolf", "DireWolf"], ["Abomination", "BrambleStrider"], ["ShellBehemoth"], ["SandWyrm", "DireWolf"], ["SkyWyvern"], ["DireWolf", "Abomination", "DireWolf"], ["Bruiser"], ["Pack", "Pack", "Pack"], ["Pack", "Bruiser", "Pack"]]
+}
