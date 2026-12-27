@@ -4,6 +4,7 @@ import math
 import numpy as np
 from mathutils import Vector, noise
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import tessellate_polygon
 from nt_kit import *
 from assets_nature import stone, limb, roots, twist, ground, orbs, mv, sit
 from assets_town import framed, quoins, stone_door, lamp_arm, chimney, pipe, barrel, steps, rubble, courses, rune_band
@@ -20,15 +21,40 @@ def wrap(base, add):
     return f
 
 # --- the sacred signs ---------------------------------------------------------
-def wheel(k, loc, r, rot=(90, 0, 0), n=8, d=.16, rays=0, p='pipe', hub='brass', glow=None, sides=20):
-    """Spoked train wheel. Lies flat with rot (0,0,0); the default faces -Y. rays adds the holy points round the rim."""
+def plate(k, outer, holes, z0, z1, p, b=.01):
+    """Flat piece with real holes and a small chamfer on its front (+Z) edges. Outlines are lists of (x, y)."""
+    area = lambda q: sum(q[i-1][0]*q[i][1]-q[i][0]*q[i-1][1] for i in range(len(q)))
+    loops = [outer if area(outer) > 0 else outer[::-1]]+[h if area(h) < 0 else h[::-1] for h in holes]; V, F, flat = [], [], []
+    def inset(q):
+        out = []
+        for i in range(len(q)):
+            u, v, w = [Vector(q[j % len(q)]) for j in (i-1, i, i+1)]; e, f = (v-u).normalized(), (w-v).normalized(); m = Vector((-e.y-f.y, e.x+f.x)); l = m.length or 1; out.append(tuple(v+m/l*(b/max(.5, l/2))))
+        return out
+    for q in loops:
+        o, n = len(V), len(q); flat += [(o+i, n) for i in range(n)]; V += [(x, y, z) for z, r in ((z0, q), (z1-b, q), (z1, inset(q))) for x, y in r]
+        F += [(o+j*n+i, o+j*n+(i+1) % n, o+(j+1)*n+(i+1) % n, o+(j+1)*n+i) for j in range(2) for i in range(n)]
+    for t in tessellate_polygon([[Vector((x, y, 0)) for x, y in q] for q in loops]):
+        for top in (0, 1):
+            f = [flat[i][0]+2*flat[i][1]*top for i in t]; A = [Vector(V[i][:2]) for i in f]; F.append(tuple(f if ((A[1]-A[0]).cross(A[2]-A[0]) > 0) == bool(top) else f[::-1]))
+    k.add(V, F, p)
+def opening(a, r, grow=0):
+    """One of the iron wheel's five windows: a slice of the disc with cut corners."""
+    q = []
+    for t, u in ((-19, .60), (-14, .665), (0, .68), (14, .665), (19, .60), (15, .43), (9, .385), (0, .375), (-9, .385), (-15, .43)): q.append((u+grow*(1 if u > .5 else -1), math.radians(t*(1+grow*2.4))+a))
+    return [(r*u*math.cos(t), r*u*math.sin(t)) for u, t in q]
+def wheel(k, loc, r, rot=(90, 0, 0), n=8, d=.16, rays=0, p='pipe', hub='brass', glow=None, sides=28):
+    """The iron wheel: a grey rim round a dark disc with five raised openings. Lies flat with rot (0,0,0); the default faces -Y.
+    It is the only wheel in the towns, so it must not look like a club's emblem: no points, no gold rim, no open spokes.
+    n, rays and most paints belonged to the old spoked wheel. They change nothing now, so old calls still work. 'rust' and 'mossrock' keep a ruin's color."""
+    old = p in ('rust', 'mossrock'); rim, web, lip = (p, p, p) if old else ('steel', 'irondark', 'iron'); H = [math.radians(90+72*i) for i in range(5)]; small = r < .45; sides = min(sides, 18) if small else sides
     with k.at(T(*loc)@R(*rot)):
-        k.lathe([(r, -d/2), (r, d/2), (r*.84, d/2), (r*.84, -d/2), (r, -d/2)], sides, p, caps=False)
-        k.lathe([(r*1.07, -d/2-.02), (r*1.07, -d/2+d*.3), (r*.98, -d/2+d*.3), (r*.98, -d/2-.02), (r*1.07, -d/2-.02)], sides, hub, caps=False)
-        for i in range(n): a = 2*math.pi*i/n; c, s = math.cos(a), math.sin(a); k.beam((c*r*.12, s*r*.12, 0), (c*r*.9, s*r*.9, 0), max(.05, r*.11), d*.6, p, b=.01)
-        k.lathe([(r*.24, -d*.6), (r*.24, d*.5), (r*.15, d*.8)], 10, hub)
-        if glow: k.lathe([(r*.12, d*.75), (r*.12, d*.95)], 8, glow)
-        for i in range(rays): a = 2*math.pi*(i+.5)/rays; k.lathe([(r*.10, 0), (.01, r*.30)], 4, 'trimgold', (math.cos(a)*r*1.08, math.sin(a)*r*1.08, 0), (0, 90, math.degrees(a)) , caps=False)
+        k.lathe([(r*.76, -d/2), (r*1.07, -d/2-.02), (r*1.07, -d/2+d*.3), (r*.99, -d/2+d*.35), (r*.97, d/2), (r*.76, d/2), (r*.76, -d/2)], sides, rim, caps=False)
+        plate(k, [(r*.79*math.cos(2*math.pi*i/sides), r*.79*math.sin(2*math.pi*i/sides)) for i in range(sides)], [opening(a, r) for a in H], -d*.3, d*.28, web, r*.012)
+        for a in H:
+            if not small: plate(k, opening(a, r, .045), [opening(a, r)], d*.2, d*.5, lip, r*.012)
+            b = a+math.radians(36); small or k.lathe([(r*.045, 0), (r*.035, d*.14), (0, d*.18)], 6, 'brass' if not old else p, (r*.62*math.cos(b), r*.62*math.sin(b), d*.27), caps=False)
+        k.lathe([(r*.27, -d*.6), (r*.27, d*.42), (r*.22, d*.55)], 14, web); k.lathe([(r*.2, d*.5), (r*.2, d*.75), (r*.1, d*.95)], 12, hub)
+        if glow: k.lathe([(r*.12, d*.9), (r*.12, d*1.0)], 8, glow)
 def spike(k, loc, h=.8, w=.13, rot=(0, 0, 0), p='iron', head='brass'):
     """Rail spike standing point down, with its one-sided head."""
     with k.at(T(*loc)@R(*rot)): k.box((w, w, h), (0, 0, 0), p, base=True, b=.015); k.box((w*2.1, w*2.5, w*.9), (0, -w*.45, h), head, b=.02)
@@ -340,8 +366,8 @@ def f():
     for x, y, h, r, ax, ay in ((0, .05, 1.15, .36, 22, 4), (.5, -.15, .8, .28, 26, 22), (-.45, -.2, .85, .29, 28, -20), (.1, -.5, .5, .22, 34, 5)):
         k.tube([(x*.2, y*.2, 0), (x*.7, y*.7, h*.6), (x, y, h)], [.035, .03, .025], 5, 'bamboo')
         with k.at(T(x, y, h)@R(ax, ay, 0)):
-            k.lathe([(r*.98, 0), (r, .05), (r*.78, .05), (r*.78, 0), (r*.98, 0)], 16, 'petal', caps=False); [k.beam((0, 0, .025), (r*.85*math.cos(b), r*.85*math.sin(b), .025), .05, .04, 'petal', b=.005) for b in [j*math.pi/4 for j in range(8)]]; k.lathe([(r*.26, 0), (r*.2, .1)], 8, 'glowamber')
-            for j in range(8): b = (j+.5)*math.pi/4; k.blade((r*.95*math.cos(b), r*.95*math.sin(b), .02), (math.cos(b), math.sin(b), .15), r*.42, r*.3, 'blossom', .1, 2, .1, .1, .5)
+            plate(k, [(r*math.cos(math.pi*j/9), r*math.sin(math.pi*j/9)) for j in range(18)], [opening(math.radians(90+72*j), r) for j in range(5)], 0, .05, 'petal', .006); k.lathe([(r*.26, 0), (r*.2, .1)], 8, 'glowamber')
+            for j in range(5): b = math.radians(126+72*j); k.blade((r*.9*math.cos(b), r*.9*math.sin(b), .02), (math.cos(b), math.sin(b), .15), r*.6, r*.95, 'blossom', .1, 3, .1, .1, .5)
     return k
 @asset('Plant_SpikeThorn', 512)
 def f():

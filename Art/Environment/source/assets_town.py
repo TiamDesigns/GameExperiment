@@ -401,13 +401,12 @@ def f():
     return k
 @asset('Town_Cart')
 def f():
+    from assets_faith import wheel                                     # That file imports this one, so it can't be at the top.
     k = Kit(91); k.box((2.7, 1.5, .2), (0, 0, .95), 'wood', b=.04)
     for y in (-.75, .75): k.box((2.7, .14, .55), (0, y, 1.0), 'woodpale', base=True, b=.04)
     k.box((.14, 1.5, .55), (1.3, 0, 1.0), 'woodpale', base=True)
     for y in (-1.0, 1.0):
-        with k.at(T(.25, y, .72)@R(90, 0, 0)):
-            k.lathe([(.72, -.09), (.72, .09), (.56, .09), (.56, -.09), (.72, -.09)], 16, 'wooddark', caps=False); k.lathe([(.18, -.16), (.18, .16)], 8, 'iron')
-            for i in range(4): k.box((1.2, .13, .1), (0, 0, 0), 'wood', (0, 0, i*45), b=.02)
+        wheel(k, (.25, y, .72), .67, (90 if y < 0 else -90, 0, 0), d=.2)
         k.beam((-1.2, y*.6, .95), (-3.1, y*.5, .5), .14, .14, 'wooddark')
     for x, y, z, r in ((-.7, .1, 1.05, .42), (.1, -.25, 1.05, .45), (.75, .2, 1.05, .4), (0, .3, 1.4, .36)): k.lathe([(r*.7, 0), (r*1.0, r*.4), (r*.85, r*1.1), (r*.3, r*1.45), (r*.4, r*1.65)], 9, 'clothcream', (x, y, z))
     return k, .05
