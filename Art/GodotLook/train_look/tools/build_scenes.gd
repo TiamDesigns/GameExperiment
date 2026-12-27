@@ -105,21 +105,37 @@ func environment(f: Callable) -> void:
 	f.call(e)
 	w.environment = e; w.name = "Look"; own(w)
 
-func ground_mesh(half: float, edge: bool) -> Mesh:
+## Metres the ground rises above GY at this place. build_town.gd replaces this with its hills.
+func height(_x: float, _z: float) -> float: return 0.0
+
+## Places of the ground mesh's corners along one axis: 5.5 m apart, or 1 m apart inside a hilly stretch.
+func corners(half: float, from: float, to: float) -> PackedFloat32Array:
+	var o := PackedFloat32Array()
+	if from >= to:
+		for i in 121: o.append(-half + i * half / 60.0)
+		return o
+	var left := ceili((from + half) / 8.0); var right := ceili((half - to) / 8.0)
+	for i in left: o.append(lerpf(-half, from, float(i) / left))
+	for i in int(to - from): o.append(from + i)
+	for i in right + 1: o.append(lerpf(to, half, float(i) / right))
+	return o
+
+func ground_mesh(half: float, edge: bool, hilly := Rect2()) -> Mesh:
 	# At night the ground falls away behind the town, so the sky shows from this high camera as it does in the picture.
 	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	var n := 120; var s := half * 2.0 / n
-	for i in n + 1:
-		for j in n + 1:
-			var x := -half + i * s; var z := -half + j * s; var y := 0.0
+	var xs := corners(half, hilly.position.x, hilly.end.x); var zs := corners(half, hilly.position.y, hilly.end.y)
+	for x in xs:
+		for z in zs:
+			var y := height(x, z)
 			if edge:
 				var d := EDGE_N.dot(Vector2(x, z)) - edge_d
-				if d > 0.0: y = -d * 0.35 - d * d * 0.02
+				if d > 0.0: y += -d * 0.35 - d * d * 0.02
 			st.set_uv(Vector2(x, z)); st.add_vertex(Vector3(x, y + GY, z))
-	for i in n:
-		for j in n:
-			var a := i * (n + 1) + j
-			for k in [a, a + n + 1, a + 1, a + 1, a + n + 1, a + n + 2]: st.add_index(k)
+	var n := zs.size()
+	for i in xs.size() - 1:
+		for j in n - 1:
+			var a := i * n + j
+			for k in [a, a + n, a + 1, a + 1, a + n, a + n + 1]: st.add_index(k)
 	st.generate_normals()
 	return st.commit()
 
@@ -153,9 +169,8 @@ func mound(name: String, a: Vector2, b: Vector2, half: float, high: float) -> vo
 ## Everything a walking hero needs that isn't part of a model: the floor, the main track's bed, invisible borders and the place where G starts.
 ## borders holds [x, z, distance]: heroes stay where the direction (x, z) times their place is less than the distance.
 func walking(start_at: Vector3, borders: Array) -> void:
-	group("Walking")
-	var floor := WorldBoundaryShape3D.new(); floor.plane = Plane(Vector3.UP, GY)
-	solid("Floor", floor)
+	if not top.has_node("Walking"): group("Walking")
+	floor_shape()
 	for b in borders:
 		var s := WorldBoundaryShape3D.new(); s.plane = Plane(-Vector3(b[0], 0, b[1]).normalized(), -float(b[2]))
 		solid("Border", s)
@@ -163,8 +178,12 @@ func walking(start_at: Vector3, borders: Array) -> void:
 	mound("TrackBed", Vector2(0, -170), Vector2(0, 270), 5.4, 0.18)
 	var m := Marker3D.new(); m.name = "HeroStart"; m.position = start_at; own(m)
 
-func ground(params: Dictionary, half: float, edge := false) -> void:
-	var g := MeshInstance3D.new(); g.name = "Ground"; g.mesh = ground_mesh(half, edge)
+func floor_shape() -> void:
+	var floor := WorldBoundaryShape3D.new(); floor.plane = Plane(Vector3.UP, GY)
+	solid("Floor", floor)
+
+func ground(params: Dictionary, half: float, edge := false, hilly := Rect2()) -> void:
+	var g := MeshInstance3D.new(); g.name = "Ground"; g.mesh = ground_mesh(half, edge, hilly)
 	g.material_override = shader_mat("nt_ground.gdshader", params); g.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	own(g)
 
@@ -342,9 +361,9 @@ func wall(p: Node, pts: Array) -> void:
 				var w := r.randf_range(0.45, 0.85)
 				if not (row == 2 and r.randf() < 0.12):
 					var c := a + d * (x + w * 0.5)
-					box(st, Vector3(c.x, GY + 0.14 + row * 0.30 + r.randf_range(-0.02, 0.02), c.y), Basis(Vector3.UP, ang + r.randf_range(-0.06, 0.06)), Vector3(w * 0.97, 0.30, r.randf_range(0.48, 0.62)), r.randf(), 0)
+					box(st, Vector3(c.x, GY + height(c.x, c.y) + 0.14 + row * 0.30 + r.randf_range(-0.02, 0.02), c.y), Basis(Vector3.UP, ang + r.randf_range(-0.06, 0.06)), Vector3(w * 0.97, 0.30, r.randf_range(0.48, 0.62)), r.randf(), 0)
 				x += w
-		solid("WallBlock", block(Vector3(len, 1.9, 0.55)), Transform3D(Basis(Vector3.UP, ang), Vector3((a.x + b.x) * 0.5, GY, (a.y + b.y) * 0.5)))
+		solid("WallBlock", block(Vector3(len, 1.9, 0.55)), Transform3D(Basis(Vector3.UP, ang), Vector3((a.x + b.x) * 0.5, GY + height((a.x + b.x) * 0.5, (a.y + b.y) * 0.5), (a.y + b.y) * 0.5)))
 	plain(st, "Wall", p, STONE, Vector2(1.6, 3.5))
 
 ## Lets heroes walk over the old line that leads to the wheel arch.
