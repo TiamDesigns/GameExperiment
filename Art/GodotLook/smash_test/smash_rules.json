@@ -1,0 +1,21 @@
+{
+	"speed": {
+		"about": "What the train's speed changes. Each row has one number per speed in at_mps, and speeds between them are blended. 16 m/s is 58 km/h, where every effect in smash_styles.json was tuned.",
+		"at_mps": [6, 11, 16, 24, 32],
+		"pieces": [0.22, 0.55, 1.0, 1.6, 2.2],
+		"big_share": [1.7, 1.35, 1.0, 0.62, 0.3],
+		"chunks": [9, 16, 26, 32, 36],
+		"throw": [0.42, 0.7, 1.0, 1.35, 1.7],
+		"lift": [0.35, 0.65, 1.0, 1.2, 1.35],
+		"powder": [0.55, 0.78, 1.0, 1.2, 1.4],
+		"shake": [0.4, 0.7, 1.0, 1.3, 1.6]
+	},
+	"chance": {
+		"about": "How far each break may stray from the numbers above. 0.2 means up to 20% more or less. hit_side and hit_height are in metres. volume_m3 is the least and most ice, so a hit costs the 1,500 t train between about 2% and 4%.",
+		"pieces": 0.25, "big_share": 0.18, "throw": 0.15, "cluster": 0.2, "hit_side": 1.3, "hit_height": [0.7, 1.9], "volume_m3": [32, 72]
+	},
+	"shapes": {
+		"block": "Block", "boulder": "Boulder", "plates": "Stacked plates", "spires": "Spires",
+		"wall": "Jagged wall", "ramp": "Frozen drift", "tower": "Leaning tower", "heap": "Heap of lumps"
+	}
+}

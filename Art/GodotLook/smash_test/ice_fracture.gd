@@ -12,7 +12,7 @@ const TINY := 0.0001
 ## A box with its corners and edges knocked off. size is in metres, and the box stands on y = 0.
 static func rough_block(size: Vector3, rng: RandomNumberGenerator, cuts := 14) -> Array:
 	var h := size * 0.5
-	var shape := _box(AABB(Vector3(-h.x, 0.0, -h.z), size))
+	var shape := box_shape(AABB(Vector3(-h.x, 0.0, -h.z), size))
 	var middle := Vector3(0.0, h.y, 0.0)
 	for i in cuts:
 		var d := Vector3(rng.randf_range(-1, 1), rng.randf_range(-0.15, 1.1), rng.randf_range(-1, 1)).normalized()
@@ -160,7 +160,7 @@ static func from_model(root: Node3D) -> Array:
 		var box := AABB(corners_[0], Vector3.ZERO)
 		for p in corners_: box = box.expand(p)
 		box = box.grow(0.5)
-		var shape := _box(box)
+		var shape := box_shape(box)
 		var used: Array[Plane] = []
 		for i in range(0, corners_.size(), 3):
 			var n := (corners_[i + 2] - corners_[i]).cross(corners_[i + 1] - corners_[i])
@@ -170,16 +170,27 @@ static func from_model(root: Node3D) -> Array:
 			used.append(plane)
 			shape = clip(shape, plane, false)
 		if shape.size() >= 4: shapes.append(shape)
+	mark_touching(shapes)
+	return shapes
+
+
+## Marks the faces that touch another shape in the list as fresh breaks. It changes the shapes themselves.
+static func mark_touching(shapes: Array) -> void:
 	for shape: Array in shapes:
 		for face: Array in shape:
 			var middle := Vector3.ZERO
 			for p: Vector3 in face[0]: middle += p
 			var outside: Vector3 = middle / face[0].size() + face_normal(face[0]) * 0.02
 			face[1] = shapes.any(func(other: Array) -> bool: return other != shape and contains(other, outside))
-	return shapes
 
 
-static func _box(box: AABB) -> Array:
+## A turned, moved or evenly scaled copy of a shape.
+static func moved(shape: Array, by: Transform3D) -> Array:
+	return shape.map(func(face: Array) -> Array: return [by * (face[0] as PackedVector3Array), face[1]])
+
+
+## A plain box as a shape.
+static func box_shape(box: AABB) -> Array:
 	var shape: Array = []
 	var h := box.size * 0.5
 	var middle := box.get_center()
