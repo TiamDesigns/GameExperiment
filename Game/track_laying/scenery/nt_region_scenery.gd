@@ -216,7 +216,7 @@ func _build_bridges(chunk: Node3D, key: Vector2i) -> void:
 			beams.append(frame.translated_local(Vector3(-2.5, -0.55, side)))
 			if index % 2 == 0:
 				posts.append(frame.translated_local(Vector3(0.0, -CANYON_DEPTH * 0.5 - 0.8, side)))
-	_add_many(chunk, _box(Vector3(5.6, 0.6, 2.9)), beams, TIMBER)
+	_add_many(chunk, _box(Vector3(5.6, 0.6, 4.2)), beams, TIMBER)
 	_add_many(chunk, _box(Vector3(0.9, CANYON_DEPTH, 1.6)), posts, TIMBER.darkened(0.15))
 
 
