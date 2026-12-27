@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
 from mathutils import Matrix, Vector
 from nt_scene import *
-from nt_kit import Part
+
 MASTER, D = [os.path.abspath(p) for p in sys.argv[sys.argv.index("--") + 1:][:2]]
 OUT = D + "/Godot"; TMP = bpy.app.tempdir + "gltf"
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT); os.makedirs(TMP, exist_ok=True)
@@ -14,29 +14,7 @@ bpy.ops.wm.open_mainfile(filepath=MASTER)
 R = Matrix.Rotation(math.radians(90), 4, "Z"); Ri = R.inverted()        # Blender +X becomes Blender +Y, which glTF calls -Z
 UP_Y = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
-# ---------------------------------------------------------------- one straight piece of track, as long as a car and its gap
-SEG = CAR_LEN + GAP
-
-
-def track():
-    p = Part("SM_Track_Straight")
-    for sy in (1, -1):
-        for i in range(16):
-            p.box((-SEG / 2 + (i + .5) * SEG / 16, sy * TRACK_Y, -0.19), (0.45, 2.7, 0.14), "Wood")
-        for w in (1, -1):
-            p.box((0, sy * TRACK_Y + w * GAUGE / 2, -0.06), (SEG, 0.14, 0.13), "Steel")
-    o = p.obj("LOW"); me = o.data
-    wood = [me.materials[q.material_index].name for q in me.polygons]; me.materials.clear()
-    for n, c in (("M_Track_Sleeper", "5f4634"), ("M_Track_Rail", "8d97a3")):
-        m = bpy.data.materials.new(n); b = next(x for x in m.node_tree.nodes if x.type == "BSDF_PRINCIPLED")
-        lin = [((v / 255 + .055) / 1.055) ** 2.4 for v in bytes.fromhex(c)]
-        b.inputs["Base Color"].default_value = (*lin, 1); b.inputs["Roughness"].default_value = 0.85; me.materials.append(m)
-    for q, n in zip(me.polygons, wood): q.material_index = 0 if "Wood" in n else 1
-    o.name = me.name = "SM_Track_Straight"
-    return o
-
-
-track()
+SEG = CAR_LEN + GAP                  # the track comes from 09_track.py, so run track_all.sh again after this script empties OUT
 
 
 def pack(gltf, glb):
