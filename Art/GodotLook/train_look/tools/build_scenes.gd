@@ -44,7 +44,7 @@ func finish(file: String) -> void:
 	for m in top.find_children("*", "MeshInstance3D", true, false):
 		if m.mesh is ArrayMesh and m.mesh.resource_path == "":
 			var path := R + "meshes/Scene_%s_%s.res" % [file.get_basename(), m.name]
-			ResourceSaver.save(m.mesh, path)
+			ResourceSaver.save(m.mesh, path, ResourceSaver.FLAG_COMPRESS)
 			m.mesh.take_over_path(path)
 	print(file, " ", error_string(ps.pack(top)), " ", error_string(ResourceSaver.save(ps, R + "scenes/" + file)))
 	top.free()
@@ -114,7 +114,7 @@ func corners(half: float, from: float, to: float) -> PackedFloat32Array:
 	if from >= to:
 		for i in 121: o.append(-half + i * half / 60.0)
 		return o
-	var left := ceili((from + half) / 8.0); var right := ceili((half - to) / 8.0)
+	var left := ceili((from + half) / 9.0); var right := ceili((half - to) / 9.0)
 	for i in left: o.append(lerpf(-half, from, float(i) / left))
 	for i in int(to - from): o.append(from + i)
 	for i in right + 1: o.append(lerpf(to, half, float(i) / right))
@@ -130,7 +130,7 @@ func ground_mesh(half: float, edge: bool, hilly := Rect2()) -> Mesh:
 			if edge:
 				var d := EDGE_N.dot(Vector2(x, z)) - edge_d
 				if d > 0.0: y += -d * 0.35 - d * d * 0.02
-			st.set_uv(Vector2(x, z)); st.add_vertex(Vector3(x, y + GY, z))
+			st.add_vertex(Vector3(x, y + GY, z))
 	var n := zs.size()
 	for i in xs.size() - 1:
 		for j in n - 1:

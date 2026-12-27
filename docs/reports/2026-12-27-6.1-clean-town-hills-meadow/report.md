@@ -5,7 +5,7 @@
 | Date | 2026-12-27 |
 | Task | 6.1, art style. There is no separate issue for this change |
 | Agent and person | Claude for TiamDesigns |
-| Branch and tested commit | `claude/clean-town-179836030019471` at `5e4b16c`, scene `Art/GodotLook/train_look/scenes/town_arrival.tscn` |
+| Branch and tested commit | `claude/clean-town-179836030019471` at the commit after `5e4b16c`, which only packs the ground files smaller, scene `Art/GodotLook/train_look/scenes/town_arrival.tscn` |
 | Result | Works in Godot 4.8. Speed on a real graphics card is not measured yet |
 
 ## What was done
