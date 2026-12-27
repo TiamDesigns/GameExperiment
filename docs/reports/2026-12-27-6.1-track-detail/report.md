@@ -5,7 +5,7 @@
 | Date | 2026-12-27 |
 | Task | 6.1 |
 | Agent and person | Claude for TiamDesigns |
-| Branch and tested commit | `claude/project-thread-puef4s` at `7757b81` |
+| Branch and tested commit | `claude/project-thread-puef4s` at `7757b81`. The clean town was tested after merging `main` at `a31aec7` |
 | Result | Works |
 
 ## What was done
@@ -39,6 +39,10 @@ Main files: `Art/Train/Godot/SM_Track_Straight.glb`, `SM_Track_Parts.glb`, `Art/
 **In the night town** with the train.
 
 ![Night town](night-town.jpg)
+
+**In the new clean town** (`town_arrival.tscn`, after merging pull request 20). The track has its own calmer color texture there, like the rest of the train. The walking test reports `0 problems`.
+
+![Clean town](clean-town.jpg)
 
 **On a bridge** in the track laying level.
 
