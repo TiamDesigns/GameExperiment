@@ -28,5 +28,11 @@
 		"name": "Graphic burst", "about": "A flat star, a ring and hard-edged puffs with a tiny freeze. Reads like a comic.",
 		"pieces": 42, "cluster": 0.4, "grain": [1, 1, 1], "side": 11.0, "up": 7.4, "spread": 3.2, "spin": 6.0,
 		"stay": 2.0, "bounce": 0.2, "touch": false, "effect": "FX_IceGraphic", "drag": 0.6, "shake": 0.6, "hit_stop": 0.07, "crack_ahead": 0.0, "glow": 0.0
+	},
+	"blend": {
+		"name": "Chunks, glass and snow", "about": "The chosen mix. Splinters and powder burst out first, and big blocks tumble out of the cloud.",
+		"pieces": 90, "cluster": 0.5, "grain": [1, 0.5, 1], "side": 11.5, "up": 7.2, "spread": 4.0, "spin": 9.0,
+		"stay": 1.6, "bounce": 0.25, "touch": false, "effect": "FX_IceBlend", "drag": 0.8, "shake": 0.55, "hit_stop": 0.0, "crack_ahead": 0.0, "glow": 0.0,
+		"big": {"share": 0.55, "side": 7.5, "up": 5.6, "spread": 2.2, "spin": 3.5, "stay": 3.4, "bounce": 0.12, "touch": true}
 	}
 }

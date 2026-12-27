@@ -65,3 +65,9 @@ save('FX_IceGraphic', [layer('Star', *STAR, 1, (14, 14), (0, 2.6, 0), (0, 0, 0),
      layer('Ring', *RING, 1, (24, 24), (0, .2, 0), (0, 0, 0), (0, 0, 0), (4, 4), (24, 24), W+(255,), W+(255,), flat=True, fade=(0, 5), ease=30, order=0),
      chips(44, .28, .22, (.35, .85), life=(28, 48))]
      + [layer('Puff'+t, *FLAT, 13, (26, 50), (aside(s, .8, 4.2), (.3, 1.8), (-1.2, .8)), (aside(s, .09, .24), (.02, .10), (-.02, .06)), (aside(s, -.003, -.0018), -.0008, 0), (2.8, 4.4), (.1, .4), W+(255,), W+(255,), spin=(-2, 2), fade=(0, 1), order=2, wait=1) for t, s in SIDES])
+# The chosen mix. The powder is thinner than in FX_IceSnow and starts at the sides, so the big blocks show through it.
+save('FX_IceBlend', [powder(s, 28, (.05, .24), (.012, .075), (1.6, 2.6), (4.2, 7.0), 225, (50, 95), name='Cloud', every=.25) for _, s in SIDES]
+     + [powder(s, 12, (.02, .10), (.05, .12), (1.3, 2.2), (3.0, 4.6), 215, (40, 70), name='Puffs', order=2) for _, s in SIDES]
+     + [chips(130, .26, .21, (.10, .38), life=(32, 64)),
+     layer('Glints', *GLINT, 60, (16, 44), ((-4, 4), (.6, 4.2), (-1.5, 1.5)), ((-.20, .20), (.03, .15), (-.08, .08)), (0, G*.6, 0), (.9, 2.3), (.05, .3), W+(255,), (150, 230, 255, 160), add=True, spin=(-3, 3), fade=(2, 10), turn=(-10, 10), every=.35, order=4),
+     layer('Flash', *GLINT, 1, (12, 12), (0, 2.4, 0), (0, 0, 0), (0, 0, 0), (8, 8), (15, 15), (225, 248, 255, 215), (150, 220, 255, 0), add=True, fade=(0, 9), turn=(20, 20), order=5, ease=30, on_top=True)])
