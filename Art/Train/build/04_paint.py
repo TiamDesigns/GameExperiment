@@ -20,9 +20,9 @@ PAL = dict(Iron="5f615f", IronDark="424547", Bronze="a87832", Wood="8a5a34", Woo
            Stone="78747a", ClothRed="8f3530", Leather="7a4a30", Steel="a9b2bd", Deck="67615d", Dark="2c2028", Flame="ffe9a8", Hazard="c4922a",
            ClothTeal="2f6a70", AccentRed="e2483a", AccentOrange="ff9a2e", AccentTeal="45d3c4",
            Copper="8f6438", RailTop="94683a", Plate="8c8c88",
-           RivetGold="7a5228", RivetIron="50545a", Glass="c8702a", Tie="6a4835", Ballast="685c4c", Gravel="74695a")   # these two stay duller than heroes on purpose
+           RivetGold="7a5228", RivetIron="50545a", Glass="c8702a", Tie="6a4835", Ballast="685c4c", Gravel="74695a", Embers="2a2226", WindowFire="ffe9a8", FireBrick="6b4436")   # these two stay duller than heroes on purpose
 METAL = ("Bronze", "Copper", "RailTop", "RivetGold")
-UP_BOOST = dict(Deck=0.0, Glow=0.0, Flame=0.0, Dark=0.0, Glass=0.0, **{k: 0.0 for k in METAL})
+UP_BOOST = dict(Deck=0.0, Glow=0.0, Flame=0.0, Dark=0.0, Glass=0.0, Embers=0.0, WindowFire=0.0, FireBrick=0.0, **{k: 0.0 for k in METAL})
 # (metal, roughness) of every material that isn't plain cloth, wood or paint
 ORM = dict(Bronze=(1, .5), Copper=(1, .45), RailTop=(1, .45), RivetGold=(1, .3), RivetIron=(.6, .5), Iron=(.5, .8), IronDark=(.5, .75), Steel=(.6, .5), Plate=(.5, .7), Deck=(.15, .9), Hazard=(.3, .6))
 
@@ -124,7 +124,40 @@ def paint(role):
     sep = g.new("ShaderNodeSeparateXYZ", {0: pos}); z = sep.node.outputs[2]
     nz = g.new("ShaderNodeSeparateXYZ", {0: nor}).node.outputs[2]
     tint = g.new("ShaderNodeAttribute", attribute_name="tint_f", out=2)
-    if role in ("Glow", "Flame", "Glass"):
+    if role == "Embers":
+        # Lumps of coal with a dark crust. The gaps between them glow, and the hottest patches glow all over.
+        wp = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 5.0, "Detail": 2.0}, out=1)
+        wp = g.new("ShaderNodeVectorMath", {0: pos, 1: g.new("ShaderNodeVectorMath", {0: wp, 3: 0.09}, operation="SCALE")}, operation="ADD")
+        gap = g.new("ShaderNodeTexVoronoi", {"Vector": wp, "Scale": 4.0}, feature="DISTANCE_TO_EDGE")
+        hair = g.new("ShaderNodeTexVoronoi", {"Vector": wp, "Scale": 13.0}, feature="DISTANCE_TO_EDGE")
+        hot = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 1.6, "Detail": 3.0, "Roughness": 0.65})
+        ao = g.new("ShaderNodeAmbientOcclusion", {"Distance": 0.35}, out=1, samples=6); AO_LOCAL.append(ao.node)
+        crack = g.m("SUBTRACT", 1.0, g.step(gap, 0.0, 0.10))
+        thin = g.m("MULTIPLY", g.m("SUBTRACT", 1.0, g.step(hair, 0.0, 0.05)), g.m("MULTIPLY", g.step(hot, 0.5, 0.66), 0.5))
+        heat = g.m("MAXIMUM", crack, thin)
+        heat = g.m("MULTIPLY", heat, g.m("ADD", 0.12, g.m("MULTIPLY", g.step(hot, 0.38, 0.66), 0.72)))
+        heat = g.m("ADD", heat, g.m("MULTIPLY", g.step(hot, 0.55, 0.75), 0.24))
+        heat = g.m("ADD", heat, g.m("MULTIPLY", g.m("SUBTRACT", 1.0, g.step(ao, 0.25, 0.8)), 0.38), clamp=True)
+        r = t.nodes.new("ShaderNodeValToRGB"); t.links.new(heat, r.inputs[0]); r.color_ramp.interpolation = "EASE"
+        e = r.color_ramp.elements
+        e[0].position, e[0].color = 0.08, (0, 0, 0, 1); e[1].position, e[1].color = 1.0, (*lin("ffd878"), 1)
+        for p, c in ((0.3, "5a0f08"), (0.5, "c8320a"), (0.74, "ff8a1e")):
+            q = e.new(p); q.color = (*lin(c), 1)
+        glow = r.outputs[0]
+        ash = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 9.0, "Detail": 3.0})
+        crust = g.mix(g.m("MULTIPLY", g.step(ash, 0.52, 0.66), g.m("MULTIPLY", g.step(nz, 0.3, 0.9), 0.5)), lin("241c20"), lin("7d7370"))
+        col = g.mix(g.step(heat, 0.12, 0.55), crust, glow)
+    elif role == "FireBrick":
+        # Sooty bricks, 45 x 16 cm. The glow is the light of the coal: strong at the bottom and gone near the deck.
+        flat = g.new("ShaderNodeCombineXYZ", {0: g.m("ADD", sep, sep.node.outputs[1]), 1: z})
+        br = t.nodes.new("ShaderNodeTexBrick"); t.links.new(flat, br.inputs["Vector"])
+        for k, v in dict(Color1=(*lin("7a4c3a"), 1), Color2=(*lin("54372f"), 1), Mortar=(*lin("241a1c"), 1)).items(): br.inputs[k].default_value = v
+        br.inputs["Scale"].default_value, br.inputs["Brick Width"].default_value, br.inputs["Row Height"].default_value, br.inputs["Mortar Size"].default_value = 1.0, 0.45, 0.16, 0.014
+        soot = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 1.4, "Detail": 3.0})
+        col = g.mix(g.m("MULTIPLY", g.step(soot, 0.42, 0.62), 0.6), br.outputs[0], lin("201a1e"))
+        up = g.m("SUBTRACT", 1.0, g.step(g.m("ADD", z, g.m("MULTIPLY", soot, 0.7)), 2.75, 4.35))
+        glow = g.mix(1.0, g.mix(up, (0, 0, 0), lin("ff7a22")), g.mix(0.45, col, lin("c08a6a")), mode="MULTIPLY")
+    elif role in ("Glow", "Flame", "Glass", "WindowFire"):
         # Fire: hot yellow core, orange body, red-violet rim. No light needed.
         no = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 1.5, "Detail": 1.0, "Distortion": 1.2})
         ao = g.new("ShaderNodeAmbientOcclusion", {"Distance": 0.5}, out=1, samples=4); AO_LOCAL.append(ao.node)
@@ -242,7 +275,8 @@ def paint(role):
     if role in METAL or role in ("Iron", "IronDark", "Plate", "Steel", "RivetIron"):      # worn edges are polished, faces vary a little
         rv2 = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 1.8, "Detail": 2.0})
         rough = g.m("ADD", g.m("MULTIPLY", g.m("SUBTRACT", rv2, 0.5), 0.35), g.m("SUBTRACT", ro_, g.m("MULTIPLY", edge, 0.2)), clamp=True)
-    orm = g.new("ShaderNodeCombineColor", {0: 1.0, 1: rough, 2: me_})
+    # Red marks what the furnace lights: 0 on the window glass, its flames and the coal in the pit. The game colors those parts by the fire.
+    orm = g.new("ShaderNodeCombineColor", {0: 0.0 if role in ("Glass", "Embers", "WindowFire", "FireBrick") else 1.0, 1: rough, 2: me_})
     x = g.new("ShaderNodeEmission", {0: orm}); x.node.name = "ORM"
     e = g.new("ShaderNodeEmission", {0: col}); e.node.name = "PAINT"
     k = g.new("ShaderNodeEmission", {0: glow if glow else (0, 0, 0, 1)}); k.node.name = "GLOW"
@@ -294,7 +328,7 @@ for tag, which in (("D", "PAINT"), ("E", "GLOW"), ("ORM", "ORM")):
     wire(which)
     if tag == "E":
         scn.cycles.samples = 2
-        if not used & {"Glow", "Flame", "Glass"}:
+        if not used & {"Glow", "Flame", "Glass", "Embers", "WindowFire", "FireBrick"}:
             continue
     if tag == "ORM":
         scn.cycles.samples = 2; img.colorspace_settings.name = "Non-Color"

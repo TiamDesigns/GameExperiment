@@ -31,7 +31,7 @@ Made for Godot 4. Checked in 4.8.
 
 ### Metal and shine
 
-Each `T_Train_<Set>_ORM.png` holds roughness in green (0.3 polished edges and rivets, 0.5 flat bronze, 0.8 worn steel) and metal in blue (1 bronze, about 0.5 steel, 0 wood, cloth and paint).
+Each `T_Train_<Set>_ORM.png` holds roughness in green (0.3 polished edges and rivets, 0.5 flat bronze, 0.8 worn steel) and metal in blue (1 bronze, about 0.5 steel, 0 wood, cloth and paint). Red marks what the furnace lights: 0 on the engine's windows, the coal and fire bricks in the pit, and the boiler's fire grille, and 1 everywhere else. `nt_paint.gdshader` uses it to turn those parts blue or dark.
 
 - The materials use the metal map at 0.35 strength. At full strength the bronze turns black in a scene with no sky to reflect.
 - A shader that adds its own reflection should read the blue channel directly, at full strength.
@@ -52,6 +52,8 @@ Each `T_Train_<Set>_ORM.png` holds roughness in green (0.3 polished edges and ri
 
 `SM_Aura_Engine` and `SM_Aura_Carriage` lie on the ground and are separate from the hull, so the game can hide, brighten or animate them. `train_aura.gdshader` adds light and streams the glow backwards. `strength` 0 turns it off.
 
+- It belongs to a perfect burn only, together with a blue fire. `nt_look.gd` in `Art/GodotLook` hides it the rest of the time.
+
 - Keep `lod_bias` at 128 on both, as in the scene. Without it, Godot's automatic simplifying breaks the texture on the engine's aura.
 - Keep the aura on the ground, outside the deck. Bright cyan is reserved for things players can use, and this blue is close to it.
 
@@ -59,7 +61,7 @@ Each `T_Train_<Set>_ORM.png` holds roughness in green (0.3 polished edges and ri
 
 | Car | On deck |
 |---|---|
-| 1, engine | Tall chimney, headlamp, and a 6.0 x 2.8 m fuel hole over a coal fire, with a 10 cm lip and a fence on all four sides |
+| 1, engine | Tall chimney, headlamp, and a 6.0 x 2.8 m fuel hole over a coal fire, with fire brick walls, a 10 cm brass lip and a fence on all four sides |
 | 2 | Large boiler with its own chimney, set in the middle so heroes can pass on both sides |
 | 3 | Hero camp, red |
 | 4 | Armor forge, orange |
