@@ -3,6 +3,7 @@
 [ext_resource type="Script" path="res://train_look/arrival.gd" id="1_v0opp"]
 [ext_resource type="Shader" path="res://train_look/shaders/nt_night_sky.gdshader" id="2_5uksh"]
 [ext_resource type="Script" path="res://train_look/nt_look.gd" id="3_7hjya"]
+[ext_resource type="Script" path="res://train_look/nt_furnace_fire.gd" id="99_furna"]
 [ext_resource type="PackedScene" path="res://train_look/train/Godot/night_train.tscn" id="4_pbefi"]
 [ext_resource type="PackedScene" path="res://train_look/train/Godot/SM_Track_Straight.glb" id="5_iyvcs"]
 [ext_resource type="Shader" path="res://train_look/shaders/nt_wisp.gdshader" id="6_6kj4u"]
@@ -73,7 +74,6 @@
 [ext_resource type="ArrayMesh" path="res://train_look/meshes/Scene_town_arrival_Ground.res" id="71_2ub3v"]
 [ext_resource type="Script" path="res://train_look/fly_camera.gd" id="72_au0r5"]
 [ext_resource type="Shader" path="res://train_look/shaders/nt_ink.gdshader" id="73_xxsya"]
-[ext_resource type="Script" path="res://train_look/nt_furnace_fire.gd" id="99_furna"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_61lxq"]
 shader = ExtResource("2_5uksh")
