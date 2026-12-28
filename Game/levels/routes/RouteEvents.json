@@ -1,0 +1,58 @@
+{
+	"Trader": {
+		"choices": [
+			{"cost": {"gold": 2}, "gain": {"coal": 6}},
+			{"cost": {"gold": 2}, "gain": {"food": 5}},
+			{}
+		]
+	},
+	"Rockfall": {
+		"choices": [
+			{"fog": 45},
+			{"damage": 2}
+		]
+	},
+	"Family": {
+		"choices": [
+			{"cost": {"food": 2}, "gain": {"gold": 2, "parts": 1}},
+			{}
+		]
+	},
+	"Ambush": {
+		"choices": [
+			{"fight": true},
+			{"cost": {"coal": 4}, "damage": 1}
+		]
+	},
+	"Wagon": {
+		"choices": [
+			{"luck": 0.6, "good": {"gain": {"coal": 5, "gold": 2}}, "bad": {"fight": true}},
+			{}
+		]
+	},
+	"Whispers": {
+		"choices": [
+			{"cost": {"coal": 3}},
+			{"fog": 55}
+		]
+	},
+	"Tower": {
+		"choices": [
+			{"reveal": true},
+			{"gain": {"parts": 2}}
+		]
+	},
+	"Spring": {
+		"choices": [
+			{"gain": {"food": 4}, "fog": 35},
+			{}
+		]
+	},
+	"Shrine": {
+		"choices": [
+			{"cost": {"gold": 2}, "fog": -90},
+			{"luck": 0.5, "good": {"gain": {"gold": 3}}, "bad": {"fight": true}},
+			{}
+		]
+	}
+}

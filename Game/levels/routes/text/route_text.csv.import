@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cj2ywo2xnysyq"
+
+[deps]
+
+files=["res://levels/routes/text/route_text.en.translation", "res://levels/routes/text/route_text.zh.translation"]
+
+source_file="res://levels/routes/text/route_text.csv"
+dest_files=["res://levels/routes/text/route_text.en.translation", "res://levels/routes/text/route_text.zh.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

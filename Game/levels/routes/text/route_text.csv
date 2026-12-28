@@ -1,0 +1,97 @@
+keys,en,zh
+Route.Bunker.Take,Take coal from the bunker,从煤仓拿煤
+Route.Card.Middle,Middle path,中路
+Route.Card.North,North path,北路
+Route.Card.Only,The only way on,唯一的路
+Route.Card.South,South path,南路
+Route.Change.Closer,the fog gains {m} m,黑雾逼近 {m} 米
+Route.Change.Coal,{n} coal,煤 {n}
+Route.Change.Damage,damage {n},损坏 {n}
+Route.Change.Fight,a fight,战斗
+Route.Change.Food,{n} food,食物 {n}
+Route.Change.Further,the fog falls back {m} m,黑雾后退 {m} 米
+Route.Change.Gold,{n} gold,金币 {n}
+Route.Change.Luck,could go either way,吉凶难料
+Route.Change.Nothing,nothing changes,没有变化
+Route.Change.Parts,{n} parts,零件 {n}
+Route.Change.Reveal,the mist clears here,附近的迷雾散开
+Route.End.Summary,"You held out for {time}. {b} fights, {f} finds, {p} of 5 paths.","坚持了 {time}。战斗 {b} 次，发现 {f} 处，走了 5 段路中的 {p} 段。"
+Route.Event.Ambush.1,Stand and fight,停车迎战
+Route.Event.Ambush.2,Full steam through them,全速冲过去
+Route.Event.Ambush.Name,Ambush!,有埋伏！
+Route.Event.Ambush.Text,Shapes rise out of the mist on both sides of the track.,轨道两旁的迷雾里站起许多黑影。
+Route.Event.Family.1,Share food with them,分给他们食物
+Route.Event.Family.2,Drive on,继续前进
+Route.Event.Family.Name,A family by the track,轨道旁的一家人
+Route.Event.Family.Text,They are hungry. The father is a smith and has a few things to give.,他们饿了。父亲是铁匠，能拿出一些东西作为回报。
+Route.Event.Rockfall.1,Clear it by hand,动手清理
+Route.Event.Rockfall.2,Ram through,直接撞过去
+Route.Event.Rockfall.Name,Rockfall,落石
+Route.Event.Rockfall.Text,Boulders lie across the rails. The fog is still coming.,巨石挡住了铁轨，而黑雾仍在逼近。
+Route.Event.Shrine.1,Leave gold for the old lamp,给古灯献上金币
+Route.Event.Shrine.2,Take what others left,拿走别人的供品
+Route.Event.Shrine.3,Drive on,继续前进
+Route.Event.Shrine.Name,A shrine with a lamp,点着灯的神龛
+Route.Event.Shrine.Text,The fog keeps away from its light. Coins lie at its foot.,黑雾不敢靠近灯光。灯下散落着一些钱币。
+Route.Event.Spring.1,Rest and fish,休息并捕鱼
+Route.Event.Spring.2,Drive on,继续前进
+Route.Event.Spring.Name,A warm spring,温泉
+Route.Event.Spring.Text,Steam and the smell of fish. The crew looks at you.,热气腾腾，还有鱼的香味。大家都看着你。
+Route.Event.Tower.1,Light the signal lamp,点亮信号灯
+Route.Event.Tower.2,Strip it for parts,拆下零件
+Route.Event.Tower.Name,An old signal tower,旧信号塔
+Route.Event.Tower.Text,Its lamp still has oil. Its gears would fit the train.,灯里还有油，齿轮也能用在火车上。
+Route.Event.Trader.1,Buy coal,买煤
+Route.Event.Trader.2,Buy food,买食物
+Route.Event.Trader.3,Drive on,继续前进
+Route.Event.Trader.Name,A trader with a lantern,提灯商人
+Route.Event.Trader.Text,“Coal or food? The fog is not far behind you.”,“要煤还是食物？黑雾离你们不远了。”
+Route.Event.Wagon.1,Search it,搜一搜
+Route.Event.Wagon.2,Drive on,继续前进
+Route.Event.Wagon.Name,A wagon left behind,被遗弃的车厢
+Route.Event.Wagon.Text,Its doors are open. Something moves inside. Maybe only the wind.,车门开着，里面有动静。也许只是风。
+Route.Event.Whispers.1,Burn extra coal for light,多烧煤照亮四周
+Route.Event.Whispers.2,Creep through slowly,慢慢穿过
+Route.Event.Whispers.Name,Whispers in the mist,迷雾低语
+Route.Event.Whispers.Text,Cold mist lies on the rails and the lamps go dim.,冰冷的迷雾压在铁轨上，灯光渐渐变暗。
+Route.Find.Coal,Coal,煤
+Route.Find.Food,Food,食物
+Route.Find.Lookout,Lookout,瞭望塔
+Route.Find.Monsters,Monsters,怪物
+Route.Find.Mystery,?,？
+Route.Find.Parts,Parts,零件
+Route.Find.Treasure,Treasure,宝藏
+Route.Fight.Button,Fight (Space),战斗（空格）
+Route.Fight.Name,Monsters on the path,路上有怪物
+Route.Fight.Text,"{who}. They climb onto the third car.
+Win: {loot}
+Lose: damage {n}","{who}。它们爬上第三节车厢。
+胜利：{loot}
+失败：损坏 {n}"
+Route.Hud.Controls,"Tab: choose a path    WASD: run    E: take or add coal    Space: jump
+K: the crew feeds the fire    T: faster ride (x3)    Wheel: zoom
+N: new land    B: same land again    L: 中文","Tab：选择路线    WASD：跑    E：拿煤、加煤    空格：跳
+K：让船员加煤    T：三倍速    滚轮：缩放
+N：新地形    B：重玩本地形    L：English"
+Route.Legend.Mist,Mist: nobody knows what waits,迷雾：不知道有什么
+Route.Legend.Mystery,A mystery,神秘事件
+Route.Map.Hint,Point at a path and click. Keys: 1 to 3 and Space.,指向一条路线并点击。按键：1 到 3 和空格。
+Route.Map.Last,The way to the town is set.,通往城镇的路已经选好。
+Route.Map.Title,Choose the next path,选择下一段路
+Route.Map.TitleSet,The way to the town is set,通往城镇的路已选好
+Route.Note.Crew,The crew feeds the fire from the bunker.,船员会从煤仓给炉火加煤。
+Route.Note.CrewOff,You feed the fire yourself.,由你自己加煤。
+Route.Note.Lost,The heroes fell back. The train is damaged.,英雄们败退，火车受损。
+Route.Note.Won,Won! {changes},胜利！{changes}
+Route.Status.Choose,Choose a path (Tab)!,选择路线（Tab）！
+Route.Status.Damaged,"Damaged and no parts: slower",火车受损且没有零件：速度变慢
+Route.Status.FireLow,The fire is low. Add coal!,炉火快灭了，快加煤！
+Route.Status.Fog,Black fog behind,黑雾距车尾
+Route.Status.Hungry,No food: the crew is slow,没有食物：船员动作变慢
+Route.Status.Junction,Next junction,下一个岔路口
+Route.Status.Town,Next town,下一座城镇
+Route.Status.Waiting,The train leaves when you choose a path.,选好路线后，火车就会出发。
+Route.Supply.Coal,Coal,煤
+Route.Supply.Food,Food,食物
+Route.Supply.Gold,Gold,金币
+Route.Supply.Parts,Parts,零件

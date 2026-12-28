@@ -117,7 +117,7 @@ func _ready() -> void:
 
 func start_trip(map_seed: int) -> void:
 	_end_battle()
-	run = NTTripRun.new(settings, map_seed, train.get_train_length())
+	run = _make_run(map_seed)
 	run.plan.extended.connect(_on_track_extended)
 	run.plan.shortened.connect(_on_track_shortened)
 	town.position = Vector3(run.region.town.x, 0.0, run.region.town.y)
@@ -149,6 +149,11 @@ func start_trip(map_seed: int) -> void:
 	hero.reset_physics_interpolation()
 	camera.jump_to_targets()
 	scenery.show_around(hero.global_position, LAND_REACH, true)
+
+
+## Another level can put its own rules here.
+func _make_run(map_seed: int) -> NTTripRun:
+	return NTTripRun.new(settings, map_seed, train.get_train_length())
 
 
 func open_map() -> void:

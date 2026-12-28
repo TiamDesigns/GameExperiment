@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="NTRouteSettings" format=3]
+
+[ext_resource type="Script" path="res://levels/routes/nt_route_settings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+hill_speed_share = 1.0
+fog_speed = 4.7
+fog_head_start = 170.0
+fog_gain_per_battle = 40.0
+sight = 95.0
+site_count = 0
+site_reach = 0.0
+first_coal = 8
+first_food = 9
+clear_patches = 24

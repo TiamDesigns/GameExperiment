@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://levels/trip/whole_trip.tscn" id="1"]
+[ext_resource type="Script" path="res://levels/routes/nt_route_trip.gd" id="2"]
+[ext_resource type="Resource" path="res://levels/routes/route_settings.tres" id="3"]
+[ext_resource type="Script" path="res://levels/routes/nt_route_map.gd" id="4"]
+[ext_resource type="Script" path="res://levels/routes/nt_route_hud.gd" id="5"]
+
+[node name="RouteTrip" instance=ExtResource("1")]
+script = ExtResource("2")
+settings = ExtResource("3")
+first_seed = 7
+
+[node name="Map" parent="Screens" index="0"]
+script = ExtResource("4")
+
+[node name="Hud" parent="Screens" index="1"]
+script = ExtResource("5")
