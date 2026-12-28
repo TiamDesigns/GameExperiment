@@ -1,11 +1,11 @@
 extends Node3D
-## Runs the train through ice on the track, so the six ways of breaking it can be compared.
+## Runs the train through random ice on the track, so shapes, speeds and the seven ways of breaking can be compared.
 ## Open smash_test.tscn and press F6. The panel shows the keys.
 ##
 ## For recording and testing, options go after "--" on the command line:
 ## fps=PATH.csv turns vsync off and writes the time of every frame.
 ## markers puts six flat pink heroes on the engine, so a picture shows how much of them the effect hides.
-## style=glass cam=side|game|low slow=0.25 scale=0.5 panel=off speed=16 size=1 blocks=3 run_up=46 log=PATH.csv tour (plays every style once, then quits)
+## style=glass cam=side|game|low slow=0.25 scale=0.5 panel=off speed=16 size=1 shape=random|block|spires|... seed=7 blocks=3 run_up=46 log=PATH.csv tour (plays every style once, then quits)
 
 const TRAIN := "res://train_look/train/Godot/"
 const MODELS := "res://train_look/models/"
@@ -16,15 +16,21 @@ const NOSE_Z := -16.4
 ## The run ends this many metres after the last block.
 const RUN_OUT_M := 62.0
 const GAP_M := 60.0
+## Ice starts getting ready this many seconds before the hit.
+const PREPARE_S := 3.0
 const DECK_Y := 4.4
 const CAMERAS := ["side", "game", "low"]
 const CAMERA_NAMES := {"side": "Picture", "game": "Game, 25 m", "low": "Trackside"}
 
 var styles: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://smash_test/smash_styles.json"))
-var style_id := "chunks"
+var style_id := "blend"
 var momentum := NTTrainMomentum.new()
 var block_count := 1
 var block_size := 1.0
+## A name from "shapes" in smash_rules.json, or "random" for a different one each time.
+var shape_id := "random"
+## Decides the shapes and the breaks. The same number gives the same ice again.
+var ice_seed := randi() % 100000
 var slow := 1.0
 var camera_id := "side"
 var auto_next := false
@@ -83,6 +89,8 @@ func _read_options() -> void:
 			"speed": momentum.cruise_mps = float(value)
 			"run_up": run_up_m = float(value)
 			"size": block_size = float(value)
+			"shape": shape_id = value
+			"seed": ice_seed = int(value)
 			"blocks": block_count = int(value)
 			"scale": get_viewport().scaling_3d_scale = float(value)
 			"panel": $Panel.visible = value != "off"
@@ -100,7 +108,29 @@ func _read_options() -> void:
 				style_id = _tour.pop_front()
 
 
-## Puts the train back at the start and fresh ice on the track.
+## Starts again with ice that has not been seen before, and never the same shape twice in a row.
+func new_ice() -> void:
+	var last: String = _blocks[0].kind if _blocks else ""
+	for i in 20:
+		ice_seed = randi() % 100000
+		if _kinds(ice_seed)[0] != last: break
+	restart()
+
+
+## The shape of each block for this number. Every shape comes once before any comes back.
+func _kinds(from_seed: int) -> Array:
+	var all: Array = NTIceBlock.rules().shapes.keys() if shape_id == "random" else [shape_id]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = from_seed
+	for i in range(all.size() - 1, 0, -1):
+		var j := rng.randi_range(0, i)
+		var other: String = all[i]
+		all[i] = all[j]
+		all[j] = other
+	return range(block_count).map(func(i: int) -> String: return all[i % all.size()])
+
+
+## Puts the train back at the start and stands the ice for ice_seed on the track.
 func restart() -> void:
 	for b in _blocks: b.queue_free()
 	for e in _riding:
@@ -113,11 +143,15 @@ func restart() -> void:
 	_shake = 0.0
 	_freeze = 0.0
 	_last_loss = Vector2.ZERO
+	var kinds := _kinds(ice_seed)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = ice_seed
 	for i in block_count:
 		var b := NTIceBlock.new()
 		b.style = styles[style_id]
 		b.size_scale = block_size
-		b.shape_seed = 11 + i * 5
+		b.kind = kinds[i]
+		b.shape_seed = rng.randi() % 1000000
 		b.position = Vector3(0.0, GROUND_Y, -i * GAP_M)
 		add_child(b)
 		_blocks.append(b)
@@ -148,6 +182,7 @@ func _physics_process(delta: float) -> void:
 		var gap := nose_z() - (b.position.z + b.near_side())
 		var ahead: float = b.style.crack_ahead * momentum.speed_mps
 		if b.is_smashed(): continue
+		if gap < PREPARE_S * momentum.speed_mps: b.prepare(momentum.speed_mps)
 		if gap <= 0.0: _smash(b)
 		elif gap < ahead: b.crack(1.0 - gap / ahead)
 	if _log:
@@ -173,7 +208,7 @@ func _finish_run() -> void:
 	elif auto_next:
 		var all := styles.keys()
 		style_id = all[(all.find(style_id) + 1) % all.size()]
-	restart()
+	new_ice()
 
 
 func _smash(b: NTIceBlock) -> void:
@@ -182,13 +217,15 @@ func _smash(b: NTIceBlock) -> void:
 	b.smash(momentum.speed_mps)
 	_last_loss = Vector2(before, before - lost)
 	_since_hit = 0.0
-	_shake = b.style.shake * clampf(before / 16.0, 0.4, 1.5) * block_size
+	_shake = b.style.shake * NTIceBlock.at_speed("shake", before)
 	_freeze = b.style.hit_stop
 	var e: Node3D = ClassDB.instantiate("EffekseerEmitter3D")
 	e.set("effect", _effects[b.style.effect])
 	e.set("autoplay", true)
-	e.scale = Vector3.ONE * block_size
-	e.position = Vector3(0.0, 0.0, b.position.z)
+	# More ice and a faster hit both give a bigger burst. 51.6 t is the block the effects were drawn for.
+	var burst := pow(b.mass_kg / 51600.0, 1.0 / 3.0) * NTIceBlock.at_speed("powder", before)
+	e.scale = Vector3(burst * (-1.0 if b.shape_seed % 2 else 1.0), burst, burst)
+	e.position = Vector3(b.hit.x * 0.6, 0.0, b.position.z)
 	e.set_meta("speed", momentum.speed_mps)
 	e.set_meta("drag", b.style.drag)
 	add_child(e)
@@ -213,6 +250,9 @@ func _process(delta: float) -> void:
 	_hud.text = "Speed %.1f km/h" % (momentum.speed_mps * 3.6)
 	if _last_loss.x > 0.0: _hud.text += "\nLast hit: %.1f to %.1f km/h, %.1f%% of the momentum" % [_last_loss.x * 3.6, _last_loss.y * 3.6, 100.0 * lost / _last_loss.x]
 	else: _hud.text += "\nNo hit yet"
+	var next: Array = _blocks.filter(func(b: NTIceBlock) -> bool: return not b.is_smashed())
+	var b: NTIceBlock = next[0] if next else _blocks[-1]
+	_hud.text += "\n%s, %.0f t%s" % [NTIceBlock.rules().shapes[b.kind], b.mass_kg / 1000.0, ", %d pieces" % b.pieces.size() if b.is_smashed() else ""]
 
 
 func _place_camera() -> void:
@@ -242,8 +282,13 @@ func _place_camera() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not (event is InputEventKey and event.pressed and not event.echo): return
 	var key: int = event.physical_keycode
-	if key >= KEY_1 and key <= KEY_6: choose(styles.keys()[key - KEY_1])
-	elif key == KEY_SPACE: restart()
+	if key >= KEY_1 and key < KEY_1 + styles.size(): choose(styles.keys()[key - KEY_1])
+	elif key == KEY_SPACE: new_ice()
+	elif key == KEY_R: restart()
+	elif key == KEY_X:
+		var all: Array = ["random"] + NTIceBlock.rules().shapes.keys()
+		shape_id = all[(all.find(shape_id) + 1) % all.size()]
+		new_ice()
 	elif key == KEY_C:
 		camera_id = CAMERAS[(CAMERAS.find(camera_id) + 1) % CAMERAS.size()]
 		_update_panel()
@@ -460,7 +505,7 @@ func _build_panel() -> void:
 	_slider(list, "Train weight", 200, 3000, 100, momentum.mass_kg / 1000.0, func(v: float) -> String: return "%d t" % v, func(v: float) -> void: momentum.mass_kg = v * 1000.0)
 	_slider(list, "Blocks in a row", 1, 3, 1, block_count, func(v: float) -> String: return "%d" % v, func(v: float) -> void: block_count = int(v))
 	var keys := Label.new()
-	keys.text = "Space again    S slow motion    C camera    H hide this"
+	keys.text = "Space new ice    R same ice again    X ice shape\nS slow motion    C camera    H hide this"
 	keys.add_theme_font_size_override("font_size", 16)
 	list.add_child(keys)
 	var next := CheckBox.new()
@@ -491,4 +536,4 @@ func _slider(list: Control, title: String, low: float, high: float, step: float,
 
 func _update_panel() -> void:
 	for id: String in _buttons: _buttons[id].button_pressed = id == style_id
-	_about.text = "%s\nCamera: %s%s" % [styles[style_id].about, CAMERA_NAMES[camera_id], "" if slow == 1.0 else ", slow motion"]
+	_about.text = "%s\nIce shape: %s\nCamera: %s%s" % [styles[style_id].about, "random" if shape_id == "random" else NTIceBlock.rules().shapes[shape_id].to_lower(), CAMERA_NAMES[camera_id], "" if slow == 1.0 else ", slow motion"]
