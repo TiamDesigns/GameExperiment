@@ -17,7 +17,17 @@ Made for Godot 4. Checked in 4.8.
 - Collision shapes arrive with each part. Attachment points are nodes named `Socket_...`: stations, gangway, ballistas, doors, ramps, wheels, smoke, steam and the fuel drop.
 - Any station fits any carriage at `Socket_Station`.
 - The dark outline and hard light bands in the Blender pictures are not in these files. Godot needs its own shader for them.
-- `SM_Track_Straight` is a simple stand-in, 16.8 m long.
+- `SM_Track_Straight` is 16.8 m of both tracks, as long as a car and its gap, and repeats end to end.
+- `SM_Track_Parts` has the same pieces apart, for track that bends. `Game/track/nt_track.gd` places them along a line.
+
+### Track
+
+- **Rails** have a head, web and foot. The head is polished steel, so it is the brightest line on the ground at night.
+- **Sleepers** lie 0.84 m apart in four versions. Each has iron end bands, two tie plates and two gold spikes a plate.
+- **Joints** come every 8.4 m: a gap in the rail, a bar on both sides and four bolts. A tie rod comes every 4.2 m.
+- **The stone bed** ends in the ground at -0.26 m and stays 16 cm under the rail tops. It has large stones only along its edges.
+- One texture set, `T_Train_Track`, 1024 px. Triangles: 20,700 for the straight piece, about 300 a sleeper.
+- Materials are `M_Track_Rail`, `M_Track_Sleeper` and `M_Track_Bed`. Rebuild with `build/track_all.sh WORK OUT`.
 
 ### Metal and shine
 

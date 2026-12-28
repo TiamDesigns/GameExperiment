@@ -125,10 +125,12 @@ func _train(look: Dictionary) -> void:
 		_stage.add_child(track)
 		for part: MeshInstance3D in track.find_children("*", "MeshInstance3D", true, false):
 			for s in part.mesh.get_surface_count():
-				var rail := part.mesh.surface_get_material(s).resource_name.contains("Rail")
-				var key := "rail" if rail else "sleeper"
+				var material_name := part.mesh.surface_get_material(s).resource_name
+				var key := "rail" if material_name.contains("Rail") else ("bed" if material_name.contains("Bed") else "sleeper")
 				if not made.has(key):
-					made[key] = NTStyle.surface(style, 2, {"plain": look.track[1 if rail else 0]})
+					# The stone bed lies between the ground and the sleepers in color, so the sleepers stay easy to see.
+					var plain: Color = look.track[1 if key == "rail" else 0]
+					made[key] = NTStyle.surface(style, 2, {"plain": plain.lerp(look.ground.ground_path, 0.7) if key == "bed" else plain})
 				part.set_surface_override_material(s, made[key])
 
 func _ground_height(p: Vector2) -> float:

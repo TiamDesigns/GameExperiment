@@ -13,13 +13,14 @@ SETS = {
     "TrainParts": ["SM_Train_Wheelset", "SM_Train_Bogie", "SM_Train_Gangway", "SM_Train_EndRail", "SM_Train_Ballista_Base", "SM_Train_Ballista_Head"],
     "DeckParts": ["SM_Train_DeckBoiler", "SM_Train_SignalLamp", "SM_Train_Crates"],
     "StationCamp": ["SM_Station_Camp"], "StationForge": ["SM_Station_Forge"], "StationWorkshop": ["SM_Station_Workshop"],
+    "Track": ["Track_Sleeper_A", "Track_Sleeper_B", "Track_Sleeper_C", "Track_Sleeper_D", "Track_Rail", "Track_Joint", "Track_Rod", "Track_Bed_A", "Track_Bed_B"],
 }
 # sRGB hex: gunmetal, aged brass, copper pipe and dark timber, sampled from the second concept. Values follow the top-down readability rules.
 PAL = dict(Iron="5f615f", IronDark="424547", Bronze="a87832", Wood="8a5a34", WoodDark="54362a", Canvas="988667", Glow="ff8a1e", Coal="2b2630",
            Stone="78747a", ClothRed="8f3530", Leather="7a4a30", Steel="a9b2bd", Deck="67615d", Dark="2c2028", Flame="ffe9a8", Hazard="c4922a",
            ClothTeal="2f6a70", AccentRed="e2483a", AccentOrange="ff9a2e", AccentTeal="45d3c4",
            Copper="8f6438", RailTop="94683a", Plate="8c8c88",
-           RivetGold="7a5228", RivetIron="50545a", Glass="c8702a")   # these two stay duller than heroes on purpose
+           RivetGold="7a5228", RivetIron="50545a", Glass="c8702a", Tie="6a4835", Ballast="685c4c", Gravel="74695a")   # these two stay duller than heroes on purpose
 METAL = ("Bronze", "Copper", "RailTop", "RivetGold")
 UP_BOOST = dict(Deck=0.0, Glow=0.0, Flame=0.0, Dark=0.0, Glass=0.0, **{k: 0.0 for k in METAL})
 # (metal, roughness) of every material that isn't plain cloth, wood or paint
@@ -140,12 +141,12 @@ def paint(role):
         # Broad strokes, at least 13 cm wide, that follow the form. Quantised noise gives them edges like paint.
         warp = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 0.9, "Detail": 1.0}, out=1)
         p2 = g.new("ShaderNodeVectorMath", {0: pos, 1: g.new("ShaderNodeVectorMath", {0: warp, 3: 0.9}, operation="SCALE")}, operation="ADD")
-        st = dict(Deck=(0.55, 1.5, 1.5), Canvas=(1.6, 0.7, 0.7), Iron=(2.2, 2.2, 0.8), IronDark=(2.2, 2.2, 0.8)).get(role, (1.5, 1.5, 0.5))
+        st = dict(Deck=(0.55, 1.5, 1.5), Canvas=(1.6, 0.7, 0.7), Iron=(2.2, 2.2, 0.8), IronDark=(2.2, 2.2, 0.8), Tie=(5.0, 0.8, 3.0)).get(role, (1.5, 1.5, 0.5))
         p3 = g.new("ShaderNodeVectorMath", {0: p2, 1: st}, operation="MULTIPLY")
         big = g.new("ShaderNodeTexNoise", {"Vector": p3, "Scale": 0.8, "Detail": 0.0})
         mid = g.new("ShaderNodeTexVoronoi", {"Vector": p3, "Scale": 2.2, "Randomness": 1.0}, out=1, feature="F1")
         midv = g.new("ShaderNodeSeparateColor", {0: mid}, out=0)
-        amp = {"Deck": 0.10, "Canvas": 0.12, "Dark": 0.06, "Iron": 0.13, "IronDark": 0.13}.get(role, 0.2)
+        amp = {"Deck": 0.10, "Canvas": 0.12, "Dark": 0.06, "Iron": 0.13, "IronDark": 0.13, "Ballast": 0.12, "Gravel": 0.1}.get(role, 0.2)
         if role.startswith("Accent"):
             amp = 0.08
         stroke = g.m("ADD", g.m("MULTIPLY", g.m("SUBTRACT", g.step(big, 0.38, 0.62), 0.5), amp), g.m("MULTIPLY", g.m("SUBTRACT", midv, 0.5), amp * 0.8))
@@ -180,6 +181,16 @@ def paint(role):
             # Faint rust stains, kept weak because heroes are read against this floor.
             rn = g.new("ShaderNodeTexNoise", {"Vector": p2, "Scale": 0.55, "Detail": 2.0})
             col = g.mix(g.m("MULTIPLY", g.step(rn, 0.57, 0.68), 0.3), col, lin("7d5336"))
+        if role == "Tie":
+            # Long dark grain lines and one or two pale worn runs. A sleeper lies across the track, so its grain runs along Y.
+            gr = g.new("ShaderNodeTexNoise", {"Vector": g.new("ShaderNodeVectorMath", {0: g.new("ShaderNodeVectorMath", {0: pos, 1: g.new("ShaderNodeVectorMath", {0: warp, 3: 0.12}, operation="SCALE")}, operation="ADD"), 1: (15.0, 0.8, 15.0)}, operation="MULTIPLY"), "Scale": 1.0, "Detail": 1.0})
+            col = g.mix(g.m("MULTIPLY", g.step(gr, 0.56, 0.62), 0.6), col, lin("37251f"))
+            col = g.mix(g.m("MULTIPLY", g.m("SUBTRACT", 1.0, g.step(gr, 0.34, 0.41)), 0.4), col, lin("93705a"))
+        if role == "Ballast":
+            # Packed stones: soft gaps between cells about 14 cm wide, and only in patches, so the bed stays calm under the rails.
+            ce = g.new("ShaderNodeTexVoronoi", {"Vector": pos, "Scale": 7.0}, feature="DISTANCE_TO_EDGE")
+            pt = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 1.3, "Detail": 1.0})
+            col = g.mix(g.m("MULTIPLY", g.m("SUBTRACT", 1.0, g.step(ce, 0.03, 0.12)), g.m("MULTIPLY", g.step(pt, 0.4, 0.55), 0.42)), col, lin("3a322b"))
         if role == "Hazard":
             # Chipped yellow paint over dark iron.
             rn = g.new("ShaderNodeTexNoise", {"Vector": pos, "Scale": 2.4, "Detail": 4.0})
@@ -223,7 +234,7 @@ def paint(role):
         if role in METAL:                                              # cream on the edges that face the light, brown on the ones that don't
             de = g.new("ShaderNodeVectorMath", {0: bev, 1: L}, operation="DOT_PRODUCT", out=1)
             wear = g.mix(g.step(de, 0.15, 0.6), lin("5a3a1e"), lin("f8dca0"))
-        col = g.mix(g.m("MULTIPLY", edge, {"Deck": 0.35, "Dark": 0.0, "Coal": 0.35}.get(role, 0.78 if role in METAL else 0.75)), col, wear)
+        col = g.mix(g.m("MULTIPLY", edge, {"Deck": 0.35, "Dark": 0.0, "Coal": 0.35, "Gravel": 0.3, "Ballast": 0.15}.get(role, 0.78 if role in METAL else 0.75)), col, wear)
         col = g.mix(g.m("MULTIPLY", g.m("SUBTRACT", 1.0, g.step(ink, 0.45, 0.8)), 0.55 if role == "Deck" else 0.85), col, lin("1a1220"))
         glow = None
     me_, ro_ = ORM.get(role, (0.0, 0.95))
@@ -276,6 +287,8 @@ def bake(img, target, source=None, clear=False):
 
 
 t0 = time.time()
+for ob in bpy.data.objects:
+    ob.hide_render = not ob.name.startswith("OCC_")        # neighbours that are not in this set, kept only so they leave contact shade
 for tag, which in (("D", "PAINT"), ("E", "GLOW"), ("ORM", "ORM")):
     img = bpy.data.images.new(SET + "_" + tag, RES, RES, alpha=True); img.generated_color = (0, 0, 0, 0)
     wire(which)
@@ -287,7 +300,7 @@ for tag, which in (("D", "PAINT"), ("E", "GLOW"), ("ORM", "ORM")):
         scn.cycles.samples = 2; img.colorspace_settings.name = "Non-Color"
     for i, ob in enumerate(objs):
         for q in bpy.data.objects:
-            q.hide_render = True
+            q.hide_render = not q.name.startswith("OCC_%s_" % ob.name.split("_")[1] if SET == "Track" else "OCC_")
         if ob is shell:
             if tag == "E":
                 continue
