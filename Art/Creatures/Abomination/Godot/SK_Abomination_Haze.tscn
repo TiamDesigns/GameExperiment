@@ -1,0 +1,304 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="SK_Abomination.glb" id="1_o63wn"]
+[ext_resource type="Texture2D" path="T_Haze.png" id="2_4c55p"]
+
+[sub_resource type="Gradient" id="Gradient_qn2mu"]
+offsets = PackedFloat32Array(0, 0.15, 0.6, 1)
+colors = PackedColorArray(0.5, 0.66, 0.55, 0, 0.5, 0.66, 0.55, 0.5, 0.5, 0.66, 0.55, 0.34, 0.5, 0.66, 0.55, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1gie6"]
+gradient = SubResource("Gradient_qn2mu")
+
+[sub_resource type="Curve" id="Curve_y4b61"]
+_data = [Vector2(0, 0.45), 0.0, 0.0, 0, 0, Vector2(0.5, 0.85), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_vjwws"]
+curve = SubResource("Curve_y4b61")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ht7pn"]
+emission_shape = 3
+emission_box_extents = Vector3(0.55, 0.16, 0.65)
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 35.0
+initial_velocity_min = 0.08
+initial_velocity_max = 0.22
+angular_velocity_min = -14.0
+angular_velocity_max = 14.0
+gravity = Vector3(0, -0.13, 0)
+damping_min = 0.02
+damping_max = 0.05
+scale_min = 0.6
+scale_max = 1.15
+scale_curve = SubResource("CurveTexture_vjwws")
+color_ramp = SubResource("GradientTexture1D_1gie6")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.2
+turbulence_noise_speed = Vector3(0, -0.25, 0)
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kim08"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_4c55p")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+proximity_fade_enabled = true
+proximity_fade_distance = 0.35
+
+[sub_resource type="QuadMesh" id="QuadMesh_umbn0"]
+material = SubResource("StandardMaterial3D_kim08")
+size = Vector2(0.85, 0.85)
+
+[sub_resource type="Gradient" id="Gradient_qvn6g"]
+offsets = PackedFloat32Array(0, 0.25, 0.55, 1)
+colors = PackedColorArray(0.56, 0.7008, 0.60400003, 0, 0.56, 0.7008, 0.60400003, 0.36, 0.56, 0.7008, 0.60400003, 0.28, 0.56, 0.7008, 0.60400003, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_cetko"]
+gradient = SubResource("Gradient_qvn6g")
+
+[sub_resource type="Curve" id="Curve_drx5y"]
+_data = [Vector2(0, 0.45), 0.0, 0.0, 0, 0, Vector2(0.5, 0.85), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_tndxv"]
+curve = SubResource("Curve_drx5y")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_bi5xg"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 0.03
+initial_velocity_max = 0.1
+angular_velocity_min = -14.0
+angular_velocity_max = 14.0
+gravity = Vector3(0, -0.14, 0)
+scale_min = 0.55
+scale_max = 0.95
+scale_curve = SubResource("CurveTexture_tndxv")
+color_ramp = SubResource("GradientTexture1D_cetko")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.2
+turbulence_noise_speed = Vector3(0, -0.25, 0)
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wmubq"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_4c55p")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+proximity_fade_enabled = true
+proximity_fade_distance = 0.35
+
+[sub_resource type="QuadMesh" id="QuadMesh_23n43"]
+material = SubResource("StandardMaterial3D_wmubq")
+size = Vector2(0.55, 0.55)
+
+[sub_resource type="Gradient" id="Gradient_0yll5"]
+offsets = PackedFloat32Array(0, 0.25, 0.55, 1)
+colors = PackedColorArray(0.56, 0.7008, 0.60400003, 0, 0.56, 0.7008, 0.60400003, 0.36, 0.56, 0.7008, 0.60400003, 0.28, 0.56, 0.7008, 0.60400003, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_obgnh"]
+gradient = SubResource("Gradient_0yll5")
+
+[sub_resource type="Curve" id="Curve_85da7"]
+_data = [Vector2(0, 0.45), 0.0, 0.0, 0, 0, Vector2(0.5, 0.85), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_smvrk"]
+curve = SubResource("Curve_85da7")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_cfbh6"]
+emission_shape = 1
+emission_sphere_radius = 0.07
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, -1, 0)
+spread = 20.0
+initial_velocity_min = 0.03
+initial_velocity_max = 0.1
+angular_velocity_min = -14.0
+angular_velocity_max = 14.0
+gravity = Vector3(0, -0.14, 0)
+scale_min = 0.55
+scale_max = 0.95
+scale_curve = SubResource("CurveTexture_smvrk")
+color_ramp = SubResource("GradientTexture1D_obgnh")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.2
+turbulence_noise_speed = Vector3(0, -0.25, 0)
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iyy8c"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_4c55p")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+proximity_fade_enabled = true
+proximity_fade_distance = 0.35
+
+[sub_resource type="QuadMesh" id="QuadMesh_1aweh"]
+material = SubResource("StandardMaterial3D_iyy8c")
+size = Vector2(0.55, 0.55)
+
+[sub_resource type="Animation" id="Animation_1jh81"]
+length = 6.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Orbit:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 6),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0, 0, 0), Vector3(0, 6.2831855, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_muwvb"]
+_data = {
+&"orbit": SubResource("Animation_1jh81")
+}
+
+[sub_resource type="Gradient" id="Gradient_lqhrk"]
+offsets = PackedFloat32Array(0, 0.25, 0.65, 1)
+colors = PackedColorArray(0.44, 0.5808, 0.484, 0, 0.44, 0.5808, 0.484, 0.42, 0.44, 0.5808, 0.484, 0.3, 0.44, 0.5808, 0.484, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_8fdoy"]
+gradient = SubResource("Gradient_lqhrk")
+
+[sub_resource type="Curve" id="Curve_dgb0b"]
+_data = [Vector2(0, 0.45), 0.0, 0.0, 0, 0, Vector2(0.5, 0.85), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_t2j2m"]
+curve = SubResource("Curve_dgb0b")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kbsp8"]
+emission_shape = 6
+emission_ring_axis = Vector3(0, 1, 0)
+emission_ring_height = 0.12
+emission_ring_radius = 1.2
+emission_ring_inner_radius = 0.15
+emission_ring_cone_angle = 90.0
+angle_min = -180.0
+angle_max = 180.0
+direction = Vector3(0, 0, 1)
+spread = 180.0
+flatness = 1.0
+initial_velocity_min = 0.05
+initial_velocity_max = 0.16
+angular_velocity_min = -14.0
+angular_velocity_max = 14.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.7
+scale_max = 1.2
+scale_curve = SubResource("CurveTexture_t2j2m")
+color_ramp = SubResource("GradientTexture1D_8fdoy")
+anim_offset_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 0.6
+turbulence_noise_scale = 2.2
+turbulence_noise_speed = Vector3(0, -0.25, 0)
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nqhob"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("2_4c55p")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 2
+particles_anim_v_frames = 2
+proximity_fade_enabled = true
+proximity_fade_distance = 0.35
+
+[sub_resource type="QuadMesh" id="QuadMesh_bsep6"]
+material = SubResource("StandardMaterial3D_nqhob")
+size = Vector2(1.15, 1.15)
+
+[node name="Abomination" type="Node3D" unique_id=1928812663]
+
+[node name="Model" parent="." unique_id=1541642921 instance=ExtResource("1_o63wn")]
+
+[node name="AnimationPlayer" parent="Model" index="1" unique_id=1075014019]
+autoplay = &"Idle"
+
+[node name="HazeFalling" type="GPUParticles3D" parent="." unique_id=489988438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0.25)
+cast_shadow = 0
+amount = 40
+lifetime = 4.6
+preprocess = 4.6
+visibility_aabb = AABB(-4, -2.5, -4, 8, 6, 8)
+process_material = SubResource("ParticleProcessMaterial_ht7pn")
+draw_pass_1 = SubResource("QuadMesh_umbn0")
+
+[node name="Orbit" type="Node3D" parent="." unique_id=818230330]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0.3)
+
+[node name="HazeCircling1" type="GPUParticles3D" parent="Orbit" unique_id=659368513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.12, 0)
+cast_shadow = 0
+amount = 30
+lifetime = 3.2
+preprocess = 3.2
+visibility_aabb = AABB(-4, -2.5, -4, 8, 6, 8)
+process_material = SubResource("ParticleProcessMaterial_bi5xg")
+draw_pass_1 = SubResource("QuadMesh_23n43")
+
+[node name="HazeCircling2" type="GPUParticles3D" parent="Orbit" unique_id=1263145441]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -0.25, 0)
+cast_shadow = 0
+amount = 30
+lifetime = 3.2
+preprocess = 3.2
+visibility_aabb = AABB(-4, -2.5, -4, 8, 6, 8)
+process_material = SubResource("ParticleProcessMaterial_cfbh6")
+draw_pass_1 = SubResource("QuadMesh_1aweh")
+
+[node name="OrbitPlayer" type="AnimationPlayer" parent="." unique_id=1727863540]
+libraries/ = SubResource("AnimationLibrary_muwvb")
+autoplay = &"orbit"
+
+[node name="HazeGround" type="GPUParticles3D" parent="." unique_id=677310194]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.15)
+cast_shadow = 0
+amount = 34
+lifetime = 5.0
+preprocess = 5.0
+visibility_aabb = AABB(-4, -2.5, -4, 8, 6, 8)
+process_material = SubResource("ParticleProcessMaterial_kbsp8")
+draw_pass_1 = SubResource("QuadMesh_bsep6")
+
+[editable path="Model"]
