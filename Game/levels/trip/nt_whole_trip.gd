@@ -81,6 +81,7 @@ func _ready() -> void:
 	_remember_look()
 	scenery.kit = kit
 	scenery.town = town
+	town.meet_land(NTTripScenery.NIGHT[NTRegionMap.Ground.FLATS])
 	scenery.add_monsters = _add_monsters
 	_load_monsters()
 

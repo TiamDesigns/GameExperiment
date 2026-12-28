@@ -29,7 +29,10 @@ var _corner := Vector2.ZERO
 var _town: Node3D
 var _bridges: Array[Node] = []
 var _seen: Array[Node3D] = []
+var _ground_paint: ShaderMaterial
 var _in_the_way: Array[MeshInstance3D] = []
+## The upper parts of houses, each with its house. The house hides its own while the hero is inside.
+var _uppers: Dictionary[MeshInstance3D, NTHouse] = {}
 
 
 func _init() -> void:
@@ -59,6 +62,10 @@ func _init() -> void:
 	for part: String in ["Rail_TownGate", "Rail_WaterTower", "Rail_CoalHopper"]:
 		for mesh: MeshInstance3D in _town.get_node("Town/" + part).find_children("*", "MeshInstance3D", true, false):
 			_in_the_way.append(mesh)
+	for house: NTHouse in _town.find_children("*", "NTHouse", true, false):
+		for pattern: String in ["*_Upper", "*_Roof"]:
+			for mesh: MeshInstance3D in house.get_parent().find_children(pattern, "MeshInstance3D", true, false):
+				_uppers[mesh] = house
 	# The scene was made for a train that faces -Z.
 	_town.basis = NTModel.GLB_TO_GAME
 	add_child(_town)
@@ -75,12 +82,28 @@ func show_from(eye: Vector3) -> void:
 	_town.process_mode = Node.PROCESS_MODE_INHERIT if is_near else Node.PROCESS_MODE_DISABLED
 
 
-## Lets the camera look through the gate and the water tower while they stand between it and the hero. Their shadows stay.
+## Tells the town what color the land around it has, so its ground can fade into it.
+func meet_land(color: Color) -> void:
+	_ground_paint.set_shader_parameter("land", color)
+
+
+## Lets the camera look through the gate, the water tower and roofs while they stand between it and the hero. Their shadows stay.
 func clear_view(eye: Vector3, hero: Vector3) -> void:
+	if not _seen[0].visible:
+		return
 	for part in _in_the_way:
-		var box := part.global_transform * part.get_aabb()
-		var hides := box.grow(1.0).has_point(eye) or box.intersects_segment(eye, hero) != null
-		part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if hides else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		_show_part(part, not _is_between(part, eye, hero))
+	for part in _uppers:
+		_show_part(part, _uppers[part].room_at(hero) < 0 and not _is_between(part, eye, hero))
+
+
+func _is_between(part: MeshInstance3D, eye: Vector3, hero: Vector3) -> bool:
+	var box := part.global_transform * part.get_aabb()
+	return box.grow(1.0).has_point(eye) or box.intersects_segment(eye, hero) != null
+
+
+func _show_part(part: MeshInstance3D, is_shown: bool) -> void:
+	part.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if is_shown else GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
 
 
 ## Gives every room of the houses under a node somebody who walks in and out. Another number gives other people.
@@ -139,5 +162,7 @@ func _clip_ground(ground: MeshInstance3D) -> void:
 	var old := ground.get_active_material(0) as ShaderMaterial
 	var paint := old.duplicate() as ShaderMaterial
 	paint.shader = GROUND
+	paint.set_shader_parameter("area", Vector4(AREA.position.x, AREA.position.y, AREA.end.x, AREA.end.y))
+	_ground_paint = paint
 	ground.mesh = mesh
 	ground.material_override = paint

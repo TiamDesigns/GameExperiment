@@ -23,6 +23,12 @@ uniform float detail : hint_range(0.0, 1.0) = 1.0;
 uniform sampler2D meadow : filter_linear, repeat_disable, hint_default_black;
 /** Corner and size in metres of the area the meadow picture covers. A size of 0 leaves it out. */
 uniform vec4 meadow_area = vec4(0.0);
+/** The region's own ground. The town's ground fades into it at the edge. */
+uniform vec4 land : source_color = vec4(0.26, 0.34, 0.22, 1.0);
+/** The edges of the town's ground in the game's directions: lowest x and z, highest x and z. */
+uniform vec4 area = vec4(-120.0, -100.0, 45.0, 45.0);
+/** Higher starts the fade further inside the town, in metres. */
+uniform float fade = 22.0;
 varying vec3 wp;
 varying vec3 world;
 void vertex() { wp = VERTEX; world = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz; }
@@ -81,6 +87,10 @@ void fragment() {
 		float laid = smoothstep(0.35, -0.35, edge + (shade - 0.5) * 1.2);
 		c = mix(c, stone * mix(1.0, mix(0.86, 1.1, smoothstep(0.38, 0.62, broad)), detail), laid);
 	}
+	vec2 at_land = vec2(-p.y, p.x);
+	vec2 from_edge = min(at_land - area.xy, area.zw - at_land);
+	float inside = min(from_edge.x, from_edge.y) + (broad - 0.5) * 16.0;
+	c = mix(land.rgb * mix(0.89, 1.12, smoothstep(0.38, 0.64, broad * 0.7 + mid * 0.3)), c, smoothstep(2.0, fade, inside));
 	ALBEDO = c;
 	ROUGHNESS = 0.5;
 	SPECULAR = 0.0;

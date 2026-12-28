@@ -99,3 +99,17 @@ func test_people_live_in_the_town_and_doors_open_for_the_hero() -> void:
 	town.show_from(Vector3(2000.0, 0.0, 0.0))
 	check(not (people[0] as Node).can_process(), "people rest while the town is far away")
 	town.free()
+
+
+func test_a_roof_in_front_of_the_hero_goes_out_of_sight() -> void:
+	var town := NTTripTown.new()
+	add(town)
+	await steps(2)
+	var house := town.find_children("*", "NTHouse", true, false)[0] as NTHouse
+	var roof := house.get_parent().find_children("*_Upper", "MeshInstance3D", true, false)[0] as MeshInstance3D
+	var middle := roof.global_transform * roof.get_aabb().get_center()
+	town.clear_view(middle + Vector3(0.0, 15.0, 15.0), middle - Vector3(0.0, 5.0, 5.0))
+	check(roof.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY, "a roof between the camera and the hero is hidden")
+	town.clear_view(middle + Vector3(200.0, 15.0, 15.0), middle + Vector3(200.0, 0.0, 0.0))
+	check(roof.cast_shadow == GeometryInstance3D.SHADOW_CASTING_SETTING_ON, "it comes back when it is out of the way")
+	town.free()

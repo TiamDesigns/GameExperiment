@@ -73,6 +73,7 @@ func paint_land(new_colors: Array[Color]) -> void:
 	colors = new_colors
 	_land.set_shader_parameter("cliff", colors[NTRegionMap.Ground.ROCK].darkened(0.1))
 	_backdrop_paint.albedo_color = colors[NTRegionMap.Ground.FLATS]
+	town.meet_land(colors[NTRegionMap.Ground.FLATS])
 	_dirty.assign(_chunks.keys())
 
 
