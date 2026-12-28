@@ -3,7 +3,6 @@
 [ext_resource type="Script" path="res://train_look/arrival.gd" id="1_v0opp"]
 [ext_resource type="Shader" path="res://train_look/shaders/nt_night_sky.gdshader" id="2_5uksh"]
 [ext_resource type="Script" path="res://train_look/nt_look.gd" id="3_7hjya"]
-[ext_resource type="Script" path="res://train_look/nt_furnace_fire.gd" id="99_furna"]
 [ext_resource type="PackedScene" path="res://train_look/train/Godot/night_train.tscn" id="4_pbefi"]
 [ext_resource type="PackedScene" path="res://train_look/train/Godot/SM_Track_Straight.glb" id="5_iyvcs"]
 [ext_resource type="Shader" path="res://train_look/shaders/nt_wisp.gdshader" id="6_6kj4u"]
@@ -303,13 +302,6 @@ shine_color = Color(1, 0.8, 0.52, 1)
 soft_paint = true
 
 [node name="NightTrain" type="Node3D" parent="Train" unique_id=836249907 instance=ExtResource("4_pbefi")]
-
-[node name="Furnace" type="Node3D" parent="Train" node_paths=PackedStringArray("painters", "spirit_light")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0.3)
-script = ExtResource("99_furna")
-painters = [NodePath("..")]
-spirit_light = NodePath("../../SpiritAura")
-has_test_key = true
 
 [node name="Track" type="Node3D" parent="." unique_id=2013923647]
 script = ExtResource("3_7hjya")
