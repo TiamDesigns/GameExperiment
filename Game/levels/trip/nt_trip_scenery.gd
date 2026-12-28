@@ -4,6 +4,7 @@ extends NTRegionScenery
 
 const LAND: Shader = preload("res://levels/trip/trip_land.gdshader")
 const YURT: PackedScene = preload("res://train_look/models/House_Yurt.tscn")
+const FOG: Shader = preload("res://levels/trip/trip_fog.gdshader")
 const FOG_BANK := "res://effects/fx/fog_rolling_bank.efkefc"
 const WATER_BELOW := 1.1
 const POND_DEPTH := 2.2
@@ -49,6 +50,9 @@ var _banks: Array[Node3D] = []
 func _ready() -> void:
 	super()
 	_land.shader = LAND
+	var fog := ShaderMaterial.new()
+	fog.shader = FOG
+	_fog.material_override = fog
 	_sea.albedo_color = Color(0.10, 0.22, 0.28)
 	_sea.metallic_specular = 0.6
 	_sea.roughness = 0.12
