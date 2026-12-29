@@ -11,8 +11,8 @@ const COPPER := Color(0.8, 0.45, 0.25)
 const SIDE_SPOT := Vector3(-5.2, 0.0, 2.6)
 ## Half the length (X) and width (Y) of the hole in the deck, inside its fence.
 const HOLE_HALF_SIZE := Vector2(2.4, 1.2)
-## The tray lies this far above the coal that is painted on the model.
-const TRAY_LIFT := 0.75
+## The pieces of coal lie this far above the bottom of the pit, half sunk into the bed that is part of the model.
+const COAL_LIFT := 0.55
 const LEVER_DEGREES := 35.0
 
 @export var train: NTTrain
@@ -36,10 +36,11 @@ func _ready() -> void:
 	var engine := train.get_car(0)
 	looks = NTFireLooks.new()
 	looks.drive = drive
+	looks.furnace = train.furnace
 	engine.add_child(looks)
 	# The hole is longer than it is wide, so the rows of coal lie along the train.
 	looks.rotation.y = PI * 0.5
-	looks.global_position = train.get_fire_position() + Vector3.UP * TRAY_LIFT
+	looks.global_position = train.get_fire_position() + Vector3.UP * COAL_LIFT
 
 	fire_spot = _add_spot(NTEngineSpot.Job.FEED_COAL, train.get_fuel_drop())
 	fire_spot.half_size = HOLE_HALF_SIZE

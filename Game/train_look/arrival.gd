@@ -35,6 +35,7 @@ var _quit := false
 
 func _ready() -> void:
 	_quit = "film" in OS.get_cmdline_user_args()
+	_light_furnace()
 	for n in ["Train", "SpiritAura", "Effects", "Headlamp"]: _movers.append(get_node(n))
 	_camera = $ArtCamera
 	_bridges = get_node("Town/Bridges").get_children()
@@ -49,6 +50,17 @@ func _ready() -> void:
 				else: _set_ramp(n, -1.0, 0.0)
 			elif n.name.begins_with("Carriage_Door"): _doors.append([n, signf(n.position.z), car.name == "Car3" and n.position.x < 0.0])
 	_apply()
+
+## Puts the live fire in the engine's pit. A scene that build_town.gd wrote after 2026-12-28 already has one.
+func _light_furnace() -> void:
+	if has_node("Train/Furnace"): return
+	var fire := NTFurnaceFire.new()
+	fire.name = "Furnace"
+	fire.position = Vector3(0.0, 2.8, 0.3)
+	fire.painters.append($Train)
+	fire.spirit_light = $SpiritAura
+	fire.has_test_key = true
+	$Train.add_child(fire)
 
 ## Seconds until the train stands still.
 func stop_time() -> float:

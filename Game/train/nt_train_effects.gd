@@ -1,6 +1,6 @@
 class_name NTTrainEffects
 extends Node3D
-## The smoke, steam, dust and spirit light of one car. The effects are TiamDesigns's, from Art/GodotLook.
+## The smoke, steam and dust of one car. The effects are TiamDesigns's, from Art/GodotLook. The spirit light belongs to the look.
 ##
 ## They are made for a train that faces -Z, so this node is turned to match. Smoke gets thin where it would hide a hero.
 
@@ -11,14 +11,12 @@ const HERO_GROUP := &"hero"
 const ENGINE_STEAM_LEAN := 0.9
 
 var _time := "Day"
-var _has_spirit_light := false
 var _smoke := Node3D.new()
 var _dust: Node3D
 
 
-func _init(is_night := false, has_spirit_light := false) -> void:
+func _init(is_night := false) -> void:
 	_time = "Night" if is_night else "Day"
-	_has_spirit_light = has_spirit_light
 	basis = NTModel.GLB_TO_GAME
 	_smoke.set_script(CLEAR_VIEW)
 	_smoke.set("hero_group", HERO_GROUP)
@@ -33,7 +31,7 @@ func _ready() -> void:
 func add_engine(chimney: Transform3D, valve: Transform3D) -> void:
 	_add(_smoke, "FX_Smoke" + _time, chimney.origin, 1.0)
 	_add(_smoke, "FX_Steam" + _time, valve.origin, 1.35, ENGINE_STEAM_LEAN)
-	_add_ground_effects("FX_SpiritEngine")
+	_add_dust()
 
 
 ## Adds the chimney and valves of the boiler on a carriage. The places are in the car's space.
@@ -45,7 +43,7 @@ func add_boiler(chimney: Transform3D, valves: Array[Transform3D]) -> void:
 
 ## Adds what every carriage has.
 func add_carriage() -> void:
-	_add_ground_effects("FX_SpiritCarriage")
+	_add_dust()
 
 
 ## Raises dust only while the train moves.
@@ -56,12 +54,9 @@ func set_moving(is_moving: bool) -> void:
 	_dust.call("play" if is_moving else "stop_root")
 
 
-func _add_ground_effects(spirit_light: String) -> void:
-	if _has_spirit_light:
-		_add(self, spirit_light, Vector3.ZERO, 1.0)
-	else:
-		_dust = _add(self, "FX_Dust", Vector3.ZERO, 1.0)
-		_dust.set("autoplay", false)
+func _add_dust() -> void:
+	_dust = _add(self, "FX_Dust", Vector3.ZERO, 1.0)
+	_dust.set("autoplay", false)
 
 
 func _add(parent: Node3D, effect: String, place: Vector3, size: float, lean := 0.0) -> Node3D:

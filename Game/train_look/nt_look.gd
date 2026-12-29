@@ -22,15 +22,32 @@ extends Node3D
 @export_range(0.0, 2.0) var weather := 0.0
 ## Uses the calmer copies of the color textures in soft/, where bricks, planks and stains are mostly painted out. Textures without a copy stay as they are.
 @export var soft_paint := false
-## The blue light under the train. 0 turns it off.
+## The blue light under the train at its brightest. It only shows during a perfect burn. 0 turns it off for good.
 @export_range(0.0, 4.0) var aura_strength := 1.0
+## How bright the engine's furnace burns. 0 leaves its windows and coal dark.
+@export_range(0.0, 1.0) var furnace_level := 1.0:
+	set(value):
+		furnace_level = value
+		_show_furnace()
+## 0 is a normal orange fire. 1 is a perfect burn: blue windows and coal, and the blue light under the train.
+@export_range(0.0, 1.0) var perfect_burn := 0.0:
+	set(value):
+		perfect_burn = value
+		_show_furnace()
 
 const AURA := preload("res://train_look/shaders/nt_aura.gdshader")
+const WISP := preload("res://train_look/shaders/nt_wisp.gdshader")
 const SOFT := "res://train_look/soft/"
 const PAINT := preload("res://train_look/shaders/nt_paint.gdshader")
+## The materials whose metal map marks what the furnace lights: the engine, and the boiler with its fire grille.
+const FURNACES: Array[String] = ["M_Train_Engine", "M_Train_DeckParts"]
 const LEAVES := preload("res://train_look/shaders/nt_leaves.gdshader")
 const VEIL := preload("res://train_look/shaders/nt_veil.gdshader")
 var _made := {}
+var _furnaces: Array[ShaderMaterial] = []
+## Every part of the light under the train, and its materials.
+var _spirit_light: Array[MeshInstance3D] = []
+var _spirit_materials: Array[ShaderMaterial] = []
 static var _count := 0
 ## This object's number for the ink pass, 0 to 1. Lines are drawn between objects with different numbers.
 var _object_id := 1.0
@@ -46,11 +63,16 @@ func _ready() -> void:
 			var glow := mi.get_active_material(s) as ShaderMaterial
 			if glow and glow.get_shader_parameter("aura_texture"):
 				mi.set_surface_override_material(s, _aura(glow))
-				mi.visible = aura_strength > 0.0
+				_spirit_light.append(mi)
+				continue
+			if glow and glow.shader == WISP:
+				_spirit_light.append(mi)
+				_spirit_materials.append(glow)
 				continue
 			var old := mi.get_active_material(s) as BaseMaterial3D
 			if old:
 				mi.set_surface_override_material(s, _painted(old))
+	_show_furnace()
 
 func _painted(old: BaseMaterial3D) -> ShaderMaterial:
 	if _made.has(old):
@@ -85,6 +107,9 @@ func _painted(old: BaseMaterial3D) -> ShaderMaterial:
 	if old.metallic_texture:
 		m.set_shader_parameter("metal_tex", old.metallic_texture)
 		m.set_shader_parameter("has_metal_map", true)
+		if FURNACES.any(func(part: String) -> bool: return part in old.resource_name):
+			m.set_shader_parameter("has_furnace", true)
+			_furnaces.append(m)
 	elif old.resource_name.begins_with("M_Painted_") or old.resource_name.begins_with("M_Env_"):
 		# Environment models without a map have no metal, so their warm wood must not be taken for bronze.
 		m.set_shader_parameter("has_metal_map", true)
@@ -106,6 +131,16 @@ func _aura(old: ShaderMaterial) -> ShaderMaterial:
 	var m := ShaderMaterial.new()
 	m.shader = AURA
 	m.set_shader_parameter("aura_texture", old.get_shader_parameter("aura_texture"))
-	m.set_shader_parameter("strength", aura_strength)
+	_spirit_materials.append(m)
 	_made[old] = m
 	return m
+
+## Passes the state of the fire on to the painted engine and the light under the train.
+func _show_furnace() -> void:
+	for m in _furnaces:
+		m.set_shader_parameter("furnace_level", furnace_level)
+		m.set_shader_parameter("perfect_burn", perfect_burn)
+	for mi in _spirit_light:
+		mi.visible = aura_strength * perfect_burn > 0.0
+	for m in _spirit_materials:
+		m.set_shader_parameter("strength", aura_strength * perfect_burn)

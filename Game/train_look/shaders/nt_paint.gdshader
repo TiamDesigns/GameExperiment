@@ -25,6 +25,12 @@ uniform bool has_metal_map = false;
 uniform float shine : hint_range(0.0, 3.0) = 0.0;
 /** Colour of the sky or lamplight that metal reflects. */
 uniform vec4 shine_color : source_color = vec4(1.0, 0.86, 0.62, 1.0);
+/** On for the engine: red in the metal map marks what the furnace lights, with 0 on its windows and its coal. */
+uniform bool has_furnace = false;
+/** How bright the furnace burns. 0 leaves its windows and coal dark. */
+uniform float furnace_level : hint_range(0.0, 1.0) = 1.0;
+/** 0 is a normal orange fire. 1 is a perfect burn, which turns the furnace blue. */
+uniform float perfect_burn : hint_range(0.0, 1.0) = 0.0;
 uniform bool leaves = false;
 /** Number that tells the ink pass which object this is. nt_look.gd sets it. */
 uniform float object_id : hint_range(0.0, 1.0) = 1.0;
@@ -80,6 +86,20 @@ void fragment() {
 		amber *= 1.0 - smoothstep(0.02, 0.10, dot(EMISSION, vec3(0.3, 0.59, 0.11)));
 		float flicker = 0.88 + 0.12 * sin(TIME * 7.0 + v_at.x * 2.0) * sin(TIME * 4.3);
 		EMISSION += amber * glass_glow * flicker * g * vec3(1.35, 0.95, 0.75);
+	}
+	if (has_furnace) {
+		float lit = 1.0 - smoothstep(0.2, 0.8, texture(metal_tex, UV).r);
+		if (lit > 0.0) {
+			// Heat creeps through the coal and flickers behind the glass.
+			float heat = clamp(dot(texture(emission_tex, UV).rgb, vec3(0.3, 0.59, 0.11)) * 1.5, 0.0, 1.0);
+			float creep = mix(0.55, 1.35, smoothstep(0.30, 0.70, fbm(v_at.xz * 1.3 + vec2(TIME * 0.22, -TIME * 0.15) + v_at.y)));
+			vec3 blue = mix(vec3(0.006, 0.030, 0.20), vec3(0.030, 0.26, 1.0), smoothstep(0.02, 0.40, heat));
+			blue = mix(blue, vec3(0.55, 0.90, 1.0), smoothstep(0.45, 0.95, heat)) * smoothstep(0.0, 0.05, heat);
+			c = mix(c, c * mix(0.10, 1.0, furnace_level), lit);
+			c = mix(c, mix(vec3(dot(c, vec3(0.3, 0.59, 0.11))) * vec3(0.5, 0.75, 1.1), blue, smoothstep(0.03, 0.2, heat)), lit * perfect_burn);
+			vec3 glow = mix(EMISSION, blue * emission_energy * 1.1, perfect_burn);
+			EMISSION = mix(EMISSION, glow * creep * furnace_level, lit);
+		}
 	}
 	if (v_metal > 0.01) {
 		// A painted reflection: dark towards the ground, a warm band at the horizon and a bright sky, with hand-made edges.

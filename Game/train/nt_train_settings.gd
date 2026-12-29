@@ -15,8 +15,8 @@ extends Resource
 @export var has_effects := true
 ## Paints the train and its smoke for a night scene instead of a day scene.
 @export var is_night := false
-## The blue spirit light under the train. A higher value is brighter, and 0 turns it off.
-@export_range(0.0, 4.0, 0.05) var aura_strength := 0.0
+## The blue spirit light under the train, which only shows during a perfect burn. A higher value is brighter, and 0 turns it off for good.
+@export_range(0.0, 4.0, 0.05) var aura_strength := 1.0
 
 # The sizes below are those of the model (Art/Train/README.md), in meters. They aren't sliders, because changing one
 # doesn't change the model.
