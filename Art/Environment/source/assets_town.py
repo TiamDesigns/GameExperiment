@@ -3,15 +3,16 @@ import math
 from mathutils import Vector, noise
 from nt_kit import *
 from assets_nature import asset as _a, stone, ALL as _N, orbs
+from assets_rooms import *
 ALL = {}
 def asset(name, tex=1024):
     def w(f): ALL[name] = (f, tex); return f
     return w
 
 # --- shared building parts ----------------------------------------------------
-def framed(k, w, d, h, z, wall='plaster', trim='wooddark', t=.24, nx=2, ny=2, braces=True, sides='xy'):
+def framed(k, w, d, h, z, wall='plaster', trim='wooddark', t=.24, nx=2, ny=2, braces=True, sides='xy', hollow=False):
     """Timber-framed storey: a wall box with thick posts, rails and slanted braces."""
-    k.box((w, d, h), (0, 0, z), wall, base=True)
+    if not hollow: k.box((w, d, h), (0, 0, z), wall, base=True)
     for sx in (-1, 1):
         for sy in (-1, 1): k.box((t*1.2, t*1.2, h), (sx*w/2, sy*d/2, z), trim, base=True, b=.04)
     for zz in (z+t/2, z+h-t/2):
@@ -25,14 +26,13 @@ def quoins(k, w, d, h, z=0, p='ruin'):
     for sx in (-1, 1):
         for sy in (-1, 1):
             for i in range(int(h/.42)): q = .62 if i % 2 else .42; k.box((q, .62+.42-q, .40), (sx*(w/2-.08), sy*(d/2-.08), z+.21+i*.42), p, b=.05)
-def stone_door(k, w, h, loc, rot=0, p='ruin'):
-    """Arched plank door with chunky stone blocks round it."""
+def stone_door(k, w, h, loc, rot=0, p='ruin', side=-1):
+    """Arched doorway with chunky stone blocks round it and a plank door that swings. Stands in a wall made by room()."""
     with k.at(T(*loc)@R(0, 0, rot)):
-        k.arch(w, h, .16, 'wooddark', None, .10, fill='wood'); r = w/2+.2; zs = h-w/2
+        k.arch(w, h, .16, 'wooddark', None, .10, fill=None); r = w/2+.2; zs = h-w/2; leaf(k, w, h-.17, (side*w/2, .1, .17), side)
         for s in (-1, 1):
             for i in range(3): k.box((.42 if i % 2 else .56, .34, zs/3-.03), (s*(r+.02), -.03, zs*(i+.5)/3), p, b=.05)
         for i in range(7): a = math.pi*(i+.5)/7; k.box((.42, .36 if i != 3 else .5, .34 if i != 3 else .42), (-r*math.cos(a), -.03, zs+r*math.sin(a)), p, (0, math.degrees(a)-90, 0), b=.05)
-        k.box((.09, .09, .4), (w*.27, -.12, h*.42), 'brass')
         k.box((w+.9, .7, .18), (0, -.42, .06), p, b=.05)
 def lamp_arm(k, loc, rot=0, glow='glowamber'):
     with k.at(T(*loc)@R(0, 0, rot)): k.beam((0, .1, 0), (0, -.95, .12), .12, .12, 'iron'); k.beam((0, 0, -.45), (0, -.6, .05), .09, .09, 'iron'); k.lantern((0, -.85, -.42), .24, .6, glow)
@@ -65,7 +65,8 @@ def steps(k, w, n, loc, rot=0, p='ruin', rise=.24, run=.36):
 # --- European, after the concept sheet ----------------------------------------
 @asset('House_TallGable', 2048)
 def f():
-    k = Kit(60); k.box((4.6, 5, 3), (0, 0, -.1), 'stoneblock', base=True, b=.08); quoins(k, 4.6, 5, 3); stone_door(k, 1.35, 2.3, (0, -2.52, 0))
+    k = Kit(60); xi, yi, f = room(k, 4.6, 5, 2.95, 'stoneblock', (0, 1.35, 2.3), only=(.6, 9, 2.9)); quoins(k, 4.6, 5, 3); stone_door(k, 1.35, 2.3, (0, -2.52, 0))
+    with furnish(k, f): hearth(k, 1.1, yi-.32, 1.3, 2.7); table(k, -1.15, .2, 1.1, .8); stool(k, -1.15, -.55); stool(k, -1.3, .95); bed(k, 1.45, -.3, 'clothteal', .95, 1.8); shelf(k, -1.0, yi-.2, 1.5); rug(k, 0, -.9, 1.3, 1.2)
     for x in (-1.9, -.65, .65, 1.9): k.beam((x, -2.45, 2.6), (x, -3.0, 3.0), .22, .26, 'wooddark')
     with k.at(R(0, 0, 90)): framed(k, 5.9, 5.2, 2.7, 3.0, nx=3, ny=3); k.gable(5.9, 5.2, 4.0, 5.7, 'tileslate', wall='plaster')
     k.beam((0, -2.98, 5.75), (0, -2.98, 9.0), .24, .2, 'wooddark'); k.beam((-1.6, -2.98, 5.8), (0, -2.98, 7.3), .2, .18, 'wooddark'); k.beam((1.6, -2.98, 5.8), (0, -2.98, 7.3), .2, .18, 'wooddark')
@@ -76,7 +77,9 @@ def f():
     chimney(k, (1.2, .9, 7), 3.2, .95); lamp_arm(k, (-2.2, -2.55, 2.75)); barrel(k, (-2.0, -3.0, 0)); return k, .10
 @asset('House_Pipeworks', 2048)
 def f():
-    k = Kit(61); k.box((7, 5, 2.8), (0, 0, -.1), 'stoneblock', base=True, b=.08); quoins(k, 7, 5, 2.8); stone_door(k, 1.3, 2.2, (-2.1, -2.52, 0))
+    k = Kit(61); xi, yi, f = room(k, 7, 5, 2.75, 'stoneblock', (-2.1, 1.3, 2.2), inner='brick', only=(.52, 9, 2.4)); quoins(k, 7, 5, 2.8); stone_door(k, 1.3, 2.2, (-2.1, -2.52, 0))
+    with furnish(k, f):
+        counter(k, .6, -.3, 2.4, .7, 'wooddark'); shelf(k, -1.9, yi-.2, 1.9, goods=('brass', 'copper', 'iron', 'pipe')); shelf(k, .2, yi-.2, 1.7, goods=('copper', 'rust', 'brass')); k.lathe([(.5, 0), (.55, .1), (.55, 1.5), (.35, 1.8), (.1, 1.9)], 12, 'copper', (2.4, 1.3, 0)); [k.lathe([(.56, z), (.6, z+.05), (.56, z+.1)], 12, 'brass', (2.4, 1.3, 0), caps=False) for z in (.3, 1.2)]; k.tube([(2.4, 1.3, 1.85), (2.4, 1.3, 2.3), (2.4, 2.2, 2.3)], [.09]*3, 7, 'pipe'); stool(k, .6, .6); rug(k, -1.9, -.6, 1.4, 1.5, 'clothteal'); _s(k, 1.85, 2.95, .75, 1.85, 1.9)
     framed(k, 7.6, 5.6, 2.5, 2.8, nx=4, ny=3); k.gable(7.6, 5.6, 3.7, 5.3, 'tileslate', wall='plaster')
     for x in (1.0, 2.6): k.arch(.8, 1.4, .14, 'wooddark', 'glowamber', .16, (x, -2.86, 3.4), point=1.2)
     k.arch(.95, 1.9, .14, 'wooddark', 'glowviolet', .18, (-2.1, -2.86, 3.1), point=1.15); k.arch(.6, 1.0, .14, 'ruin', 'glowamber', .16, (1.0, -2.55, 1.0), point=1.2)
@@ -93,38 +96,48 @@ def f():
 def f():
     k = Kit(62)
     with k.at(T(1.6, .6, 0)):
-        k.box((4.4, 4.8, 3), (0, 0, -.1), 'stoneblock', base=True, b=.08); quoins(k, 4.4, 4.8, 3); framed(k, 4.8, 5.2, 2.8, 3, nx=3, ny=3)
+        xi, yi, f = room(k, 4.4, 4.8, 2.95, 'stoneblock', (.7, 1.2, 2.1)); quoins(k, 4.4, 4.8, 3); framed(k, 4.8, 5.2, 2.8, 3, nx=3, ny=3)
         with k.at(R(0, 0, 90)): k.gable(5.2, 4.8, 3.9, 5.8, 'tilered', wall='plaster')
         k.arch(.7, 1.2, .14, 'wooddark', 'glowamber', .16, (0, -2.68, 6.5), point=1.3); chimney(k, (.9, .9, 7.2), 3.0, .85)
         for x in (-.8, .8): k.window(.75, 1.0, (x, -2.66, 4.5), f=.15)
         stone_door(k, 1.2, 2.1, (.7, -2.42, 0))
+        with furnish(k, f): bed(k, -1.35, 1.05, 'clothred'); bed(k, .1, 1.05, 'clothteal'); cases(k, -1.35, -.75, .7); shelf(k, 1.35, yi-.2, 1.1); rug(k, .6, -.7, 1.3, 1.3)
     with k.at(T(-2.3, -.9, 0)):
-        k.box((3.8, 3.8, 2.7), (0, 0, -.1), 'stoneblock', base=True, b=.08); quoins(k, 3.8, 3.8, 2.7); stone_door(k, 1.3, 2.1, (0, -1.92, 0)); framed(k, 4.1, 4.1, .9, 2.7, nx=2, ny=2, braces=False)
+        xi, yi, f = room(k, 3.8, 3.8, 2.65, 'stoneblock', (0, 1.3, 2.1)); quoins(k, 3.8, 3.8, 2.7); stone_door(k, 1.3, 2.1, (0, -1.92, 0), side=1)
+        with furnish(k, f): counter(k, .35, .75, 1.7, .5); shelf(k, .1, yi-.2, 2.2); table(k, -1.05, -.2, .8, .8); stool(k, -1.05, .5)
+        framed(k, 4.1, 4.1, .9, 2.7, nx=2, ny=2, braces=False)
         with k.at(R(0, 0, 90)): k.gable(4.1, 4.1, 2.9, 3.6, 'tilered', wall='plaster')
         k.window(.9, .9, (0, -2.1, 4.5), f=.16); lamp_arm(k, (-1.75, -1.9, 2.75))
     with k.at(T(3.0, -2.2, 3.4)): k.beam((0, .3, 0), (0, -1.0, 0), .14, .14, 'iron'); k.box((.12, .9, .8), (0, -.6, -.55), 'woodred', b=.03); k.lathe([(.22, 0), (.22, .18)], 10, 'trimgold', (-.09, -.6, -.55), (0, 90, 0))
     return k, .10
 @asset('House_WatchTower', 2048)
 def f():
-    k = Kit(63); k.lathe([(2.5, -.1), (2.35, .5), (2.0, 1.2), (1.85, 7), (2.0, 7.6), (2.55, 8.2), (2.55, 9.0)], 14, 'stoneblock'); stone_door(k, 1.3, 2.2, (0, -2.12, 0))
+    k = Kit(63); k.lathe([(1.955, 2.7), (1.85, 7), (2.0, 7.6), (2.55, 8.2), (2.55, 9.0)], 14, 'stoneblock'); ri, yf, f = round_room(k, [(2.5, -.1), (2.35, .5), (2.0, 1.2), (1.955, 2.72)], 1.72, 2.7, 'stoneblock', (1.3, 2.2), front=2.3); stone_door(k, 1.3, 2.2, (0, -2.32, 0))
+    with furnish(k, f): bed(k, .95, .35, 'clothteal', .8, 1.7); table(k, -.95, .45, .7, .7); stool(k, -.75, -.25); [k.box((.75, .3, .1), (0, 1.45, .25+.3*i), 'woodpale', b=.01) for i in range(8)]; [k.box((.08, .1, 2.5), (s*.36, 1.5, 0), 'wooddark', base=True, b=.01) for s in (-1, 1)]
     for i in range(10): a = i*math.pi/5; k.box((.62, .45, .75), (2.45*math.cos(a), 2.45*math.sin(a), 9.0), 'ruin', (0, 0, math.degrees(a)+90), base=True, b=.06); k.beam((1.9*math.cos(a), 1.9*math.sin(a), 7.2), (2.5*math.cos(a), 2.5*math.sin(a), 8.2), .28, .28, 'ruin')
     k.lathe([(1.6, 9), (1.6, 10.6)], 10, 'wooddark')
     for i in range(5): a = -math.pi/2+i*1.257; k.arch(.7, 1.1, .16, 'wooddark', 'glowamber', .13, (1.58*math.cos(a), 1.58*math.sin(a), 9.25), (0, 0, math.degrees(a)+90))
     k.lathe([(2.5, 10.35), (2.55, 10.5), (1.7, 11.7), (.95, 13.4), (.38, 15.1), (.05, 16.4)], 12, 'tilered'); k.lathe([(.12, 0), (.3, .25), (.08, .5), (.03, 1.2)], 8, 'trimgold', (0, 0, 16.0))
     for a, z in ((-90, 4.4), (-20, 3.2), (-150, 5.8)): q = math.radians(a); k.arch(.55, 1.2, .3, 'ruin', 'glowamber', .16, (1.9*math.cos(q), 1.9*math.sin(q), z), (0, 0, a+90), point=1.4)
-    k.beam((2.3, -1, 8.0), (2.3, -1, 7.9), .1, .1, 'iron'); k.grid(lambda u, v: (-.55+1.1*u, -2.62-.06*math.sin(v*5), 8.6-3.0*v+(.35*abs(u-.5)*2 if v == 1 else 0)), 2, 6, 'clothred', .05); lamp_arm(k, (1.3, -1.75, 2.9)); return k, .08
+    k.beam((2.3, -1, 8.0), (2.3, -1, 7.9), .1, .1, 'iron'); k.grid(lambda u, v: (-.55+1.1*u, -2.62-.06*math.sin(v*5), 8.6-3.0*v+(.35*abs(u-.5)*2 if v == 1 else 0)), 2, 6, 'clothred', .05); lamp_arm(k, (1.3, -2.0, 2.9)); return k, .08
 @asset('House_Workshop', 2048)
 def f():
-    k = Kit(64); k.box((6.4, 5.2, 3.2), (0, 0, -.1), 'brick', base=True, b=.08); quoins(k, 6.4, 5.2, 3.2); framed(k, 6.6, 5.4, .8, 3.1, nx=4, ny=3, braces=False)
+    k = Kit(64); xi, yi, f = room(k, 6.4, 5.2, 3.15, 'brick', (-1, 3.1, 2.7), inner='brick', wains='brick', floor='ruin', arched=0, zf=.06, out=2.6, light='forge', inside=(-1, -.4))
+    with furnish(k, f):
+        # The forge stands at the back: a low bed of coals under a hood. Only the coals glow.
+        k.box((1.7, .95, .8), (-1.9, yi-.5, 0), 'brick', base=True, b=.03); k.box((1.4, .7, .1), (-1.9, yi-.5, .82), 'coal', b=.03); [k.lathe([(.13, 0), (.1, .08), (.02, .14)], 6, 'glowember', (-1.9+a, yi-.5+b, .85)) for a, b in ((-.3, .05), (0, -.08), (.28, .08), (.05, .2), (-.12, .2))]; k.lathe([(1.0, 1.75), (.95, 1.85), (.4, 2.5), (.36, 3.1)], 4, 'iron', (-1.9, yi-.45, 0), a0=45, caps=False); _s(k, -2.75, -1.05, yi-.98, yi, 1.6)
+        k.lathe([(.3, 0), (.26, .1), (.2, .45), (.24, .5)], 8, 'wood', (-.6, .55, 0)); k.box((.62, .26, .2), (-.6, .55, .6), 'iron', b=.03); k.lathe([(.12, 0), (.02, .34)], 7, 'iron', (-.29, .55, .62), (0, 90, 0)); _s(k, -.95, -.2, .3, .8, .7)
+        k.box((2.0, .7, .1), (1.75, yi-.4, .85), 'wood', b=.02); [k.box((.12, .6, .82), (1.75+s*.85, yi-.4, 0), 'wooddark', base=True, b=.01) for s in (-1, 1)]; _s(k, .75, 2.75, yi-.78, yi, .9); k.box((1.9, .05, .8), (1.75, yi-.05, 1.75), 'woodpale', b=.01); [k.box((.07, .06, .5), (1.05+.3*i, yi-.11, 1.72), 'iron', (0, 6*(i % 3-1), 0), b=.01) for i in range(5)]
+        k.lathe([(.05, 0), (.06, .1), (.04, .24), (.02, .3)], 7, 'glowlamp', (2.45, yi-.4, .92)); barrel(k, (2.45, -.2, 0), .34, .85); _s(k, 2.1, 2.8, -.55, .15, .85); crate(k, (2.4, -1.35, 0), .75); _s(k, 2.0, 2.8, -1.75, -.95, .75)
+    quoins(k, 6.4, 5.2, 3.2); framed(k, 6.6, 5.4, .8, 3.1, nx=4, ny=3, braces=False)
     k.grid(lambda u, v: (-3.9+7.8*u, -3.2*math.cos(math.pi*v), 3.8+2.5*math.sin(math.pi*v)), 6, 12, 'copper', .2, 'wooddark')
     for x in (-3.8, -1.3, 1.3, 3.8): k.tube([(x, -3.25*math.cos(math.pi*t/12), 3.85+2.55*math.sin(math.pi*t/12)) for t in range(13)], [.15]*13, 6, 'brass')
     for s in (-1, 1): k.prism([(-2.7, 0)]+[(-2.7*math.cos(math.pi*t/10), 2.3*math.sin(math.pi*t/10)) for t in range(1, 10)]+[(2.7, 0)], .15, 'brick', (s*3.15, 0, 3.8), (0, 0, 90))
-    k.box((3.2, .2, 2.7), (-1, -2.62, 0), 'glowfire', base=True); k.box((3.7, .5, .4), (-1, -2.68, 2.85), 'wooddark', b=.06)
+    k.box((3.7, .5, .4), (-1, -2.68, 2.85), 'wooddark', b=.06)
     for s in (-1, 1): k.box((.4, .5, 2.8), (-1+s*1.75, -2.68, 0), 'wooddark', base=True, b=.06); k.box((1.35, .14, 2.6), (-1+s*2.5, -2.95, .05), 'wood', (0, 0, s*-18), base=True)
     k.window(.9, 1.1, (2.4, -2.62, 1.7), f=.16); chimney(k, (2.3, 1.3, 5), 4.2, 1.2); chimney(k, (.6, 1.6, 5.4), 2.6, .8)
-    k.lathe([(.95, 0), (.95, .25), (.65, .25), (.65, 0)], 16, 'iron', (3.45, .2, 5.0), (0, 90, 0), caps=False)
-    for i in range(8): a = i*math.pi/4; k.box((.28, .3, .3), (3.57, .2+1.05*math.cos(a), 5.0+1.05*math.sin(a)), 'brass', (math.degrees(a), 0, 0))
-    k.lathe([(.35, 0), (.28, .12), (.2, .5), (.42, .62), (.42, .8)], 6, 'iron', (-1.2, -4.1, 0)); pipe(k, [(3.3, -2.3, 0), (3.3, -2.8, 2.2), (3.3, -2.9, 4.2)], .16); return k, .08
+    k.lathe([(.85, 0), (.85, .2), (.65, .2), (.65, 0)], 16, 'iron', (3.2, .2, 5.0), (0, 90, 0), caps=False); k.lathe([(.68, 0), (.68, .05)], 16, 'glowwindow', (3.2, .2, 5.0), (0, 90, 0)); [k.box(q, (3.3, .2, 5.0), 'iron', b=.01) for q in ((.1, 1.3, .08), (.1, .08, 1.3))]      # A round window. It was a gear.
+    k.lathe([(.35, 0), (.28, .12), (.2, .5), (.42, .62), (.42, .8)], 6, 'iron', (1.7, -3.5, 0)); pipe(k, [(3.3, -2.3, 0), (3.3, -2.8, 2.2), (3.3, -2.9, 4.2)], .16); return k, .08
 
 # --- East Asian -----------------------------------------------------------------
 def lattice(k, w, h, loc, rot=(0, 0, 0), frame='woodred', glow='glowamber'):
@@ -132,15 +145,19 @@ def lattice(k, w, h, loc, rot=(0, 0, 0), frame='woodred', glow='glowamber'):
 @asset('House_TeaPagoda', 2048)
 def f():
     k = Kit(65); k.box((8, 8, .7), (0, 0, -.1), 'ruin', base=True, b=.08); steps(k, 2.4, 3, (0, -4.9, 0), rise=.2); z = .6
+    xi, yi, f = room(k, 5.2, 5.2, 2.75, 'whitewash', (0, 1.6, 2.15), z=.6, zf=.02, base=0, inner='whitewash', arched=0, out=4.0, deep=.3)
+    with furnish(k, f):
+        for x, y in ((-1.5, -.9), (1.5, -.9), (-1.5, .8)): k.box((1.1, .9, .3), (x, y, 0), 'woodred', base=True, b=.03); k.lathe([(.06, 0), (.16, .08), (.12, .2), (.04, .24)], 8, 'glaze', (x-.2, y, .3)); [k.lathe([(.04, 0), (.06, .07)], 6, 'clothcream', (x+.2, y+q, .3)) for q in (-.2, .2)]; [k.box((.42, .42, .1), (x+s*.85, y, 0), 'clothgold', base=True, b=.03) for s in (-1, 1) if abs(x+s*.85) < 2.2]; _s(k, x-.55, x+.55, y-.45, y+.45, .35)
+        counter(k, 1.1, 1.35, 1.9, .5, 'woodred', 'woodteal'); shelf(k, 1.0, yi-.2, 2.2, goods=('glaze', 'clay', 'clothcream', 'clothteal')); k.box((1.5, .05, 1.3), (-1.3, yi-.05, 1.5), 'clothcream', b=.01); k.lathe([(.36, 0), (.36, .03)], 14, 'clothred', (-1.3, yi-.09, 1.6), (90, 0, 0))
     for i, (w, h) in enumerate(((5.2, 2.8), (3.9, 2.0), (2.7, 1.7))):
-        k.box((w, w, h), (0, 0, z), 'whitewash', base=True)
+        if i: k.box((w, w, h), (0, 0, z), 'whitewash', base=True)
         for sx in (-1, 1):
             for sy in (-1, 1): k.cyl(.24, h, (sx*w/2, sy*w/2, z), 'woodred', 9)
         for s in (-1, 1): k.box((w+.4, .28, .28), (0, s*w/2, z+h-.2), 'woodred', b=.05); k.box((.28, w+.4, .28), (s*w/2, 0, z+h-.2), 'woodred', b=.05)
         for a in range(4):
             with k.at(R(0, 0, a*90)):
                 if i == 0 and a == 0:
-                    lattice(k, 1.0, 1.7, (-1.75, -w/2-.03, z+1.35)); lattice(k, 1.0, 1.7, (1.75, -w/2-.03, z+1.35)); k.box((1.7, .16, 2.2), (0, -w/2-.03, z), 'wood', base=True); k.box((2.1, .3, .25), (0, -w/2-.05, z+2.3), 'trimgold', b=.05)
+                    lattice(k, 1.0, 1.7, (-1.75, -w/2-.03, z+1.35)); lattice(k, 1.0, 1.7, (1.75, -w/2-.03, z+1.35)); [leaf(k, .8, 2.13, (s*.8, -w/2+.08, z+.02), s, 'wood', 0, 'woodred') for s in (-1, 1)]; k.box((2.1, .3, .25), (0, -w/2-.05, z+2.3), 'trimgold', b=.05)
                 else:
                     for x in ((-w/4, w/4) if i < 2 else (0,)): lattice(k, w*.26, h*.5, (x, -w/2-.03, z+h*.5))
         k.hip(w, w, 1.35-.1*i if i < 2 else 1.9, z+h-.1, 'tileteal', over=1.25-.15*i, lift=.65, top=.62 if i < 2 else 0, ridge=.62 if i < 2 else 0); z += h+(.95 if i < 2 else 1.75)
@@ -149,11 +166,17 @@ def f():
     return k, .05
 @asset('House_CourtyardHall', 2048)
 def f():
-    k = Kit(66); k.box((11, 6.8, .8), (0, 0, -.1), 'ruin', base=True, b=.08); steps(k, 3.4, 3, (0, -4.2, 0), rise=.23); k.box((8.6, 4.2, 3), (0, .5, .7), 'redwall', base=True)
+    k = Kit(66); k.box((11, 6.8, .8), (0, 0, -.1), 'ruin', base=True, b=.08); steps(k, 3.4, 3, (0, -4.2, 0), rise=.23)
+    with k.at(T(0, .5, 0)):
+        xi, yi, f = room(k, 8.6, 4.2, 3, 'redwall', (0, 2.0, 2.4), z=.7, zf=.02, base=0, inner='whitewash', wains='woodred', arched=0, out=4.4, deep=.4, inside=(0, -.4))
+        with furnish(k, f):
+            k.box((3.0, 1.0, .3), (0, 1.1, 0), 'woodteal', base=True, b=.03); k.box((1.5, .7, .12), (0, 1.1, .82), 'woodred', b=.03); [k.box((.1, .6, .5), (s*.6, 1.1, .3), 'woodred', base=True, b=.01) for s in (-1, 1)]; k.box((1.6, .1, .9), (0, 1.5, .85), 'woodred', base=True, b=.03); _s(k, -1.5, 1.5, .6, 1.6, .9)
+            for s in (-1, 1): table(k, s*2.5, -.1, 1.5, .8, top='woodred'); [stool(k, s*2.5+q, -.8, 'woodred') for q in (-.4, .4)]; shelf(k, s*3.2, yi-.2, 1.3, goods=('glaze', 'clothred', 'clothgold')); k.lathe([(.18, 0), (.2, .06), (.05, .12), (.05, 1.3), (.16, 1.4)], 8, 'brass', (s*1.75, 1.45, 0)); k.lathe([(.1, 0), (.14, .14), (.08, .3)], 8, 'glowlamp', (s*1.75, 1.45, 1.4))
+            rug(k, 0, -.6, 2.0, 1.8, 'clothred')
+        [leaf(k, 1.0, 2.38, (s*1.0, -2.02, .72), s, 'woodred', 0, 'trimgold') for s in (-1, 1)]
     for i in range(6): x = -4.6+i*1.84; k.cyl(.24, 3.1, (x, -2.6, .7), 'woodred', 9); k.lathe([(.38, 0), (.34, .22)], 9, 'ruin', (x, -2.6, .7)); k.beam((x, -2.6, 3.1), (x, -3.1, 3.6), .2, .24, 'woodteal')
     k.box((9.9, .36, .42), (0, -2.6, 3.65), 'woodteal', b=.06)
     for x in (-3.6, -1.85, 1.85, 3.6): lattice(k, 1.2, 1.8, (x, -1.63, 2.0))
-    for x in (-.55, .55): k.box((1.05, .15, 2.4), (x, -1.65, .7), 'woodred', base=True); k.lathe([(.12, 0), (.12, .08)], 8, 'trimgold', (x*.45, -1.73, 1.9), (90, 0, 0))
     k.hip(9.4, 5.6, 2.9, 3.75, 'tilejade', over=1.15, lift=.75, ridge=.62)
     k.box((2, .2, .75), (0, -2.85, 3.5), 'woodteal', (-12, 0, 0), b=.05); k.box((1.6, .1, .45), (0, -2.98, 3.5), 'trimgold', (-12, 0, 0), b=.03)
     for x in (-2.75, 2.75): k.lantern((x, -2.85, 2.7), .3, .7, 'glowfire', kind='paper')
@@ -196,7 +219,9 @@ def crenel(k, w, d, z, p='adobe', n=5, s=.6):
         for i in range(n): k.box((s, .42, .62), (-w/2+s/2+(w-s)*i/(n-1), sy*(d/2-.15), z), p, base=True, b=.06, taper=.7)
 @asset('House_WindCatcher', 2048)
 def f():
-    k = Kit(70); k.box((6.6, 5.2, 3.4), (0, 0, -.1), 'adobe', base=True, b=.12, taper=.96); k.box((6.7, 5.3, .35), (0, 0, 3.35), 'warmblock', b=.08); crenel(k, 6.4, 5.1, 3.5, n=6)
+    k = Kit(70); xi, yi, f = room(k, 6.6, 5.2, 3.3, 'adobe', (-.6, 1.4, 2.5), inner='adobe', wains='adobe', floor='clay', arched=1.35)
+    with furnish(k, f): k.box((3.2, .7, .4), (-1.3, yi-.38, 0), 'adobe', base=True, b=.05); k.box((3.1, .6, .12), (-1.3, yi-.38, .4), 'clothred', base=True, b=.04); [k.box((.5, .2, .4), (-2.4+1.1*i, yi-.16, .5), ('clothgold', 'clothteal', 'clothcream')[i], base=True, b=.07) for i in range(3)]; _s(k, -2.9, .3, yi-.75, yi, .6); rug(k, -.9, .3, 2.2, 1.5, 'clothteal'); table(k, -.9, .55, .9, .7, .42); bed(k, 2.3, 1.1, 'clothgold'); [k.lathe([(.16, 0), (.3, .3), (.28, .55), (.13, .75), (.18, .88)], 10, q, (x, y, 0)) for x, y, q in ((2.6, -1.9, 'clay'), (2.0, -2.0, 'glaze'), (-2.7, -1.9, 'clay'))]; _s(k, 1.7, 2.95, -2.25, -1.6, .9); _s(k, -3.0, -2.4, -2.2, -1.6, .9)
+    k.box((6.7, 5.3, .35), (0, 0, 3.35), 'warmblock', b=.08); crenel(k, 6.4, 5.1, 3.5, n=6)
     k.box((3.2, 3.4, 2.2), (-1.5, .7, 3.3), 'adobe', base=True, b=.1, taper=.96); k.box((3.4, 3.6, .3), (-1.5, .7, 5.5), 'warmblock', b=.08)
     with k.at(T(1.7, 1.0, 3.3)):
         k.box((1.9, 1.9, 3.6), (0, 0, 0), 'adobe', base=True, b=.1, taper=.92); k.box((2.1, 2.1, .3), (0, 0, 3.6), 'warmblock', b=.08)
@@ -206,7 +231,7 @@ def f():
         for x in (-.85, .85):
             for y in (-.85, .85): k.box((.4, .4, 1.6), (x, y, 3.75), 'adobe', base=True)
         k.box((2.3, 2.3, .4), (0, 0, 5.45), 'domeblue', b=.1); k.dome(.8, 5.6, 'domeblue', n=12)
-    k.arch(1.4, 2.5, .2, 'domeblue', None, .3, (-.6, -2.62, 0), point=1.35, fill='woodteal')
+    k.arch(1.4, 2.5, .2, 'domeblue', None, .3, (-.6, -2.62, 0), point=1.35, fill=None); leaf(k, 1.4, 2.34, (-1.3, -2.5, .15), -1, 'woodteal', 1.35, 'brass'); k.box((1.9, .5, .16), (-.6, -2.8, .07), 'warmblock', b=.04)
     for x in (-2.4, 1.4, 2.5): k.arch(.6, 1.2, .16, 'warmblock', 'glowamber', .16, (x, -2.6, 1.3), point=1.4)
     k.arch(.7, 1.2, .16, 'domeblue', 'glowamber', .16, (-1.5, -1.0, 3.9), point=1.4)
     k.grid(lambda u, v: (-2.0+2.8*u, -2.55-1.6*v, 3.1-.55*v-.12*math.sin(u*math.pi)), 4, 3, 'clothred', .07)
@@ -215,9 +240,13 @@ def f():
     return k, .08
 @asset('House_DomedBazaar', 2048)
 def f():
-    k = Kit(71); k.box((9, 7, 3.6), (0, 0, -.1), 'warmblock', base=True, b=.12); k.box((9.3, 7.3, .4), (0, 0, 3.6), 'domeblue', b=.08); k.lathe([(2.9, 3.7), (2.9, 4.7), (3.05, 4.9)], 16, 'warmblock'); k.dome(2.85, 4.85, 'domeblue', 1.1, 1.3, 24)
+    k = Kit(71); xi, yi, f = room(k, 9, 7, 3.45, 'warmblock', (0, 1.5, 2.6), inner='plaster', wains='domeblue', floor='paving', arched=0, out=2.6, deep=.85)
+    with furnish(k, f):
+        for s, c in ((-1, 'clothred'), (1, 'clothteal')): counter(k, s*2.4, .6, 2.2, .7, 'woodteal' if s < 0 else 'woodred'); shelf(k, s*2.6, yi-.2, 2.6, goods=('clothred', 'clothgold', 'clothteal', 'glaze', 'clay')); [k.box((.3, .9, .3), (s*(xi-.35), -1.9+.36*i, .15), ('clothgold', c, 'clothviolet', 'clothcream')[i], (0, 0, 90), b=.1) for i in range(4)]; _s(k, *sorted((s*xi, s*(xi-.9))), -2.1, -.6, .4)
+        sacks(k, -1.7, -2.3); sacks(k, 1.4, -2.3); k.box((1.3, 1.3, .35), (0, 2.0, 0), 'domeblue', base=True, b=.04); [k.lathe([(.14, 0), (.26, .3), (.22, .5), (.1, .65), (.15, .75)], 9, q, (a, 2.0+b, .35)) for a, b, q in ((-.3, .1, 'clay'), (.3, .2, 'glaze'), (0, -.3, 'brass'))]; _s(k, -.65, .65, 1.35, 2.65, 1.0); rug(k, 0, -.4, 1.9, 2.6, 'clothviolet')
+    k.box((9.3, 7.3, .4), (0, 0, 3.6), 'domeblue', b=.08); k.lathe([(2.9, 3.7), (2.9, 4.7), (3.05, 4.9)], 16, 'warmblock'); k.dome(2.85, 4.85, 'domeblue', 1.1, 1.3, 24)
     for x, y in ((-3.4, -2.4), (3.4, -2.4), (-3.4, 2.4), (3.4, 2.4)): k.lathe([(.95, 0), (.95, .5)], 10, 'warmblock', (x, y, 3.75)); k.dome(.9, 4.2, 'domeblue', 1.08, 1.25, 14, loc=(x, y))
-    k.box((3.8, 1.2, 5.0), (0, -3.5, 0), 'warmblock', base=True, b=.1); k.box((4.1, 1.4, .35), (0, -3.5, 5.0), 'domeblue', b=.08); k.arch(2.3, 4.0, .5, 'domeblue', None, .4, (0, -4.0, 0), point=1.3); k.arch(1.2, 2.3, .2, 'trimgold', 'glowamber', .14, (0, -4.3, 0), point=1.3)
+    [k.box((1.15, .72, 5.0), (s*1.325, -3.74, 0), 'warmblock', base=True, b=.06) for s in (-1, 1)]; k.box((1.52, .7, 2.42), (0, -3.74, 2.58), 'warmblock', base=True, b=.02); k.box((1.7, 1.0, .16), (0, -3.95, .065), 'paving', b=.04); k.box((4.1, 1.4, .35), (0, -3.5, 5.0), 'domeblue', b=.08); k.arch(2.3, 4.0, .3, 'domeblue', None, .4, (0, -4.02, 0), point=1.3, fill=None); k.arch(1.4, 2.5, .2, 'trimgold', None, .14, (0, -4.12, 0), point=1.3, fill=None); [leaf(k, .74, 2.42, (s*.74, -3.42, .15), s, 'woodteal', 0, 'trimgold') for s in (-1, 1)]
     for x in (-3.3, 3.3): k.arch(1.3, 2.5, .3, 'domeblue', 'glowamber', .22, (x, -3.5, .3), point=1.35)
     
     for i in range(3): k.grid(lambda u, v, i=i: (-4.4+i*3.2+(2.4 if i != 1 else 0)*u, -3.55-1.7*v, 3.2-.75*v), 3, 3, ('clothred', 'clothgold', 'clothteal')[i], .08) if i != 1 else None
@@ -225,20 +254,26 @@ def f():
     return k, .05
 @asset('House_Yurt', 2048)
 def f():
-    k = Kit(72); k.lathe([(2.6, -.05), (2.65, .1), (2.6, 1.8)], 18, 'clothcream'); k.lathe([(2.85, 1.72), (2.8, 1.85), (2.2, 2.6), (1.25, 3.25), (.62, 3.5)], 18, 'clothcream'); k.lathe([(.62, 3.45), (.72, 3.5), (.66, 3.75), (.3, 3.95), (.05, 4.0)], 12, 'woodred')
+    k = Kit(72); ri, yf, f = round_room(k, [(2.62, -.05), (2.65, .1), (2.6, 2.22)], 2.5, 2.2, 'clothcream', (1.25, 1.98), 18, inner='clothcream', floor='clothviolet', front=2.68, gap=2)
+    with furnish(k, f): bed(k, 1.6, .5, 'clothgold', .9, 1.8); k.box((1.5, .6, .4), (-1.4, 1.05, 0), 'woodred', (0, 0, 38), base=True, b=.03); k.box((1.4, .5, .14), (-1.4, 1.05, .4), 'clothteal', (0, 0, 38), base=True, b=.04); cases(k, 0, 1.85, .7); k.lathe([(.32, 0), (.36, .1), (.36, .6), (.2, .75)], 10, 'iron', (0, .35, 0)); k.cyl(.07, 2.6, (0, .35, .7), 'iron', 7); k.box((.22, .04, .16), (0, .0, .32), 'glowember', b=.005); _s(k, -.4, .4, -.02, .75, .8); _s(k, -2.0, -.9, .6, 1.5, .5); rug(k, -.1, -.95, 1.6, 1.0)
+    k.stack[-1] = T(0, 0, .3); k.lathe([(2.85, 1.72), (2.8, 1.85), (2.2, 2.6), (1.25, 3.25), (.62, 3.5)], 18, 'clothcream', caps=False); k.lathe([(.62, 3.45), (.72, 3.5), (.66, 3.75), (.3, 3.95), (.05, 4.0)], 12, 'woodred')
     for i in range(12): a = i*math.pi/6; P = [(2.86, 1.8), (2.26, 2.62), (1.3, 3.29), (.66, 3.56)]; k.tube([(r*math.cos(a), r*math.sin(a), z+.04) for r, z in P], [.06]*4, 5, 'clothred')
-    for z, p in ((.35, 'clothred'), (1.35, 'clothteal')): k.lathe([(2.68, z), (2.7, z+.12), (2.68, z+.34)], 18, p, caps=False)
-    k.door(1.2, 1.75, (0, -2.62, 0), paint='woodteal', frame='woodred'); k.grid(lambda u, v: (-1.1+2.2*u, -2.55-1.1*v, 2.25-.25*v-.1*math.sin(math.pi*u)), 4, 3, 'clothgold', .06)
-    for x in (-1.05, 1.05): k.beam((x, -3.6, 0), (x, -3.6, 2.05), .14, .14, 'woodred')
-    k.lathe([(.12, 0), (.12, 1.3), (.2, 1.35), (.05, 1.7)], 7, 'iron', (.9, .9, 3.0)); k.grid(lambda u, v: (-.9+1.8*u, -3.0-1.8*v, .03), 2, 2, 'clothviolet', .03); return k, .06
+    k.stack[-1] = T()
+    for z, p in ((.35, 'clothred'), (1.6, 'clothteal')):          # Bands round the felt, open at the door.
+        A = [-math.pi/2+(.42+i*(2*math.pi-.84)/16) for i in range(17)]; V = [(q*math.cos(a), q*math.sin(a), h) for q, h in ((2.68, z), (2.71, z+.17), (2.68, z+.34)) for a in A]; k.add(V, [(j*17+i, j*17+i+1, (j+1)*17+i+1, (j+1)*17+i) for j in range(2) for i in range(16)], p)
+    leaf(k, 1.25, 1.96, (-.625, -2.5, .15-.13), -1, 'woodteal', 0, 'trimgold'); [k.box((.18, .3, 2.14), (s*.72, -2.7, 0), 'woodred', base=True) for s in (-1, 1)]; k.box((1.8, .34, .2), (0, -2.7, 2.12), 'woodred')
+    k.stack[-1] = T(0, 0, .2); k.grid(lambda u, v: (-1.1+2.2*u, -2.55-1.1*v, 2.25-.25*v-.1*math.sin(math.pi*u)), 4, 3, 'clothgold', .06)
+    for x in (-1.05, 1.05): k.beam((x, -3.6, -.2), (x, -3.6, 2.05), .14, .14, 'woodred')
+    k.lathe([(.12, 0), (.12, 1.3), (.2, 1.35), (.05, 1.7)], 7, 'iron', (.9, .9, 3.0)); k.stack[-1] = T(); k.grid(lambda u, v: (-.9+1.8*u, -3.0-1.8*v, .03), 2, 2, 'clothviolet', .03); return k, .06
 @asset('House_CliffShrine', 2048)
 def f():
     k = Kit(73)                                            # South Asian stepped tower.
     for i in range(3): k.box((6.4-i*.8, 6.4-i*.8, .45), (0, 0, -.1+i*.4), 'sandstone', base=True, b=.08)
-    steps(k, 1.9, 5, (0, -4.1, 0), p='sandstone2', rise=.23); k.box((3.4, 3.4, 2.6), (0, 0, 1.1), 'sandstone2', base=True, b=.08)
+    steps(k, 1.9, 5, (0, -4.1, 0), p='sandstone2', rise=.23); xi, yi, f = room(k, 3.4, 3.4, 2.55, 'sandstone2', (0, 1.25, 2.05), z=1.15, zf=.02, base=.05, inner='sandstone', wains='sandstone2', floor='paving', arched=1.3, out=3.6, deep=.35, inside=(0, -.45))
+    with furnish(k, f): k.box((1.5, .6, .6), (0, 1.1, 0), 'ruin', base=True, b=.05); k.box((1.6, .7, .1), (0, 1.08, .64), 'trimgold', b=.03); _s(k, -.8, .8, .75, 1.44, .7); [k.lathe([(.05, 0), (.05, .16), (.015, .3)], 6, q, (x, .95, .69)) for x, q in ((-.62, 'clothcream'), (.62, 'clothcream'))]; [k.lathe([(.04, 0), (.05, .05), (.01, .16)], 6, 'glowlamp', (x, .95, .9)) for x in (-.62, .62)]; [k.box((.5, .5, .1), (s*.85, -.2, 0), 'clothred', base=True, b=.03) for s in (-1, 1)]
     k.lathe([(2.35, 3.6), (2.4, 3.95), (2.1, 4.05), (2.15, 4.9), (1.95, 5.0), (1.95, 5.8), (1.65, 5.9), (1.6, 6.7), (1.25, 6.8), (1.15, 7.4), (.75, 7.6)], 8, 'sandstone', a0=22.5); k.lathe([(.8, 7.5), (1.0, 7.75), (.8, 8.0)], 14, 'trimgold', flute=.12); k.lathe([(.3, 8.0), (.42, 8.25), (.15, 8.5), (.03, 9.2)], 9, 'trimgold')
     for a in range(4):
-        with k.at(R(0, 0, a*90)): k.arch(1.0, 1.8, .3, 'trimgold' if a == 0 else 'sandstone', 'glowamber' if a == 0 else None, .28, (0, -1.72, 1.1), point=1.3); k.arch(.55, .8, .3, 'sandstone', 'glowamber', .16, (0, -2.05, 4.0), point=1.3)
+        with k.at(R(0, 0, a*90)): k.arch(1.25 if a == 0 else 1.0, 2.1 if a == 0 else 1.8, .3, 'trimgold' if a == 0 else 'sandstone', None, .2 if a == 0 else .28, (0, -1.72, 1.1), point=1.3, fill=None if a == 0 else 'wooddark'); k.arch(.55, .8, .3, 'sandstone', 'glowamber', .16, (0, -2.05, 4.0), point=1.3)
     for x in (-2.5, 2.5): k.lathe([(.4, 0), (.3, .2), (.28, 1.1), (.45, 1.25), (.5, 1.45), (.3, 1.4)], 9, 'sandstone', (x, -2.5, .3)); k.lathe([(.32, 0), (.38, .2), (.16, .5), (.02, .95)], 7, 'glowfire', (x, -2.5, 1.65))
     return k, .05
 
@@ -255,9 +290,13 @@ def f():
     with k.at(T(0, .6, 9.2)):
         k.box((2.6, 2.6, 2.6), (0, 0, 0), 'plaster', base=True, b=.06)
         for a in range(4):
-            with k.at(R(0, 0, a*90)): k.lathe([(.95, 0), (.95, .12)], 18, 'brass', (0, -1.3, 1.5), (90, 0, 0)); k.lathe([(.76, 0), (.76, .06)], 18, 'glowamber', (0, -1.4, 1.5), (90, 0, 0)); k.beam((0, -1.48, 1.5), (0, -1.48, 2.1), .1, .06, 'wooddark'); k.beam((0, -1.48, 1.5), (.38, -1.48, 1.35), .1, .06, 'wooddark')
+            with k.at(R(0, 0, a*90)): k.lathe([(.95, 0), (.95, .12)], 18, 'brass', (0, -1.3, 1.5), (90, 0, 0)); k.lathe([(.76, 0), (.76, .06)], 18, 'glowlamp', (0, -1.4, 1.5), (90, 0, 0)); k.beam((0, -1.48, 1.5), (0, -1.48, 2.1), .1, .06, 'wooddark'); k.beam((0, -1.48, 1.5), (.38, -1.48, 1.35), .1, .06, 'wooddark')
         k.dome(1.65, 2.55, 'copper', 1.08, 1.25, 14)
-    k.box((3.2, 2, 2.6), (0, 1.6, 4.35), 'redwall', base=True); lattice(k, 1.5, 1.1, (0, .58, 5.7))
+    lattice(k, 1.25, 1.0, (-.65, .58, 5.75)); k.box((1.6, .34, .08), (-.65, .45, 5.2), 'woodpale', b=.02)
+    with k.at(T(0, 1.6, 0)):
+        xi, yi, f = room(k, 3.2, 2, 2.55, 'redwall', (.8, 1.1, 2.1), z=4.4, zf=.02, base=.05, t=.16, arched=0, out=1.5, foot=4.4, only=(.35, .35, 99), inside=(.75, .05), deep=.3)
+        leaf(k, 1.1, 2.06, (1.35, -.92, 4.42), 1, 'woodteal', 0, 'brass'); [k.box((.12, .2, 2.16), (.8+s*.6, -1.02, 4.4), 'wooddark', base=True, b=.02) for s in (-1, 1)]; k.box((1.42, .22, .14), (.8, -1.02, 6.55), 'wooddark', b=.02)
+        with furnish(k, f): k.box((1.4, .4, .08), (-.65, -.55, .82), 'woodpale', b=.01); k.box((1.3, .3, .8), (-.65, -.55, 0), 'wood', base=True, b=.01); stool(k, -.65, .05); shelf(k, -.6, yi-.19, 1.5, goods=('ticket', 'clothcream', 'clothred')); _s(k, -1.4, .08, -.8, -.33, .9)
     for x in (-4.5, 4.5): k.lantern((x, -1.9, 7.1), .32, .75, 'glowfire', kind='paper'); k.box((2.2, .7, .16), (x, .9, 4.85), 'wood'); k.box((.2, .6, .5), (x-.8, .9, 4.35), 'iron', base=True); k.box((.2, .6, .5), (x+.8, .9, 4.35), 'iron', base=True)
     return k, .03
 @asset('Rail_PlatformStairs')
@@ -376,7 +415,9 @@ def f():
     k.box((.8, 1.7, 3.0), (-2.7, 0, -.1), 'ruin', base=True, b=.08, taper=.85); k.box((.8, 1.7, 3.0), (2.7, 0, -.1), 'ruin', base=True, b=.08, taper=.85); k.leaves((.8, -.62, 1.3), (.9, .18, 1.1), 'leaf', 80, .24); return k, .05
 @asset('Town_Windmill', 2048)
 def f():
-    k = Kit(87); k.lathe([(2.5, -.1), (2.4, .4), (1.5, 6.2), (1.65, 6.4)], 10, 'plaster'); k.lathe([(2.56, -.1), (2.5, 1.3)], 10, 'stoneblock', caps=False); stone_door(k, 1.1, 2.0, (0, -2.42, 0)); k.lathe([(1.95, 6.3), (1.9, 6.55), (1.3, 7.6), (.4, 8.5), (.05, 8.7)], 10, 'tilered')
+    k = Kit(87); k.lathe([(2.054, 2.6), (1.5, 6.2), (1.65, 6.4)], 10, 'plaster'); ri, yf, f = round_room(k, [(2.5, -.1), (2.4, .4), (2.054, 2.62)], 1.75, 2.6, 'plaster', (1.2, 2.1), 10, front=2.45, gap=2, inside=(0, -1.0)); k.add([(q*math.cos(a), q*math.sin(a), z) for q, z in ((2.56, -.1), (2.5, .95), (2.3, 1.0)) for a in [-math.pi/2+math.pi*(.2+i*.2) for i in range(9)]], [(j*9+i, j*9+i+1, (j+1)*9+i+1, (j+1)*9+i) for j in range(2) for i in range(8)], 'stoneblock'); stone_door(k, 1.2, 2.1, (0, -2.47, 0)); k.box((3.1, 1.2, .16), (0, -2.0, 2.62), 'ruin', b=.04)
+    with furnish(k, f): k.lathe([(.6, 0), (.62, .1), (.62, .5), (.5, .55)], 12, 'ruin', (0, .55, 0)); k.lathe([(.52, .55), (.54, .6), (.54, .8), (.1, .84)], 12, 'mossrock', (0, .55, 0)); k.cyl(.09, 1.8, (0, .55, .8), 'wooddark', 8); _s(k, -.6, .6, -.05, 1.15, .85); sacks(k, -1.2, -.2); sacks(k, .85, -.35)
+    k.lathe([(1.95, 6.3), (1.9, 6.55), (1.3, 7.6), (.4, 8.5), (.05, 8.7)], 10, 'tilered')
     for z, a in ((3.6, -90), (4.6, -40)): q = math.radians(a); r = 2.45-z*.155; k.arch(.6, 1.0, .25, 'wooddark', 'glowamber', .14, (r*math.cos(q), r*math.sin(q), z), (0, 0, a+90))
     k.cyl(.24, 1.7, (0, -1.2, 6.7), 'wooddark', 9, rot=(90, 0, 0))
     for i in range(4):
@@ -401,13 +442,12 @@ def f():
     return k
 @asset('Town_Cart')
 def f():
+    from assets_faith import wheel                                     # That file imports this one, so it can't be at the top.
     k = Kit(91); k.box((2.7, 1.5, .2), (0, 0, .95), 'wood', b=.04)
     for y in (-.75, .75): k.box((2.7, .14, .55), (0, y, 1.0), 'woodpale', base=True, b=.04)
     k.box((.14, 1.5, .55), (1.3, 0, 1.0), 'woodpale', base=True)
     for y in (-1.0, 1.0):
-        with k.at(T(.25, y, .72)@R(90, 0, 0)):
-            k.lathe([(.72, -.09), (.72, .09), (.56, .09), (.56, -.09), (.72, -.09)], 16, 'wooddark', caps=False); k.lathe([(.18, -.16), (.18, .16)], 8, 'iron')
-            for i in range(4): k.box((1.2, .13, .1), (0, 0, 0), 'wood', (0, 0, i*45), b=.02)
+        wheel(k, (.25, y, .72), .67, (90 if y < 0 else -90, 0, 0), d=.2)
         k.beam((-1.2, y*.6, .95), (-3.1, y*.5, .5), .14, .14, 'wooddark')
     for x, y, z, r in ((-.7, .1, 1.05, .42), (.1, -.25, 1.05, .45), (.75, .2, 1.05, .4), (0, .3, 1.4, .36)): k.lathe([(r*.7, 0), (r*1.0, r*.4), (r*.85, r*1.1), (r*.3, r*1.45), (r*.4, r*1.65)], 9, 'clothcream', (x, y, z))
     return k, .05

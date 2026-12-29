@@ -1,7 +1,7 @@
 """Builds, bakes, exports and renders assets: python3 run.py [--fast] Name Name ..."""
 import sys, os, json, math, time, glob
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__))]
-import bpy
+import bpy, mathutils
 from mathutils import Vector
 import nt_look as L, nt_kit as K
 import assets, foliage
@@ -29,8 +29,9 @@ def check(ob):
         zero=sum(f.calc_area() < 1e-9 for f in b.faces), overshared=sum(len(e.link_faces) > 2 for e in b.edges), loose=sum(not v.link_faces for v in b.verts))
     b.free(); uv = ob.data.uv_layers['UVMap'].data; r['uv_out'] = sum(not(-.001 <= c <= 1.001) for d in uv for c in d.uv)
     d = ob.dimensions; r['size'] = [round(x, 2) for x in d]; r['ground'] = round(min(v.co.z for v in ob.data.vertices), 3); return r
+SWING = {}      # Degrees each door leaf of the current model turns to open.
 SHARED = os.environ.get('NT_SHARED', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'Textures'))
-def pack(gltf, glb, tex):
+def pack(gltf, glb, tex, rooms=()):
     """Joins .gltf and .bin into one .glb. Pictures stay in ../Textures, so models share the leaf and glow ones. Materials are written here, by name."""
     import struct
     j = json.load(open(gltf)); raw = open(os.path.dirname(gltf)+'/'+j['buffers'][0].pop('uri'), 'rb').read(); im = []; j['samplers'] = [{'magFilter': 9729, 'minFilter': 9987}]
@@ -47,17 +48,23 @@ def pack(gltf, glb, tex):
     for me in j['meshes']:
         for p in me['primitives']:
             if j['materials'][p['material']]['name'] != 'M_Env_Leaves': p['attributes'].pop('COLOR_0', None)
+    g = lambda p: [round(p[0], 3), round(p[2], 3), round(-p[1], 3)]      # Blender's axes to Godot's.
+    for i, q in enumerate(rooms):                        # Empty nodes that tell the game where each room is. nt_house.gd reads them.
+        x0, y0, x1, y1 = *q['lo'], *q['hi']; c = g(((x0+x1)/2, (y0+y1)/2, q['floor'])); e = {'size': [round(2*q['round'], 3)]*2 if 'round' in q else [round(x1-x0, 3), round(y1-y0, 3)], 'inside': g(q['inside']), 'sill': g(q['sill']), 'outside': g(q['outside']), 'cut': q['cut'], 'light': q['light']}
+        j['scenes'][0]['nodes'].append(len(j['nodes'])); j['nodes'].append({'name': f'Room{i+1}', 'translation': c, 'extras': e})
+    for n in j['nodes']:
+        if n['name'] in SWING: n['extras'] = {'swing': SWING[n['name']]}
     j['images'] = [{'uri': '../Textures/'+n} for n in im]; j['textures'] = [{'sampler': 0, 'source': i} for i in range(len(im))]
     a = json.dumps(j, separators=(',', ':')).encode(); a += b' '*(-len(a) % 4); raw += b'\0'*(-len(raw) % 4)
     with open(glb, 'wb') as f: f.write(struct.pack('<III', 0x46546C67, 2, 28+len(a)+len(raw))+struct.pack('<II', len(a), 0x4E4F534A)+a+struct.pack('<II', len(raw), 0x004E4942)+raw)
 def leafy(lv):
     """Both leaf textures get their own slot. An unused one is dropped on export."""
     for n in ('T_Env_Leaves', 'T_Env_Leaves2'): m = (bpy.data.materials.get(n.replace('T_', 'M_')) or L.leaves_material(bpy.data.images.load(f'{SHARED}/{n}.png'))) if any((p.material_index == 1) == (n[-1] == '2') for p in lv.data.polygons) else None; lv.data.materials.append(m); m and setattr(m, 'name', n.replace('T_', 'M_'))
-def export(P, d, name, tex):
+def export(P, d, name, tex, rooms=()):
     import shutil
     bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in P]; bpy.context.view_layer.objects.active = P[0]; os.makedirs(d+'/tmp')
     bpy.ops.export_scene.gltf(filepath=f'{d}/tmp/a.gltf', export_format='GLTF_SEPARATE', use_selection=True, export_apply=False, export_yup=True, export_animations=False, export_image_format='NONE', export_vertex_color='ACTIVE', export_extras=False)
-    pack(f'{d}/tmp/a.gltf', f'{d}/SM_{name}.glb', tex); shutil.rmtree(d+'/tmp')
+    pack(f'{d}/tmp/a.gltf', f'{d}/SM_{name}.glb', tex, rooms); shutil.rmtree(d+'/tmp')
 LIGHT = lambda n: n.startswith('Tree_')             # These also get SM_<Name>_Light.glb with the same textures, to fill forests with.
 def light(name, ob, d, tex, budget=1500):
     """Fewer, larger leaf cards on a thinned trunk."""
@@ -79,8 +86,11 @@ def one(name, fast):
     if ob:
         ob.select_set(True); bpy.context.view_layer.objects.active = ob; ob.data.uv_layers.active = ob.data.uv_layers['UVMap']
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=math.radians(60), island_margin=.0015, scale_to_bounds=False)
-        b = bmesh.from_edit_mesh(ob.data); uv = b.loops.layers.uv['UVMap']; low = 0
+        b = bmesh.from_edit_mesh(ob.data); uv = b.loops.layers.uv['UVMap']; inn = b.faces.layers.int['indoors']; low = 0
         for f in b.faces:                                      # The camera never sees undersides, so they get little of the texture.
+            if f[inn]:                                         # Rooms are seen for a moment, so they get less too.
+                low += 1
+                for q in f.loops: q[uv].uv *= .6
             if f.normal.z < -.6:
                 low += 1
                 for q in f.loops: q[uv].uv *= .35
@@ -106,10 +116,30 @@ def one(name, fast):
         for e in ob.data.edges: e.select = False
         for p in ob.data.polygons: p.select = p.center.z > ROOFS[name]
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE'); bpy.ops.mesh.separate(type='SELECTED'); bpy.ops.object.mode_set(mode='OBJECT'); q = [o for o in bpy.context.selected_objects if o != ob][0]; q.name = q.data.name = f'SM_{name}_Roof'; r['roof_part'] = True
+    SWING.clear()
+    def part(select, new):
+        """Moves the selected faces into an object of their own."""
+        for v in ob.data.vertices: v.select = False
+        for e in ob.data.edges: e.select = False
+        for p in ob.data.polygons: p.select = select(p)
+        if not any(p.select for p in ob.data.polygons): return None
+        bpy.ops.object.select_all(action='DESELECT'); ob.select_set(True); bpy.context.view_layer.objects.active = ob; bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_mode(type='FACE'); bpy.ops.mesh.separate(type='SELECTED'); bpy.ops.object.mode_set(mode='OBJECT'); q = [o for o in bpy.context.selected_objects if o != ob][0]; q.name = q.data.name = new; made.append(q); return q
+    made, was = [], list(bpy.context.selected_objects)
+    for i, h in enumerate(kit.doors):                          # Door leaves, with their origin at the hinge.
+        at = ob.data.attributes['leaf'].data; q = part(lambda p, i=i: at[p.index].value == i+1, f'Door{i+1}'); q.data.transform(mathutils.Matrix.Translation(-h['hinge'])); q.location = h['hinge']; SWING[q.name] = h['swing']
+    if kit.rooms:                                              # Cut everything above chest height loose, so the game can look into the room.
+        q = kit.rooms[0]; b = bmesh.new(); b.from_mesh(ob.data); cut = q['cut']; ex, ey, high = q['only'] or (99, 99, 0); hit = lambda c: c.z > high or (q['lo'][0]-ex < c.x < q['hi'][0]+ex and q['lo'][1]-ey < c.y < q['hi'][1]+ey)
+        G = [f for f in b.faces if min(v.co.z for v in f.verts) < cut-1e-4 and max(v.co.z for v in f.verts) > cut+1e-4 and hit(f.calc_center_median())]; G += list({x for f in G for x in (*f.edges, *f.verts)}); bmesh.ops.bisect_plane(b, geom=G, dist=1e-4, plane_co=(0, 0, cut), plane_no=(0, 0, 1)); b.to_mesh(ob.data); b.free()
+        part(lambda p: p.center.z > cut and hit(p.center), f'SM_{name}_Upper')
+    json.dump(dict(rooms=kit.rooms, solids=kit.solids), open(f'{d}/rooms.json', 'w'))
+    for o in [ob, *made]:
+        for a in ('leaf', 'indoors'):
+            if a in o.data.attributes: o.data.attributes.remove(o.data.attributes[a])
+    bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in was+made]; bpy.context.view_layer.objects.active = ob
     if name in SPLIT:
         bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.separate(type='LOOSE'); bpy.ops.object.mode_set(mode='OBJECT'); Q = sorted(bpy.context.selected_objects, key=lambda o: (min((o.matrix_world@v.co).z for v in o.data.vertices), o.name)); bpy.ops.object.origin_set(type='ORIGIN_CENTER_OF_VOLUME'); r['pieces'] = len(Q)
         for i, o in enumerate(Q): o.name = o.data.name = f'Piece_{i+1:02d}'
-    export(list(bpy.context.selected_objects), d, name, texs)
+    export(list(bpy.context.selected_objects), d, name, texs, kit.rooms)
     if not fast:
         for i in bpy.data.images:
             if i.filepath: b = os.path.basename(i.filepath); i.filepath = '//'+b if b.startswith('T_'+name) else '//../../Textures/'+b

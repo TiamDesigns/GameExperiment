@@ -24,7 +24,8 @@ The window title shows frames a second.
 
 - **Hills:** the land's shape is in `land()` and the `RISES` list of `tools/build_town.gd`. The line, the station and the gate stay level, and every building gets a level place of its own. The same heights are used for the picture, the floor heroes walk on and the grass.
 - **Grass and bushes:** `meadow.gd` grows the grass when the scene opens, `short_tufts` and `tall_tufts` on the `Meadow` node set how thick it is. `growth()` and `green()` in `tools/build_town.gd` decide where patches of grass and bushes stand.
-- **Softer paint:** `soft_paint` on an `nt_look.gd` node swaps the color textures for the calmer copies in `train_look/soft/`. Run `python train_look/tools/soften_paint.py` after a model's texture changes, because the copies only fit the layout they were made from. The file's top explains how.
+- **Softer paint:** `soft_paint` on an `nt_look.gd` node swaps the color textures for the calmer copies in `train_look/soft/`. Run `python train_look/tools/soften_paint.py` after a model's texture changes, because the copies only fit the layout they were made from. The file's top explains how. `TOWN_MIX` in it sets how much brick, stone and tile shows on town pieces, and `TRAIN_MIX` does the same for the train.
+- **Houses:** `nt_house.gd` opens doors, lights rooms and hides the upper part of a house while a hero is inside. `nt_townsfolk.gd` gives every room somebody who lives there. See "Rooms and doors" in `Art/Environment/README.md`.
 
 ## Walking in the towns
 
@@ -33,7 +34,7 @@ Press G, then use the arrow keys. In scene 3 the hero starts in the station yard
 - **Models** bring their own collision, see `Art/Environment/README.md`. Floor, track bed, low walls and the invisible town borders are under each scene's `Walking` node, written by `walking()` in `tools/build_scenes.gd`.
 - **The hero** is `walker.gd`, a stand-in capsule. Swap in the real hero as a `CharacterBody3D` and add it to the `heroes` group. `walker.gd` also hides a roof while its hero stands under it, and shows the hero through walls.
 - **The moving train** never touches heroes: `LineBarrier` keeps them off the line until the ramps are down. Heroes can't ride the train while it moves.
-- **Test after moving buildings:** `godot --headless --fixed-fps 60 --path . -s train_look/tools/test_walking.gd -- town_arrival` walks the main routes and names any that are blocked.
+- **Test after moving buildings:** `godot --headless --fixed-fps 60 --path . -s train_look/tools/test_walking.gd -- town_arrival` walks the main routes and names any that are blocked. `test_doors.gd` in the same folder does the same for every door.
 
 ## Move it into the game project
 

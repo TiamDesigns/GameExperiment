@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_61t3n"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_CourtyardHall.glb" id="2_afnry"]
+[ext_resource type="Script" path="res://train_look/nt_house.gd" id="3_euajv"]
+
+[node name="House_CourtyardHall" type="Node3D" unique_id=1193186818]
+script = ExtResource("1_61t3n")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_House_CourtyardHall2" type="Node3D" parent="." unique_id=389121764 instance=ExtResource("2_afnry")]
+
+[node name="House" type="Node3D" parent="." unique_id=192156609]
+script = ExtResource("3_euajv")

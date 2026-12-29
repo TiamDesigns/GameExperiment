@@ -1,0 +1,15 @@
+keys,en,zh
+Trip.Hud.Controls,"WASD: run    E: use, take coal, climb    Space: jump    R: back to the train
+Tab: next way to lay track    T: faster ride (x3)    Wheel: zoom
+H: next hero    P: colors of the next zone    L: 中文
+N: new land    B: same land again","WASD：跑    E：使用、拿煤、攀爬    空格：跳    R：回到火车
+Tab：换铺轨方式    T：三倍速    滚轮：缩放
+H：换英雄    P：下一个区域的配色    L：English
+N：新地形    B：重玩本地形"
+Trip.Hud.Fight,Fight (Space),战斗（空格）
+Trip.Site.Nest,Monsters climb onto the train. The heroes meet them on the third car.,怪物爬上火车。英雄们在第三节车厢迎战。
+Trip.Site.Ambush,Nothing on the map warned you. The heroes meet them on the third car.,地图上毫无预兆。英雄们在第三节车厢迎战。
+Trip.End.Summary,"Time {time}, fights {b}, finds {f}. The doors are open.","用时 {time}，战斗 {b} 次，发现 {f} 处。车门已开。"
+Trip.Zone.Town,Colors: the town as it is,配色：城镇原样
+Trip.Zone.Name,Colors: {name},配色：{name}
+Trip.Lost.Battle,The heroes fell back. The fog gained on you.,英雄们败退，黑雾逼近了。

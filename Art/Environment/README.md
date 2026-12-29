@@ -30,8 +30,22 @@ Every model brings its own collision. Godot turns the `CollisionNN-convcolonly` 
 
 - Slopes stay under 40 degrees. Godot's default limit is 45.
 - `Rail_PlatformStairs` fits against either end of `Rail_StationHall`. `Rail_BoardingBridge` turns around its hinge at the origin and reaches from the platform to the train's deck.
-- Nobody can enter the buildings. They have no inside.
+- All 14 houses, the windmill and the station's ticket office have a furnished room behind a real door. The corner inn has two. See "Rooms and doors" below.
 - `source/collision.py` makes the shapes. Its sizes for heroes are at the top of the file.
+
+## Rooms and doors
+
+Each building tells the game about its rooms, and `Art/GodotLook/train_look/nt_house.gd` does the rest. `build_models.gd` adds that script to every model with rooms.
+
+| Node in the `.glb` | What it is |
+|---|---|
+| `Room1`, `Room2` | An empty node in the middle of the room's floor. Its `extras` hold `size`, `inside`, `sill` (just within the door), `outside`, `cut` and `light` (`warm`, `hearth` or `forge`). Places are in the model's own metres |
+| `Door1`, `Door2` | A door leaf with its origin at the hinge. `extras.swing` is how far it opens, in degrees |
+| `SM_<Name>_Upper` | Everything above the cut, 1.35 m over the floor. The game hides it while a hero is inside |
+
+- **People:** put one node with `nt_townsfolk.gd` in a town. It gives every room somebody who comes out, strolls and goes home. The figures are stand-ins.
+- **Test after changing a building:** `godot --headless --fixed-fps 60 --path . -s train_look/tools/test_doors.gd` in `Art/GodotLook` sends a person and a hero through every door.
+- **Wheels:** only `House_StationTower` and `House_CliffShrine` carry the iron wheel, because they are sacred. The wheels under the boiler of `House_BoilerHearth` are working parts.
 
 ## What is in the folders
 
@@ -71,9 +85,9 @@ python atlas.py ../Textures                      # the shared leaf and glow pict
 NT_OUT=out NT_SHARED=../Textures python run.py --fast Town_Well
 ```
 
-Then run `python collision.py Town_Well`, because `run.py` writes the model without collision. It needs `pip install shapely` and works on the files in `../Godot`.
+Then run `python collision.py Town_Well`, because `run.py` writes the model without collision. For a building with rooms, first copy `out/<Name>/rooms.json` to `source/rooms/<Name>.json`. It needs `pip install shapely` and works on the files in `../Godot`.
 
-Leave out `--fast` for full quality. Each model is one function in `assets_town.py`, `assets_nature.py` or `assets_faith.py`. `foliage.py` makes leaf clumps, `nt_look.py` holds the colors and paint, and `assets_faith.py` holds the railway signs (wheel, spike, ticket, track, stack, lantern, flame).
+Leave out `--fast` for full quality. Each model is one function in `assets_town.py`, `assets_nature.py` or `assets_faith.py`. `assets_rooms.py` makes rooms, doors and furniture, `foliage.py` makes leaf clumps, `nt_look.py` holds the colors and paint, and `assets_faith.py` holds the railway signs (wheel, spike, ticket, track, stack, lantern, flame).
 
 ## Not done
 

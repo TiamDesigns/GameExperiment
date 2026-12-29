@@ -23,8 +23,7 @@ FEET = .1                     # Lower than this is ignored.
 GAP = .6                      # Openings narrower than this are closed. A hero is about 0.8 m wide.
 SLOPE = 1.25                  # Metres of run for each metre of rise on sloped edges, about 39 degrees. Godot's floor limit is 45.
 DEPTH = -.3                   # Blocks reach this far into the ground.
-# Houses whose walls are open behind the doors, so their floor plan is given here: x0, z0, x1, z1.
-PLAN = {'House_DomedBazaar': [(-4.5, -3.5, 4.5, 3.5)], 'House_StationTower': [(-5.1, -3.0, 5.1, 2.0), (-1.9, -1.9, 1.9, 1.9)]}
+ROOMS = os.path.join(HERE, 'rooms')      # <Name>.json, written by run.py: where the rooms, doorways and furniture of a building are.
 # Their sheet of light can be walked through.
 GATEWAYS = {'Ruin_WheelArch', 'Ruin_Portal'}
 # Heroes brush through these. Cactus, bamboo and thorns are not on the list, so they block.
@@ -56,7 +55,7 @@ def triangles(j, raw, glow=True):
         return np.frombuffer(raw, t, a['count']*k, v.get('byteOffset', 0)+a.get('byteOffset', 0)).reshape(-1, k)
     out = []
     for n in j['nodes']:
-        if 'mesh' not in n: continue
+        if 'mesh' not in n or n['name'].startswith('Door'): continue      # Doors swing out of the way.
         assert not {'matrix', 'rotation', 'scale', 'translation'} & set(n), n['name']
         for p in j['meshes'][n['mesh']]['primitives']:
             if j['materials'][p['material']]['name'] in ('M_Env_Leaves', 'M_Env_Veil') or (not glow and j['materials'][p['material']]['name'] == 'M_Env_Glow'): continue
@@ -119,16 +118,35 @@ def block(poly, y0, y1, skirt=0.):
     foot = poly.buffer(skirt, join_style='bevel').convex_hull if skirt else poly
     return [(x, y1, z) for x, z in poly.exterior.coords[:-1]]+[(x, y0, z) for x, z in foot.exterior.coords[:-1]]
 
-def solid(T, floor=0., knee=KNEE, head=HEAD, limit=1e9, plan=()):
+def void(rooms, front=False):
+    """The inside of the rooms and their doorways, as one outline on the ground. front adds the way up to the door."""
     out = []
-    for p in polys(footprint(T, floor+knee, floor+head, plan=plan)):
+    for r in rooms:
+        out.append(shapely.Point((r['lo'][0]+r['hi'][0])/2, -(r['lo'][1]+r['hi'][1])/2).buffer(r['round'], quad_segs=4) if 'round' in r else box(r['lo'][0], -r['hi'][1], r['hi'][0], -r['lo'][1]))
+        x0, y0, x1, y1 = r['way']; out.append(box(x0, -y1-.35, x1, max(-y0, -r['outside'][1]) if front else -y0))
+    return unary_union(out) if out else None
+
+def indoors(rooms, solids):
+    """The floor of each room with a walkable edge at the door, and the furniture."""
+    out = []
+    for r in rooms:
+        if r['outside'][2] < .01 and r['floor'] < .3:      # On a porch the porch itself is the floor.
+            x0, y0, x1, y1 = r['way']; f = r['floor']; y0 = min(y0, r['outside'][1]+.4)      # Level as far as the boards in front of the door, so no dip between them catches feet.
+            out += [block(box(r['lo'][0], -r['hi'][1], r['hi'][0], -r['lo'][1]), DEPTH, f), block(box(x0, -y1-.35, x1, -y0), DEPTH, f)]
+            out.append([(x, z, -y) for x in (x0, x1) for y, z in ((y0+.05, f), (y0+.05, DEPTH), (y0-f*SLOPE, 0), (y0-f*SLOPE, DEPTH))])
+    return out+[block(box(x0, -y1, x1, -y0), z0-.05, z1) for x0, x1, y0, y1, z0, z1 in solids]
+
+def solid(T, floor=0., knee=KNEE, head=HEAD, limit=1e9, plan=()):
+    out = []; f = footprint(T, floor+knee, floor+head, plan=plan); f = f.difference(OPEN[1]) if OPEN[1] else f
+    for p in polys(f):
         if p.area < .015: continue
         for q in convex(p): out.append(block(q, floor+(DEPTH if floor == 0 else -.1), max(min(top_of(T, q, floor+knee, limit) or 0, limit), floor+knee+.5)))
     return out
 
+OPEN = [None, None]      # The rooms of the building at work, without and with the way up to the door. Each building is its own process or turn.
 def low(T, blocked):
     """Slabs a hero walks over. Thin sticks and pebbles are left out."""
-    out = []; r = .2; f = footprint(T, FEET, KNEE, .5); f = f.buffer(-r, join_style='mitre').buffer(r, join_style='mitre')
+    out = []; r = .2; f = footprint(T, FEET, KNEE, .5); f = f.difference(OPEN[0]) if OPEN[0] else f; f = f.buffer(-r, join_style='mitre').buffer(r, join_style='mitre')
     for p in polys(f):
         for q in convex(Polygon(p.exterior).simplify(.08), .12):
             seen = q.difference(blocked.buffer(.03)).buffer(-.05).buffer(.05)      # The part that isn't hidden under a wall.
@@ -163,9 +181,12 @@ HAND = {'Rail_PlatformStairs': platform_stairs, 'Rail_BoardingBridge': boarding_
 
 def shapes(name, T):
     if name in SOFT: return []
+    note = f'{ROOMS}/{name}.json'; note = json.load(open(note)) if os.path.exists(note) else {'rooms': [], 'solids': []}; OPEN[:] = void(note['rooms']), void(note['rooms'], True)
+    return outside(name, T)+indoors(**note)
+def outside(name, T):
     if name in HAND: return HAND[name](T)
     if name.startswith('Tree_'): return solid(T, 0, .4 if name == 'Tree_HollowStump' else .7, 1.6, 4.0)      # The trunk. Roots and low twigs don't trip anyone.
-    s = solid(T, 0, .25 if name.startswith('Plant_') else KNEE, plan=PLAN.get(name, ())); u = unary_union([MultiPoint([(p[0], p[2]) for p in b]).convex_hull for b in s]) if s else MultiPolygon()
+    s = solid(T, 0, .25 if name.startswith('Plant_') else KNEE, plan=()); u = unary_union([MultiPoint([(p[0], p[2]) for p in b]).convex_hull for b in s]) if s else MultiPolygon()
     return s if name.startswith('Plant_') else s+low(T, u)
 
 def one(path):

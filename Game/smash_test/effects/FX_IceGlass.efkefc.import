@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://run57jt3myqq"
+path="res://.godot/imported/FX_IceGlass.efkefc-3d35b4fe702056a5a9843fa1cd4c25fc.res"
+
+[deps]
+
+source_file="res://smash_test/effects/FX_IceGlass.efkefc"
+dest_files=["res://.godot/imported/FX_IceGlass.efkefc-3d35b4fe702056a5a9843fa1cd4c25fc.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

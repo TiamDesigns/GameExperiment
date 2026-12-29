@@ -1,12 +1,16 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_o06tj"]
-[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_CarriageTenement.glb" id="2_t71qd"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_t71qd"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_CarriageTenement.glb" id="2_txhhs"]
+[ext_resource type="Script" path="res://train_look/nt_house.gd" id="3_87eji"]
 
-[node name="House_CarriageTenement" type="Node3D" unique_id=2011331476]
-script = ExtResource("1_o06tj")
+[node name="House_CarriageTenement" type="Node3D" unique_id=1148151176]
+script = ExtResource("1_t71qd")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="SM_House_CarriageTenement2" type="Node3D" parent="." unique_id=499021646 instance=ExtResource("2_t71qd")]
+[node name="SM_House_CarriageTenement2" type="Node3D" parent="." unique_id=862846605 instance=ExtResource("2_txhhs")]
+
+[node name="House" type="Node3D" parent="." unique_id=1305743536]
+script = ExtResource("3_87eji")

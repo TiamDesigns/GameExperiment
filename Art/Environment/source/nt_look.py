@@ -45,6 +45,7 @@ PAINTS = {
  'thatch':    ('6f4a35','b18349','e3bd72','grain',.1,None),
  'domeblue':  ('17456b','2583a0','7dd0c4','blocks',.38,None), 'trimgold':  ('74431f','c0842f','f5cf70','none',1,None),
  'iron':      ('1f2030','3f4256','7c8296','none',1,None),     'rust':      ('4b2428','8f4a32','cf8048','none',1,None),
+ 'steel':     ('3a4250','828d99','ccd3d8','none',1,None),     'irondark':  ('1b1b28','333647','6a7084','none',1,None),
  'copper':    ('1c5350','3f8f80','93cdb0','none',1,None),
  'clothred':  ('5c1830','a82f3c','e2684f','weave',.5,None),   'clothteal': ('14424f','24808a','70c2b0','weave',.5,None),
  'clothgold': ('8a4a20','d59132','f7d272','weave',.5,None),   'clothcream':('6f5b55','a48b72','c2a988','weave',.5,None),
@@ -76,7 +77,7 @@ PAINTS = {
  'soil':      ('5b3a3a','94614a','c99868','none',1,None),     'ground':    ('a5674a','cc9058','e6b57a','none',1,None),
 }
 FOLIAGE = {'willow','ember','leafteal','fernteal','leaf','leafdry','sage','pine','cypress','palm','blossom','maple','grass','petal','bamboo'}
-GLOWS = {'glowberry':('ff8a2c',.8),'glowamber':('ffb347',1.0),'glowteal':('5fe6f0',1.0),'glowdim':('3b8f9c',.45),'glowdimviolet':('7d5a9c',.45),'glowviolet':('c58bff',1.0),'glowmist':('2b9fb0',.8),'glowfire':('ff7a32',1.0)}
+GLOWS = {'glowberry':('ff8a2c',.8),'glowamber':('ffb347',1.0),'glowteal':('5fe6f0',1.0),'glowdim':('3b8f9c',.45),'glowdimviolet':('7d5a9c',.45),'glowviolet':('c58bff',1.0),'glowmist':('2b9fb0',.8),'glowfire':('ff7a32',1.0),'glowwindow':('f2b765',.9),'glowlamp':('ffdc98',1.0),'glowember':('e0561e',.8)}
 
 class _N:
     """Small helper so node maths reads like maths."""
@@ -113,7 +114,7 @@ def calm(h, k=1.0):
 
 # How each paint behaves as metal: (metal, roughness). Everything else is 0 metal, 0.95 rough.
 # Same rule as the train: brass and copper 1.0, iron and steel about 0.5.
-METAL = {'brass': (1.0, .42), 'trimgold': (1.0, .36), 'pipe': (1.0, .48), 'copper': (.5, .66), 'iron': (.5, .74), 'rust': (.35, .85), 'roofmetal': (.55, .62)}
+METAL = {'brass': (1.0, .42), 'trimgold': (1.0, .36), 'pipe': (1.0, .48), 'copper': (.5, .66), 'iron': (.5, .74), 'steel': (.5, .6), 'irondark': (.5, .74), 'rust': (.35, .85), 'roofmetal': (.55, .62)}
 # The train's own bronze, gold and copper, from deep shade to polished edge.
 SHINY = {'brass': ('33211a', '5e3f24', '8a5f30', 'b5824a', 'e6bc7a'), 'trimgold': ('2e1d16', '553718', '7e5626', 'b98439', 'f2cd80'), 'pipe': ('30211c', '543a28', '7a5736', 'a87a4a', 'deb47e'), 'copper': ('1d2a2a', '35524c', '5a7a68', '86a487', 'cfd3a4')}
 RENDERED = {'adobe', 'plaster', 'whitewash', 'redwall', 'clay'}

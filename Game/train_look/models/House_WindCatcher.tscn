@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_4iyl4"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_WindCatcher.glb" id="2_k2a20"]
+[ext_resource type="Script" path="res://train_look/nt_house.gd" id="3_gpe2p"]
+
+[node name="House_WindCatcher" type="Node3D" unique_id=374411694]
+script = ExtResource("1_4iyl4")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_House_WindCatcher2" type="Node3D" parent="." unique_id=1187032477 instance=ExtResource("2_k2a20")]
+
+[node name="House" type="Node3D" parent="." unique_id=40754441]
+script = ExtResource("3_gpe2p")

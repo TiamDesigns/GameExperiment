@@ -42,6 +42,8 @@ var _climb_offset := Vector3.ZERO
 
 func _ready() -> void:
 	add_to_group("hero")
+	# The houses in the look scenes open their doors for this group.
+	add_to_group("heroes")
 	if settings == null:
 		settings = NTHeroSettings.new()
 	# The rules below carry the hero with the train, so Godot must not do it a second time.

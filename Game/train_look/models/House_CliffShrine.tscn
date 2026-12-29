@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_73l17"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_CliffShrine.glb" id="2_nriif"]
+[ext_resource type="Script" path="res://train_look/nt_house.gd" id="3_2ju1i"]
+
+[node name="House_CliffShrine" type="Node3D" unique_id=834503266]
+script = ExtResource("1_73l17")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_House_CliffShrine2" type="Node3D" parent="." unique_id=2059374273 instance=ExtResource("2_nriif")]
+
+[node name="House" type="Node3D" parent="." unique_id=1535181617]
+script = ExtResource("3_2ju1i")

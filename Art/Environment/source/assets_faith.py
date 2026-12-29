@@ -4,9 +4,11 @@ import math
 import numpy as np
 from mathutils import Vector, noise
 from mathutils.bvhtree import BVHTree
+from mathutils.geometry import tessellate_polygon
 from nt_kit import *
 from assets_nature import stone, limb, roots, twist, ground, orbs, mv, sit
-from assets_town import framed, quoins, stone_door, lamp_arm, chimney, pipe, barrel, steps, rubble, courses, rune_band
+from assets_rooms import *
+from assets_town import crate, framed, quoins, stone_door, lamp_arm, chimney, pipe, barrel, steps, rubble, courses, rune_band
 NEW, DECO = {}, {}
 def asset(name, tex=1024):
     def w(f): NEW[name] = (f, tex); return f
@@ -20,15 +22,40 @@ def wrap(base, add):
     return f
 
 # --- the sacred signs ---------------------------------------------------------
-def wheel(k, loc, r, rot=(90, 0, 0), n=8, d=.16, rays=0, p='pipe', hub='brass', glow=None, sides=20):
-    """Spoked train wheel. Lies flat with rot (0,0,0); the default faces -Y. rays adds the holy points round the rim."""
+def plate(k, outer, holes, z0, z1, p, b=.01):
+    """Flat piece with real holes and a small chamfer on its front (+Z) edges. Outlines are lists of (x, y)."""
+    area = lambda q: sum(q[i-1][0]*q[i][1]-q[i][0]*q[i-1][1] for i in range(len(q)))
+    loops = [outer if area(outer) > 0 else outer[::-1]]+[h if area(h) < 0 else h[::-1] for h in holes]; V, F, flat = [], [], []
+    def inset(q):
+        out = []
+        for i in range(len(q)):
+            u, v, w = [Vector(q[j % len(q)]) for j in (i-1, i, i+1)]; e, f = (v-u).normalized(), (w-v).normalized(); m = Vector((-e.y-f.y, e.x+f.x)); l = m.length or 1; out.append(tuple(v+m/l*(b/max(.5, l/2))))
+        return out
+    for q in loops:
+        o, n = len(V), len(q); flat += [(o+i, n) for i in range(n)]; V += [(x, y, z) for z, r in ((z0, q), (z1-b, q), (z1, inset(q))) for x, y in r]
+        F += [(o+j*n+i, o+j*n+(i+1) % n, o+(j+1)*n+(i+1) % n, o+(j+1)*n+i) for j in range(2) for i in range(n)]
+    for t in tessellate_polygon([[Vector((x, y, 0)) for x, y in q] for q in loops]):
+        for top in (0, 1):
+            f = [flat[i][0]+2*flat[i][1]*top for i in t]; A = [Vector(V[i][:2]) for i in f]; F.append(tuple(f if ((A[1]-A[0]).cross(A[2]-A[0]) > 0) == bool(top) else f[::-1]))
+    k.add(V, F, p)
+def opening(a, r, grow=0):
+    """One of the iron wheel's five windows: a slice of the disc with cut corners."""
+    q = []
+    for t, u in ((-19, .60), (-14, .665), (0, .68), (14, .665), (19, .60), (15, .43), (9, .385), (0, .375), (-9, .385), (-15, .43)): q.append((u+grow*(1 if u > .5 else -1), math.radians(t*(1+grow*2.4))+a))
+    return [(r*u*math.cos(t), r*u*math.sin(t)) for u, t in q]
+def wheel(k, loc, r, rot=(90, 0, 0), n=8, d=.16, rays=0, p='pipe', hub='brass', glow=None, sides=28):
+    """The iron wheel: a grey rim round a dark disc with five raised openings. Lies flat with rot (0,0,0); the default faces -Y.
+    It is the only wheel in the towns, so it must not look like a club's emblem: no points, no gold rim, no open spokes.
+    n, rays and most paints belonged to the old spoked wheel. They change nothing now, so old calls still work. 'rust' and 'mossrock' keep a ruin's color."""
+    old = p in ('rust', 'mossrock'); rim, web, lip = (p, p, p) if old else ('steel', 'irondark', 'iron'); H = [math.radians(90+72*i) for i in range(5)]; small = r < .45; sides = min(sides, 18) if small else sides
     with k.at(T(*loc)@R(*rot)):
-        k.lathe([(r, -d/2), (r, d/2), (r*.84, d/2), (r*.84, -d/2), (r, -d/2)], sides, p, caps=False)
-        k.lathe([(r*1.07, -d/2-.02), (r*1.07, -d/2+d*.3), (r*.98, -d/2+d*.3), (r*.98, -d/2-.02), (r*1.07, -d/2-.02)], sides, hub, caps=False)
-        for i in range(n): a = 2*math.pi*i/n; c, s = math.cos(a), math.sin(a); k.beam((c*r*.12, s*r*.12, 0), (c*r*.9, s*r*.9, 0), max(.05, r*.11), d*.6, p, b=.01)
-        k.lathe([(r*.24, -d*.6), (r*.24, d*.5), (r*.15, d*.8)], 10, hub)
-        if glow: k.lathe([(r*.12, d*.75), (r*.12, d*.95)], 8, glow)
-        for i in range(rays): a = 2*math.pi*(i+.5)/rays; k.lathe([(r*.10, 0), (.01, r*.30)], 4, 'trimgold', (math.cos(a)*r*1.08, math.sin(a)*r*1.08, 0), (0, 90, math.degrees(a)) , caps=False)
+        k.lathe([(r*.76, -d/2), (r*1.07, -d/2-.02), (r*1.07, -d/2+d*.3), (r*.99, -d/2+d*.35), (r*.97, d/2), (r*.76, d/2), (r*.76, -d/2)], sides, rim, caps=False)
+        plate(k, [(r*.79*math.cos(2*math.pi*i/sides), r*.79*math.sin(2*math.pi*i/sides)) for i in range(sides)], [opening(a, r) for a in H], -d*.3, d*.28, web, r*.012)
+        for a in H:
+            if not small: plate(k, opening(a, r, .045), [opening(a, r)], d*.2, d*.5, lip, r*.012)
+            b = a+math.radians(36); small or k.lathe([(r*.045, 0), (r*.035, d*.14), (0, d*.18)], 6, 'brass' if not old else p, (r*.62*math.cos(b), r*.62*math.sin(b), d*.27), caps=False)
+        k.lathe([(r*.27, -d*.6), (r*.27, d*.42), (r*.22, d*.55)], 14, web); k.lathe([(r*.2, d*.5), (r*.2, d*.75), (r*.1, d*.95)], 12, hub)
+        if glow: k.lathe([(r*.12, d*.9), (r*.12, d*1.0)], 8, glow)
 def spike(k, loc, h=.8, w=.13, rot=(0, 0, 0), p='iron', head='brass'):
     """Rail spike standing point down, with its one-sided head."""
     with k.at(T(*loc)@R(*rot)): k.box((w, w, h), (0, 0, 0), p, base=True, b=.015); k.box((w*2.1, w*2.5, w*.9), (0, -w*.45, h), head, b=.02)
@@ -66,13 +93,14 @@ def oil_lantern(k, loc, s=1, handle=True):
         for i in range(4): a = i*math.pi/2+.785; k.tube([(.31*math.cos(a), .31*math.sin(a), .12), (.36*math.cos(a), .36*math.sin(a), .45), (.27*math.cos(a), .27*math.sin(a), .8)], [.028]*3, 5, 'brass')
         if handle: k.tube([(.36*math.cos(t), 0, .95+.62*math.sin(t)) for t in [math.pi*i/10 for i in range(11)]], [.032]*11, 5, 'iron')
         k.tube([(.0, -.27, .33), (.0, -.31, .43), (.0, -.27, .62)], [.06, .1, .01], 6, 'glowfire')
-def boiler(k, loc, L, r, rot=(90, 0, 0), p='rust', bands=4):
-    """Locomotive boiler. Its smokebox door points along the lathe axis, -Y by default."""
+def boiler(k, loc, L, r, rot=(90, 0, 0), p='rust', bands=4, sign=True):
+    """Locomotive boiler. Its smokebox door points along the lathe axis, -Y by default. Without sign the door gets a plain handle, not the wheel."""
     with k.at(T(*loc)@R(*rot)):
         k.lathe([(r*.5, -.12), (r*.9, 0), (r, .1), (r, L-.1), (r*.94, L), (r*.7, L+.10), (r*.3, L+.18)], 18, p)
         for i in range(bands): z = .3+(L-.6)*i/(bands-1); k.lathe([(r*.99, z-.08), (r*1.06, z-.06), (r*1.06, z+.06), (r*.99, z+.08)], 18, 'brass', caps=False)
         for i in range(10): a = i*math.pi/5; k.lathe([(.06, 0), (.04, .07)], 6, 'brass', (r*.82*math.cos(a), r*.82*math.sin(a), L+.03))
-        wheel(k, (0, 0, L+.22), r*.5, (0, 0, 0), 6, .1, p='pipe')
+        if sign: wheel(k, (0, 0, L+.22), r*.5, (0, 0, 0), 6, .1, p='pipe')
+        else: k.box((r*.9, .12, .08), (0, 0, L+.24), 'iron', b=.02); k.lathe([(.12, 0), (.1, .14)], 8, 'brass', (0, 0, L+.18))
 def ticket_string(k, a, b, n=6, sag=.5, w=.36, h=.58, line='barkblack', yaw=0):
     a, b = Vector(a), Vector(b); f = lambda t: a.lerp(b, t)-Vector((0, 0, sag*4*t*(1-t))); k.tube([f(i/12) for i in range(13)], [.035]*13, 5, line)
     for i in range(n): p = f((i+.5)/n); ticket(k, p-Vector((0, .03, h/2)), w, h, (k.u(-8, 8), k.u(-7, 7), yaw), ('ticket', 'clothcream', 'ticket', 'clothred')[i % 4] if i % 4 != 3 else 'clothred', 'pipe' if i % 4 != 3 else 'trimgold')
@@ -105,20 +133,25 @@ def votive(k, n, r0, r1, seed=0, h=(.3, .6)):
 def f():
     k = Kit(201)
     with k.at(S(-1, 1, 1)):                                            # Mirrored, so the boiler faces the open side.
-        k.box((5.8, 6.2, 1.1), (0, 0, -.1), 'stoneblock', base=True, b=.08); quoins(k, 5.8, 6.2, 1.0)
-        with k.at(R(0, 0, 90)): framed(k, 6.2, 5.8, 3.1, 1.0, nx=3, ny=4); k.gable(6.2, 5.8, 4.4, 4.1, 'tileslate', wall='plaster')
-        y = -3.22; k.lathe([(.86, 0), (.86, .1)], 18, 'glowamber', (0, y, 6.2), (90, 0, 0)); wheel(k, (0, y-.16, 6.2), .95, p='wooddark')
+        quoins(k, 5.8, 6.2, 1.0)
+        with k.at(R(0, 0, 90)): framed(k, 6.2, 5.8, 3.1, 1.0, nx=3, ny=4, hollow=True)
+        with k.at(S(-1, 1, 1)): k.carve((.55, -3.6, 0), (2.05, -2.7, 2.6))       # Posts and rails that would stand in the doorway.
+        for a, b in ((-2.9, -2.05), (-.55, 2.9)): k.box((b-a, .24, .24), ((a+b)/2, -3.12, 1.12), 'wooddark', b=.04)
+        k.beam((-1.45, -3.1, 2.7), (-1.45, -3.1, 4.1), .2, .2, 'wooddark'); xi, yi, f = room(k, 5.8, 6.2, 4.1, [('stoneblock', 1.0), ('plaster', 4.1)], (-1.3, 1.4, 2.4), out=2.9, light='hearth', deep=.5, only=(.64, 9, 3.3))
+        with furnish(k, f): hearth(k, 1.3, yi-.32, 1.7, 3.4); table(k, 1.2, .3, 1.5, .9); [stool(k, 1.2+q, y) for q, y in ((-.45, -.45), (.45, -.45), (-.45, 1.05), (.45, 1.05))]; bed(k, -2.0, 1.6, 'clothred'); bed(k, -.75, 1.6, 'clothgold'); shelf(k, 2.45, -1.6, 1.7, rot=-90); rug(k, -1.2, -1.2, 1.5, 1.7, 'clothteal')
+        with k.at(R(0, 0, 90)): k.gable(6.2, 5.8, 4.4, 4.1, 'tileslate', wall='plaster')
+        y = -3.22; k.lathe([(.86, 0), (.86, .1)], 18, 'glowwindow', (0, y, 6.2), (90, 0, 0)); k.lathe([(.8, -.08), (.98, -.08), (.98, .14), (.8, .14), (.8, -.08)], 18, 'wooddark', (0, y-.1, 6.2), (90, 0, 0), caps=False); [k.box(q, (0, y-.14, 6.2), 'wooddark', b=.01) for q in ((1.66, .1, .1), (.1, .1, 1.66))]
         for x in (-.85, .85): k.arch(.6, 1.2, .16, 'wooddark', 'glowamber', .16, (x, y+.05, 4.0), point=1.2)
-        k.window(.9, 1.1, (1.9, -3.12, 2.6), f=.15); k.arch(1.4, 2.4, .2, 'ruin', None, .24, (-1.3, -3.15, 0), fill='wood')
+        k.window(.9, 1.1, (1.9, -3.12, 2.6), f=.15); k.arch(1.4, 2.4, .2, 'ruin', None, .24, (-1.3, -3.15, 0), fill=None); leaf(k, 1.4, 2.23, (-2.0, -3.0, .15)); k.box((1.9, .6, .16), (-1.3, -3.4, .065), 'ruin', b=.04)
         with k.at(T(-1.3, -4.45, 0)@R(0, 0, 90)): k.gable(2.6, 2.9, 1.5, 2.75, 'tileslate', over=.35, thick=.2, sag=.08, wall='plaster')
         for x in (-2.6, 0):
             k.box((.5, .5, .5), (x, -5.5, -.05), 'ruin', base=True, b=.06); k.box((.28, .28, 2.5), (x, -5.5, .3), 'wooddark', base=True, b=.04); k.beam((x, -5.5, 2.0), (x+(.7 if x < -1.3 else -.7), -5.5, 2.75), .18, .18, 'wooddark')
         k.box((2.9, .26, .26), (-1.3, -5.5, 2.75), 'wooddark', b=.04); track(k, (-1.3, -3.3, 0), 4.8, 0, 1.2, .52)
-        boiler(k, (4.25, 2.3, 1.95), 5.2, 1.15); k.box((1.7, 4.6, .4), (4.25, -.2, .62), 'iron', b=.06)
+        boiler(k, (4.25, 2.3, 1.95), 5.2, 1.15, sign=False); k.box((1.7, 4.6, .4), (4.25, -.2, .62), 'iron', b=.06)
         for yy in (-2.0, -.2, 1.6): wheel(k, (5.25, yy, .62), .6, (90, 0, 90), 8, .18); wheel(k, (3.35, yy, .62), .6, (90, 0, 90), 8, .18)
-        stack(k, (.95, .3, 6.3), 4.6, .62, 1.0); pipe(k, [(4.25, 1.2, 3.0), (4.25, 1.2, 4.3), (3.4, 1.0, 5.1), (2.1, .8, 6.2)], .24); pipe(k, [(4.25, -1.4, 3.0), (4.2, -1.4, 4.0), (3.1, -1.6, 4.2)], .17); pipe(k, [(5.2, -2.6, 1.6), (5.75, -2.9, 1.4), (5.75, -2.9, 0)], .17)
+        stack(k, (.95, .3, 6.3), 4.6, .62, 0); pipe(k, [(4.25, 1.2, 3.0), (4.25, 1.2, 4.3), (3.4, 1.0, 5.1), (2.1, .8, 6.2)], .24); pipe(k, [(4.25, -1.4, 3.0), (4.2, -1.4, 4.0), (3.1, -1.6, 4.2)], .17); pipe(k, [(5.2, -2.6, 1.6), (5.75, -2.9, 1.4), (5.75, -2.9, 0)], .17)
         k.lathe([(.36, 0), (.4, .3), (.2, .55), (.05, .62)], 12, 'brass', (4.25, .0, 3.05)); pipe(k, [(-1.5, 1.4, 6), (-1.5, 1.4, 8.3)], .17); k.lathe([(.3, 0), (.3, .12), (.04, .45)], 9, 'iron', (-1.5, 1.4, 8.3))
-        vane(k, 0, -3.3, .42, .7); ridge(k, [(0, q) for q in (-2.2, -1.3, -.4, 1.6, 2.5)])
+        ridge(k, [(0, q) for q in (-2.2, -1.3, -.4, 1.6, 2.5)])
     return k, .09
 def carriage(k, L, w, h, body='woodteal', belt='woodred', nwin=5, rise=.95, roof='roofmetal', lamp=True):
     """Old passenger carriage used as a storey. Runs along X with its front at -X. Origin at the floor."""
@@ -134,9 +167,11 @@ def carriage(k, L, w, h, body='woodteal', belt='woodred', nwin=5, rise=.95, roof
         for z, r in ((h+.55, .34),): k.lathe([(r*.8, 0), (r*1.15, .3), (r*1.15, .42)], 12, 'brass', (-L/2-.1, 0, z), (0, -90, 0)); k.lathe([(r*.9, 0), (r*.9, .05)], 12, 'glowamber', (-L/2-.5, 0, z), (0, -90, 0))
 @asset('House_CarriageTenement', 2048)
 def f():
-    k = Kit(202); k.box((6.6, 4.8, 3.2), (.3, 0, -.1), 'brick', base=True, b=.08)
-    with k.at(T(.3, 0, 0)): quoins(k, 6.6, 4.8, 3.1)
-    stone_door(k, 1.4, 2.3, (-1.4, -2.42, 0)); wheel(k, (1.9, -2.62, 1.5), 1.1, rays=0); doorstep(k, -1.4, -3.1, 2.0); k.arch(.6, .95, .16, 'ruin', 'glowamber', .16, (.25, -2.45, 1.2), point=1.2)
+    k = Kit(202)
+    with k.at(T(.3, 0, 0)):
+        quoins(k, 6.6, 4.8, 3.1); xi, yi, f = room(k, 6.6, 4.8, 3.1, 'brick', (-1.7, 1.4, 2.3))
+        with furnish(k, f): [bed(k, x, 1.05, c, .9) for x, c in ((-2.4, 'clothteal'), (-1.2, 'clothred'))]; hearth(k, .4, yi-.32, 1.3, 2.9); table(k, 1.4, -.2, 1.5, .8); [stool(k, 1.4+q, y) for q, y in ((-.4, -.9), (.4, -.9), (0, .55))]; shelf(k, 2.2, yi-.2, 1.5); cases(k, 2.6, -1.6, .7); rug(k, -1.6, -1.1, 1.5, 1.2)
+    stone_door(k, 1.4, 2.3, (-1.4, -2.42, 0)); k.arch(.75, 1.2, .16, 'ruin', 'glowamber', .16, (1.9, -2.45, 1.0), point=1.2); doorstep(k, -1.4, -3.1, 2.0); k.arch(.6, .95, .16, 'ruin', 'glowamber', .16, (.25, -2.45, 1.2), point=1.2)
     for x in (-2.8, -.9, 1.0, 2.9): k.beam((x, -2.35, 2.5), (x, -2.95, 3.1), .24, .26, 'wooddark')
     with k.at(T(-.3, 0, 3.05)): carriage(k, 8.8, 5.0, 2.5, nwin=6)
     k.box((1.3, 4.4, .2), (-5.35, 0, 3.15), 'wooddark', b=.04)
@@ -147,22 +182,24 @@ def f():
     k.box((.2, 3.6, .2), (-5.95, 0, 1.95), 'iron', b=.03); k.box((3.0, 4.2, .5), (1.6, .2, 6.1), 'wooddark', base=True, b=.05)
     with k.at(T(1.3, .3, 6.55)@R(0, 0, 4)): carriage(k, 6.0, 4.0, 2.1, 'woodred', 'woodteal', 4, .8, lamp=False)
     pipe(k, [(3.3, 1.0, 9), (3.3, 1.0, 10.8)], .2); k.lathe([(.36, 0), (.36, .12), (.05, .5)], 9, 'iron', (3.3, 1.0, 10.8)); ticket_string(k, (.2, -2.85, 3.15), (3.9, -2.75, 3.15), 5, .3, .5, .8); lamp_arm(k, (4.35, -1.6, 4.9), 70)
-    roofwheel(k, -2.7, -1.0, .95); ridge(k, [(q, .4) for q in (-.6, .6, 1.8)]); pipe(k, [(4.0, -2.6, 0), (4.0, -2.75, 2.9)], .16); barrel(k, (3.2, -3.1, 0)); barrel(k, (2.45, -3.3, 0), .33, .8); return k, .07
+    ridge(k, [(q, .4) for q in (-.6, .6, 1.8)]); pipe(k, [(4.0, -2.6, 0), (4.0, -2.75, 2.9)], .16); barrel(k, (3.2, -3.1, 0)); barrel(k, (2.45, -3.3, 0), .33, .8); return k, .07
 @asset('House_StationTower', 2048)
 def f():
-    k = Kit(203); w = 3.8; k.box((w, w, 11.2), (0, 0, -.1), 'plaster', base=True, b=.08, taper=.94); quoins(k, w+.1, w+.1, 5.0)
+    k = Kit(203); w = 3.8; k.box((w*.98, w*.98, 7.9), (0, 0, 3.2), 'plaster', base=True, b=.08, taper=.96); xi, yi, f = room(k, w, w, 3.2, 'plaster', (0, 1.9, 2.8), floor='paving', out=2.6, deep=1.05, inside=(0, -.7), only=(.65, 3, 99))
+    with furnish(k, f): k.box((1.8, .7, .7), (0, 1.2, 0), 'ruin', base=True, b=.05); oil_lantern(k, (0, 1.2, .7), .95); _s(k, -.9, .9, .85, 1.55, .8); [bench(k, s*.95, y, .95) for s in (-1, 1) for y in (-.75, .1)]; rug(k, 0, -.3, .75, 2.2)
+    quoins(k, w+.1, w+.1, 5.0)
     for s in (-1, 1):
         k.box((3.4, 5.0, 3.0), (s*3.4, .5, -.1), 'plaster', base=True, b=.08)
         with k.at(T(s*3.4, .5, 0)): quoins(k, 3.4, 5.0, 2.9)
         k.grid(lambda u, v, s=s: (s*(5.5-3.7*v), -2.45+5.9*u, 2.8+1.9*v), 5, 4, 'tileslate', .2, 'wooddark')
         for x in (2.7, 4.2): k.arch(.6, 1.3, .16, 'ruin', 'glaze' if x < 3 else 'glowamber', .16, (s*x, -2.05, 1.0), point=1.4)
         k.prism([(s*1.8, 2.8), (s*5.1, 2.8), (s*1.8, 4.5)], .2, 'plaster', (0, -1.95, 0)); k.beam((s*5.45, -2.2, 2.8), (s*1.8, -2.2, 4.75), .22, .28, 'wooddark')
-    k.box((w+.7, .9, 4.6), (0, -2.2, -.1), 'stoneblock', base=True, b=.09); k.lathe([(2.2, 0), (2.2, .9)], 20, 'ruin', (0, -1.75, 4.4), (90, 0, 0)); k.lathe([(1.85, 0), (1.85, .06)], 20, 'roofmetal', (0, -2.66, 4.4), (90, 0, 0)); wheel(k, (0, -2.85, 4.4), 1.6, rays=0, glow='glowamber'); stone_door(k, 1.9, 2.8, (0, -2.7, 0)); track(k, (0, -3.0, 0), 3.4, 0, 1.3, .52)
+    [k.box((1.3, .8, 4.6), (s*1.6, -2.25, -.1), 'stoneblock', base=True, b=.09) for s in (-1, 1)]; k.box((1.94, .78, 1.72), (0, -2.25, 2.78), 'stoneblock', base=True, b=.02); k.box((1.9, .8, .12), (0, -2.3, .085), 'ruin', b=.01); [k.prism([(s*.95, 2.8)]+[(-s*.95*math.cos(math.pi*i/8), 1.85+.95*math.sin(math.pi*i/8)) for i in (range(4, 9))][::1], .7, 'stoneblock', (0, -2.25, 0)) for s in (-1, 1)]; k.lathe([(2.2, 0), (2.2, .9)], 20, 'ruin', (0, -1.75, 4.4), (90, 0, 0)); k.lathe([(1.85, 0), (1.85, .06)], 20, 'roofmetal', (0, -2.66, 4.4), (90, 0, 0)); wheel(k, (0, -2.85, 4.4), 1.6, rays=0, glow='glowamber'); stone_door(k, 1.9, 2.8, (0, -2.7, 0)); track(k, (0, -3.0, 0), 3.4, 0, 1.3, .52)
     for z in (5.9, 8.2, 11.1): k.box((w+.45, w+.45, .34), (0, 0, z), 'brass' if z == 8.2 else 'wooddark', b=.07)
     for sx in (-1, 1):
         for sy in (-1, 1): k.box((.42, .42, 5.2), (sx*1.82, sy*1.82, 6), 'wooddark', base=True, b=.05); k.lathe([(.24, 0), (.3, .3), (.04, 1.0)], 7, 'brass', (sx*1.85, sy*1.85, 11.2))
     for a in range(4):
-        with k.at(R(0, 0, a*90)): k.lathe([(1.3, 0), (1.3, .16)], 20, 'brass', (0, -1.76, 9.7), (90, 0, 0)); k.lathe([(1.08, 0), (1.08, .06)], 20, 'glowamber', (0, -1.92, 9.7), (90, 0, 0)); k.beam((0, -2.02, 9.7), (0, -2.02, 10.5), .13, .07, 'barkblack'); k.beam((0, -2.02, 9.7), (.5, -2.02, 9.45), .13, .07, 'barkblack'); [k.box((.1, .08, .22), (.9*math.sin(q*math.pi/2), -1.99, 9.7+.9*math.cos(q*math.pi/2)), 'barkblack', (0, 90*q, 0), b=.01) for q in range(4)]; k.arch(.7, 1.4, .2, 'brass', 'glowamber', .14, (0, -1.84, 6.3), point=1.2)
+        with k.at(R(0, 0, a*90)): k.lathe([(1.3, 0), (1.3, .16)], 20, 'brass', (0, -1.76, 9.7), (90, 0, 0)); k.lathe([(1.08, 0), (1.08, .06)], 20, 'glowlamp', (0, -1.92, 9.7), (90, 0, 0)); k.beam((0, -2.02, 9.7), (0, -2.02, 10.5), .13, .07, 'barkblack'); k.beam((0, -2.02, 9.7), (.5, -2.02, 9.45), .13, .07, 'barkblack'); [k.box((.1, .08, .22), (.9*math.sin(q*math.pi/2), -1.99, 9.7+.9*math.cos(q*math.pi/2)), 'barkblack', (0, 90*q, 0), b=.01) for q in range(4)]; k.arch(.7, 1.4, .2, 'brass', 'glowamber', .14, (0, -1.84, 6.3), point=1.2)
     k.lathe([(2.05, 11.25), (2.1, 11.6), (1.85, 12.5), (1.2, 13.2), (.85, 13.35)], 22, 'roofmetal', a0=8); k.lathe([(.7, 13.3), (.55, 13.6), (.95, 14.1), (1.1, 14.6), (.95, 14.6), (.8, 14.2)], 12, 'pipe', caps=False)
     for i in range(8): a = i*math.pi/4; k.tube([(.9*math.cos(a), .9*math.sin(a), 14.0), (1.35*math.cos(a), 1.35*math.sin(a), 14.6), (1.2*math.cos(a), 1.2*math.sin(a), 15.3)], [.1, .09, .03], 6, 'iron')
     k.lathe([(.85, 0), (.85, .05)], 10, 'glowfire', (0, 0, 14.3)); flame(k, (0, 0, 14.3), 2.6)
@@ -340,8 +377,8 @@ def f():
     for x, y, h, r, ax, ay in ((0, .05, 1.15, .36, 22, 4), (.5, -.15, .8, .28, 26, 22), (-.45, -.2, .85, .29, 28, -20), (.1, -.5, .5, .22, 34, 5)):
         k.tube([(x*.2, y*.2, 0), (x*.7, y*.7, h*.6), (x, y, h)], [.035, .03, .025], 5, 'bamboo')
         with k.at(T(x, y, h)@R(ax, ay, 0)):
-            k.lathe([(r*.98, 0), (r, .05), (r*.78, .05), (r*.78, 0), (r*.98, 0)], 16, 'petal', caps=False); [k.beam((0, 0, .025), (r*.85*math.cos(b), r*.85*math.sin(b), .025), .05, .04, 'petal', b=.005) for b in [j*math.pi/4 for j in range(8)]]; k.lathe([(r*.26, 0), (r*.2, .1)], 8, 'glowamber')
-            for j in range(8): b = (j+.5)*math.pi/4; k.blade((r*.95*math.cos(b), r*.95*math.sin(b), .02), (math.cos(b), math.sin(b), .15), r*.42, r*.3, 'blossom', .1, 2, .1, .1, .5)
+            plate(k, [(r*math.cos(math.pi*j/9), r*math.sin(math.pi*j/9)) for j in range(18)], [opening(math.radians(90+72*j), r) for j in range(5)], 0, .05, 'petal', .006); k.lathe([(r*.26, 0), (r*.2, .1)], 8, 'glowamber')
+            for j in range(5): b = math.radians(126+72*j); k.blade((r*.9*math.cos(b), r*.9*math.sin(b), .02), (math.cos(b), math.sin(b), .15), r*.6, r*.95, 'blossom', .1, 3, .1, .1, .5)
     return k
 @asset('Plant_SpikeThorn', 512)
 def f():
@@ -378,33 +415,33 @@ def f():
 
 # --- signs added to the first set -------------------------------------------------------------
 @deco('House_TallGable')
-def f(k): ridge(k, [(0, y) for y in (-2.6, -1.7, -.8, .1, 1.0, 1.9, 2.8)]); roofwheel(k, -1.75, -.6, 1.0); vane(k, 0, -3.35, .42, .55); doorstep(k, 0, -3.3); flame(k, (1.2, .9, 10.65), .9); ticket(k, (-2.2, -3.4, 1.75), .3, .5)
+def f(k): ridge(k, [(0, y) for y in (-2.6, -1.7, -.8, .1, 1.0, 1.9, 2.8)]); doorstep(k, 0, -3.3); ticket(k, (-2.2, -3.4, 1.75), .3, .5)
 @deco('House_Pipeworks')
-def f(k): ridge(k, [(x, 0) for x in (-3.4, -2.5, -.6, .3, 1.2, 2.1, 3.4)]); roofwheel(k, -1.7, -1.75, 1.1); doorstep(k, -2.1, -3.95); stack(k, (2.9, .9, 7.4), 3.2, .42, 1.0); ticket_string(k, (-.2, -3.05, 3.1), (3.4, -3.05, 3.1), 5, .2, .34, .5)
+def f(k): ridge(k, [(x, 0) for x in (-3.4, -2.5, -.6, .3, 1.2, 2.1, 3.4)]); doorstep(k, -2.1, -3.95); stack(k, (2.9, .9, 7.4), 3.2, .42, 0); ticket_string(k, (-.2, -3.05, 3.1), (3.4, -3.05, 3.1), 5, .2, .34, .5)
 @deco('House_CornerInn')
-def f(k): ridge(k, [(1.6, .6+y) for y in (-2.4, -1.6, -.8, 0, 1.6, 2.4)]); roofwheel(k, .15, .2, .95); doorstep(k, -2.3, -3.3); doorstep(k, 2.3, -2.4, 1.7); vane(k, -2.3, -3.05, .4, .4); ticket_string(k, (-.3, -2.5, 3.4), (2.9, -2.5, 3.6), 5, .4, .36, .56)
+def f(k): ridge(k, [(1.6, .6+y) for y in (-2.4, -1.6, -.8, 0, 1.6, 2.4)]); doorstep(k, -2.3, -3.3); doorstep(k, 2.3, -2.4, 1.7); ticket_string(k, (-.3, -2.5, 3.4), (2.9, -2.5, 3.6), 5, .4, .36, .56)
 @deco('House_WatchTower')
-def f(k): wheel(k, (0, 0, 17.5), .75, rays=8, d=.2); wheel(k, (0, wall(k, 0, 6.9)-.12, 6.75), .8, rays=8); doorstep(k, 0, -2.9); [spike(k, (2.3*math.cos(a), 2.3*math.sin(a), 9.55), .9, .16) for a in [math.radians(d) for d in (-108, -72, -36, 0, -144, 180)]]
+def f(k): doorstep(k, 0, -2.95); [spike(k, (2.3*math.cos(a), 2.3*math.sin(a), 9.55), .9, .16) for a in [math.radians(d) for d in (-108, -72, -36, 0, -144, 180)]]
 @deco('House_Workshop')
-def f(k): roofwheel(k, -1.3, -1.9, 1.15, .2, p='wooddark'); flame(k, (2.3, 1.3, 9.7), 1.6); track(k, (-1, -2.9, 0), 3.4, 0, 1.5, .55); ridge(k, [(x, 0) for x in (-3.0, -2.0, -.3, 1.0)], .7, .15)
+def f(k): track(k, (-1, -2.9, 0), 3.4, 0, 1.5, .55); ridge(k, [(x, 0) for x in (-3.0, -2.0, -.3, 1.0)], .7, .15)
 @deco('House_TeaPagoda')
-def f(k): z = max(p.z for p in k.v); wheel(k, (0, 0, z+.35), .6, rays=8, d=.18); wheel(k, (0, wall(k, 0, 3.2)-.1, 3.25), .5, rays=8); doorstep(k, 0, -5.45, 1.7, 1.1); [ticket(k, (s*3.4, -3.4, 1.85), .34, .56, p='clothred', mark='trimgold') for s in (-1, 1)]; [spike(k, (s*(1.3+.6*i), -4.35, .55), .7, .13) for s in (-1, 1) for i in range(3)]
+def f(k): doorstep(k, 0, -5.45, 1.7, 1.1); [ticket(k, (s*3.4, -3.4, 1.85), .34, .56, p='clothred', mark='trimgold') for s in (-1, 1)]; [spike(k, (s*(1.3+.6*i), -4.35, .55), .7, .13) for s in (-1, 1) for i in range(3)]
 @deco('House_CourtyardHall')
 def f(k):
-    z = drop(k, 0, 0)[0].z; wheel(k, (0, 0, z+1.0), 1.0, rays=8, d=.24, glow='glowamber'); ridge(k, [(s*x, 0) for s in (-1, 1) for x in (1.45, 2.05, 2.65)], .7, .14); doorstep(k, 0, -4.95, 1.7, 1.3); ticket_string(k, (-4.4, -3.05, 3.45), (-1.2, -3.05, 3.45), 5, .2, .34, .54); ticket_string(k, (1.2, -3.05, 3.45), (4.4, -3.05, 3.45), 5, .2, .34, .54)
+    ridge(k, [(s*x, 0) for s in (-1, 1) for x in (1.45, 2.05, 2.65)], .7, .14); doorstep(k, 0, -4.95, 1.7, 1.3); ticket_string(k, (-4.4, -3.05, 3.45), (-1.2, -3.05, 3.45), 5, .2, .34, .54); ticket_string(k, (1.2, -3.05, 3.45), (4.4, -3.05, 3.45), 5, .2, .34, .54)
 @deco('House_WindCatcher')
-def f(k): roofwheel(k, -1.5, .7, 1.25, .08, 8); doorstep(k, -.6, -2.9); vane(k, 1.7, 1.0, .4, .2); ticket_string(k, (-2.0, -4.05, 2.62), (.8, -4.05, 2.62), 5, .1, .32, .5); wheel(k, (2.0, -2.72, 2.75), .38, rays=0, n=6, p='brass', d=.1)
+def f(k): doorstep(k, -.6, -3.05); ticket_string(k, (-2.0, -4.05, 2.62), (.8, -4.05, 2.62), 5, .1, .32, .5)
 @deco('House_DomedBazaar')
-def f(k): z = drop(k, 0, 0)[0].z; wheel(k, (0, 0, z+.65), .8, rays=8, d=.2); wheel(k, (0, -4.25, 4.45), .42, p='brass', d=.12, n=6); track(k, (0, -4.6, 0), 2.6, 0, 1.4, .5); [vane(k, x, -2.4, .3, .1, rays=0) for x in (-3.4, 3.4)]; [spike(k, (x, -4.0, 5.1), .75, .15) for x in (-1.7, -.85, .85, 1.7)]
+def f(k): track(k, (0, -4.6, 0), 2.6, 0, 1.4, .5); [spike(k, (x, -4.0, 5.1), .75, .15) for x in (-1.7, -.85, .85, 1.7)]
 @deco('House_Yurt')
-def f(k): wheel(k, (0, 0, 3.95), 1.05, (0, 0, 0), 8, .22, 8, 'woodred', glow='glowamber'); doorstep(k, 0, -3.75, 1.6); [ticket_string(k, (2.9*math.cos(a), 2.9*math.sin(a), 1.75), (2.9*math.cos(a+.75), 2.9*math.sin(a+.75), 1.75), 3, .12, .32, .5, yaw=math.degrees(a+.37)+90) for a in (-2.75, -1.15)]
+def f(k): doorstep(k, 0, -3.75, 1.6); [ticket_string(k, (2.9*math.cos(a), 2.9*math.sin(a), 1.75), (2.9*math.cos(a+.75), 2.9*math.sin(a+.75), 1.75), 3, .12, .32, .5, yaw=math.degrees(a+.37)+90) for a in (-2.75, -1.15)]
 @deco('House_CliffShrine')
-def f(k): z = max(p.z for p in k.v); wheel(k, (0, 0, z+.45), .7, rays=8, d=.2); wheel(k, (0, wall(k, 0, 3.35)-.12, 3.4), .45, p='brass', n=8, d=.12); doorstep(k, 0, -4.7, 1.9, 1.3); [spike(k, (s*x, -3.0, .25), .75, .14) for s in (-1, 1) for x in (1.35, 1.8)]
+def f(k): z = max(p.z for p in k.v); wheel(k, (0, 0, z+.45), .7, rays=8, d=.2); wheel(k, (0, wall(k, 0, 3.6)-.1, 3.62), .42, p='brass', n=8, d=.12); wheel(k, (0, 1.25, 2.55), .55, d=.14, glow='glowlamp'); doorstep(k, 0, -4.7, 1.9, 1.3); [spike(k, (s*x, -3.0, .25), .75, .14) for s in (-1, 1) for x in (1.35, 1.8)]
 @deco('Town_Windmill')
-def f(k): wheel(k, (0, -2.72, 6.7), 1.5, d=.2); doorstep(k, 0, -3.1); vane(k, 0, 0, .4, .2)
+def f(k): doorstep(k, 0, -3.15)
 @deco('Rail_StationHall')
 def f(k):
-    roofwheel(k, -4.6, -1.2, 1.25); roofwheel(k, 4.6, -1.2, 1.25); wheel(k, (0, .6, 14.8), .8, rays=8, d=.22); [stack(k, (s*7.4, 2.75, 4.35), 5.4, .42, 1.0) for s in (-1, 1)]; ticket_string(k, (-6.6, -2.1, 7.6), (-2.5, -2.1, 7.6), 6, .3, .42, .66); ticket_string(k, (2.5, -2.1, 7.6), (6.6, -2.1, 7.6), 6, .3, .42, .66); ridge(k, [(s*x, .25) for s in (-1, 1) for x in (2.2, 3.1, 4.0, 4.9)], .8, .15); [wheel(k, (x, -3.45, 3.75), .36, p='brass', n=6, d=.1) for x in (-4, 0, 4)]
+    [stack(k, (s*7.4, 2.75, 4.35), 5.4, .42, 0) for s in (-1, 1)]; ticket_string(k, (-6.6, -2.1, 7.6), (-2.5, -2.1, 7.6), 6, .3, .42, .66); ticket_string(k, (2.5, -2.1, 7.6), (6.6, -2.1, 7.6), 6, .3, .42, .66); ridge(k, [(s*x, .25) for s in (-1, 1) for x in (2.2, 3.1, 4.0, 4.9)], .8, .15)
 @deco('Rail_TownGate')
 def f(k): wheel(k, (0, -1.95, 10.4), 1.95, rays=8, d=.34); [wheel(k, (s*10.5, 0, 16.8), .7, rays=8, d=.2) for s in (-1, 1)]; [spike(k, (s*x, -1.45, 11.9), 1.5, .28) for s in (-1, 1) for x in (3.6, 5.4)]; [stack(k, (s*12.5, -2.1, 11.2), 2.2, .42, 1.0) for s in (-1, 1)]
 @deco('Rail_CoalHopper')

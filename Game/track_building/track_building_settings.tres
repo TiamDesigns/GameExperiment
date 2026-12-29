@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="NTTrackBuildingSettings" format=3]
+
+[ext_resource type="Script" path="res://track_building/nt_track_building_settings.gd" id="1"]
+
+[resource]
+script = ExtResource("1")

@@ -1,11 +1,12 @@
-"""Makes the calmer color textures in train_look/soft/. Each painted part becomes one color, with a third of the original brushwork kept.
+"""Makes the calmer color textures in train_look/soft/. The specks go, and brick, stone, tile and plank lines stay at about two thirds of their painted strength.
 
 Run after a model or its texture changes, because the copies only fit the texture layout they were made from:
     python Art/GodotLook/train_look/tools/soften_paint.py              every copy that exists
     python Art/GodotLook/train_look/tools/soften_paint.py T_Train_Engine_D  only these, new ones included
 It needs numpy, scipy and opencv-python. nt_look.gd uses the copies when soft_paint is on.
 
-Parts come from the model's own texture islands. That is why bricks, planks and stains inside a part disappear, while trims, windows and stripes stay.
+Each copy mixes three pictures: one flat color for each part, the painted lines without their specks, and the original. Parts come from the model's own texture islands.
+The train keeps the calmer mix it was agreed with, so heroes stay easy to read on its decks.
 """
 import json
 import struct
@@ -23,8 +24,10 @@ LOOK = Path(__file__).resolve().parent.parent
 SOFT = LOOK / "soft"
 TYPES = {5121: np.uint8, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 WIDTHS = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
-# How much of the flat color shows. Lower keeps more of the original brushwork.
-FLAT_SHARE = 0.68
+# How much of the flat color, and of the lines without specks, goes into each copy. The original brushwork fills the rest.
+# A lower first number brings back more bricks and planks. A lower second number brings back more specks.
+TOWN_MIX = (0.35, 0.45)
+TRAIN_MIX = (0.68, 0.0)
 # Colors in one part further apart than this count as different colors, in lightness and in hue.
 LIGHT_GAP, COLOR_GAP = 80, 16
 
@@ -122,7 +125,10 @@ def soften(job):
     spread[unused] = 0
     spread = cv2.dilate(spread, np.ones((7, 7), np.uint8))
     flat[unused] = np.where(spread[unused].any(1)[:, None], spread[unused], flat[unused])
-    out = cv2.addWeighted(flat, FLAT_SHARE, image, 1 - FLAT_SHARE, 0)
+    flat_share, line_share = TRAIN_MIX if path.stem.startswith("T_Train_") else TOWN_MIX
+    # A small filter takes out specks but keeps the lines between bricks.
+    lines = cv2.bilateralFilter(cv2.medianBlur(image, 3), 7, 28, 3)
+    out = cv2.addWeighted(cv2.addWeighted(flat, flat_share, image, 1 - flat_share - line_share, 0), 1, lines, line_share, 0)
     cv2.imwrite(str(SOFT / (path.stem + ".jpg")), out, [cv2.IMWRITE_JPEG_QUALITY, 92, cv2.IMWRITE_JPEG_SAMPLING_FACTOR, cv2.IMWRITE_JPEG_SAMPLING_FACTOR_444])
     return path.stem, len(surfaces)
 

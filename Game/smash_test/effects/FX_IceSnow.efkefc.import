@@ -1,0 +1,17 @@
+[remap]
+
+importer="effekseer.effect"
+type="Resource"
+uid="uid://c1t47ryaerrnv"
+path="res://.godot/imported/FX_IceSnow.efkefc-c570a03668f7e95174c4fadeefc76974.res"
+
+[deps]
+
+source_file="res://smash_test/effects/FX_IceSnow.efkefc"
+dest_files=["res://.godot/imported/FX_IceSnow.efkefc-c570a03668f7e95174c4fadeefc76974.res"]
+
+[params]
+
+scale=1.0
+data_type=0
+compress=true

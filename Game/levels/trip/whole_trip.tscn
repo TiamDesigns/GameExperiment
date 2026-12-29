@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://levels/trip/nt_whole_trip.gd" id="1"]
+[ext_resource type="Resource" path="res://levels/trip/trip_settings.tres" id="2"]
+[ext_resource type="PackedScene" path="res://track/track.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://train/train.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://heroes/hero.tscn" id="6"]
+[ext_resource type="PackedScene" path="res://camera/hero_camera.tscn" id="7"]
+[ext_resource type="Script" path="res://levels/trip/nt_trip_scenery.gd" id="8"]
+[ext_resource type="Script" path="res://track_laying/map/nt_map_screen.gd" id="9"]
+[ext_resource type="Script" path="res://levels/trip/nt_whole_trip_hud.gd" id="10"]
+[ext_resource type="Resource" path="res://train/night_train_settings.tres" id="11"]
+[ext_resource type="PackedScene" path="res://track_building/track_builder.tscn" id="12"]
+
+[node name="WholeTrip" type="Node3D"]
+script = ExtResource("1")
+settings = ExtResource("2")
+
+[node name="Scenery" type="Node3D" parent="."]
+script = ExtResource("8")
+
+[node name="Track" parent="." instance=ExtResource("4")]
+
+[node name="TrackBeyond" parent="." instance=ExtResource("4")]
+
+[node name="Train" parent="." node_paths=PackedStringArray("track") instance=ExtResource("5")]
+track = NodePath("../Track")
+settings = ExtResource("11")
+
+[node name="TrackBuilder" parent="." node_paths=PackedStringArray("train") instance=ExtResource("12")]
+train = NodePath("../Train")
+
+[node name="Hero" parent="." instance=ExtResource("6")]
+
+[node name="HeroCamera" parent="." instance=ExtResource("7")]
+current = true
+
+[node name="Screens" type="CanvasLayer" parent="."]
+
+[node name="Map" type="Control" parent="Screens"]
+script = ExtResource("9")
+
+[node name="Hud" type="Control" parent="Screens"]
+script = ExtResource("10")
+
+[node name="Prompt" type="Label" parent="Screens"]
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24
+
+[node name="Note" type="Label" parent="Screens"]
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -400.0
+offset_top = 150.0
+offset_right = 400.0
+offset_bottom = 190.0
+horizontal_alignment = 1
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 24

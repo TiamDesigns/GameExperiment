@@ -12,7 +12,18 @@ class Kit:
     def __init__(s, seed=1):
         s.v, s.f, s.paint, s.uv, s.rnd, s.cn, s.grad = [], [], [], [], [], [], []
         s.stack = [Matrix()]; s.r = random.Random(seed); s.tubes = []; s.part, s.np = [], 0; s.L = foliage.Leaves(s)
+        s.rooms, s.solids, s.doors, s.indoors = [], [], [], []      # Notes from assets_rooms.py: rooms, furniture, door leaves and the parts that are only seen indoors.
     def at(s, m): return _At(s, m)
+    def inside(s): return _Mark(s, s.indoors)
+    def leaf(s, swing):
+        """Parts added inside this block become one door leaf that turns round the current origin."""
+        M = s.stack[-1]; return _Mark(s, s.doors, hinge=M@Vector(), swing=swing*(1 if M.determinant() > 0 else -1))
+    def carve(s, lo, hi):
+        """Takes out every part that reaches into a box, to clear a doorway of posts and rails."""
+        B = {}
+        for f, n in zip(s.f, s.part): B.setdefault(n, []).extend(f)
+        out = {n for n, q in B.items() if all(min(s.v[i][a] for i in q) < hi[a] and max(s.v[i][a] for i in q) > lo[a] for a in range(3))}
+        for n in ('f', 'uv', 'rnd', 'cn', 'paint', 'part'): setattr(s, n, [x for x, y in zip(getattr(s, n), s.part if n != 'part' else list(s.part)) if y not in out])
     def u(s, a, b): return s.r.uniform(a, b)
     def add(s, V, F, paint, uv=None, smooth=False, fix=False, normal=None, grad=None, rnd=None, wood=None):
         """Adds one part. fix turns faces outward, for convex parts only."""
@@ -177,8 +188,9 @@ class Kit:
         """Arched door or window. Stands on loc, faces -Y. point above 1 makes a pointed arch."""
         r = w/2; zs = h-r*point
         def out(g): return [(-r-g, 0)]+[(-(r+g)*math.cos(math.pi*i/n), zs+(r*point+g)*math.sin(math.pi*i/n)**(1/point)) for i in range(n+1)]+[(r+g, 0)]
+        if glow == 'glowamber': glow = 'glowwindow'
         with s.at(T(*loc)@R(*rot)):
-            s.prism(out(0), d, glow or fill)
+            if glow or fill: s.prism(out(0), d, glow or fill)
             a, b = out(frame), out(0); m = len(a); V = []
             for q in (a, b):
                 for y in (-d/2-.07, d/2): V += [(x, y, z) for x, z in q]
@@ -192,6 +204,7 @@ class Kit:
             s.add(V, G, paint)
     def window(s, w, h, loc, rot=(0, 0, 0), frame='wooddark', glow='glowamber', bars=(1, 1), f=.1, shutter=None):
         """Square window with glazing bars, centred on loc, facing -Y."""
+        if glow == 'glowamber': glow = 'glowwindow'
         with s.at(T(*loc)@R(*rot)):
             s.box((w, .06, h), (0, -.02, 0), glow, b=0.005)
             for sx in (-1, 1): s.box((f, .16, h+2*f), (sx*(w/2+f/2), -.05, 0), frame, b=.015)
@@ -209,6 +222,7 @@ class Kit:
             for sx in (-1, 1): s.box((.16, .22, h+.16), (sx*(w/2+.08), -.02, 0), frame, base=True)
             s.box((w+.5, .26, .2), (0, -.03, h+.2), frame)
     def lantern(s, loc, r=.16, h=.4, glow='glowamber', frame='iron', kind='box'):
+        glow = 'glowlamp'                        # Smooth light. The older flame and glass textures made lanterns look like fires.
         with s.at(T(*loc)):
             if kind == 'paper':
                 s.lathe([(r*.5, -h/2), (r, -h*.28), (r*1.1, 0), (r, h*.28), (r*.5, h/2)], 10, glow)
@@ -255,7 +269,7 @@ class Kit:
         """Splits glow faces from painted ones and bends everything a little, so nothing looks machine-made."""
         zs = [p.z for p in s.v]+[p.z for p in s.L.v] or [1.]; H = s.H = max(zs)-min(0, min(zs))
         def w(p): q = p/max(1.5, H*.35); return p+Vector((noise.noise(q+Vector((3, 0, 0))), noise.noise(q+Vector((0, 7, 0))), .6*noise.noise(q+Vector((0, 0, 11)))))*wonk*min(1, max(p.z, 0)/.6)
-        if wonk: s.v = [w(p) for p in s.v]; s.L.v = [w(p) for p in s.L.v]
+        if wonk: s.v = [w(p) for p in s.v]; s.L.v = [w(p) for p in s.L.v]; [d.update(hinge=w(d['hinge'])) for d in s.doors]
         g = [p in look.GLOWS for p in s.paint]; s.glow = [(s.f[i], s.paint[i], s.part[i]) for i in range(len(g)) if g[i]]; s.gv = s.v
         for n in ('f', 'uv', 'rnd', 'cn', 'part', 'paint'): setattr(s, n, [x for x, y in zip(getattr(s, n), g) if not y])
     def build_glow(s, name):
@@ -270,7 +284,7 @@ class Kit:
                 for a in range(3): q[0][a] = min(q[0][a], s.gv[i][a]); q[1][a] = max(q[1][a], s.gv[i][a])
         V, F, U, veil = [], [], [], []
         for f, p, n in s.glow:
-            lo, hi = B[n]; z = hi-lo; ax = (0 if z.x >= z.y else 1, 2) if z.z > .25*max(z.x, z.y) else (0, 1); c = GLOW[{'glowdim': 'dim', 'glowdimviolet': 'dimviolet'}.get(p, p[4:])]; e = .03
+            lo, hi = B[n]; z = hi-lo; ax = (0 if z.x >= z.y else 1, 2) if z.z > .25*max(z.x, z.y) else (0, 1); c = GLOW[{'glowdim': 'dim', 'glowdimviolet': 'dimviolet', 'glowwindow': f'window{n % 4}'}.get(p, p[4:])]; e = .03
             F.append(tuple(range(len(V), len(V)+len(f)))); V += [s.gv[i] for i in f]; veil.append(p == 'glowmist')
             for i in f: u, v = [min(1, max(0, (s.gv[i][a]-lo[a])/max(1e-4, z[a]))) for a in ax]; U += [(c[0]+c[2]*(e+(1-2*e)*u))/1024, 1-(c[1]+c[3]*(1-e-(1-2*e)*v))/1024]
         me = bpy.data.meshes.new(name); me.from_pydata([tuple(p) for p in V], [], F); me.uv_layers.new(name='UVMap').data.foreach_set('uv', U); ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); ob['veil'] = any(veil)
@@ -280,7 +294,7 @@ class Kit:
         """Fires near leaves: (middle, reach)."""
         P = {}
         for f, p, n in s.glow:
-            if p in ('glowfire', 'glowamber', 'glowberry'): P.setdefault(n, []).extend(s.gv[i] for i in f)
+            if p in ('glowfire', 'glowamber', 'glowberry', 'glowlamp', 'glowwindow'): P.setdefault(n, []).extend(s.gv[i] for i in f)
         out = []
         for q in P.values(): c = sum(q, Vector())/len(q); r = max((v-c).length for v in q); out.append((c, max(.16, min(1.1, r*2.6))))
         return out
@@ -297,6 +311,7 @@ class Kit:
         uv = me.uv_layers.new(name='UVMap'); q = me.uv_layers.new(name='puv'); q.data.foreach_set('uv', [c for f in s.uv for u in f for c in u])
         a = me.attributes.new('rnd', 'FLOAT', 'FACE'); a.data.foreach_set('value', s.rnd)
         a = me.attributes.new('grad', 'FLOAT', 'POINT'); a.data.foreach_set('value', [p.z/H if g is None else g for p, g in zip(s.v, s.grad)])
+        for n, V in (('leaf', [next((i+1 for i, d in enumerate(s.doors) if d['a'] < q <= d['b']), 0) for q in s.part]), ('indoors', [int(any(d['a'] < q <= d['b'] for d in s.indoors)) for q in s.part])): me.attributes.new(n, 'INT', 'FACE').data.foreach_set('value', V)
         me.shade_smooth(); me.set_sharp_from_angle(angle=math.radians(smooth_angle))
         if any(s.cn):
             loops = []
@@ -309,6 +324,12 @@ class _At:
     def __init__(s, k, m): s.k, s.m = k, m
     def __enter__(s): s.k.stack.append(s.k.stack[-1]@s.m)
     def __exit__(s, *a): s.k.stack.pop()
+
+class _Mark:
+    """Remembers which parts were added while it was open: the ones numbered above a, up to b."""
+    def __init__(s, k, out, **note): s.k, s.out, s.note = k, out, note
+    def __enter__(s): s.a = s.k.np
+    def __exit__(s, *q): s.out.append(dict(s.note, a=s.a, b=s.k.np))
 
 def _norm(V, f):
     n = Vector()

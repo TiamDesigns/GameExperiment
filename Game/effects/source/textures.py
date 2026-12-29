@@ -254,21 +254,23 @@ def decals():
     def ring(r, w):
         d.ellipse([C - r, C - r, C + r, C + r], outline=255, width=w)
 
-    # the sacred wheel: spoked rail wheel inside a ring of track
-    ring(500, 12)
-    ring(420, 12)
-    for i in range(48):
-        t = i / 48 * 6.2832
-        d.line([(C + np.cos(t) * 408, C + np.sin(t) * 408), (C + np.cos(t) * 508, C + np.sin(t) * 508)], fill=255, width=16)
-    ring(330, 34)
-    ring(276, 8)
-    ring(86, 26)
-    for i in range(8):
-        t = i / 8 * 6.2832
-        a, b = np.array((np.cos(t), np.sin(t))), np.array((-np.sin(t), np.cos(t)))
-        d.polygon([tuple(C + a * 80 + b * 20), tuple(C + a * 300 + b * 9), tuple(C + a * 300 - b * 9), tuple(C + a * 80 - b * 20)], fill=255)
-        q = C + a * 365
-        d.polygon([tuple(q + a * 26), tuple(q + b * 13), tuple(q - a * 26), tuple(q - b * 13)], fill=255)
+    # the iron wheel inside a ring of track. The ties stay between the rails, so the edge never looks like a gear
+    ring(500, 14)
+    ring(424, 14)
+    for i in range(40):
+        t = i / 40 * 6.2832
+        d.line([(C + np.cos(t) * 416, C + np.sin(t) * 416), (C + np.cos(t) * 492, C + np.sin(t) * 492)], fill=170, width=16)
+    d.ellipse([C - 300, C - 300, C + 300, C + 300], fill=80)
+    ring(350, 52)
+    for i in range(5):
+        t = -np.pi / 2 + i * 1.25664
+        lip = [(-20, 205), (-17, 235), (0, 246), (17, 235), (20, 205), (15, 142), (0, 128), (-15, 142)]
+        q = [(C + np.cos(t + np.radians(a)) * r, C + np.sin(t + np.radians(a)) * r) for a, r in lip]
+        d.polygon(q, fill=0)
+        d.line(q + q[:2], fill=255, width=13, joint="curve")
+    d.ellipse([C - 86, C - 86, C + 86, C + 86], fill=80)
+    ring(86, 24)
+    d.ellipse([C - 30, C - 30, C + 30, C + 30], fill=255)
     put("wheel_mark", (255, 255, 255), np.asarray(im) / 255.0)
     # star shaped crack in the ground
     im = Image.new("L", (S, S))

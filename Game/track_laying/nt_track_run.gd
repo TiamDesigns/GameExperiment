@@ -63,7 +63,7 @@ func advance(delta: float, new_nose: float) -> void:
 		_last_look = nose
 		plan.pick_up_behind(nose - _train_length)
 		region.uncover(at, settings.sight)
-	if at.distance_to(region.town) < TOWN_REACH:
+	if _has_arrived(at):
 		state = State.ARRIVED
 		arrived.emit()
 		return
@@ -192,6 +192,11 @@ func find_way(to: Vector2, care := 1.0) -> PackedVector2Array:
 	way.append_array(_get_finder(care).get_point_path(_to_cell(ahead), _to_cell(_clamp_inside(to))))
 	way.append(_clamp_inside(to))
 	return way
+
+
+## Returns true if the train is at the next town.
+func _has_arrived(at: Vector2) -> bool:
+	return at.distance_to(region.town) < TOWN_REACH
 
 
 func _meet(site: NTRegionSite) -> void:

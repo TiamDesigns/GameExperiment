@@ -1,12 +1,16 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_c12xg"]
-[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_BoilerHearth.glb" id="2_baklf"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_baklf"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_BoilerHearth.glb" id="2_bsa6b"]
+[ext_resource type="Script" path="res://train_look/nt_house.gd" id="3_qpl1h"]
 
-[node name="House_BoilerHearth" type="Node3D" unique_id=1539462807]
-script = ExtResource("1_c12xg")
+[node name="House_BoilerHearth" type="Node3D" unique_id=263963142]
+script = ExtResource("1_baklf")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="SM_House_BoilerHearth2" type="Node3D" parent="." unique_id=1105486781 instance=ExtResource("2_baklf")]
+[node name="SM_House_BoilerHearth2" type="Node3D" parent="." unique_id=1010990778 instance=ExtResource("2_bsa6b")]
+
+[node name="House" type="Node3D" parent="." unique_id=1363598946]
+script = ExtResource("3_qpl1h")

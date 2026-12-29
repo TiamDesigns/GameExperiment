@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_qqlev"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_Town_Windmill.glb" id="2_jsdgt"]
+[ext_resource type="Script" path="res://train_look/nt_house.gd" id="3_c6mjq"]
+
+[node name="Town_Windmill" type="Node3D" unique_id=1850375573]
+script = ExtResource("1_qqlev")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_Town_Windmill2" type="Node3D" parent="." unique_id=249062825 instance=ExtResource("2_jsdgt")]
+
+[node name="House" type="Node3D" parent="." unique_id=2054121951]
+script = ExtResource("3_c6mjq")

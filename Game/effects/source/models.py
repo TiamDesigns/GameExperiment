@@ -126,24 +126,26 @@ def save(name, mesh, pal, line=None, thick=0.05, fade=None):
     return n
 
 
-def wheel(m, c, r, w, mat, spokes=10, rim="rim"):
+def wheel(m, c, r, w, mat, rim="rim"):
+    "The iron wheel used across the game: a smooth rim round a disc with five openings, never open spokes."
     c = np.array(c, float)
     ax = np.array([0, 0, 1.0])
     m.lathe(c - ax * w / 2, ax, [(0, r * 0.8), (0, r), (w, r), (w, r * 0.8), (0, r * 0.8)], rim, 28)
     m.lathe(c - ax * w * 0.6, ax, [(0, 0), (0, r * 0.2), (w * 1.2, r * 0.2), (w * 1.2, 0)], mat, 10)
-    for i in range(spokes):
-        t = i / spokes * 2 * np.pi
-        a = np.array([np.cos(t), np.sin(t), 0])
-        b = np.array([-np.sin(t), np.cos(t), 0])
-        h = 0.035 * r / 0.5
+
+    def slab(a0, a1, r0, r1):
         for z, o in ((w * 0.3, 1), (-w * 0.3, -1)):
-            q = [
-                c + a * r * 0.15 - b * h + ax * z,
-                c + a * r * 0.84 - b * h + ax * z,
-                c + a * r * 0.84 + b * h + ax * z,
-                c + a * r * 0.15 + b * h + ax * z,
-            ]
-            m.quad(*(q if o > 0 else q[::-1]), mat)
+            q = [c + ax * z + np.array([np.cos(a), np.sin(a), 0]) * r * k for a, k in ((a0, r0), (a0, r1), (a1, r1), (a1, r0))]
+            m.quad(*(q[::-1] if o > 0 else q), mat)
+
+    for i in range(5):
+        t = np.pi / 2 + i * 2 * np.pi / 5
+        gap, step = np.radians(20), 2 * np.pi / 5
+        slab(t + gap, t + step / 2, 0.15, 0.82)
+        slab(t + step / 2, t + step - gap, 0.15, 0.82)
+        for a in (t - gap, t):
+            slab(a, a + gap, 0.15, 0.36)
+            slab(a, a + gap, 0.66, 0.82)
 
 
 def engine():
@@ -180,7 +182,7 @@ def engine():
         m.box((-0.1, 0.92, s * 1.2), (4.2, 0.16, 0.1), "trim")
         m.box((2.7, 1.0, s * 1.24), (2.2, 0.1, 0.1), "trim")  # rods
         for x in (3.35, 4.45):
-            wheel(m, (x, 0.5, s * 0.78), 0.48, 0.16, "trim", 8)
+            wheel(m, (x, 0.5, s * 0.78), 0.48, 0.16, "trim")
         m.lathe((4.95, 1.25, s * 0.85), X, [(0, 0.12), (0.35, 0.12), (0.35, 0.28), (0.45, 0.28), (0.45, 0)], "trim", 12)
     m.box((4.85, 1.25, 0), (0.25, 0.5, 2.7), "accent")
     m.box((0.6, 1.1, 0), (8.0, 0.4, 1.1), "under")
@@ -209,7 +211,7 @@ def engine():
 def axle(r=1.0):
     m = Mesh()
     for s in (-1, 1):
-        wheel(m, (0, 0, s * 0.8), r, 0.18, "trim", 12)
+        wheel(m, (0, 0, s * 0.8), r, 0.18, "trim")
     m.lathe((0, 0, -0.8), (0, 0, 1), [(0, 0.1), (1.6, 0.1)], "under", 8)
     return m
 
@@ -222,7 +224,7 @@ def tender():
     m.box((0, 1.12, 0), (5.6, 0.25, 2.4), "under")
     for s in (-1, 1):
         for x in (-1.8, 0, 1.8):
-            wheel(m, (x, 0.55, s * 0.8), 0.55, 0.16, "trim", 8)
+            wheel(m, (x, 0.55, s * 0.8), 0.55, 0.16, "trim")
         m.box((0, 2.05, s * 1.31), (4.6, 0.1, 0.06), "trim")
         m.box((0, 2.6, s * 1.31), (4.6, 0.08, 0.06), "trim")
     return m
@@ -241,7 +243,7 @@ def coach(panels=None):
         for s in (-1, 1):
             for b in (-3.7, 3.7):
                 for x in (-0.85, 0.85):
-                    wheel(m, (b + x, 0.5, s * 0.8), 0.5, 0.16, "trim", 8)
+                    wheel(m, (b + x, 0.5, s * 0.8), 0.5, 0.16, "trim")
                 m.box((b, 0.75, s * 0.95), (2.6, 0.3, 0.12), "under")
             for i in range(6):
                 x = -4.4 + i * 1.76
@@ -441,7 +443,7 @@ def arch():
     for s in (-1, 1):
         for k in range(3):
             m.box((0, 0.36 + k * 0.74, s * (2.8 + 0.1 * (k % 2))), (1.0, 0.7, 1.0 + 0.16 * (k % 2)), "s")
-    wheel(m, (0, 0, 0), 0.8, 0.2, "g", 8, "g")
+    wheel(m, (0, 0, 0), 0.8, 0.2, "g", "g")
     return m
 
 

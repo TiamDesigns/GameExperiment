@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://ggdytdllfdm1"
+
+[deps]
+
+files=["res://levels/trip/text/trip_text.en.translation", "res://levels/trip/text/trip_text.zh.translation"]
+
+source_file="res://levels/trip/text/trip_text.csv"
+dest_files=["res://levels/trip/text/trip_text.en.translation", "res://levels/trip/text/trip_text.zh.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

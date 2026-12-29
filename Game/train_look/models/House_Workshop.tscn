@@ -1,12 +1,16 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_exvt4"]
-[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_Workshop.glb" id="2_xnr2c"]
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_xnr2c"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_Workshop.glb" id="2_fi3nf"]
+[ext_resource type="Script" path="res://train_look/nt_house.gd" id="3_qwwi5"]
 
-[node name="House_Workshop" type="Node3D" unique_id=401314843]
-script = ExtResource("1_exvt4")
+[node name="House_Workshop" type="Node3D" unique_id=867620541]
+script = ExtResource("1_xnr2c")
 emission_energy = 1.9
 shine = 1.15
 shine_color = Color(1, 0.8, 0.52, 1)
 
-[node name="SM_House_Workshop2" type="Node3D" parent="." unique_id=239700203 instance=ExtResource("2_xnr2c")]
+[node name="SM_House_Workshop2" type="Node3D" parent="." unique_id=703796600 instance=ExtResource("2_fi3nf")]
+
+[node name="House" type="Node3D" parent="." unique_id=1714263963]
+script = ExtResource("3_qwwi5")

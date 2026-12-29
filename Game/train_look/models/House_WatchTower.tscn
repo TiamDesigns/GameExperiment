@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://train_look/nt_look.gd" id="1_yovkm"]
+[ext_resource type="PackedScene" path="res://train_look/env/Models/SM_House_WatchTower.glb" id="2_48ytv"]
+[ext_resource type="Script" path="res://train_look/nt_house.gd" id="3_wo64a"]
+
+[node name="House_WatchTower" type="Node3D" unique_id=585177652]
+script = ExtResource("1_yovkm")
+emission_energy = 1.9
+shine = 1.15
+shine_color = Color(1, 0.8, 0.52, 1)
+
+[node name="SM_House_WatchTower2" type="Node3D" parent="." unique_id=57380936 instance=ExtResource("2_48ytv")]
+
+[node name="House" type="Node3D" parent="." unique_id=457568111]
+script = ExtResource("3_wo64a")
