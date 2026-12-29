@@ -1,0 +1,21 @@
+{
+	"difficulties": [
+		{"id": "mild", "fog_speed": 0.8, "enemy_strength": 0.75, "fuel": 1.3},
+		{"id": "long", "fog_speed": 1.0, "enemy_strength": 1.0, "fuel": 1.0},
+		{"id": "endless", "fog_speed": 1.25, "enemy_strength": 1.35, "fuel": 0.75}
+	],
+	"first_difficulty": "long",
+	"heroes": [
+		{"id": "warrior", "accent": "e8622c", "model": "res://testing_area/heroes/Warrior_*.glb"},
+		{"id": "rogue", "accent": "27a896", "model": "res://testing_area/heroes/Rogue_*.glb"},
+		{"id": "mage", "accent": "e9b72f", "model": "res://testing_area/heroes/Mage_*.glb"},
+		{"id": "priest", "accent": "a08cf0", "model": "res://testing_area/heroes/Priest_*.glb"}
+	],
+	"next_scenes": [
+		"res://levels/trip/whole_trip.tscn",
+		"res://track_laying/track_laying_test.tscn"
+	],
+	"descent_seconds": 11.0,
+	"return_seconds": 6.0,
+	"depart_seconds": 8.0
+}

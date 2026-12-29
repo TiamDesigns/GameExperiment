@@ -1,0 +1,57 @@
+keys,en,zh
+Intro.Difficulty.Endless,Endless Night,无尽之夜
+Intro.Difficulty.Endless.Line,For those who have come back before.,献给曾经归来的人。
+Intro.Difficulty.Heading,Difficulty,难度
+Intro.Difficulty.Long,Long Night,长夜
+Intro.Difficulty.Long.Line,The night as it is meant to be.,黑夜本来的样子。
+Intro.Difficulty.Mild,Mild Night,微夜
+Intro.Difficulty.Mild.Line,For a first journey.,适合第一次启程。
+Intro.Hero.GoodAt,Good at,擅长
+Intro.Hero.Mage.Bad,Mana doesn’t come back by itself. Run dry and you must stop for water.,法力不会自行恢复。耗尽后必须停下来加水。
+Intro.Hero.Mage.Good,"Full power from the first turn, and the strongest opening.",第一回合便火力全开，开局最强。
+Intro.Hero.Mage.Name,Mage,法师
+Intro.Hero.Mage.Quote,I am the one who decides where everyone gets off.,每个人在哪一站下车，由我决定。
+Intro.Hero.Mage.Resource,Mana,法力
+Intro.Hero.Mage.Title,The Inspector,查票员
+Intro.Hero.Priest.Bad,The slowest to finish a fight. Every big heal is Mana you can’t strike with.,结束战斗最慢。每次大治疗，都会占去攻击所需的法力。
+Intro.Hero.Priest.Good,"Lasting. Mana trickles back every turn, and basic attacks heal a little.",持久作战。法力每回合缓缓恢复，普通攻击也能稍稍治疗自己。
+Intro.Hero.Priest.Name,Priest,牧师
+Intro.Hero.Priest.Quote,I am the one who stays awake so that everyone else can arrive.,我彻夜不眠，好让其他人都能抵达。
+Intro.Hero.Priest.Resource,Mana,法力
+Intro.Hero.Priest.Title,The Night Steward,守夜人
+Intro.Hero.Resource,Main resource,主要资源
+Intro.Hero.Rogue.Bad,"Two big hits leave you tired. Dodging, healing and attacking share one pool.",两次重击便会疲惫。闪避、治疗与攻击共用同一份精力。
+Intro.Hero.Rogue.Good,"Always having a move, because Energy comes back every turn.",总有招可出，因为精力每回合都会恢复。
+Intro.Hero.Rogue.Name,Rogue,盗贼
+Intro.Hero.Rogue.Quote,I am the one who never paid for a seat and always knows the way out.,我从不买票，却总知道出路在哪。
+Intro.Hero.Rogue.Resource,Energy,精力
+Intro.Hero.Rogue.Title,The Stowaway,逃票客
+Intro.Hero.StrugglesWith,Struggles with,弱点
+Intro.Hero.Warrior.Bad,"A cold start. The first two turns are weak, and healing spends your Grit.",起步慢。前两回合较弱，治疗也要消耗毅力。
+Intro.Hero.Warrior.Good,"Turning trouble into strength, because every attack on you builds Grit.",化险为力，每次受到攻击都会积累毅力。
+Intro.Hero.Warrior.Name,Warrior,战士
+Intro.Hero.Warrior.Quote,I am the one who keeps the fire hotter than I can stand.,我让炉火烧得比我能承受的还要旺。
+Intro.Hero.Warrior.Resource,Grit,毅力
+Intro.Hero.Warrior.Title,The Stoker,司炉
+Intro.Hint.Called,Left and right: another hero    Enter or A: take    Esc or B: back,左右：换英雄    回车或 A：选定    Esc 或 B：返回
+Intro.Hint.Looking,Left and right: look    Enter or A: call forward    Esc or B: back,左右：查看    回车或 A：请上前    Esc 或 B：返回
+Intro.Hint.Menu,Arrows or stick: move    Enter or A: choose,方向键或摇杆：移动    回车或 A：选择
+Intro.Hint.Ready,Enter or A: depart    Esc or B: back,回车或 A：发车    Esc 或 B：返回
+Intro.Menu.Begin,Begin,开始
+Intro.Menu.Language,中文,English
+Intro.Menu.Quit,Quit,退出
+Intro.Players.Coop,Co-op,双人合作
+Intro.Players.Coop.Line,"Two players, two heroes.",两位玩家，两位英雄。
+Intro.Players.Heading,Players,玩家
+Intro.Players.Solo,Solo,单人
+Intro.Players.Solo.Line,"One player, one hero.",一位玩家，一位英雄。
+Intro.Select.Back,Back,返回
+Intro.Select.Depart,Depart,发车
+Intro.Select.Heading,Someone has to go,总得有人去
+Intro.Select.Player1,Player 1,玩家一
+Intro.Select.Player2,Player 2,玩家二
+Intro.Select.Ready,The line is clear,前路已通
+Intro.Select.Take,Take this hero,选定这位英雄
+Intro.Title.Name,The Night Train,夜行列车
+Intro.Title.Press,Press any key,按任意键
+Intro.Title.Tagline,The wall holds. The train must not wait.,高墙尚在，列车不可久候。
