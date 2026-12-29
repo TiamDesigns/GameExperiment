@@ -708,7 +708,7 @@ def engine():
         pts = [cg + sd * x * 1.25 + up_in * y * 0.9 for x, y in fl]
         for idx in ((0, 1, 11), (1, 2, 10, 11), (2, 3, 4), (2, 4, 9, 10), (4, 5, 8, 9), (5, 6, 7, 8)):
             q = [pts[i] for i in idx]
-            p.poly(q if (q[1] - q[0]).cross(q[2] - q[0]).dot(nvs) > 0 else q[::-1], "Flame")
+            p.poly(q if (q[1] - q[0]).cross(q[2] - q[0]).dot(nvs) > 0 else q[::-1], "WindowFire")
         for t in (0.33, 0.67):
             p.beam(W[0].lerp(W[1], t) - nvs * 0.02, W[3].lerp(W[2], t) - nvs * 0.02, 0.1, 0.16, "Bronze", up=nvs, bev=0.02)
         # Beak edges.
@@ -843,7 +843,7 @@ def engine():
 
 
 def fuel_hole(p):
-    """Long open pit in the deck with a low yellow rim, a fence on all four sides, pipes on its walls and a coal fire at the bottom.
+    """Long open pit in the deck with a low brass rim, a fence on all four sides, pipes on its walls and a coal fire at the bottom.
     The fence is waist high, so fuel is thrown over it."""
     lx, ly, rm, X = HATCH_LX, HATCH_HW, HATCH_RIM, HATCH_X
     top = RIM_H
@@ -853,7 +853,7 @@ def fuel_hole(p):
     fs = [p.bm.faces.new((a[i], a[(i + 1) % 4], b[(i + 1) % 4], b[i])) for a, b in zip(R_, R_[1:]) for i in range(4)]
     for f in fs: f.normal_update()
     if fs[8].normal.z < 0: bmesh.ops.reverse_faces(p.bm, faces=fs)
-    p._finish(fs, "Hazard")
+    p._finish(fs, "Bronze")
     k = rm * 0.5
     for q, r in zip(ring(k, top), ring(k, top)[1:] + ring(k, top)[:1]):
         m = 4 if abs((r - q).x) > 1 else 2                   # as many bays as the fence has
@@ -880,24 +880,32 @@ def fuel_hole(p):
             p.cyl(q, q + UP * 0.07, 0.1, "RailTop", n=8)
             if j: p.lathe(q + UP * h - d * 0.08, d, [(0.06, 0), (0.09, 0), (0.09, 0.16), (0.06, 0.16)], "RailTop", n=8)
         p.lathe(a + UP * (h - 0.09), UP, [(0.0, 0), (0.1, 0.03), (0.1, 0.15), (0, 0.19)], "RailTop", n=8)
-    # Pipes and planks on the walls you can see from above.
+    # The furnace is lined with fire bricks. The painted light on them comes from the coal.
+    lean = lambda z: -0.12 + 0.17 * (z - PIT_Z) / 2.35 - 0.015        # the walls of the pit lean outwards
+    lo, hi = (ring(lean(z), z - DECK_Z) for z in (PIT_Z + 0.1, DECK_Z - 0.29))
+    for i in range(4):
+        j = (i + 1) % 4
+        p.poly([lo[j], lo[i], hi[i], hi[j]], "FireBrick")
+    # Pipes and iron ribs on the walls you can see from above.
     yw = ly - 0.14
     pipe(p, [(X - 2.3, yw + 0.17, 3.75), (X - 2.3, yw, 3.75), (X - 0.2, yw, 3.75), (X - 0.2, yw, 3.2), (X + 1.9, yw, 3.2), (X + 1.9, yw + 0.17, 3.2)], 0.12)
     pipe(p, [(X - lx - 0.05, -0.9, 3.5), (X - lx + 0.14, -0.9, 3.5), (X - lx + 0.14, 0.5, 3.5), (X - lx + 0.14, 0.5, 2.7)], 0.13)
     for i in range(9):
         x = X - lx + 0.35 + i * (2 * lx - 0.7) / 8
-        p.beam((x, ly - 0.03, PIT_Z + 0.2), (x, ly + 0.0, DECK_Z - 0.12), 0.07, 0.05, "Wood", up=(0, 1, 0))
+        p.beam((x, ly + lean(PIT_Z + 0.2), PIT_Z + 0.2), (x, ly + lean(DECK_Z - 0.12), DECK_Z - 0.12), 0.09, 0.08, "IronDark", up=(0, 1, 0))
     c = V(X, 0, PIT_Z + 0.28)
-    nx, ny = 10, 6
+    # A bed of burning coal, highest in the middle, with lumps half sunk in it. The game puts the flames on top.
+    nx, ny = 14, 7
     rr = random.Random(5)
-    zz = {(i, j): rr.random() * 0.34 for i in range(nx + 1) for j in range(ny + 1)}
+    zz = {(i, j): rr.random() * 0.2 + 0.16 * math.sin(math.pi * i / nx) * math.sin(math.pi * j / ny) for i in range(nx + 1) for j in range(ny + 1)}
     g = lambda a, b: c + V((a / nx * 2 - 1) * (lx - 0.06), (b / ny * 2 - 1) * (ly - 0.06), zz[a, b])
     for i in range(nx):
         for j in range(ny):
-            p.poly([g(i, j), g(i + 1, j), g(i + 1, j + 1), g(i, j + 1)], "Glow")
-    for k in range(26):
+            p.poly([g(i, j), g(i + 1, j), g(i + 1, j + 1), g(i, j + 1)], "Embers")
+    for k in range(58):
         a, b = rr.uniform(-lx + 0.3, lx - 0.3), rr.uniform(-ly + 0.25, ly - 0.25)
-        p.lathe(c + V(a, b, 0.14), (rr.random() - 0.5, rr.random() - 0.5, 1), [(0, -0.1), (0.27, 0.1), (0, 0.3)], "Coal", n=5)
+        w = rr.uniform(0.13, 0.27)
+        p.lathe(c + V(a, b, 0.12), (rr.random() - 0.5, rr.random() - 0.5, 1), [(0, -0.1), (w, 0.0), (w * 0.85, 0.5 * w), (0, 0.95 * w)], "Embers", n=rr.choice((5, 6, 7)))
 
 
 def main_stack(p):
@@ -978,7 +986,7 @@ def deck_extras():
     # Grille on the front end.
     f = V(L, 0, z)
     p.lathe(f, (1, 0, 0), [(1.02, 0), (1.02, 0.12), (0.74, 0.14), (0.7, 0.03)], "Bronze", n=20)
-    p.lathe(f, (1, 0, 0), [(0.72, 0.03), (0, 0.035)], "Glow", n=20)
+    p.lathe(f, (1, 0, 0), [(0.72, 0.03), (0, 0.035)], "Glass", n=20)
     for i in range(-4, 5):
         y = i * 0.155
         hh = math.sqrt(max(0.01, 0.72 ** 2 - y * y))

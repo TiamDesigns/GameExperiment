@@ -9,6 +9,7 @@ Made for Godot 4.8 (standard) with the Forward+ renderer and Effekseer for Godot
 | 1 / 2 / 3 | Day scene / night town / the train arriving in town |
 | Space, F (scene 3) | Play the arrival again, film cameras on or off |
 | R | The picture's camera |
+| B | Perfect burn on or off: blue fire, blue windows and the blue light under the train |
 | G | Play from the game's 25 m camera with a stand-in hero |
 | Arrow keys, C, T, V (after G) | Walk through the town and on the train, change the camera, turn it round the train, switch the smoke's clear view on or off |
 | Right mouse + W A S D, Q E, Shift | Fly around, down and up, faster |
@@ -40,7 +41,8 @@ Press G, then use the arrow keys. In scene 3 the hero starts in the station yard
 
 Copy the `train_look` folder and `addons/effekseer`. Then copy the two entries under `[shader_globals]` from `project.godot`, because the shaders need them. Paths start with `res://train_look/`, so keep the folder's name and place.
 
-- **Paint any model:** put it under a node with `nt_look.gd`. It keeps the model's textures and adds the light steps. `aura_strength` 0 turns the blue light off.
+- **Paint any model:** put it under a node with `nt_look.gd`. It keeps the model's textures and adds the light steps. `aura_strength` 0 turns the blue light off for good.
+- **Furnace fire:** `nt_furnace_fire.gd` draws the flames, sparks and light in the engine's pit. `level` is how high the fire burns, and 0 is out. `perfect` goes from 0, a normal orange fire, to 1, the blue perfect burn. It passes both on to the `painters` you give it, so the windows, the coal and the light under the train always match the fire.
 - **Ink lines:** copy the `InkLines` node from a scene's camera to your own camera. They are thin and only run round the outside of an object, never on corners or details inside it. Everything under one `nt_look.gd` node counts as one object, so give each building, prop or character its own. A model without `nt_look.gd` gets a line too if its roughness is 0.55 or more.
 - **Effects:** `effects/*.efkefc` go on an EffekseerEmitter3D node. The editable versions are `effects/source/*.efkproj`, for the Effekseer 1.80.8 editor.
 - **Spirit wisps:** the `SpiritAura` node holds one wisp mesh per car and moves with the train. `drag` on `nt_wisp.gdshader` is 0 when the train stands and 1 at full speed. The older `FX_Spirit*` effects are no longer used.

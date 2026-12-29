@@ -1,5 +1,6 @@
 extends Camera3D
 ## Look around the scene: hold the right mouse button and move the mouse, W A S D to fly, Q and E for down and up, Shift for faster.
+## B turns the perfect burn on and off: blue fire, blue windows and the blue light under the train.
 ## R returns to the picture's view. 1, 2 and 3 switch between the day scene, the night town and the train arriving in town.
 ## G plays from the game's camera with a stand-in hero, starting at the scene's HeroStart marker or on the train's deck: arrow keys walk, C changes the camera, T turns it round the train, V switches the smoke's clear view on and off.
 

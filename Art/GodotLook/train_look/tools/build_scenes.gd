@@ -66,6 +66,10 @@ func train(look: Dictionary, aura: float) -> void:
 	own(g)
 	var t := inst(R + "train/Godot/night_train.tscn", g)
 	t.name = "NightTrain"
+	# The live fire in the engine's pit. aura() hands it the spirit light.
+	var fire := Node3D.new(); fire.name = "Furnace"; fire.set_script(load(R + "nt_furnace_fire.gd")); fire.position = Vector3(0, 2.8, 0.3)
+	own(fire, g)
+	fire.set("painters", [g] as Array[Node3D]); fire.set("has_test_key", true)
 	var tr := Node3D.new(); tr.name = "Track"; tr.set_script(load(R + "nt_look.gd")); own(tr)
 	tr.set("tint", Color(0.80, 0.78, 0.80))
 	for i in range(-5, 8): inst(R + "train/Godot/SM_Track_Straight.glb", tr, Transform3D(Basis(), Vector3(0, 0, i * 16.8)))
@@ -277,6 +281,8 @@ func aura() -> void:
 			var z := -8.0 + i * 11.0
 			lamp(g, s * 7.2, 0.5, z, 3.2, 0.55, "2a90ff")
 	lamp(g, 0, 0.5, -12.5, 5.0, 0.6, "2a90ff")
+	# It only shows during a perfect burn.
+	top.get_node("Train/Furnace").set("spirit_light", g)
 
 func town(t: Node) -> void:
 	# Places were measured from the picture by casting each building's base back onto the ground.

@@ -5,7 +5,7 @@ from mathutils import Vector, Matrix
 from mathutils.bvhtree import BVHTree
 
 ROLES = ["Iron", "IronDark", "Bronze", "Wood", "WoodDark", "Canvas", "Glow", "Coal", "Stone", "ClothRed", "Leather",
-         "Steel", "Deck", "Dark", "Flame", "Hazard", "ClothTeal", "AccentRed", "AccentOrange", "AccentTeal", "RailTop", "Plate", "Copper", "RivetGold", "RivetIron", "Glass", "Tie", "Ballast", "Gravel"]
+         "Steel", "Deck", "Dark", "Flame", "Hazard", "ClothTeal", "AccentRed", "AccentOrange", "AccentTeal", "RailTop", "Plate", "Copper", "RivetGold", "RivetIron", "Glass", "Tie", "Ballast", "Gravel", "Embers", "WindowFire", "FireBrick"]
 R = {n: i for i, n in enumerate(ROLES)}
 
 
