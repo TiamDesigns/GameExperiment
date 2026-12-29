@@ -45,6 +45,7 @@
 [ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_SteamNight.efkefc" id="43_8nsib"]
 [ext_resource type="Script" path="res://train_look/fly_camera.gd" id="44_sik01"]
 [ext_resource type="Shader" path="res://train_look/shaders/nt_ink.gdshader" id="45_6wbio"]
+[ext_resource type="Script" path="res://train_look/nt_furnace_fire.gd" id="99_furna"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e1w3x"]
 shader = ExtResource("1_rc5wu")
@@ -271,6 +272,13 @@ shine_color = Color(1, 0.8, 0.52, 1)
 weather = 0.9
 
 [node name="NightTrain" type="Node3D" parent="Train" unique_id=1345449235 instance=ExtResource("5_wcdfq")]
+
+[node name="Furnace" type="Node3D" parent="Train" node_paths=PackedStringArray("painters", "spirit_light")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0.3)
+script = ExtResource("99_furna")
+painters = [NodePath("..")]
+spirit_light = NodePath("../../SpiritAura")
+has_test_key = true
 
 [node name="Track" type="Node3D" parent="." unique_id=1834419119]
 script = ExtResource("4_1vjy0")

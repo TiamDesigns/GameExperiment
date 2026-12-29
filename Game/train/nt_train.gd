@@ -31,6 +31,8 @@ const FIRE_HOLE := Vector3(-0.3, 4.4, 0.0)
 ## Length (X) and width (Y) of that hole with the fence around it, and how high the fence is.
 const FIRE_HOLE_SIZE := Vector2(6.6, 3.4)
 const FENCE_HEIGHT := 1.0
+## The top of the coal bed lies this far below the deck, and the flames stand on it.
+const FIRE_DEPTH := 1.6
 ## Heroes fall through a deck that is lower than this under their feet.
 const DECK_THICKNESS := 0.2
 
@@ -51,6 +53,10 @@ const ENGINE_AURA: PackedScene = preload("res://train_look/train/Godot/SM_Aura_E
 const CARRIAGE_AURA: PackedScene = preload("res://train_look/train/Godot/SM_Aura_Carriage.glb")
 
 const AURA: Shader = preload("res://train_look/shaders/nt_aura.gdshader")
+## The ribbons that rise from the spirit light, along the edge of the engine and of a carriage.
+const WISP: Shader = preload("res://train_look/shaders/nt_wisp.gdshader")
+const ENGINE_WISPS: Mesh = preload("res://train_look/meshes/Scene_night_town_Wisps0.res")
+const CARRIAGE_WISPS: Mesh = preload("res://train_look/meshes/Scene_night_town_Wisps1.res")
 const AURA_PICTURE: Texture2D = preload("res://train_look/train/Textures/T_Train_Aura.png")
 ## Paints every model below it. It has no class name here, because the game already has its own NTLook.
 const PAINTED_LOOK: GDScript = preload("res://train_look/nt_look.gd")
@@ -77,6 +83,8 @@ const NIGHT_LOOK: Dictionary[String, Variant] = {
 
 ## Decides how far the train moves on every step. Replace it to run on coal.
 var drive: NTTrainDrive
+## The fire in the engine. It burns orange until something changes it, and also lights the windows and the spirit light.
+var furnace: NTFurnaceFire
 
 ## How far the tip of the prow is along the track, in meters.
 var front_distance := 0.0
@@ -92,6 +100,8 @@ var _bogies: Array[Node3D] = []
 var _wheels: Array[Node3D] = []
 var _wheel_angle := 0.0
 var _effects: Array[NTTrainEffects] = []
+## One material for every car, so the wisps are swept back together.
+var _wisps := ShaderMaterial.new()
 ## Every half door and every ramp, with the place it has while closed.
 var _doors: Array[Array] = []
 var _ramps: Array[Array] = []
@@ -126,6 +136,9 @@ func rebuild() -> void:
 	_wheels.clear()
 	_doors.clear()
 	_ramps.clear()
+	_wisps.shader = WISP
+	furnace = NTFurnaceFire.new()
+	furnace.transform = Transform3D(NTModel.GLB_TO_GAME, FIRE_HOLE + Vector3.DOWN * FIRE_DEPTH)
 
 	for index in settings.carriage_count + 1:
 		var car := _add_part()
@@ -139,12 +152,14 @@ func rebuild() -> void:
 		_add_effects(car, looks, index)
 		# The look paints everything below it when it enters the tree, so it comes last.
 		car.add_child(looks)
+		furnace.painters.append(looks)
 		if index < settings.carriage_count:
 			var gangway := _add_part()
 			_gangways.append(gangway)
 			var gangway_looks := _make_looks()
 			NTModel.add_to(gangway, GANGWAY, Transform3D.IDENTITY, true, gangway_looks)
 			gangway.add_child(gangway_looks)
+	_cars[0].add_child(furnace)
 	move_to_start()
 
 
@@ -171,6 +186,7 @@ func advance(delta: float) -> void:
 	drive.slope = get_slope()
 	for effects in _effects:
 		effects.set_moving(absf(get_speed()) > 0.5)
+	_wisps.set_shader_parameter("drag", clampf(absf(get_speed()) / maxf(settings.speed, 0.1), 0.0, 1.0))
 	var wanted := drive.advance(delta)
 	var distance := clampf(wanted, -get_track_behind(), get_track_left())
 	if distance == 0.0:
@@ -437,7 +453,7 @@ func _make_looks() -> Node3D:
 
 func _build_engine(car: StaticBody3D, looks: Node3D) -> void:
 	NTModel.add_to(car, ENGINE, Transform3D.IDENTITY, true, looks)
-	_add_aura(looks, ENGINE_AURA)
+	_add_aura(looks, ENGINE_AURA, ENGINE_WISPS)
 	# The fence is higher than a jump, so someone inside it would be stuck. An unseen lid keeps everybody out.
 	var lid := CollisionShape3D.new()
 	var box := BoxShape3D.new()
@@ -449,7 +465,7 @@ func _build_engine(car: StaticBody3D, looks: Node3D) -> void:
 
 func _build_carriage(car: StaticBody3D, looks: Node3D, index: int) -> void:
 	NTModel.add_to(car, CARRIAGE, Transform3D.IDENTITY, true, looks)
-	_add_aura(looks, CARRIAGE_AURA)
+	_add_aura(looks, CARRIAGE_AURA, CARRIAGE_WISPS)
 	NTModel.add_to(car, SIGNAL_LAMP, NTModel.get_socket(CARRIAGE, "SignalLamp"), true, looks)
 	for side: String in ["L", "R"]:
 		# The doors are closed and the ramps folded up, because the train is moving. Neither is solid.
@@ -475,22 +491,30 @@ func _build_carriage(car: StaticBody3D, looks: Node3D, index: int) -> void:
 			NTModel.add_to(car, CRATES, NTModel.get_socket(CARRIAGE, "Crates"), true, looks)
 
 
-## The light on the ground under a car. It is flat, and Godot's automatic simplifying would tear it.
-func _add_aura(looks: Node3D, model: PackedScene) -> void:
+## The spirit light of a car: a sheet on the ground and wisps that rise from it. The look hides both until a perfect burn.
+func _add_aura(looks: Node3D, model: PackedScene, wisps: Mesh) -> void:
 	var glow := ShaderMaterial.new()
 	glow.shader = AURA
 	glow.set_shader_parameter("aura_texture", AURA_PICTURE)
 	for mesh: MeshInstance3D in NTModel.add_to(looks, model, Transform3D.IDENTITY, false).get_children():
 		mesh.set_surface_override_material(0, glow)
+		# The sheet is flat, and Godot's automatic simplifying would tear it.
 		mesh.lod_bias = 128.0
 		mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var ribbons := MeshInstance3D.new()
+	ribbons.mesh = wisps
+	ribbons.material_override = _wisps
+	ribbons.basis = NTModel.GLB_TO_GAME
+	ribbons.extra_cull_margin = 6.0
+	ribbons.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	looks.add_child(ribbons)
 
 
 func _add_effects(car: StaticBody3D, looks: Node3D, index: int) -> void:
 	# The smoke's script doesn't run in the editor.
 	if not settings.has_effects or Engine.is_editor_hint():
 		return
-	var effects := NTTrainEffects.new(settings.is_night, settings.aura_strength > 0.0)
+	var effects := NTTrainEffects.new(settings.is_night)
 	if index == 0:
 		effects.add_engine(NTModel.get_socket(ENGINE, "MainSmoke"), NTModel.get_socket(ENGINE, "Steam"))
 	else:

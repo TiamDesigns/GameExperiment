@@ -11,6 +11,7 @@
 [ext_resource type="EffekseerEffect" path="res://train_look/effects/FX_Dust.efkefc" id="9_b25ii"]
 [ext_resource type="Script" path="res://train_look/fly_camera.gd" id="10_1vat4"]
 [ext_resource type="Shader" path="res://train_look/shaders/nt_ink.gdshader" id="11_oy1db"]
+[ext_resource type="Script" path="res://train_look/nt_furnace_fire.gd" id="99_furna"]
 
 [sub_resource type="Environment" id="Environment_nhdxp"]
 background_mode = 1
@@ -114,6 +115,12 @@ weather = 0.9
 aura_strength = 0.0
 
 [node name="NightTrain" type="Node3D" parent="Train" unique_id=217781222 instance=ExtResource("4_k0821")]
+
+[node name="Furnace" type="Node3D" parent="Train" node_paths=PackedStringArray("painters")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, 0.3)
+script = ExtResource("99_furna")
+painters = [NodePath("..")]
+has_test_key = true
 
 [node name="Track" type="Node3D" parent="." unique_id=1215477928]
 script = ExtResource("3_0hycx")

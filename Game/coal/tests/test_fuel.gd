@@ -139,3 +139,45 @@ func _closest(fuel: NTFuelSourceSettings.Fuel) -> NTFuelSource:
 			if best == null or source.get_distance_to(hero.global_position) < best.get_distance_to(hero.global_position):
 				best = source
 	return best
+
+
+## The spirit light, the blue windows and the blue flames belong to a perfect burn and to nothing else.
+func test_only_a_perfect_burn_is_blue() -> void:
+	level = add((load("res://coal/levels/test_coal.tscn") as PackedScene).instantiate()) as Node3D
+	train = level.get("train")
+	drive = (level.get("engine") as NTCoalEngine).drive
+	await steps(30)
+	check(train.furnace.level == 0.0 and _count_spirit_light() == 0, "without coal the furnace is dark")
+	drive.add_coal()
+	await steps(90)
+	check(drive.fire == NTCoalDrive.Fire.BURNING, "one piece makes a normal fire")
+	check(train.furnace.level > 0.9 and train.furnace.perfect == 0.0, "a normal fire is orange")
+	check(_count_spirit_light() == 0, "a normal fire has no spirit light")
+	drive.add_oil()
+	await steps(90)
+	check(drive.fire == NTCoalDrive.Fire.PEAK, "oil makes a perfect burn")
+	check(train.furnace.perfect == 1.0 and _get_window_blue() == 1.0, "the fire and the windows are blue")
+	check(_count_spirit_light() >= train.get_car_count() * 2, "every car has its light and its wisps")
+	drive.oil_seconds = 0.01
+	await steps(90)
+	check(drive.fire != NTCoalDrive.Fire.PEAK, "the oil is gone")
+	check(train.furnace.perfect == 0.0 and _get_window_blue() == 0.0 and _count_spirit_light() == 0, "the blue goes away with it")
+
+
+## Returns how many sheets and wisps of spirit light are visible.
+func _count_spirit_light() -> int:
+	var count := 0
+	for part: MeshInstance3D in train.find_children("*", "MeshInstance3D", true, false):
+		var paint := part.get_active_material(0) as ShaderMaterial
+		if paint and paint.shader in [NTTrain.AURA, NTTrain.WISP] and part.is_visible_in_tree():
+			count += 1
+	return count
+
+
+## Returns how blue the paint of the engine makes its windows, from 0 to 1.
+func _get_window_blue() -> float:
+	for part: MeshInstance3D in train.get_car(0).find_children("*", "MeshInstance3D", true, false):
+		var paint := part.get_active_material(0) as ShaderMaterial
+		if paint and paint.get_shader_parameter("has_furnace"):
+			return paint.get_shader_parameter("perfect_burn")
+	return -1.0

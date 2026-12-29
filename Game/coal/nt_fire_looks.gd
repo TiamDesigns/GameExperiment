@@ -1,16 +1,15 @@
 class_name NTFireLooks
 extends Node3D
-## A placeholder picture of the fire under the hole in the deck: a tray of coal, flames and a light. It only reads the coal drive.
+## Shows the coal drive on the engine: the pieces of coal that are left, and how the furnace burns. It only reads the drive.
 
-const COAL_SIZE := 0.4
-const SPACING := 0.6
-## The coal lies on both sides of the flames, so players can count it.
-const COLUMN_SPACING := 1.4
-const TRAY_SIZE := Vector3(2.7, 0.08, 5.9)
-const FLAME_COUNT := 5
+## The coal lies in two rows along the walls of the pit, so players can count it.
+const COLUMN_SPACING := 1.75
+const SPACING := 0.62
+const COAL_SIZE := 0.46
 const FADE_SPEED := 6.0
-const TRAY := Color(0.12, 0.12, 0.14)
+const COAL: Shader = preload("res://coal/nt_coal_glow.gdshader")
 
+## The color of each fire in the coal panel.
 const COLORS: Dictionary[NTCoalDrive.Fire, Color] = {
 	NTCoalDrive.Fire.OUT: Color(0.05, 0.05, 0.06),
 	NTCoalDrive.Fire.BURNING: Color(1.0, 0.42, 0.08),
@@ -18,68 +17,48 @@ const COLORS: Dictionary[NTCoalDrive.Fire, Color] = {
 	NTCoalDrive.Fire.SMOTHERED: Color(0.5, 0.1, 0.06),
 	NTCoalDrive.Fire.BANKED: Color(0.65, 0.24, 0.06),
 }
-const FLAME_HEIGHTS: Dictionary[NTCoalDrive.Fire, float] = {
+## How high and bright the furnace burns. 1 is a normal fire.
+const LEVELS: Dictionary[NTCoalDrive.Fire, float] = {
 	NTCoalDrive.Fire.OUT: 0.0,
-	NTCoalDrive.Fire.BURNING: 1.6,
-	NTCoalDrive.Fire.PEAK: 2.6,
-	NTCoalDrive.Fire.SMOTHERED: 0.6,
-	NTCoalDrive.Fire.BANKED: 0.25,
+	NTCoalDrive.Fire.BURNING: 1.0,
+	NTCoalDrive.Fire.PEAK: 1.25,
+	NTCoalDrive.Fire.SMOTHERED: 0.4,
+	NTCoalDrive.Fire.BANKED: 0.2,
 }
 
 var drive: NTCoalDrive
-## The color of the flames now. It fades when the fire changes.
-var shown_color := COLORS[NTCoalDrive.Fire.OUT]
+var furnace: NTFurnaceFire
 
-var _height := 0.0
-var _time := 0.0
 var _coal: Array[MeshInstance3D] = []
-var _flames: Array[MeshInstance3D] = []
-var _coal_glow := StandardMaterial3D.new()
-var _flame_glow := StandardMaterial3D.new()
-var _light := OmniLight3D.new()
+var _glow := ShaderMaterial.new()
 
 
 func _ready() -> void:
+	_glow.shader = COAL
+	var lumps: Array[Mesh] = [_make_lump(1), _make_lump(2), _make_lump(3)]
 	var rows := ceili(drive.settings.max_coal / 2.0)
-	# The model has burning coal painted in the hole. The tray hides it, so an empty fire looks empty.
-	NTLook.add_box(self, Vector3.ZERO, TRAY_SIZE, TRAY)
-	for glow: StandardMaterial3D in [_coal_glow, _flame_glow]:
-		glow.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	for index in drive.settings.max_coal:
-		var box := BoxMesh.new()
-		box.size = Vector3.ONE * COAL_SIZE
+		var piece := MeshInstance3D.new()
+		piece.mesh = lumps[index % lumps.size()]
+		piece.material_override = _glow
 		@warning_ignore("integer_division")
-		var piece := _add_glowing(box, Vector3((index % 2 - 0.5) * COLUMN_SPACING, COAL_SIZE * 0.5, (index / 2 - (rows - 1) * 0.5) * SPACING), _coal_glow)
-		piece.rotation_degrees.y = index * 37.0
+		piece.position = Vector3((index % 2 - 0.5) * COLUMN_SPACING, COAL_SIZE * 0.3, (index / 2 - (rows - 1) * 0.5) * SPACING)
+		piece.rotation_degrees.y = index * 77.0
+		add_child(piece)
 		_coal.append(piece)
-	for index in FLAME_COUNT:
-		var cone := CylinderMesh.new()
-		cone.top_radius = 0.0
-		cone.bottom_radius = 0.28
-		cone.height = 1.0
-		_flames.append(_add_glowing(cone, Vector3((index % 2 - 0.5) * 0.36, 0.0, (index - (FLAME_COUNT - 1) * 0.5) * SPACING * 0.8), _flame_glow))
-	_light.position.y = 2.5
-	_light.omni_range = 14.0
-	add_child(_light)
+	furnace.level = 0.0
+	furnace.perfect = 0.0
 
 
 func _process(delta: float) -> void:
-	_time += delta
 	var share := minf(1.0, FADE_SPEED * delta)
-	shown_color = shown_color.lerp(COLORS[drive.fire], share)
-	_height = lerpf(_height, FLAME_HEIGHTS[drive.fire], share)
+	furnace.level = _fade(furnace.level, LEVELS[drive.fire], share)
+	# Only a perfect burn is blue. It brings the blue windows and the spirit light with it.
+	furnace.perfect = _fade(furnace.perfect, 1.0 if drive.fire == NTCoalDrive.Fire.PEAK else 0.0, share)
 	for index in _coal.size():
 		_coal[index].visible = index < ceili(drive.coal)
-	for index in _flames.size():
-		# Different speeds keep the flames from moving together.
-		var height := _height * (1.0 + 0.25 * sin(_time * (9.0 + index * 2.3) + index * 1.7))
-		_flames[index].visible = height > 0.05
-		_flames[index].scale.y = maxf(height, 0.01)
-		_flames[index].position.y = COAL_SIZE + height * 0.5
-	_coal_glow.albedo_color = shown_color.darkened(0.45)
-	_flame_glow.albedo_color = shown_color
-	_light.light_color = shown_color
-	_light.light_energy = _height * 1.2
+	_glow.set_shader_parameter("level", furnace.level)
+	_glow.set_shader_parameter("perfect", furnace.perfect)
 
 
 ## Returns how many pieces of coal are visible.
@@ -87,11 +66,27 @@ func get_visible_coal() -> int:
 	return _coal.filter(func(piece: MeshInstance3D) -> bool: return piece.visible).size()
 
 
-func _add_glowing(mesh: Mesh, at: Vector3, glow: Material) -> MeshInstance3D:
-	var piece := MeshInstance3D.new()
-	piece.mesh = mesh
-	piece.position = at
-	piece.material_override = glow
-	piece.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	add_child(piece)
-	return piece
+## Goes part of the way, and all of it at the end, so a finished fade stops changing materials.
+func _fade(from: float, to: float, share: float) -> float:
+	return to if absf(to - from) < 0.005 else lerpf(from, to, share)
+
+
+## A lump of coal: a ball with flat, uneven sides.
+func _make_lump(number: int) -> Mesh:
+	var ball := SphereMesh.new()
+	ball.radius = COAL_SIZE * 0.5
+	ball.height = COAL_SIZE * 0.85
+	ball.radial_segments = 7
+	ball.rings = 3
+	var points := ball.get_faces()
+	var tool := SurfaceTool.new()
+	tool.begin(Mesh.PRIMITIVE_TRIANGLES)
+	# Without smoothing every side is flat, like broken coal.
+	tool.set_smooth_group(-1)
+	for point in points:
+		# The same corner has to move the same way in every side that uses it.
+		var key := point.snapped(Vector3.ONE * 0.01)
+		var push := sin(key.x * 37.0 + number * 2.1) * cos(key.z * 41.0 + number) + 0.6 * sin(key.y * 53.0 + key.x * 19.0)
+		tool.add_vertex(point * (1.05 + 0.18 * push))
+	tool.generate_normals()
+	return tool.commit()
